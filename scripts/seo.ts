@@ -26,6 +26,7 @@ import { SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, TEMPLATES_LASTMOD, shownPage
 import { templateGuide } from '../shared/templateCopy';
 import { categoryPages } from '../shared/categoryHtml';
 import { cvFormatPage } from '../shared/cvFormatHtml';
+import { salaryPage } from '../shared/salaryHtml';
 import { letterPages } from '../shared/letterHtml';
 import { LETTER_LINKS, LETTER_LINKS_HEADING } from '../shared/letterLinks';
 import { canonicalPathFor, isListed, isRetired, isVariant, redirectsFile, shouldIndex } from '../shared/templateTiers';
@@ -104,6 +105,7 @@ function pages(): Page[] {
         link('/templates', 'সিভি টেমপ্লেট'),
         link('/tools/cv-checker', 'ফ্রি সিভি চেকার'),
         link('/europass-cv', 'ইউরোপাস সিভি (Europass-style CV)'),
+        link('/top-companies-salary-bangladesh', 'টপ কোম্পানির ফ্রেশার বেতন'),
         link('/cv-for-gulf-jobs', 'গাল্ফ চাকরির সিভি'),
         link('/tools/photo-signature-resizer', 'ছবি ও স্বাক্ষর রিসাইজার'),
       ].map((l) => `<li>${l}</li>`).join('')}</ul>`,
@@ -434,6 +436,9 @@ function pages(): Page[] {
 
   // /cv-format-bd pillar (copy in shared/cvFormatPage.ts)
   list.push(cvFormatPage());
+
+  // /top-companies-salary-bangladesh: fresher salary guide (copy in shared/salaryPage.ts)
+  list.push(salaryPage());
 
   // Bangla letter pages: cover letter, application letter, resignation letter (copy in shared/letterPages.ts)
   list.push(...letterPages());

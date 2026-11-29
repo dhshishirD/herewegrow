@@ -68,7 +68,7 @@ export function EuropassPillarPage() {
           <p className="leading-loose"><Link href="/tools/cv-checker" className={A}>Free CV checker</Link> · <Link href={EUROPASS_HUB_PATH} className={A}>All Europass-style templates</Link> · <Link href={EUROPASS_WORD_PATH} className={A}>Word template</Link> · <Link href="/services" className={A}>CV writing service</Link> · <Link href="/pro" className={A}>Pro</Link>{PILLAR_EXTRA_LINKS.map((l) => <span key={l.href}> · <Link href={l.href} className={A}>{l.text}</Link></span>)}</p>
         </section>
         <FaqView items={PILLAR_FAQ} heading={FAQ_HEADING} />
-        <Foot_ sources />
+        <Foot_ />
       </div>
       <Sticky secondary={{ label: 'Word template', href: EUROPASS_WORD_PATH }} />
     </>
@@ -127,14 +127,14 @@ export function EuropassWordPage() {
           {tpls.map((t, i) => (
             <li key={t.id} className="space-y-2">
               <Link href={t.path}><Preview t={t} eager={i === 0} full /></Link>
-              <p><Link href={t.path} className={A}>{t.name}</Link></p>
+              <p><Link href={t.path} className={A}>{t.color}, {t.pages} {t.pages === 1 ? 'page' : 'pages'}</Link></p>
             </li>
           ))}
         </ul>
         {WORD_BLOCKS.map((b) => <BlockView key={b.id} b={b} folded={WORD_FOLDED} />)}
         <FaqView items={WORD_FAQ} heading={FAQ_HEADING} />
         <p className="max-w-3xl"><Link href="/templates" className={A}>All CV templates</Link> · <Link href="/tools/cv-checker" className={A}>Free CV checker</Link> · <Link href="/pro" className={A}>Pro</Link>{WORD_EXTRA_LINKS.map((l) => <span key={l.href}> · <Link href={l.href} className={A}>{l.text}</Link></span>)}</p>
-        <Foot_ sources />
+        <Foot_ />
       </div>
       <Sticky secondary={{ label: 'Templates', href: '#templates' }} />
     </>

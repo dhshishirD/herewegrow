@@ -44,6 +44,8 @@ const imageLd = (t: HubTemplate) => ({ '@type': 'ImageObject', contentUrl: `${SI
 const imgHtml = (t: HubTemplate, eager: boolean, full = false) =>
   `<img src="${full ? t.full : t.thumb}" width="${full ? t.fullW : t.w}" height="${full ? t.fullH : t.h}" alt="${esc(imageAlt(t))}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} />`;
 
+const shortName = (t: HubTemplate) => `${t.color}, ${t.pages} ${t.pages === 1 ? 'page' : 'pages'}`;
+
 export function europassPages(): EuropassPage[] {
   const tpls = europassHubTemplates();
   const pillar = EUROPASS_SEO[EUROPASS_PILLAR_PATH];
@@ -95,7 +97,7 @@ export function europassPages(): EuropassPage[] {
     path: EUROPASS_WORD_PATH,
     ...word,
     image: `${SITE}${EUROPASS_OG.src}`,
-    body: `<article><h1>${esc(word.h1)}</h1><p><strong>${esc(WORD_ANSWER)}</strong></p>${choicesHtml('#templates')}<p>${a(EUROPASS_PILLAR_PATH, 'Europass CV guide')} · ${a(EUROPASS_HUB_PATH, 'All Europass-style templates')}</p><ul id="templates">${wordTpls.map((t, i) => `<li><a href="${t.path}">${imgHtml(t, i === 0, true)}</a><p>${a(t.path, t.name)}</p></li>`).join('')}</ul>${WORD_BLOCKS.map((b) => blockHtml(b, WORD_FOLDED)).join('')}${faqHtml(WORD_FAQ)}<p>${a('/templates', 'All CV templates')} · ${a('/tools/cv-checker', 'Free CV checker')} · ${a('/pro', 'Pro')} · ${WORD_EXTRA_LINKS.map((l) => a(l.href, l.text)).join(' · ')}</p>${footerHtml(true)}</article>`,
+    body: `<article><h1>${esc(word.h1)}</h1><p><strong>${esc(WORD_ANSWER)}</strong></p>${choicesHtml('#templates')}<p>${a(EUROPASS_PILLAR_PATH, 'Europass CV guide')} · ${a(EUROPASS_HUB_PATH, 'All Europass-style templates')}</p><ul id="templates">${wordTpls.map((t, i) => `<li><a href="${t.path}">${imgHtml(t, i === 0, true)}</a><p>${a(t.path, shortName(t))}</p></li>`).join('')}</ul>${WORD_BLOCKS.map((b) => blockHtml(b, WORD_FOLDED)).join('')}${faqHtml(WORD_FAQ)}<p>${a('/templates', 'All CV templates')} · ${a('/tools/cv-checker', 'Free CV checker')} · ${a('/pro', 'Pro')} · ${WORD_EXTRA_LINKS.map((l) => a(l.href, l.text)).join(' · ')}</p>${footerHtml(false)}</article>`,
     jsonLd: [
       webPageLd(EUROPASS_WORD_PATH, 'WebPage', { primaryImageOfPage: imageLd(wordTpls[0]) }),
       ...wordTpls.map(imageLd),

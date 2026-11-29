@@ -15,8 +15,8 @@ import { bdt, blockText, wordCount, type Block, type Choice, type Faq, type Sour
 export { blockText, wordCount };
 export type { Block, Choice, Faq, Source };
 
-export const EUROPASS_UPDATED = '2026-11-19';
-export const EUROPASS_CHECKED = '2026-11-19';
+export const EUROPASS_UPDATED = '2026-11-29';
+export const EUROPASS_CHECKED = '2026-11-29';
 
 export const EUROPASS_PILLAR_PATH = '/europass-cv';
 export const EUROPASS_HUB_PATH = '/templates/category/europass-cv';
@@ -80,13 +80,23 @@ export function europassSeo(path: string): PageSeo | undefined {
   return (EUROPASS_SEO as Record<string, PageSeo>)[path];
 }
 
+/** Europass pages read on 2026-11-29 (the pages show no dates of their own). Claims in the blocks below name the page and this date. */
+export const EUROPASS_READ = '29 November 2026';
+export const EUROPASS_URLS = {
+  create: 'https://europass.europa.eu/en/create-europass-cv',
+  faq: 'https://europass.europa.eu/en/faq',
+  profile: 'https://europass.europa.eu/en/how-complete-my-europass-profile',
+  home: 'https://europass.europa.eu/en',
+} as const;
+
 export const EUROPASS_SOURCES: Source[] = [
-  { title: 'Europass portal (European Union): CV, cover letter and profile tools', url: 'https://europass.europa.eu/en' },
-  { title: 'Europass: CEFR language self-assessment grid (PDF)', url: 'https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20EN.pdf' },
-  { title: 'Council of Europe: the CEFR levels (A1 to C2)', url: 'https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions' },
-  { title: 'EEAS: Europass CV instructions (older guide, structure only)', url: 'https://www.eeas.europa.eu/sites/default/files/europass_cv_instructions.pdf' },
-  { title: 'GradPilot: Europass CV for masters applications (third party)', url: 'https://gradpilot.com/news/europass-cv-masters-application' },
-  { title: 'ENIC-NARIC networks: recognition of foreign qualifications', url: 'https://www.enic-naric.net/' },
+  { title: 'Create your Europass CV (read 29 Nov 2026; page shows no date)', url: EUROPASS_URLS.create },
+  { title: 'EU site: Frequently Asked Questions (read 29 Nov 2026; pages 1 and 2, no date shown)', url: EUROPASS_URLS.faq },
+  { title: 'How to complete my Europass profile (read 29 Nov 2026; no date shown)', url: EUROPASS_URLS.profile },
+  { title: 'EU portal home page: CV, cover letter and profile tools (read 29 Nov 2026)', url: EUROPASS_URLS.home },
+  { title: 'EU site: CEFR language self-assessment grid (PDF, copyright 2004-2020)', url: 'https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20EN.pdf' },
+  { title: 'Council of Europe: the CEFR levels (A1 to C2) (not re-opened on 29 Nov 2026)', url: 'https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions' },
+  { title: 'ENIC-NARIC networks: recognition of foreign qualifications (not re-opened on 29 Nov 2026)', url: 'https://www.enic-naric.net/' },
 ];
 
 
@@ -150,7 +160,8 @@ export const PILLAR_ANSWER =
   'A Europass CV (ইউরোপাস সিভি) is a standard CV layout from the European Union’s Europass service. It lists your details, work, education and skills in a fixed order, with languages rated on the CEFR scale from A1 to C2. It suits many European applications, but it is optional unless the employer or programme asks for it.';
 
 export const PILLAR_INTRO = [
-  'Applying for a job, internship or course in Europe, and the advert says “send a Europass CV”? This guide explains what that means, what goes in each section, how to rate your languages honestly, and what to change if you are applying from Bangladesh. You can build a Europass-style CV free on your phone, or open an editable Word file.',
+  'Applying for a job, internship or course in Europe, and the advert says “send a Europass CV”? This guide explains what that means, what goes in each section, how to rate your languages honestly, and what to change if you are applying from Bangladesh. You can build one free on your phone, or open an editable Word file.',
+  'সংক্ষেপে বাংলায়: Europass CV হলো ইউরোপীয় ইউনিয়নের ইউরোপাস সেবার একটি স্ট্যান্ডার্ড সিভি, যেখানে ব্যক্তিগত তথ্য, কাজের অভিজ্ঞতা, শিক্ষা, ভাষা ও ডিজিটাল দক্ষতা নির্দিষ্ট ক্রমে সাজানো থাকে। ইউরোপে চাকরি, ইন্টার্নশিপ বা মাস্টার্সে আবেদনের সময় অনেক প্রতিষ্ঠান এই ধাঁচের সিভি পছন্দ করে, তবে বিজ্ঞপ্তিতে না চাইলে এটি বাধ্যতামূলক নয়। এই পেজে দেখানো আছে কোন সেকশনে কী লিখবেন, ভাষার স্তর (A1 থেকে C2) কীভাবে দেবেন, বাংলাদেশ থেকে আবেদনে কী বাদ দেবেন, আর ইউরোপাসের ওয়েবসাইটে সিভি বানানোর ধাপ আজ কেমন, যা আমরা ২৯ নভেম্বর ২০২৬ তারিখে দেখে নিয়েছি।',
 ];
 
 export const PILLAR_BLOCKS: Block[] = [
@@ -159,13 +170,30 @@ export const PILLAR_BLOCKS: Block[] = [
     h2: 'What is a Europass CV (ইউরোপাস সিভি)?',
     p: [
       'Europass is a set of free online tools run by the European Union to help people present their skills and qualifications in a way that is easy to compare across countries. The best-known tool is the Europass CV: one clean layout, the same sections in the same order, so a recruiter in Spain and a university in Poland can find your details quickly.',
-      'This page is about the layout and the habits that make it work. Our builder makes a Europass-style CV: it follows the same section order and the same language-level scale, but it is our own design, not a file made by the EU. If an employer insists on the EU’s own editor, use that at europass.europa.eu. Everything you learn here carries over.',
+      'This page is about the layout and the habits that make it work. Our builder makes a CV in the same style: it follows the same section order and the same language-level scale, but it is our own design, not a file made by the EU. If an employer insists on the EU’s own editor, use that at europass.europa.eu. Everything you learn here carries over.',
     ],
   },
   {
+    id: 'official-now',
+    h2: 'What the Europass website says now (checked 29 Nov 2026)',
+    p: [
+      'We opened europass.europa.eu on 29 November 2026 and read its CV creation page, FAQ and profile page. None of these pages shows a date, so the date here is the day we read them. The site can change its tools, so check it before you rely on a detail.',
+    ],
+    ul: [
+      'Profile first. The site asks you to build a profile with your education, training, work experience and skills. From that profile you make one or many CVs by choosing what to include and a design (“Create your Europass CV”, read 29 Nov 2026).',
+      'A guest can use the online editor, but a guest cannot keep a permanent profile or use My Library. Guest data is kept for 48 hours after your last visit. To register you need an EU Login, made with an email address and password and confirmed by a link (Europass FAQ, read 29 Nov 2026; profile page, read 29 Nov 2026).',
+      'Download: the FAQ says you can currently save a CV as a PDF. It does not mention a Word download. If you want a Word file you can keep editing, see our Word template page (Europass FAQ, read 29 Nov 2026).',
+      'Languages: the FAQ lists 31 languages, including English. Bangla is not on the list, so write your CV in English or in the employer’s language (Europass FAQ, read 29 Nov 2026).',
+      'Old files: CVs saved earlier as PDF or XML can be imported. Files in Word or ODF format cannot be imported (Europass FAQ, read 29 Nov 2026).',
+      'Photo: the FAQ says a photo must be a PNG or JPG file smaller than 20 MB. It does not say whether you should include one, so follow the advert (Europass FAQ, read 29 Nov 2026).',
+      'Writing advice: the same CV creation page has a short section called “How to create a good CV”, with headings on presenting your experience clearly, tailoring your CV, readability, reverse chronological order and final polishing. We could not read the text under those headings, so we do not quote it.',
+    ],
+    source: { title: 'EU website: CV creation page', url: 'https://europass.europa.eu/en/create-europass-cv', checked: '29 November 2026' },
+  },
+  {
     id: 'sections',
-    h2: 'Europass CV sections, in the usual order',
-    p: ['The exact boxes change when the EU updates its editor, but a Europass-style CV normally runs like this:'],
+    h2: 'Europass CV format: the sections in the usual order',
+    p: ['The exact boxes change when the EU updates its editor, but a CV in this layout normally runs like this:'],
     ol: [
       'Personal information: full name as in your passport, phone with country code (+880), email, city and country. Date of birth, nationality and photo are optional.',
       'Short profile: two or three lines on who you are and what you are applying for. Write it for the job in front of you.',
@@ -178,10 +206,25 @@ export const PILLAR_BLOCKS: Block[] = [
     ],
   },
   {
+    id: 'bn-guide',
+    h2: 'বাংলায় ব্যাখ্যা: Europass CV-এর সেকশনগুলো কীভাবে লিখবেন',
+    p: ['উপরের তালিকার প্রতিটি সেকশন বাংলাদেশের একজন আবেদনকারীর জন্য সহজ কথায়:'],
+    ul: [
+      'ব্যক্তিগত তথ্য: পাসপোর্টে যেমন আছে তেমন পুরো নাম, +৮৮০ কোডসহ ফোন নম্বর, ইমেইল, শহর ও দেশ। বাবার নাম, NID নম্বর বা ধর্ম লিখতে হবে না।',
+      'প্রোফাইল (ছোট পরিচিতি): দুই-তিন লাইনে লিখুন আপনি কে এবং কোন কাজ চাইছেন। প্রতিটি আবেদনের জন্য এই অংশ নতুন করে লিখুন।',
+      'কাজের অভিজ্ঞতা: সবচেয়ে নতুন কাজ আগে। মাস ও বছর, পদের নাম, প্রতিষ্ঠান, শহর ও দেশ লিখে দুই-তিন লাইনে বলুন কী করেছেন এবং কতটা (যেমন “দৈনিক প্রায় ৪০ জন গ্রাহককে সেবা দিয়েছি”)।',
+      'শিক্ষা ও প্রশিক্ষণ: ডিগ্রির নাম, প্রতিষ্ঠান, দেশ ও সাল। ফলাফল যে স্কেলে পেয়েছেন সেভাবেই লিখুন, যেমন “সিজিপিএ ৩.৪৫, ৪.০০-এর মধ্যে”। নিজে ইউরোপীয় গ্রেডে রূপান্তর করবেন না।',
+      'ভাষা: মাতৃভাষা বাংলা আগে, তারপর ইংরেজি বা অন্য ভাষা। প্রতিটি ভাষায় শোনা, পড়া, কথোপকথন, বলা ও লেখার জন্য আলাদা করে A1 থেকে C2 স্তর দিন। সার্টিফিকেট থাকলে স্তরের পাশে স্কোরও লিখুন।',
+      'ডিজিটাল ও অন্যান্য দক্ষতা: যে টুল সত্যিই চালাতে পারেন তা-ই লিখুন, যেমন Excel, Word বা Canva। দক্ষতার পাশে সত্যিকারের একটি কাজের উদাহরণ থাকলে ভালো।',
+      'ছবি: ঐচ্ছিক। বিজ্ঞপ্তিতে চাইলে দিন, না চাইলে বাদ দিন। Europass-এর FAQ অনুযায়ী (পড়া হয়েছে ২৯ নভেম্বর ২০২৬) ছবি PNG বা JPG ফাইল হতে হবে এবং ২০ MB-এর কম হতে হবে। ছবির সাইজ ঠিক করতে আমাদের পাসপোর্ট সাইজ ছবির টুল কাজে লাগবে।',
+    ],
+    source: { title: 'Europass: Frequently Asked Questions (photo, languages)', url: 'https://europass.europa.eu/en/faq', checked: '29 November 2026' },
+  },
+  {
     id: 'cefr',
     h2: 'CEFR language levels explained',
     p: [
-      'The Common European Framework of Reference for Languages, or CEFR, gives every language the same six levels. Europass asks you to rate yourself for listening, reading, spoken interaction, spoken production and writing, because many people read well but speak less confidently. Be honest: interviews and tests often follow the CV.',
+      'The Common European Framework of Reference for Languages, or CEFR, gives every language the same six levels. It asks you to rate yourself for listening, reading, spoken interaction, spoken production and writing, because many people read well but speak less confidently. Be honest: interviews and tests often follow the CV.',
     ],
     table: {
       head: ['Level', 'Name', 'What it means in plain words'],
@@ -207,7 +250,7 @@ export const PILLAR_BLOCKS: Block[] = [
     h2: 'Europass-style CV vs a usual Bangladeshi CV',
     p: ['Most Bangladeshi CVs follow a local habit that does not travel well. The differences are small but they show.'],
     table: {
-      head: ['Topic', 'Usual Bangladeshi CV', 'Europass-style CV'],
+      head: ['Topic', 'Usual Bangladeshi CV', 'This layout'],
       rows: [
         ['Family details', 'Father’s name, mother’s name, siblings', 'Left out. Employers do not need them to judge your work.'],
         ['Identity numbers', 'NID or passport number', 'Left out. Share only when you are asked, later.'],
@@ -224,7 +267,7 @@ export const PILLAR_BLOCKS: Block[] = [
     h2: 'Bangladesh specifics: what to change before you send',
     ul: [
       'Write your name exactly as in your passport, with a phone number in +880 format and an email address that sounds professional.',
-      'Photo: common in some European countries and unusual in others. Follow the advert. If you add one, use a plain background, a clear face and business clothes.',
+      'Photo: common in some European countries and unusual in others (our general advice, not a rule). Follow the advert. If you add one, use a plain background and a clear face. On the site the file must be PNG or JPG and under 20 MB (Europass FAQ, read 29 Nov 2026).',
       'Grades: write the scale as you were marked, for example “CGPA 3.45 out of 4.00” or “GPA 5.00 out of 5.00 (HSC)”. Do not convert it to a European grade yourself. The receiving school or employer decides how to read it.',
       'Qualification recognition is a separate step. The ENIC-NARIC networks explain how each country treats foreign qualifications. A CV does not replace it.',
       'Employer names: a recruiter abroad may not know your company. Add a short line such as “garment exporter, Gazipur” or “private commercial bank, Dhaka”.',
@@ -244,6 +287,48 @@ export const PILLAR_BLOCKS: Block[] = [
     ],
   },
   {
+    id: 'worked-example',
+    h2: 'Full worked example of a Europass style CV, section by section (sample data (invented))',
+    p: [
+      'Sample data (invented). The person, employer and numbers below are made up, so do not copy them. This is how a BBA graduate applying for a master’s place in Europe could fill each section, in English because the CV is for a European reader. It is a Europass CV English example in the usual order, with Bangla notes in brackets.',
+    ],
+    table: {
+      head: ['Section', 'Sample entry (invented)'],
+      rows: [
+        ['Personal information (ব্যক্তিগত তথ্য)', 'Nusrat Jahan (sample name) | +880 1XXX-XXXXXX | nusrat.sample@example.com | Dhaka, Bangladesh. No father’s name, NID or religion.'],
+        ['Profile (পরিচিতি)', 'BBA graduate in marketing with a one-year internship in digital marketing. Looking for a master’s place in marketing management where I can use data analysis and campaign planning.'],
+        ['Work experience (কাজের অভিজ্ঞতা)', 'Jul 2025 – Jun 2026 | Digital marketing intern | Sample Agency Ltd, Dhaka, Bangladesh. Planned and scheduled about 20 social media posts a month; tracked results in Excel and reported every week to the team lead; helped run two small ad campaigns.'],
+        ['Education (শিক্ষা)', '2021 – 2025 | BBA (Marketing) | Sample University, Dhaka, Bangladesh | CGPA 3.52 out of 4.00. 2019 – 2021 | HSC (Business Studies) | Sample College, Dhaka, Bangladesh | GPA 5.00 out of 5.00.'],
+        ['Language skills (ভাষা)', 'Mother tongue: Bangla. English: listening C1, reading C1, spoken interaction B2, spoken production B2, writing B2 (IELTS 7.0, 2025, sample score).'],
+        ['Digital skills (ডিজিটাল দক্ষতা)', 'Excel (pivot tables): good. Canva: good. Google Analytics basics: basic.'],
+        ['Other skills (অন্যান্য দক্ষতা)', 'Teamwork: led a five-member team for a university club event. Presenting: gave a ten-minute project talk to 40 students.'],
+        ['Additional information (অতিরিক্ত তথ্য)', 'Volunteering: 40 hours at a sample literacy NGO, 2023. References on request.'],
+      ],
+    },
+  },
+  {
+    id: 'editor',
+    h2: 'Create Europass CV online: the editor steps we checked',
+    p: [
+      'These steps come from the pages we read on 29 November 2026. If you only need a CV made on your phone, you can also use our free builder, which makes a similar layout and is not the EU’s tool.',
+    ],
+    ol: [
+      'Open europass.europa.eu and choose “Create your Europass CV”. The page links to a profile wizard and to the CV editor.',
+      'Decide how to start. Registered users sign in with EU Login and keep a profile and a Library. A guest can use the online editor, but the data is kept only 48 hours after the last visit.',
+      'Fill in your profile: education and training, work experience, language skills and digital skills (the basic profile on the Europass profile page). You can add projects, achievements and other skills later.',
+      'Create the CV from your profile: choose the information to include and pick a layout from the list of templates.',
+      'Download the CV (the FAQ says as a PDF) or, if you are registered, store it in your Library. Your CV can be updated later, so keep your profile current. If you searched for a curriculum vitae Europass online, this is the page you want.',
+    ],
+    source: { title: 'EU website: CV creation, FAQ and profile pages', url: 'https://europass.europa.eu/en/create-europass-cv', checked: '29 November 2026' },
+  },
+  {
+    id: 'editor-limits',
+    h2: 'What we did not verify on the editor',
+    p: [
+      'The pages we read do not list the exact names of the editor’s sections or buttons, the number of templates, or the file name of the PDF. We have not described them. Open the editor and follow what is on your screen. We also did not sign in or test the editor ourselves.',
+    ],
+  },
+  {
     id: 'how',
     h2: 'How to make one in about ten minutes',
     ol: [
@@ -256,13 +341,13 @@ export const PILLAR_BLOCKS: Block[] = [
   {
     id: 'not-needed',
     h2: 'When you do NOT need a Europass CV',
-    p: ['Honest answer: often. A Europass-style CV is a good default for Europe, but it is not a rule.'],
+    p: ['Honest answer: often. This style is a good default for Europe, but it is not a rule.'],
     ul: [
       'The employer or programme gives its own form or template. Use theirs.',
       'The advert asks for a “resume” in a different style, which is common for jobs in North America. Follow that style.',
       'You are applying for a research or academic post, where a longer academic CV is normal.',
       'You are applying for a job in Bangladesh. Local employers and job portals use their own formats.',
-      'The advert says nothing. Then any clear, honest, well-organised CV works. Europass-style is one good option.',
+      'The advert says nothing. Then any clear, honest, well-organised CV works. This layout is one good option.',
     ],
   },
   {
@@ -277,15 +362,45 @@ export const PILLAR_BLOCKS: Block[] = [
       'Expecting a CV to decide the result. A tidy CV helps people read your story; it does not decide a job, a place or a scholarship.',
     ],
   },
+  {
+    id: 'cover-letter',
+    h2: 'Europass cover letter and a letter written by you',
+    p: [
+      'The Europass home page also lists a Create Cover Letter tool, which lets you make, store and share cover letters (read 29 Nov 2026). You do not have to use it. Many applicants write the letter in a normal document, and our cover letter page shows the structure with Bangla and English formats.',
+    ],
+  },
+  {
+    id: 'checklist',
+    h2: 'Before you send: closing checklist',
+    ul: [
+      'The advert asks for a Europass layout, or says nothing. If it gives its own form, you used that form.',
+      'Your name matches your passport, and the phone number starts with +880.',
+      'Dates are month and year for every job and course, and each gap has one honest line.',
+      'Every language has a level for listening, reading, spoken interaction, spoken production and writing. Test scores sit next to the level.',
+      'Grades are written on the scale you were marked on, not converted.',
+      'No father’s name, NID number, religion or expected salary unless the advert asks.',
+      'The profile line and the order of skills fit this job.',
+      'A photo is included only if the advert wants one, and it is PNG or JPG if you upload it on the site.',
+      'You saved a PDF with a clear file name and opened it on your phone.',
+      'The cover letter matches the CV, with the same dates and job titles.',
+    ],
+  },
 ];
 
 export const PILLAR_FAQ: Faq[] = [
-  { q: 'Is a Europass CV free?', a: 'The EU’s own Europass editor is free. Our builder is free to start too: you can build the CV and download a PDF without signing up, with a small footer mark. A Pro pass removes the mark and adds Word export.' },
+  { q: 'Is a Europass CV free?', a: 'The Europass home page calls its profile free (read 29 Nov 2026), so the EU’s own editor does not need a payment from you. Our builder is free to start too: you can build the CV and download a PDF without signing up, with a small footer mark. A Pro pass removes the mark and adds Word export.' },
   { q: 'Do I need a Europass CV to apply in Europe?', a: 'Usually not. Most employers accept any clear CV. Use the Europass layout when the advert asks for it, or when you want a familiar structure. If the advert names a different format, follow the advert.' },
   { q: 'Should I add a photo?', a: 'It is optional. Photos are common in some countries and unusual in others, so check the advert and the country. If you add one, keep it plain and professional.' },
   { q: 'How do I rate my languages if I have no certificate?', a: 'Use the CEFR self-assessment grid and rate each skill honestly: listening, reading, spoken interaction, spoken production and writing. If you have a test score, write it next to the level.' },
   { q: 'Is the HereWeGrow CV the same as the EU’s file?', a: 'No. It is a Europass-style CV: the same section order and language scale in our own design. We are not connected to Europass or the European Union. If an employer needs the file from the EU’s editor, make it there.' },
   { q: 'How long should a Europass-style CV be?', a: 'Two pages are common. One page is enough for a fresher with little experience. Cut anything that does not help this application.' },
+  { q: 'Is “euro pass cv” or “eurocompass cv” the same thing as a Europass CV?', a: 'Yes. People type the name in many ways, and searches such as europassi cv, euro pass curriculum vitae, create euro pass cv or euro pass cv create all lead to the same place: the Create your Europass CV page on the EU’s website. When you write to an employer, spell it Europass.' },
+  { q: 'Is there a free Europass CV maker, and how is it different from the EU’s editor?', a: 'Names such as euro cv maker or euro pass cv maker usually mean the editor on the EU’s website, which you can use as a guest or registered user. Our free builder is a different tool: it makes a similar layout in our own design and is not connected to Europass.' },
+  { q: 'Where is the Europass CV editor, and how does a Europass CV download work?', a: 'The editor is linked from the CV creation page. After you build the CV you can download it to your device; the FAQ says a CV can currently be saved as a PDF (read 29 Nov 2026). Registered users can also keep it in their Library.' },
+  { q: 'Is there a Europass CV sample, or a curriculum vitae English Europass example, that I can follow?', a: 'Yes. The worked example above is in English, with invented data, and suits a master’s or a job application. It is a curriculum vitae Europass example to learn the order from, not to copy word for word.' },
+  { q: 'Is a Europass resume format the same as the European CV format?', a: 'Yes. Resume is the American word and CV is the European one, but the layout is the same idea. The European curriculum vitae format, the EU CV format and a curriculum vitae in format Europass all mean sections in a fixed order with languages on the A1 to C2 scale.' },
+  { q: 'Does Europass offer a cover letter, and do I need one?', a: 'The site lists a Create Cover Letter tool, so a Europass cover letter is possible (home page, read 29 Nov 2026). You do not have to use it. Write the letter in the format the employer asks for.' },
+  { q: 'Can I make an EU CV online for free?', a: 'The Europass home page invites visitors to create a free profile (read 29 Nov 2026), and our own builder is free to start too. Either way you can make an EU CV online in minutes. The EU’s editor gives a PDF; ours has a small footer mark unless you use Pro.' },
 ];
 
 // ---------- Hub: /templates/category/europass-cv ----------
@@ -307,14 +422,14 @@ export const HUB_FAQ: Faq[] = [
 
 // ---------- Word page: /europass-cv-template-word ----------
 export const WORD_ANSWER =
-  'A Europass CV template for Word (ইউরোপাস সিভি) is an editable .docx file that follows the Europass section order: personal details, profile, work, education, languages and skills. You type over the sample text, rate your languages from A1 to C2, and save as PDF. Ours are Europass-style designs, not EU files.';
+  'A Europass CV template for Word (ইউরোপাস সিভি) is an editable .docx file that follows the standard section order: personal details, profile, work, education, languages and skills. You type over the sample text, rate your languages from A1 to C2, and save as PDF. Ours are our own designs in that style, not EU files.';
 
 export const WORD_BLOCKS: Block[] = [
   {
     id: 'get',
-    h2: 'What you get with a Europass-style Word template',
+    h2: 'Europass CV template download: what you get in the Word file',
     ul: [
-      'An editable .docx file with the sections in the usual Europass order.',
+      'An editable .docx file with the sections in the usual order.',
       'A photo space, a header for contact details and a clear language table for the A1 to C2 scale.',
       'Placeholder text that you replace with your own. It holds no real person’s details.',
       'The same file works on a laptop in Microsoft Word. You export your own PDF when you are done.',
@@ -322,11 +437,56 @@ export const WORD_BLOCKS: Block[] = [
   },
   {
     id: 'who',
-    h2: 'Who these templates suit',
+    h2: 'Who a Europass style CV suits',
     p: [
-      'A Europass-style layout works well when the reader wants to scan quickly: recruiters in Europe, universities and training programmes that ask for a standard CV, and employers who deal with many applicants from different countries. It also suits Bangladeshi graduates who want a cleaner alternative to the long local format, with the family details and ID numbers removed.',
+      'This layout works well when the reader wants to scan quickly: recruiters in Europe, universities and training programmes that ask for a standard CV, and employers who deal with many applicants from different countries. It also suits Bangladeshi graduates who want a cleaner alternative to the long local format, with the family details and ID numbers removed.',
       'If you are a fresher, use the one-page file and put education first. If you have several years of work, use the two-page file and put work experience first. In both cases, keep every line short and specific.',
     ],
+  },
+  {
+    id: 'bn-word',
+    h2: 'বাংলায় সংক্ষেপে: Word টেমপ্লেট কীভাবে ব্যবহার করবেন',
+    p: [
+      'এই ফাইল একটি সাধারণ Word (.docx) টেমপ্লেট। ইউরোপাসের নিয়মে সেকশনগুলো সাজানো আছে, তাই আপনাকে শুধু নমুনা লেখার জায়গায় নিজের সত্যি তথ্য বসাতে হবে। কাজের ধাপ:',
+    ],
+    ol: [
+      'আগে ফাইলের একটি কপি রাখুন, নাম দিন যেমন Rahim_CV.docx। মূল ফাইল অক্ষত থাকবে।',
+      'ব্যক্তিগত তথ্যে পাসপোর্টের নাম, +৮৮০ ফোন নম্বর, ইমেইল ও শহর লিখুন। বাবার নাম বা NID নম্বর লাগবে না।',
+      'কাজের অভিজ্ঞতা ও শিক্ষা সবচেয়ে নতুনটি আগে রাখুন। প্রতিটি লাইন ছোট রাখুন, তাহলে পৃষ্ঠার ভাঙন ঠিক থাকবে।',
+      'ভাষার টেবিলে বাংলা মাতৃভাষা হিসেবে আগে, তারপর ইংরেজি ও অন্য ভাষা। প্রতিটির স্তর A1 থেকে C2-এর মধ্যে সৎভাবে দিন।',
+      'ছবি লাগলে ছবির ঘরে নিজের ছবি বসান, না লাগলে মুছে দিন। যে সেকশন লাগবে না তার শিরোনামসহ বাদ দিন।',
+      'শেষে File > Save As দিয়ে PDF করে পাঠান। Word ফাইলটি পরের আবেদনের জন্য রেখে দিন।',
+    ],
+  },
+  {
+    id: 'official-vs-word',
+    h2: 'Europass website editor or a Word file: which should you use?',
+    p: [
+      'Both are fine. The choice depends on what you need to do with the file afterwards. Facts about the website below were read on 29 November 2026 from its FAQ.',
+    ],
+    ul: [
+      'The Europass editor saves a CV as a PDF (the FAQ says “currently”). It does not mention a Word download, and it says old Word or ODF files cannot be imported.',
+      'A guest’s data is kept for 48 hours after the last visit; a registered user (EU Login) keeps a profile and a Library.',
+      'An editable Europass CV in Word stays on your own computer. You can change a line, add a language row or rename the file for each employer, without an account.',
+      'If the employer asks for a file made in the EU’s editor, make it there. If the advert only says “Europass-style” or “European CV”, a clean Word file in the same order is usually enough.',
+      'A photo on the Europass website must be PNG or JPG and under 20 MB. In our Word files you can resize and crop the picture yourself.',
+    ],
+    source: { title: 'Europass: Frequently Asked Questions', url: 'https://europass.europa.eu/en/faq', checked: '29 November 2026' },
+  },
+  {
+    id: 'names',
+    h2: 'Model, format, template: many names for one layout',
+    p: ['People search for this layout under different names. They do not need different files. Here is what each name means in plain words:'],
+    table: {
+      head: ['Name you may see', 'What it usually means'],
+      rows: [
+        ['EU CV format, European curriculum vitae format', 'The order of sections: personal details, profile, work, education, languages, skills.'],
+        ['Europass CV sample, worked example', 'A filled CV that shows the order. See the full worked example on our Europass CV guide.'],
+        ['Europass CV model, CV Europass model, Europass curriculum vitae model', 'The same layout. “Model” is a word used in several European languages for a template.'],
+        ['Europass resume template, EU CV template Word', 'A Word file in that layout. Resume is the American word for CV.'],
+        ['Editable Europass CV', 'A file you can change in Word, not a locked PDF.'],
+      ],
+    },
   },
   {
     id: 'fill',
@@ -364,7 +524,7 @@ export const WORD_BLOCKS: Block[] = [
     h2: 'Price and download',
     p: [
       `One Word template costs ${EUROPASS_PRICES.single}. You pay by bKash, Nagad or Rocket and download at once. ${EUROPASS_PRICES.proYearFree ? `A 1-year Pro pass (${EUROPASS_PRICES.proYear}) includes all templates, and shorter Pro passes (from ${EUROPASS_PRICES.proFrom}) take half off, so a template costs about ${EUROPASS_PRICES.proShortTemplate}.` : `Pro passes start at ${EUROPASS_PRICES.proFrom} and give a discount on templates.`} Pro also adds Word export in the online builder and removes the footer mark from PDFs.`,
-      'Prefer not to pay? The online builder makes a Europass-style PDF free, with a small footer mark and no sign-up.',
+      'Prefer not to pay? The online builder makes a PDF in the same order free, with a small footer mark and no sign-up.',
     ],
   },
   {
@@ -400,6 +560,27 @@ export const WORD_FAQ: Faq[] = [
   { q: 'Does it include a photo?', a: 'The templates have a photo space. Remove it if the job advert does not want a photo.' },
   { q: 'Do I need to pay to try it?', a: 'You can preview every template here free. The online builder makes a PDF free. A Word download costs one template price or comes with a Pro pass, as shown above.' },
   { q: 'How many languages can I add?', a: 'Add as many as you really use. Copy a row in the language table for each one, mother tongue first.' },
+  { q: 'Is a curriculum vitae Europass template Word file the same as a Europass resume template?', a: 'Yes. Resume and curriculum vitae are two words for the same document, and both names point to a Word file in that section order.' },
+  { q: 'Is a “cv europass model” a different file from a “curriculum vitae Europass model”?', a: 'No. A europass curriculum vitae model, a curriculum vitae model europass and a cv euro pass model are different ways to name the same layout, so the file you need is the same editable Word template.' },
+  { q: 'Can I get a euro pass cv template or a european pass cv template in Word?', a: 'Yes, these are spelling variants of the same name. The templates on this page are the files you want, and each page shows a preview before you pay.' },
+  { q: 'Is there a European CV template Word file, and can I use it as an EU CV template?', a: 'Our files are the usual answer. They are not made by the EU, but they follow the same order, so employers who expect a European layout can read them easily. Searches for an eu cv template word file lead to the same templates.' },
+  { q: 'Which file should I send, and where can I see a Europass CV format example?', a: 'Send a PDF unless the employer asks for Word. The previews above show the layout, and the Europass CV guide has a full example with invented data.' },
+  { q: 'Where can I get a Europass CV format download, and is it free?', a: 'A euro pass cv format file or a Europass CV format download both mean an editable file in the standard section order. You can preview every template above for free; a Word file costs one template price, and the online builder makes a PDF free.' },
+  { q: 'Is there a Europass CV English template or a Europass curriculum vitae template?', a: 'Yes. The templates are in English, because the EU site does not offer Bangla in its tools. Write the content in English, or in the language of the country you apply to.' },
+  { q: 'Can I use a Europass CV online instead of Word?', a: 'Yes. The EU site has an online editor, and our builder makes a PDF free. Choose Word when you want to edit the file yourself later.' },
+];
+
+/** Extra internal links under each body. Targets are checked by the tests. */
+export interface PageLink { href: string; text: string }
+export const PILLAR_EXTRA_LINKS: PageLink[] = [
+  { href: '/cv-format-bd', text: 'CV format guide for Bangladesh' },
+  { href: '/cover-letter', text: 'Cover letter (Bangla and English formats)' },
+  { href: '/tools/passport-size-photo-maker', text: 'Passport size photo maker' },
+];
+export const WORD_EXTRA_LINKS: PageLink[] = [
+  { href: '/cv-format-bd', text: 'CV format guide for Bangladesh' },
+  { href: '/cover-letter', text: 'Cover letter (Bangla and English formats)' },
+  { href: '/europass-cv#worked-example', text: 'Full Europass CV worked example' },
 ];
 
 // ---------- Choice cards, helper quiz and layout helpers (shared by the app and the prerender) ----------
@@ -495,7 +676,7 @@ export function allEuropassText(): string {
 
 /** Internal links on each page (targets must exist: checked by the tests). */
 export const EUROPASS_LINKS = {
-  pillar: [EUROPASS_WORD_PATH, EUROPASS_HUB_PATH, EUROPASS_BUILDER_HREF, '/tools/cv-checker', '/templates', '/pro', '/services'],
+  pillar: [EUROPASS_WORD_PATH, EUROPASS_HUB_PATH, EUROPASS_BUILDER_HREF, '/tools/cv-checker', '/templates', '/pro', '/services', '/cv-format-bd', '/cover-letter', '/tools/passport-size-photo-maker'],
   hub: [EUROPASS_PILLAR_PATH, EUROPASS_WORD_PATH, EUROPASS_BUILDER_HREF, '/templates', '/pro', '/tools/cv-checker'],
-  word: [EUROPASS_PILLAR_PATH, EUROPASS_HUB_PATH, EUROPASS_BUILDER_HREF, '/templates', '/pro', '/tools/cv-checker'],
+  word: [EUROPASS_PILLAR_PATH, EUROPASS_HUB_PATH, EUROPASS_BUILDER_HREF, '/templates', '/pro', '/tools/cv-checker', '/cv-format-bd', '/cover-letter'],
 } as const;

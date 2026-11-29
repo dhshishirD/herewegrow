@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   EUROPASS_LOGO_FLAGGED_IDS, EUROPASS_OG, EUROPASS_PREVIEW, EUROPASS_WHATSAPP_HREF, EUROPASS_EXPERT_PATH, PILLAR_FOLDED, QUIZ, QUIZ_RESULTS, WORD_FOLDED, europassChoices, quizResult,
-  EUROPASS_BN_KEYWORD, EUROPASS_BUILDER_HREF, EUROPASS_EXCLUDED_IDS, EUROPASS_HUB_PATH, EUROPASS_LINKS, EUROPASS_PATHS, EUROPASS_PILLAR_PATH,
+  EUROPASS_BN_KEYWORD, EUROPASS_BUILDER_HREF, EUROPASS_EXCLUDED_IDS, EUROPASS_HUB_PATH, EUROPASS_LINKS, EUROPASS_PATHS, EUROPASS_PILLAR_PATH, EUROPASS_SOURCES, EUROPASS_READ, PILLAR_BLOCKS, PILLAR_EXTRA_LINKS, WORD_EXTRA_LINKS, PILLAR_INTRO,
   EUROPASS_SEO, EUROPASS_UNOFFICIAL, EUROPASS_WORD_PATH, PILLAR_ANSWER, WORD_ANSWER, allEuropassText, europassHubTemplates, europassSeo, pillarWords, wordCount, wordPageWords,
 } from './europassPages';
 import { europassPages } from './europassHtml';
@@ -25,16 +25,16 @@ describe('Europass pages: search copy', () => {
       expect(europassSeo(path)).toBe(s);
     });
   }
-  it('pillar: 40-60 word direct answer, Bangla keyword in the first 100 words, 1,500-1,800 words', () => {
+  it('pillar: 40-60 word direct answer, Bangla keyword in the first 100 words, 3,000-4,000 words (long guide with Bangla and worked example)', () => {
     expect(wordCount(PILLAR_ANSWER)).toBeGreaterThanOrEqual(40);
     expect(wordCount(PILLAR_ANSWER)).toBeLessThanOrEqual(60);
     expect(PILLAR_ANSWER.split(/\s+/).slice(0, 100).join(' ')).toContain(EUROPASS_BN_KEYWORD);
-    expect(pillarWords()).toBeGreaterThanOrEqual(1500);
-    expect(pillarWords()).toBeLessThanOrEqual(1800);
+    expect(pillarWords()).toBeGreaterThanOrEqual(3000);
+    expect(pillarWords()).toBeLessThanOrEqual(4000);
   });
-  it('word page: 900-1,100 words, Bangla keyword in the first 100 words', () => {
-    expect(wordPageWords()).toBeGreaterThanOrEqual(900);
-    expect(wordPageWords()).toBeLessThanOrEqual(1100);
+  it('word page: 1,500-2,000 words, Bangla keyword in the first 100 words', () => {
+    expect(wordPageWords()).toBeGreaterThanOrEqual(1500);
+    expect(wordPageWords()).toBeLessThanOrEqual(2000);
     expect(WORD_ANSWER.split(/\s+/).slice(0, 100).join(' ')).toContain(EUROPASS_BN_KEYWORD);
   });
   it('has no banned claims', () => {
@@ -79,7 +79,7 @@ describe('Europass prerender', () => {
       expect(p.body).toContain('<h1>');
       expect(p.body).toContain(EUROPASS_UNOFFICIAL);
       expect(p.body).toContain('https://www.dhshishir.com');
-      expect(p.lastmod).toBe('2026-11-19');
+      expect(p.lastmod).toBe('2026-11-29');
       JSON.parse(JSON.stringify({ '@context': 'https://schema.org', '@graph': p.jsonLd }));
       const types = p.jsonLd.map((x) => (x as { '@type': string })['@type']);
       expect(types).toContain('BreadcrumbList');
@@ -106,7 +106,7 @@ describe('Europass prerender', () => {
   it('is in the sitemap with the content date, and the builder preset is not', () => {
     const xml = sitemapXml();
     for (const path of EUROPASS_PATHS) {
-      expect(xml).toContain(`<loc>https://herewegrow.pro${path}</loc><lastmod>2026-11-19</lastmod>`);
+      expect(xml).toContain(`<loc>https://herewegrow.pro${path}</loc><lastmod>2026-11-29</lastmod>`);
       expect(seoPagePaths()).toContain(path);
     }
     expect(xml).not.toContain('preset=');
@@ -212,5 +212,42 @@ describe('Europass pages: no logo or EU flag in images', () => {
     expect(existsSync(`public${EUROPASS_OG.src}`)).toBe(true);
     const jpg = readFileSync(`public${EUROPASS_OG.src}`);
     expect(jpg.readUInt16BE(0)).toBe(0xffd8); // JPEG signature
+  });
+});
+
+describe('Europass pages: Bangla body, official sources and links (Prompt 3, 29 Nov 2026)', () => {
+  const bn = (t: string) => (t.match(/[\u0980-\u09FF]/g) ?? []).length;
+  const pages = europassPages();
+  const pillar = pages.find((p) => p.path === EUROPASS_PILLAR_PATH)!;
+  const word = pages.find((p) => p.path === EUROPASS_WORD_PATH)!;
+  it('both pages carry real Bangla body text, not only a Bangla keyword', () => {
+    expect(bn(pillar.body)).toBeGreaterThan(1500);
+    expect(bn(word.body)).toBeGreaterThan(600);
+    expect(PILLAR_INTRO.some((x) => bn(x) > 200)).toBe(true);
+  });
+  it('sources are the current Europass pages with the read date; the old EEAS guide and the third-party article are gone', () => {
+    const urls = EUROPASS_SOURCES.map((x) => x.url).join(' ');
+    expect(urls).toContain('europass.europa.eu/en/create-europass-cv');
+    expect(urls).toContain('europass.europa.eu/en/faq');
+    expect(urls).not.toMatch(/eeas\.europa|gradpilot/);
+    expect(EUROPASS_READ).toBe('29 November 2026');
+    expect(pillar.body).toContain('Last checked 29 November 2026');
+  });
+  it('every Europass claim is dated inline next to the claim', () => {
+    for (const id of ['official-now', 'editor', 'bn-guide']) expect(PILLAR_BLOCKS.find((b) => b.id === id)?.source?.checked).toBe('29 November 2026');
+    expect(pillar.body).toMatch(/read 29 Nov 2026/);
+    expect(word.body).toMatch(/read on 29 November 2026/);
+  });
+  it('has the worked example, the editor walkthrough, the closing checklist and a not-verified note', () => {
+    for (const id of ['worked-example', 'editor', 'editor-limits', 'checklist', 'cover-letter']) expect(pillar.body).toContain(`id="${id}"`);
+    expect(pillar.body).toContain('Sample data (invented)');
+  });
+  it('links to the CV format pillar and the Cover letter page, and those routes exist', () => {
+    const known = new Set<string>([...seoPagePaths(), ...APP_ONLY_PATHS]);
+    for (const l of [...PILLAR_EXTRA_LINKS, ...WORD_EXTRA_LINKS]) expect(known.has(l.href.split('#')[0]), l.href).toBe(true);
+    for (const p of [pillar, word]) {
+      expect(p.body).toContain('href="/cv-format-bd"');
+      expect(p.body).toContain('href="/cover-letter"');
+    }
   });
 });

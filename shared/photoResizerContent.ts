@@ -12,8 +12,8 @@ const px = (id: string) => { const p = findPreset(id)!; return { en: `${p.w}×${
 const mm = (id: string) => mmLabel(findPreset(id)!.mm!);
 export const PHOTO_DPI = PRINT_DPI;
 
-export const PHOTO_UPDATED = '2026-11-28';
-export const PHOTO_UPDATED_LABEL: Bilingual = { en: '28 November 2026', bn: '২৮ নভেম্বর ২০২৬' };
+export const PHOTO_UPDATED = '2026-11-29';
+export const PHOTO_UPDATED_LABEL: Bilingual = { en: '29 November 2026', bn: '২৯ নভেম্বর ২০২৬' };
 export const PHOTO_AUTHOR = { name: 'Daloyar Hassan Shishir', url: '/about' } as const;
 
 export const PHOTO_STEPS: { title: Bilingual; body: Bilingual }[] = [
@@ -115,6 +115,13 @@ export const PHOTO_FAQ: { q: Bilingual; a: Bilingual }[] = [
     a: { en: PHOTO_PRIVACY.en, bn: PHOTO_PRIVACY.bn },
   },
   {
+    q: { en: 'How do I do a signature resize for a job form?', bn: 'চাকরির ফর্মের জন্য signature resize কীভাবে করব?' },
+    a: {
+      en: 'Sign on white paper with a dark pen, photograph it from above in even light, then choose the “Signature” preset and keep “Clean the background to pure white” ticked. Make the file, check the size shown, and upload the JPG. If your circular names a different size, use “Other size”.',
+      bn: 'সাদা কাগজে গাঢ় কলমে সই করে সমান আলোয় ঠিক উপর থেকে ছবি তুলুন, তারপর “স্বাক্ষর” প্রিসেট বেছে “ব্যাকগ্রাউন্ড পরিষ্কার সাদা করুন” টিক দেওয়া রাখুন। ফাইল বানিয়ে দেখানো সাইজ দেখে নিয়ে JPG আপলোড করুন। বিজ্ঞপ্তিতে অন্য মাপ থাকলে “অন্য মাপ” ব্যবহার করুন।',
+    },
+  },
+  {
     q: { en: 'My circular asks for a different size. What do I do?', bn: 'আমার বিজ্ঞপ্তিতে অন্য মাপ চাওয়া হয়েছে, কী করব?' },
     a: {
       en: 'Tap “Other size”, type the width, height and maximum KB from your circular, and make the file as usual. The size in your own circular is the one that counts.',
@@ -176,8 +183,8 @@ export const PHOTO_VERIFIED: Bilingual = { en: '28 November 2026', bn: '২৮ �
 
 /** The direct answer at the top of the hub page (2 to 3 sentences). */
 export const PHOTO_INTRO: Bilingual = {
-  en: 'Many government job circulars ask for a colour photo of 300×300 px and a signature of 300×80 px, but the file-size limit and even the pixel size differ from portal to portal, so check your own circular first. Pick that size, a passport or stamp size, or a KB target below, and download a JPG. Your picture is processed in your browser and never uploaded.',
-  bn: 'অনেক সরকারি চাকরির সার্কুলারে ৩০০×৩০০ পিক্সেলের রঙিন ছবি ও ৩০০×৮০ পিক্সেলের স্বাক্ষর চাওয়া হয়, তবে ফাইল সাইজের সীমা এমনকি পিক্সেল মাপও পোর্টালভেদে আলাদা, তাই আগে নিজের বিজ্ঞপ্তি দেখুন। নিচে ওই মাপ, পাসপোর্ট বা স্ট্যাম্প সাইজ, অথবা KB লক্ষ্য বেছে JPG ডাউনলোড করুন। ছবি আপনার ব্রাউজারেই প্রসেস হয়, আপলোড হয় না।',
+  en: 'Many government job circulars ask for a colour photo of 300×300 px and a signature of 300×80 px, but the file-size limit and even the pixel size differ from portal to portal, so check your own circular first. With this free photo resizer, pick that size, a passport or stamp size, or a KB target below, and download a JPG. Your picture is processed in your browser and never uploaded.',
+  bn: 'অনেক সরকারি চাকরির সার্কুলারে ৩০০×৩০০ পিক্সেলের রঙিন ছবি ও ৩০০×৮০ পিক্সেলের স্বাক্ষর চাওয়া হয়, তবে ফাইল সাইজের সীমা এমনকি পিক্সেল মাপও পোর্টালভেদে আলাদা, তাই আগে নিজের বিজ্ঞপ্তি দেখুন। এই ফ্রি photo resizer-এ ওই মাপ, পাসপোর্ট বা স্ট্যাম্প সাইজ, অথবা KB লক্ষ্য বেছে JPG ডাউনলোড করুন। ছবি আপনার ব্রাউজারেই প্রসেস হয়, আপলোড হয় না।',
 };
 
 export interface SizeSection {
@@ -195,7 +202,7 @@ export const PHOTO_SECTIONS: SizeSection[] = [
   {
     id: 'teletalk-300x300',
     preset: 'photo',
-    h2: { en: 'Photo 300×300 px for government job applications', bn: 'সরকারি চাকরির আবেদনের ছবি ৩০০×৩০০ পিক্সেল' },
+    h2: { en: 'Photo resizer 300x300: photo for government job applications', bn: 'Photo resizer 300x300: সরকারি চাকরির আবেদনের ছবি' },
     p: [
       {
         en: `${px('photo').en} px with up to 100 KB is the colour photo size quoted in many government job circulars, but limits differ by circular and portal: the CUET admission FAQ, for example, allows up to 300 KB. A file under 100 KB fits both. The “Photo” preset makes ${px('photo').en} px under 100 KB. Follow the limits in your own circular.`,
@@ -206,7 +213,7 @@ export const PHOTO_SECTIONS: SizeSection[] = [
   {
     id: 'signature-300x80',
     preset: 'signature',
-    h2: { en: 'Signature 300×80 px', bn: 'স্বাক্ষর ৩০০×৮০ পিক্সেল' },
+    h2: { en: 'Signature resize 300x80: signature 300×80 px', bn: 'Signature resize 300x80: স্বাক্ষর ৩০০×৮০ পিক্সেল' },
     p: [
       {
         en: `${px('signature').en} px with up to 60 KB is the signature size quoted in many government job circulars. Limits differ by circular and portal: CUET allows up to 100 KB, and the limits for some other circulars are reported differently in different places. The “Signature” preset makes ${px('signature').en} px under 60 KB and cleans the background to white. Follow the limits in your own circular.`,

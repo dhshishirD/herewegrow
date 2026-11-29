@@ -90,7 +90,7 @@ const STATIC: Record<string, RouteSeo> = {
     description: 'চাকরির বিজ্ঞাপন ও সিভি দিয়ে দেখুন কোন কীওয়ার্ড বাদ পড়েছে। Free tool to match your CV against a job ad, in your browser.',
   },
   '/tools/photo-signature-resizer': {
-    title: 'ছবি ও স্বাক্ষর রিসাইজ: ৩০০×৩০০, ৩০০×৮০, পাসপোর্ট সাইজ | HereWeGrow',
+    title: 'Photo resizer: ছবি ও স্বাক্ষর ৩০০×৩০০, ৩০০×৮০, পাসপোর্ট | HereWeGrow',
     description: 'টেলিটক চাকরির ফর্মের ছবি ৩০০×৩০০ ও স্বাক্ষর ৩০০×৮০, পাসপোর্ট ও স্ট্যাম্প সাইজ, KB কমানো। ফ্রি, ব্রাউজারেই চলে। Free photo and signature resizer.',
   },
   '/tools/professional-cv-photo': {

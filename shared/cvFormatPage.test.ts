@@ -19,7 +19,7 @@ describe('/cv-format-bd pillar page', () => {
     expect(CV_FORMAT_SEO.description.length).toBeGreaterThanOrEqual(70);
     expect(CV_FORMAT_SEO.title).toContain('CV Format');
     expect(CV_FORMAT_SEO.h1).toContain('CV Format');
-    expect(page.body).toContain('Curriculum vitae format');
+    expect(page.body.toLowerCase()).toContain('curriculum vitae format');
     expect(text).toMatch(/ATS/);
     expect(text).toMatch(/Word/);
     expect(text).toMatch(/PDF/);
@@ -119,5 +119,71 @@ describe('/cv-format-bd pillar page', () => {
     expect(t).toContain('৳২৯');
     // the free starter .docx is not built yet: no link to a file that does not exist
     expect(page.body).not.toMatch(/href="[^"]*\.docx"/);
+  });
+});
+
+// Keyword coverage (Prompt 2 follow-up). Phrases come from the owner's keyword sheet, cluster 'CV format / template',
+// 10K-100K and 1K-10K bands. Variants of one phrase are one intent group; each group below is placed where it reads naturally.
+// 'CV Word format' phrases are out of scope here (Prompt 5).
+const lc = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').toLowerCase();
+const headingTexts = [...page.body.matchAll(/<h[123][^>]*>([\s\S]*?)<\/h[123]>/g)].map((m) => lc(m[1]));
+const first100 = lc(page.body).split(' ').filter(Boolean).slice(0, 100).join(' ');
+const fullText = lc(`${page.title} ${page.description} ${page.body}`);
+
+/** Groups placed in a heading, an FAQ question (h3) or the first 100 words. */
+const CV_BIG_PLACED = [
+  'curriculum vitae cv', 'curriculum vitae format', 'cv format', 'formatting of curriculum vitae',
+  'curriculum vitae format pdf', 'curriculum vitae pdf', 'curriculum vitae sample pdf', 'curriculum vitae template', 'curriculum vitae template free download',
+  'cv design', 'cv format bd', 'cv format for job', 'cv format free', 'cv format free download', 'cv format pdf', 'cv pdf', 'cv template', 'cv template free', 'cv template free download',
+  'job cv template', 'professional curriculum vitae format', 'professional cv format', 'resume format', 'resume templates',
+];
+/** Long-tail variants of a placed group, used once in a sentence of an FAQ answer (an answer to the matching question). */
+const CV_BIG_IN_ANSWER = ['cv format template free download', 'cv sample pdf', 'cv template pdf', 'free curriculum vitae template'];
+/** Other cluster phrases used somewhere on the page; listed so longest-match counting does not blame a short phrase for a longer one. */
+const CV_EXTRA = ['cv format bangladesh', '1 page cv format', '2 page cv format', 'standard cv format', 'simple cv format', 'bangla cv format', 'english cv format', 'professional cv template', 'সিভি ফরমেট বাংলা'];
+
+/** Uses of `phrase` that are not part of a longer listed phrase at the same spot. */
+function uses(text: string, phrase: string, all: string[]): number {
+  let n = 0;
+  for (let i = text.indexOf(phrase); i >= 0; i = text.indexOf(phrase, i + 1)) {
+    const inLonger = all.some((o) => o.length > phrase.length && o.includes(phrase) && [...o.matchAll(new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))].some((m) => text.startsWith(o, i - (m.index ?? 0))));
+    if (!inLonger) n++;
+  }
+  return n;
+}
+
+describe('/cv-format-bd keyword coverage', () => {
+  it('has every big-band group in a heading, an FAQ question or the first 100 words, as the exact phrase', () => {
+    for (const k of CV_BIG_PLACED) {
+      const where = headingTexts.some((h) => h.includes(k)) || first100.includes(k);
+      expect(where, k).toBe(true);
+    }
+  });
+  it('has the long-tail variants in a sentence of the page', () => {
+    for (const k of CV_BIG_IN_ANSWER) expect(fullText, k).toContain(k);
+  });
+  it('uses no phrase more than 3 times (a longer listed phrase does not count as a use of its shorter part)', () => {
+    const all = [...CV_BIG_PLACED, ...CV_BIG_IN_ANSWER, ...CV_EXTRA];
+    expect(uses(fullText, 'cv format', all)).toBeGreaterThan(0); // the counter really finds the head phrase
+    for (const k of all) expect(uses(fullText, k, all), k).toBeLessThanOrEqual(3);
+  });
+  it('does not repeat a phrase in two neighbouring sentences', () => {
+    const sentences = fullText.split(/[।?!.:]\s+/);
+    for (const k of CV_BIG_PLACED.filter((x) => x !== 'cv format' && x !== 'curriculum vitae format')) {
+      for (let i = 1; i < sentences.length; i++) {
+        // a heading and its table-of-contents entry are the same text, not two sentences
+        if (sentences[i].includes(k) && sentences[i - 1].includes(k) && sentences[i] !== sentences[i - 1]) expect(`${k}: ${sentences[i - 1].slice(0, 60)}`, k).toBe('adjacent');
+      }
+    }
+  });
+  it('keeps the free-versus-paid statements true: no free .docx link yet, 29 BDT paid, builder PDF free', () => {
+    const faq = CV_FORMAT_FAQ.map((f) => `${f.q} ${f.a}`).join(' ');
+    expect(faq).toContain('৳২৯');
+    expect(faq).toContain('এখনো দেওয়া হয়নি');
+    expect(faq).not.toMatch(/ফ্রি Word template|free Word template/i);
+    expect(page.body).not.toMatch(/href="[^"]*\.docx"/);
+  });
+  it('uses the Bangla spellings people type', () => {
+    for (const k of ['সিভি ফরমেট', 'সিভি কি', 'সিভি তৈরির ফরমেট', 'সিভি কিভাবে তৈরি করতে হয়']) expect(fullText, k).toContain(k);
   });
 });

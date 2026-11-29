@@ -9,7 +9,7 @@ import {
   CHOICES_HEADING, EUROPASS_PREVIEW, EUROPASS_WHATSAPP_HREF, HOW_HEADING, HOW_LABELS, PILLAR_FOLDED, QUIZ, QUIZ_HEADING, QUIZ_INTRO, WORD_FOLDED, europassChoices, quizResult,
   EUROPASS_AUTHOR, EUROPASS_BUILDER_HREF, EUROPASS_CHECKED, EUROPASS_HUB_PATH, EUROPASS_PILLAR_PATH, EUROPASS_PRICES, EUROPASS_PRIVACY,
   EUROPASS_SEO, EUROPASS_SOURCES, EUROPASS_UNOFFICIAL, EUROPASS_UPDATED, EUROPASS_WORD_PATH, HUB_CHOOSE, HUB_FAQ, HUB_INTRO,
-  PILLAR_ANSWER, PILLAR_BLOCKS, PILLAR_FAQ, PILLAR_INTRO, WORD_ANSWER, WORD_BLOCKS, WORD_FAQ, europassHubTemplates, imageAlt,
+  PILLAR_ANSWER, PILLAR_BLOCKS, PILLAR_EXTRA_LINKS, PILLAR_FAQ, PILLAR_INTRO, WORD_EXTRA_LINKS, WORD_ANSWER, WORD_BLOCKS, WORD_FAQ, europassHubTemplates, imageAlt,
   type HubTemplate,
 } from '../../shared/europassPages';
 import { Link } from '../lib/router';
@@ -65,7 +65,7 @@ export function EuropassPillarPage() {
         {PILLAR_BLOCKS.map((b) => <BlockView key={b.id} b={b} folded={PILLAR_FOLDED} skip="how" />)}
         <section className="max-w-3xl space-y-3">
           <BuildButton href={EUROPASS_BUILDER_HREF} kind={KIND} where="after_how" />
-          <p className="leading-loose"><Link href="/tools/cv-checker" className={A}>Free CV checker</Link> · <Link href={EUROPASS_HUB_PATH} className={A}>All Europass-style templates</Link> · <Link href={EUROPASS_WORD_PATH} className={A}>Word template</Link> · <Link href="/services" className={A}>CV writing service</Link> · <Link href="/pro" className={A}>Pro</Link></p>
+          <p className="leading-loose"><Link href="/tools/cv-checker" className={A}>Free CV checker</Link> · <Link href={EUROPASS_HUB_PATH} className={A}>All Europass-style templates</Link> · <Link href={EUROPASS_WORD_PATH} className={A}>Word template</Link> · <Link href="/services" className={A}>CV writing service</Link> · <Link href="/pro" className={A}>Pro</Link>{PILLAR_EXTRA_LINKS.map((l) => <span key={l.href}> · <Link href={l.href} className={A}>{l.text}</Link></span>)}</p>
         </section>
         <FaqView items={PILLAR_FAQ} heading={FAQ_HEADING} />
         <Foot_ sources />
@@ -133,8 +133,8 @@ export function EuropassWordPage() {
         </ul>
         {WORD_BLOCKS.map((b) => <BlockView key={b.id} b={b} folded={WORD_FOLDED} />)}
         <FaqView items={WORD_FAQ} heading={FAQ_HEADING} />
-        <p className="max-w-3xl"><Link href="/templates" className={A}>All CV templates</Link> · <Link href="/tools/cv-checker" className={A}>Free CV checker</Link> · <Link href="/pro" className={A}>Pro</Link></p>
-        <Foot_ />
+        <p className="max-w-3xl"><Link href="/templates" className={A}>All CV templates</Link> · <Link href="/tools/cv-checker" className={A}>Free CV checker</Link> · <Link href="/pro" className={A}>Pro</Link>{WORD_EXTRA_LINKS.map((l) => <span key={l.href}> · <Link href={l.href} className={A}>{l.text}</Link></span>)}</p>
+        <Foot_ sources />
       </div>
       <Sticky secondary={{ label: 'Templates', href: '#templates' }} />
     </>

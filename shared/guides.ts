@@ -100,6 +100,7 @@ export const GUIDES: Guide[] = [
       { href: '/templates', label: { bn: 'Word CV template দেখুন', en: 'Word CV templates' } },
       { href: '/guides/ats-friendly-cv', label: { bn: 'ATS-ফ্রেন্ডলি সিভি কী, আর কেন দরকার', en: 'ATS-friendly CV' } },
       { href: '/guides/fresher-cv-guide', label: { bn: 'ফ্রেশারের সিভি কীভাবে লিখবেন', en: 'Fresher CV guide' } },
+      { href: '/top-companies-salary-bangladesh', label: { bn: 'টপ ব্যাংক ও কোম্পানির ফ্রেশার বেতন', en: 'Fresher salary at top companies' } },
       { href: '/tools/cv-checker', label: { bn: 'ফ্রি সিভি চেকার', en: 'CV checker' } },
     ],
     body: [

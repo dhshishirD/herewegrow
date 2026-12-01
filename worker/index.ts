@@ -11,6 +11,7 @@ import { serveCareersIndex } from '../server/careerIndex';
 import { handlePromo } from '../server/promoHandlers';
 import { handleAuth } from '../server/authHandlers';
 import { handleContact } from '../server/contact';
+import { handleSalaryReport } from '../server/salaryReports';
 import { handleTrack } from '../server/analyticsHandlers';
 import { handleAccount } from '../server/account';
 import { handleCvs } from '../server/cvs';
@@ -47,6 +48,7 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
       if (pathname === '/api/t' && request.method === 'POST') return handleTrack(request, env);
       if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
       if (pathname === '/api/contact') return handleContact(request, env);
+      if (pathname === '/api/salary-report') return handleSalaryReport(request, env);
       if (pathname === '/api/checkout') return handleCheckout(request, env);
       if (pathname === '/api/claim') return handleClaim(request, env);
       if (pathname === '/api/verify') return handleVerify(request, env);

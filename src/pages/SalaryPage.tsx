@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { BlockView } from '../components/seo/Blocks';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
+import { track, tracker } from '../lib/track';
 import './salary.css';
 import {
   BENCHMARKS, COMPANIES, INDUSTRIES, LEVEL_LABEL, SALARY_ANSWER, SALARY_AUTHOR, SALARY_BLOCKS, SALARY_CHECKED, SALARY_FAQ, SALARY_FAQ_HEADING, SALARY_LINKS,
@@ -14,6 +15,104 @@ const bnDate = (iso: string): string => { const [y, m, d] = iso.split('-').map(N
 const tk = (n: number | null | undefined): string => (n ? `${bn(n.toLocaleString('en-IN'))} টাকা` : '—');
 const SHOWN_ELSEWHERE = ['top-bank-trainee', 'industry-ranges'];
 const MAX = 105000;
+
+const STAGES = [
+  { id: 'training', label: 'ট্রেনিং / প্রবেশন', hint: 'কনফার্মেশনের আগে' },
+  { id: 'confirmed', label: 'কনফার্মেশনের পর', hint: 'স্থায়ী হওয়ার পর' },
+  { id: 'current', label: 'বর্তমান বেতন', hint: 'এখন যা পাচ্ছেন' },
+] as const;
+const REPORT_ERR: Record<string, string> = {
+  company: 'কোম্পানির নাম লিখুন।', role: 'পদের নাম লিখুন।', stage: 'বেতনের ধরন বেছে নিন।',
+  monthly: 'মাসিক বেতন ৫,০০০ থেকে ২০,০০,০০০ টাকার মধ্যে সংখ্যায় লিখুন।', years: 'অভিজ্ঞতা ০ থেকে ৫০ বছরের মধ্যে দিন।', proofUrl: 'লিংকটি http বা https দিয়ে শুরু হতে হবে।',
+};
+
+function ShareForm() {
+  const [company, setCompany] = useState('');
+  const [role, setRole] = useState('');
+  const [stage, setStage] = useState<string>('');
+  const [monthly, setMonthly] = useState('');
+  const [years, setYears] = useState('');
+  const [proof, setProof] = useState('');
+  const [website, setWebsite] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [errs, setErrs] = useState<string[]>([]);
+  const [fail, setFail] = useState('');
+  const amount = Number(monthly.replace(/[,\s]/g, ''));
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true); setFail(''); setErrs([]);
+    try {
+      const res = await fetch('/api/salary-report', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ company, role, stage, monthly, years: years === '' ? null : Number(years), proofUrl: proof, website, vid: tracker.vid() }),
+      });
+      if (res.ok) { track('salary_report_submit'); setDone(true); }
+      else {
+        const b = (await res.json().catch(() => ({}))) as { errors?: unknown };
+        if (res.status === 400 && Array.isArray(b.errors)) setErrs(b.errors.filter((x): x is string => typeof x === 'string' && x in REPORT_ERR));
+        else setFail(res.status === 429 ? 'একই ডিভাইস থেকে ঘণ্টায় তিনটির বেশি পাঠানো যায় না। একটু পরে আবার চেষ্টা করুন।' : 'পাঠানো যায়নি। একটু পরে আবার চেষ্টা করুন।');
+      }
+    } catch { setFail('ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'); }
+    setBusy(false);
+  };
+
+  if (done) return (
+    <div className="sal-share sal-done" role="status">
+      <div className="sal-tick">✓</div>
+      <h3>ধন্যবাদ, আপনার তথ্য পেয়েছি</h3>
+      <p>যাচাইয়ের পর এটি অন্য ফ্রেশারদের জন্য ব্যবহার হবে। একটি রিপোর্ট একা কখনো প্রকাশ হয় না।</p>
+    </div>
+  );
+  const bad = (k: string) => (errs.includes(k) ? 'sal-bad' : '');
+  return (
+    <form className="sal-share" onSubmit={submit} noValidate>
+      <div className="sal-share-grid">
+        <div className="sal-share-side">
+          <span className="sal-eyebrow sal-eyebrow-dark">কমিউনিটি ডেটা</span>
+          <h2>আপনার বেতন জানান, অন্যদের পথ সহজ করুন</h2>
+          <ol className="sal-steps">
+            <li><b>১</b><span>নাম বা ফোন লাগে না। শুধু কোম্পানি, পদ ও বেতন।</span></li>
+            <li><b>২</b><span>আমরা প্রতিটি রিপোর্ট যাচাই করি। অসঙ্গত অঙ্ক বাদ যায়।</span></li>
+            <li><b>৩</b><span>একাধিক যাচাইকৃত রিপোর্ট জমলে তবেই কোম্পানির পাশে "স্ব-রিপোর্টেড" ব্যাজসহ রেঞ্জ দেখানো হবে।</span></li>
+          </ol>
+        </div>
+        <div className="sal-share-fields">
+          <div className="sal-row2">
+            <label className={bad('company')}>কোম্পানি<input list="sal-cos" value={company} maxLength={80} onChange={(e) => setCompany(e.target.value)} placeholder="যেমন: City Bank" /></label>
+            <label className={bad('role')}>পদ<input value={role} maxLength={80} onChange={(e) => setRole(e.target.value)} placeholder="যেমন: Management Trainee" /></label>
+          </div>
+          <datalist id="sal-cos">{COMPANIES.map((c) => <option key={c.id} value={c.name} />)}</datalist>
+          <fieldset className={bad('stage')}>
+            <legend>এটি কোন বেতন?</legend>
+            <div className="sal-pills">
+              {STAGES.map((st) => (
+                <button type="button" key={st.id} className={`sal-pill${stage === st.id ? ' on' : ''}`} aria-pressed={stage === st.id} onClick={() => setStage(st.id)}>
+                  <b>{st.label}</b><small>{st.hint}</small>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <div className="sal-row2">
+            <label className={bad('monthly')}>মাসিক মোট বেতন (টাকা)<input inputMode="numeric" value={monthly} onChange={(e) => setMonthly(e.target.value)} placeholder="যেমন: 80000" />
+              <small>{amount >= 5000 ? `আপনি লিখেছেন: ${tk(amount)}` : 'বোনাস ছাড়া মাসিক gross বেতন'}</small></label>
+            <label className={bad('years')}>অভিজ্ঞতা (বছর, ঐচ্ছিক)<input inputMode="decimal" value={years} onChange={(e) => setYears(e.target.value)} placeholder="ফ্রেশার হলে ০" /></label>
+          </div>
+          <label className={bad('proofUrl')}>সার্কুলার বা প্রমাণের লিংক (ঐচ্ছিক)<input type="url" value={proof} maxLength={200} onChange={(e) => setProof(e.target.value)} placeholder="https://" />
+            <small>লিংক দিলে রিপোর্ট দ্রুত যাচাই হয়।</small></label>
+          <input className="sal-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} />
+          {errs.length > 0 && <ul className="sal-errs" role="alert">{errs.map((k) => <li key={k}>{REPORT_ERR[k]}</li>)}</ul>}
+          {fail && <p className="sal-errs" role="alert">{fail}</p>}
+          <div className="sal-share-foot">
+            <button className="sal-btn" type="submit" disabled={busy}>{busy ? 'পাঠানো হচ্ছে…' : 'বেতন জমা দিন'}</button>
+            <span>আমরা আপনার পরিচয় সংগ্রহ করি না। আসল নিয়োগকর্তার তথ্য ফাঁস করবেন না।</span>
+          </div>
+        </div>
+      </div>
+    </form>
+  );
+}
 
 function Bars() {
   return (
@@ -121,6 +220,8 @@ export function SalaryPage() {
           <p className="sal-lead">ইন্ডাস্ট্রি বেছে নিন। দুই-তিনটি কোম্পানিতে ক্লিক করে পাশাপাশি তুলনা করুন।</p>
           <Directory />
         </section>
+
+        <section className="sal-sec" id="share"><ShareForm /></section>
 
         <div className="sal-blocks">
           {rest.map((b) => <BlockView key={b.id} b={b} />)}

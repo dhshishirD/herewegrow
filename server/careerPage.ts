@@ -53,7 +53,7 @@ export function renderRoleBody(pack: RolePack): string {
     : '';
 
   return `<nav class="crumbs"><a href="/">Home</a> / <a href="/careers">Careers</a> / ${esc(pack.title_en)}</nav>
-<h1>${esc(pack.title_en)}</h1>
+<h1>${esc(pack.seo_h1 ?? pack.title_en)}</h1>
 ${pack.title_bn ? `<p class="sub">${esc(pack.title_bn)} · ${esc(pack.field)}</p>` : `<p class="sub">${esc(pack.field)}</p>`}
 <p>${esc(pack.summary)}</p>
 ${buildButton('top')}

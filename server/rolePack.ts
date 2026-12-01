@@ -11,6 +11,8 @@ export interface RolePack {
   summary: string;
   seo_title: string | null;
   seo_desc: string | null;
+  /** Optional page heading. Without it the page uses title_en. */
+  seo_h1?: string;
   salary: { entry: string; mid: string; senior: string; note: string; checked: string };
   benefits: string[];
   companies: string[];
@@ -87,6 +89,7 @@ export function validateRolePack(input: unknown): ValidateResult {
   const summary = text('summary', 1000);
   const seo_title = text('seo_title', 120, false) || null;
   const seo_desc = text('seo_desc', 300, false) || null;
+  const seo_h1 = text('seo_h1', 120, false);
 
   const sal = input.salary;
   const salary = (isObj(sal) ? sal : {}) as RolePack['salary'];
@@ -126,6 +129,7 @@ export function validateRolePack(input: unknown): ValidateResult {
     pack: {
       slug, title_en, title_bn, field, summary, seo_title, seo_desc, salary, benefits, companies, season, skills,
       gaps_checklist, courses, faq, body_md, growth_plan, goal_sheet, test, cv_template_notes, cover_letter_md, interview_qs,
+      ...(seo_h1 ? { seo_h1 } : {}),
     },
   };
 }

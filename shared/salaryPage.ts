@@ -6,7 +6,7 @@ import type { Block, Faq, Source } from './seoPage';
 
 export const SALARY_PATH = '/top-companies-salary-bangladesh';
 /** Day this page's content last changed. Bump by hand when the copy or a figure is edited. */
-export const SALARY_UPDATED = '2026-11-30';
+export const SALARY_UPDATED = '2026-12-01';
 /** Day the outside sources below were opened and read. */
 export const SALARY_CHECKED = '2026-11-29';
 export const SALARY_AUTHOR = EUROPASS_AUTHOR;
@@ -29,6 +29,62 @@ export const TRAINEE_ROWS: TraineeRow[] = [
   { org: 'AB Bank', programme: 'MTO programme (২৪ মাস)', during: 75000, after: 90000 },
   { org: 'IDLC Finance', programme: 'Youth Leadership Programme', during: 75000, after: null },
   { org: 'IPDC Finance', programme: 'Unbounders (১৮ মাস)', during: 75000, after: null },
+];
+
+
+export interface Benchmark { group: string; lo: number; hi: number; examples: string }
+/** Category ranges from NextJobz (no method stated), so always labelled approximate. */
+export const BENCHMARKS: Benchmark[] = [
+  { group: 'টপ MNC ম্যানেজমেন্ট ট্রেইনি', lo: 75000, hi: 130000, examples: 'Unilever, BAT, Nestlé' },
+  { group: 'আন্তর্জাতিক ব্যাংক', lo: 75000, hi: 110000, examples: 'Standard Chartered, HSBC' },
+  { group: 'টেলিকম ও ফিনটেক', lo: 65000, hi: 90000, examples: 'Grameenphone, bKash, Robi' },
+  { group: 'টপ প্রাইভেট ব্যাংক', lo: 55000, hi: 83000, examples: 'City Bank, BRAC Bank' },
+  { group: 'মিড-টিয়ার লোকাল কোম্পানি', lo: 25000, hi: 45000, examples: 'ইন্ডাস্ট্রিভেদে ভিন্ন' },
+  { group: 'ছোট ফার্ম ও NGO', lo: 10000, hi: 25000, examples: 'ইন্ডাস্ট্রিভেদে ভিন্ন' },
+];
+export const rangeText = (lo: number, hi: number): string => `${bn(lo.toLocaleString('en-IN'))}–${bn(hi.toLocaleString('en-IN'))} টাকা`;
+
+export type DataLevel = 'official' | 'self' | 'none';
+export interface Company {
+  id: string; name: string; industry: string; programme?: string;
+  during?: number; after?: number | null; level: DataLevel; selfNote?: string;
+}
+export const INDUSTRIES = ['ব্যাংকিং ও NBFI', 'টেলিকম ও ফিনটেক', 'FMCG ও MNC', 'ফার্মা', 'RMG ও কনগ্লোমারেট', 'টেক', 'NGO'] as const;
+const off = (id: string, name: string, programme: string, during: number, after: number | null): Company => ({ id, name, industry: 'ব্যাংকিং ও NBFI', programme, during, after, level: 'official' });
+/** 24 companies. A figure appears only when a source gives it; the rest say so. */
+export const COMPANIES: Company[] = [
+  off('city-bank', 'The City Bank', 'City Youth Leadership Programme', 80000, 100000),
+  off('mtb', 'Mutual Trust Bank (MTB)', 'Management Trainee', 75000, 93500),
+  off('ab-bank', 'AB Bank', 'MTO programme (২৪ মাস)', 75000, 90000),
+  off('idlc', 'IDLC Finance', 'Youth Leadership Programme', 75000, null),
+  off('ipdc', 'IPDC Finance', 'Unbounders (১৮ মাস)', 75000, null),
+  { id: 'brac-bank', name: 'BRAC Bank', industry: 'ব্যাংকিং ও NBFI', programme: 'Young Leaders Programme', level: 'self', selfNote: 'QA Engineer, ৫ বছর: ৭৫,০০০–১,০০,০০০ টাকা' },
+  { id: 'ebl', name: 'Eastern Bank (EBL)', industry: 'ব্যাংকিং ও NBFI', programme: 'Future Leader Programme', level: 'none' },
+  { id: 'grameenphone', name: 'Grameenphone', industry: 'টেলিকম ও ফিনটেক', programme: 'Next Business Leader', level: 'self', selfNote: 'Data Analyst, ১ বছর: ৫০,০০০ টাকা' },
+  { id: 'robi', name: 'Robi Axiata', industry: 'টেলিকম ও ফিনটেক', programme: 'Young Talent Program', level: 'none' },
+  { id: 'bkash', name: 'bKash', industry: 'টেলিকম ও ফিনটেক', programme: 'Gen-Next Leadership Programme', level: 'self', selfNote: 'Engineer, ২.৫ বছর: ৬২,০০০ টাকা' },
+  { id: 'unilever', name: 'Unilever Bangladesh', industry: 'FMCG ও MNC', programme: 'Unilever Future Leaders Programme', level: 'none' },
+  { id: 'bat', name: 'BAT Bangladesh', industry: 'FMCG ও MNC', programme: 'Management Trainee', level: 'none' },
+  { id: 'nestle', name: 'Nestlé Bangladesh', industry: 'FMCG ও MNC', programme: 'Management Trainee', level: 'none' },
+  { id: 'square', name: 'Square Pharmaceuticals', industry: 'ফার্মা', level: 'none' },
+  { id: 'beximco-pharma', name: 'Beximco Pharma', industry: 'ফার্মা', level: 'none' },
+  { id: 'aci', name: 'ACI Limited', industry: 'ফার্মা', level: 'none' },
+  { id: 'renata', name: 'Renata', industry: 'ফার্মা', level: 'none' },
+  { id: 'pran-rfl', name: 'PRAN-RFL Group', industry: 'RMG ও কনগ্লোমারেট', level: 'none' },
+  { id: 'epyllion', name: 'Epyllion Group', industry: 'RMG ও কনগ্লোমারেট', level: 'none' },
+  { id: 'brain-station-23', name: 'Brain Station 23', industry: 'টেক', level: 'self', selfNote: 'Software Engineer II, ২ বছর: ৭০,০০০ টাকা' },
+  { id: 'pathao', name: 'Pathao', industry: 'টেক', level: 'self', selfNote: 'Software Engineer I, ২+ বছর: ৮৫,০০০ টাকা' },
+  { id: 'optimizely', name: 'Optimizely Bangladesh', industry: 'টেক', level: 'self', selfNote: 'Senior Software Engineer, ৫ বছর: ২,৭০,০০০ টাকা' },
+  { id: 'cefalo', name: 'Cefalo Bangladesh', industry: 'টেক', level: 'self', selfNote: 'Senior Technical Architect, ১৬ বছর: ৫,০০,০০০ টাকা' },
+  { id: 'brac', name: 'BRAC', industry: 'NGO', programme: 'Management Trainee Programme', level: 'none' },
+];
+export const LEVEL_LABEL: Record<DataLevel, string> = { official: 'যাচাইকৃত সার্কুলার', self: 'স্ব-রিপোর্টেড', none: 'পাবলিক ডেটা নেই' };
+
+export const SALARY_STATS: { value: string; label: string }[] = [
+  { value: `${bn(75)}–${bn(80)} হাজার`, label: 'ট্রেনিং চলাকালে (ব্যাংক/NBFI)' },
+  { value: `${bn(90)} হাজার–${bn(1)} লাখ`, label: 'কনফার্মেশনের পর' },
+  { value: bn(COMPANIES.length), label: 'কোম্পানি তালিকায়' },
+  { value: bn(TRAINEE_ROWS.length), label: 'যাচাইকৃত এন্ট্রি বেতন' },
 ];
 
 export const SALARY_ANSWER =
@@ -96,14 +152,7 @@ export const SALARY_BLOCKS: Block[] = [
     ],
     table: {
       head: ['নিয়োগকর্তার ধরন', 'ফ্রেশারের মাসিক বেতন (আনুমানিক)', 'উল্লিখিত উদাহরণ'],
-      rows: [
-        ['টপ MNC ম্যানেজমেন্ট ট্রেইনি', `${bn('75,000')}–${bn('130,000')} টাকা`, 'Unilever, BAT, Nestlé'],
-        ['আন্তর্জাতিক ব্যাংক', `${bn('75,000')}–${bn('110,000')} টাকা`, 'Standard Chartered, HSBC'],
-        ['টেলিকম ও ফিনটেক', `${bn('65,000')}–${bn('90,000')} টাকা`, 'Grameenphone, bKash, Robi'],
-        ['টপ প্রাইভেট ব্যাংক', `${bn('55,000')}–${bn('83,000')} টাকা`, 'City Bank, BRAC Bank'],
-        ['মিড-টিয়ার লোকাল কোম্পানি', `${bn('25,000')}–${bn('45,000')} টাকা`, 'ইন্ডাস্ট্রিভেদে ভিন্ন'],
-        ['ছোট ফার্ম ও NGO', `${bn('10,000')}–${bn('25,000')} টাকা`, 'ইন্ডাস্ট্রিভেদে ভিন্ন'],
-      ],
+      rows: BENCHMARKS.map((x) => [x.group, rangeText(x.lo, x.hi), x.examples]),
     },
     source: { title: 'NextJobz: Fresh Graduate Salary in Bangladesh 2026', url: 'https://blog.nextjobz.com.bd/?p=606', checked: SALARY_CHECKED },
   },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync } from 'node:fs';
-import { SALARY_BLOCKS, SALARY_FAQ, SALARY_LINKS, SALARY_PATH, SALARY_SEO, SALARY_SOURCES, SALARY_UPDATED, TRAINEE_ROWS } from './salaryPage';
+import { COMPANIES, INDUSTRIES, BENCHMARKS, SALARY_BLOCKS, SALARY_FAQ, SALARY_LINKS, SALARY_PATH, SALARY_SEO, SALARY_SOURCES, SALARY_UPDATED, TRAINEE_ROWS } from './salaryPage';
 import { salaryPage } from './salaryHtml';
 import { seoPagePaths, sitemapXml } from '../scripts/seo';
 import { TEMPLATES } from './templates';
@@ -33,6 +33,17 @@ describe('/top-companies-salary-bangladesh', () => {
     expect(text).toContain('৯৩,৫০০ টাকা');
     expect(text).toContain('অনুমান করে সংখ্যা');
     expect(page.body).not.toMatch(/Square[^<]*৳|Beximco[^<]*৳|ACI[^<]*৳/);
+  });
+  it('lists every company once in the HTML and invents no figure for companies without a source', () => {
+    expect(new Set(COMPANIES.map((c) => c.id)).size).toBe(COMPANIES.length);
+    for (const c of COMPANIES) {
+      expect(INDUSTRIES).toContain(c.industry);
+      expect(page.body, c.name).toContain(c.name);
+      if (c.level !== 'official') expect(c.during, c.name).toBeUndefined();
+      if (c.level === 'official') expect(c.during, c.name).toBeGreaterThan(0);
+    }
+    for (const b of BENCHMARKS) expect(b.lo).toBeLessThan(b.hi);
+    expect(JSON.stringify(COMPANIES)).not.toMatch(/IDCOL/);
   });
   it('uses WebPage, FAQPage and BreadcrumbList JSON-LD only', () => {
     expect(page.jsonLd.map((x) => (x as { '@type': string })['@type'])).toEqual(['WebPage', 'FAQPage', 'BreadcrumbList']);

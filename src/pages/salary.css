@@ -1,0 +1,80 @@
+/* /top-companies-salary-bangladesh: the approved green and gold prototype, scoped to this page. */
+.sal { --g9:#06281d; --g8:#0b3d2c; --g7:#14573f; --g5:#1f8a62; --g1:#e6f4ec; --au:#c9a24a; --au2:#e8c978; --sal-line:#e3e9e4; background:#f7f8f5; }
+.sal-hero { position:relative; overflow:hidden; color:#fff; background:linear-gradient(135deg,var(--g9),var(--g7)); padding:3rem 0 5.5rem; }
+.sal-hero::after { content:""; position:absolute; right:-120px; top:-120px; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle,rgba(232,201,120,.28),transparent 65%); pointer-events:none; }
+.sal-crumb { font-size:.875rem; color:#cfe5da; }
+.sal-crumb a { color:#cfe5da; text-decoration:underline; }
+.sal-eyebrow { display:inline-block; margin-top:1rem; font-size:.8rem; letter-spacing:.04em; color:var(--au2); border:1px solid rgba(232,201,120,.5); padding:.2rem .8rem; border-radius:99px; }
+.sal-hero h1 { margin-top:1rem; max-width:48rem; font-size:clamp(1.75rem,4.4vw,2.9rem); line-height:1.25; }
+.sal-hero h1 em { font-style:normal; color:var(--au2); }
+.sal-sub { margin-top:.9rem; max-width:44rem; color:#cfe5da; font-size:1.0625rem; }
+.sal-answer { position:relative; z-index:2; margin-top:-3.25rem; background:#fff; border-radius:1.1rem; border-top:4px solid var(--au); box-shadow:0 14px 40px rgba(6,40,29,.14); padding:1.5rem 1.6rem; }
+.sal-answer h2 { font-size:1.1rem; color:var(--g7); margin-bottom:.4rem; }
+.sal-answer p { font-size:1.0625rem; }
+.sal-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:.75rem; margin-top:1.1rem; }
+.sal-stat { background:var(--g1); border-radius:.75rem; padding:.75rem .9rem; }
+.sal-stat b { display:block; font-size:1.2rem; color:var(--g8); line-height:1.3; }
+.sal-stat span { font-size:.8125rem; color:#5d6d64; }
+.sal-upd { margin-top:.8rem; font-size:.8125rem; color:#5d6d64; }
+.sal-sec { margin-top:2.75rem; }
+.sal-sec h2 { color:var(--g8); font-size:clamp(1.4rem,3vw,1.75rem); }
+.sal-lead { margin:.3rem 0 1.1rem; color:#5d6d64; max-width:46rem; }
+.sal-card { background:#fff; border:1px solid var(--sal-line); border-radius:1rem; padding:1.25rem; }
+.sal-legend { display:flex; flex-wrap:wrap; gap:1.1rem; font-size:.8125rem; color:#5d6d64; margin-bottom:.4rem; }
+.sal-dot { display:inline-block; width:.65rem; height:.65rem; border-radius:50%; margin-right:.4rem; }
+.sal-row { display:grid; grid-template-columns:13rem 1fr 15rem; gap:.9rem; align-items:center; padding:.7rem 0; border-bottom:1px dashed var(--sal-line); }
+.sal-row:last-child { border:0; }
+.sal-nm { font-weight:600; }
+.sal-nm small { display:block; font-weight:400; color:#5d6d64; font-size:.78rem; }
+.sal-track { position:relative; height:1rem; background:#eef2ee; border-radius:99px; overflow:hidden; }
+.sal-seg1 { position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg,var(--g5),#46b68a); border-radius:99px; }
+.sal-seg2 { position:absolute; top:0; bottom:0; background:linear-gradient(90deg,var(--au),var(--au2)); border-radius:0 99px 99px 0; }
+.sal-val { text-align:right; font-size:.875rem; }
+.sal-val b { color:var(--g8); }
+.sal-note { margin-top:.8rem; font-size:.8125rem; color:#5d6d64; }
+.sal-note a, .sal-src a { color:var(--g5); text-decoration:underline; }
+.sal-badge { display:inline-block; font-size:.72rem; padding:.1rem .6rem; border-radius:99px; font-weight:600; white-space:nowrap; }
+.sal-b-official { background:#dff3e8; color:#0d6a45; } .sal-b-self { background:#fff6dc; color:#9a6a00; } .sal-b-cat { background:#e8eefc; color:#2f4a9a; } .sal-b-none { background:#eee; color:#555; }
+.sal-bench { display:grid; grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr)); gap:.9rem; }
+.sal-bm { background:#fff; border:1px solid var(--sal-line); border-radius:.9rem; padding:1rem; transition:transform .2s, box-shadow .2s; }
+.sal-bm:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(6,40,29,.1); }
+.sal-bm h3 { font-size:.95rem; margin-bottom:.35rem; }
+.sal-bm .sal-rng { font-size:1.3rem; font-weight:700; color:var(--g8); line-height:1.3; }
+.sal-bm p { font-size:.78rem; color:#5d6d64; margin:.25rem 0 .55rem; }
+.sal-tabs { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+.sal-tab { min-height:2.5rem; border:1px solid var(--sal-line); background:#fff; padding:.3rem .95rem; border-radius:99px; font:inherit; font-size:.875rem; cursor:pointer; transition:border-color .15s; }
+.sal-tab:hover { border-color:var(--g5); }
+.sal-tab[aria-pressed="true"] { background:var(--g8); color:#fff; border-color:var(--g8); }
+.sal-dir { display:grid; grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr)); gap:.9rem; }
+.sal-co { position:relative; text-align:left; font:inherit; background:#fff; border:1px solid var(--sal-line); border-radius:.9rem; padding:1rem; cursor:pointer; transition:border-color .2s, box-shadow .2s; }
+.sal-co:hover { border-color:var(--g5); box-shadow:0 8px 22px rgba(6,40,29,.09); }
+.sal-co[aria-pressed="true"] { border-color:var(--au); box-shadow:0 0 0 2px rgba(201,162,74,.35); }
+.sal-ind { font-size:.75rem; color:var(--g5); font-weight:600; }
+.sal-co h3 { font-size:1.05rem; margin:.15rem 0 .35rem; }
+.sal-muted { color:#5d6d64; font-size:.84rem; }
+.sal-money { font-size:.875rem; } .sal-money b { color:var(--g8); font-size:1rem; }
+.sal-pick { position:absolute; top:.7rem; right:.8rem; font-size:.72rem; color:#5d6d64; }
+.sal-cmp { margin-top:1.1rem; overflow-x:auto; }
+.sal-cmp table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:30rem; }
+.sal-cmp th, .sal-cmp td { padding:.6rem .75rem; text-align:left; border-bottom:1px solid var(--sal-line); vertical-align:top; }
+.sal-cmp th { background:var(--g1); color:var(--g8); }
+.sal-blocks { margin-top:2.75rem; display:grid; gap:2.5rem; max-width:48rem; }
+.sal-blocks h2 { color:var(--g8); }
+.sal-cta { margin-top:2.75rem; display:flex; flex-wrap:wrap; gap:1.2rem; align-items:center; justify-content:space-between; background:linear-gradient(135deg,var(--g8),var(--g7)); color:#fff; border-radius:1.25rem; padding:2rem; }
+.sal-cta h2 { color:#fff; font-size:1.5rem; } .sal-cta p { color:#cfe5da; margin-top:.25rem; }
+.sal-btn { display:inline-flex; align-items:center; min-height:2.75rem; padding:.65rem 1.5rem; border-radius:.75rem; font-weight:700; color:#2a2108; background:linear-gradient(135deg,var(--au),var(--au2)); text-decoration:none; }
+.sal-faq details { background:#fff; border:1px solid var(--sal-line); border-radius:.75rem; padding:.9rem 1.1rem; margin-bottom:.6rem; }
+.sal-faq summary { cursor:pointer; font-weight:600; color:var(--g8); min-height:2.5rem; display:flex; align-items:center; }
+.sal-faq p { margin-top:.4rem; color:#33453b; }
+.sal-links { margin-top:2rem; }
+.sal-links ul { margin-top:.6rem; list-style:disc; padding-left:1.25rem; display:grid; gap:.3rem; }
+.sal-links a { color:var(--g5); font-weight:600; }
+.sal-src { margin-top:2rem; padding-bottom:3rem; font-size:.8125rem; color:#5d6d64; }
+.sal-src ul { margin:.4rem 0 .8rem 1.1rem; list-style:disc; }
+.sal-disc { background:#fff6dc; border:1px solid #f0dca0; border-radius:.75rem; padding:.8rem 1rem; font-size:.84rem; color:#5b4300; margin-top:.9rem; }
+@media (max-width:760px) {
+  .sal-stats { grid-template-columns:1fr 1fr; }
+  .sal-row { grid-template-columns:1fr; gap:.4rem; }
+  .sal-val { text-align:left; }
+  .sal-hero { padding-bottom:4.75rem; }
+}

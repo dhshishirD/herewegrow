@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLang } from '../lib/lang';
 import { downloadLetterDocx } from '../lib/letterDocx';
 import { LETTER_SAMPLES } from '../lib/letterSamples';
@@ -9,8 +9,13 @@ export function LetterSamples() {
   const { t } = useLang();
   const [open, setOpen] = useState(LETTER_SAMPLES[0].id);
   const cur = LETTER_SAMPLES.find((x) => x.id === open) ?? LETTER_SAMPLES[0];
+  useEffect(() => {
+    const h = (e: Event) => { const id = (e as CustomEvent<string>).detail; if (LETTER_SAMPLES.some((x) => x.id === id)) setOpen(id); };
+    window.addEventListener('letter-sample', h);
+    return () => window.removeEventListener('letter-sample', h);
+  }, []);
   return (
-    <section className="border-t border-line" aria-labelledby="samples-h">
+    <section id="samples" className="scroll-mt-4 border-t border-line" aria-labelledby="samples-h">
       <div className="wrap py-12">
         <h2 id="samples-h" className="text-3xl">{t({ en: 'Sample application letters (preview and Word download)', bn: 'আবেদনপত্রের নমুনা (প্রিভিউ ও Word ডাউনলোড)' })}</h2>
         <p className="mt-3 max-w-3xl text-muted">{t({ en: 'All names and details are made up. Replace them with your own and follow the wording of the real circular.', bn: 'সব নাম ও তথ্য কাল্পনিক। নিজের তথ্য বসান এবং আসল বিজ্ঞপ্তির ভাষা মেনে চলুন।' })}</p>

@@ -29,7 +29,7 @@ import { cvFormatPage } from '../shared/cvFormatHtml';
 import { freeCvPage } from '../shared/freeCvHtml';
 import { salaryPage } from '../shared/salaryHtml';
 import { letterPages } from '../shared/letterHtml';
-import { CV_CHECKER_GUIDE, HUB_TOOLS, JOB_MATCH_GUIDE, LETTER_TOOL_GUIDE, SCAM_SHIELD_GUIDE } from '../shared/toolsSeo';
+import { CV_CHECKER_GUIDE, HUB_TOOLS, TOOLS_GUIDE_UPDATED, JOB_MATCH_GUIDE, LETTER_TOOL_GUIDE, SCAM_SHIELD_GUIDE } from '../shared/toolsSeo';
 import { hubBody, hubFaqLd, toolGuideBody, toolGuideLd } from '../shared/toolsSeoHtml';
 import { LETTER_LINKS, LETTER_LINKS_HEADING } from '../shared/letterLinks';
 import { canonicalPathFor, isListed, isRetired, isVariant, redirectsFile, shouldIndex } from '../shared/templateTiers';
@@ -153,9 +153,9 @@ function pages(): Page[] {
     {
       path: '/tools',
       ...seo('/tools'),
-      body: hubBody(HUB_TOOLS.map((x) => ({ href: x.href, name: x.name.bn, body: x.body.bn }))),
+      body: hubBody(HUB_TOOLS.map((x) => ({ href: x.href, name: x.name.bn, body: x.body.bn, guide: x.guide && { href: x.guide.href, label: x.guide.label.bn } }))),
       jsonLd: [
-        { '@type': 'CollectionPage', name: 'Free job tools for Bangladesh', url: `${SITE}/tools`, inLanguage: ['bn', 'en'] },
+        { '@type': 'CollectionPage', name: 'Free job tools for Bangladesh', dateModified: TOOLS_GUIDE_UPDATED, url: `${SITE}/tools`, inLanguage: ['bn', 'en'] },
         { '@type': 'ItemList', itemListElement: HUB_TOOLS.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name.en, url: `${SITE}${x.href}` })) },
         hubFaqLd(),
         crumbs([['HereWeGrow', '/'], ['Free tools', '/tools']]),
@@ -192,7 +192,7 @@ function pages(): Page[] {
       ...seo('/tools/cv-checker'),
       body: toolGuideBody('ফ্রি সিভি চেকার', 'PDF সিভি আপলোড করে ১০০-এর মধ্যে স্কোর ও সংশোধনের তালিকা পান। ফাইল আপনার ব্রাউজারেই থাকে।', CV_CHECKER_GUIDE),
       jsonLd: [
-        { '@type': 'WebApplication', name: 'HereWeGrow CV checker', url: `${SITE}/tools/cv-checker`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
+        { '@type': 'WebApplication', name: 'HereWeGrow CV checker', dateModified: TOOLS_GUIDE_UPDATED, url: `${SITE}/tools/cv-checker`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
         toolGuideLd(CV_CHECKER_GUIDE),
         crumbs([['HereWeGrow', '/'], ['Free tools', '/tools'], ['CV checker', '/tools/cv-checker']]),
       ],
@@ -236,7 +236,7 @@ function pages(): Page[] {
       ...seo('/tools/application-letter'),
       body: `${toolGuideBody('আবেদনপত্র জেনারেটর', 'সরকারি ও বেসরকারি চাকরির আবেদনপত্র, বাংলা ও ইংরেজিতে।', LETTER_TOOL_GUIDE)}<h2>${esc(LETTER_LINKS_HEADING)}</h2><ul>${LETTER_LINKS.map((l) => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>`,
       jsonLd: [
-        { '@type': 'WebApplication', name: 'HereWeGrow application letter generator', url: `${SITE}/tools/application-letter`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
+        { '@type': 'WebApplication', name: 'HereWeGrow application letter generator', dateModified: TOOLS_GUIDE_UPDATED, url: `${SITE}/tools/application-letter`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
         toolGuideLd(LETTER_TOOL_GUIDE),
         crumbs([['HereWeGrow', '/'], ['Free tools', '/tools'], ['Application letter generator', '/tools/application-letter']]),
       ],
@@ -247,7 +247,7 @@ function pages(): Page[] {
       ...seo('/tools/job-match'),
       body: toolGuideBody('সিভি বনাম চাকরির বিজ্ঞাপন ম্যাচ', 'বিজ্ঞাপনের মূল শব্দের কতটা আপনার সিভিতে আছে, তা দেখুন।', JOB_MATCH_GUIDE),
       jsonLd: [
-        { '@type': 'WebApplication', name: 'HereWeGrow CV job match checker', url: `${SITE}/tools/job-match`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
+        { '@type': 'WebApplication', name: 'HereWeGrow CV job match checker', dateModified: TOOLS_GUIDE_UPDATED, url: `${SITE}/tools/job-match`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
         toolGuideLd(JOB_MATCH_GUIDE),
         crumbs([['HereWeGrow', '/'], ['Free tools', '/tools'], ['CV vs job ad match', '/tools/job-match']]),
       ],
@@ -258,7 +258,7 @@ function pages(): Page[] {
       ...seo('/tools/scam-shield'),
       body: toolGuideBody('ভুয়া চাকরির বিজ্ঞপ্তি চেকার', 'বিজ্ঞপ্তি বা মেসেজ পেস্ট করে লাল পতাকা দেখুন। লেখাটি আপনার ব্রাউজারেই থাকে।', SCAM_SHIELD_GUIDE),
       jsonLd: [
-        { '@type': 'WebApplication', name: 'HereWeGrow fake job checker', url: `${SITE}/tools/scam-shield`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
+        { '@type': 'WebApplication', name: 'HereWeGrow fake job checker', dateModified: TOOLS_GUIDE_UPDATED, url: `${SITE}/tools/scam-shield`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
         toolGuideLd(SCAM_SHIELD_GUIDE),
         crumbs([['HereWeGrow', '/'], ['Free tools', '/tools'], ['Fake job checker', '/tools/scam-shield']]),
       ],

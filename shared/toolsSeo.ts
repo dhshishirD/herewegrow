@@ -62,6 +62,8 @@ export const CV_CHECKER_GUIDE: ToolGuideData = {
   ],
   related: [
     { href: '/tools/job-match', label: { en: 'Match your CV to a job ad', bn: 'সিভি বনাম চাকরির বিজ্ঞাপন ম্যাচ' } },
+    { href: '/blog/free-resume-checker', label: { en: 'Guide: how to check your CV for free', bn: 'গাইড: ফ্রিতে সিভি চেক করার নিয়ম' } },
+    { href: '/blog/cv-10-bhul', label: { en: 'Guide: common CV mistakes', bn: 'গাইড: সিভির ১০টি সাধারণ ভুল' } },
     { href: '/builder', label: { en: 'Free CV builder', bn: 'ফ্রি সিভি বিল্ডার' } },
     { href: '/tools/professional-cv-photo', label: { en: 'Professional CV photo', bn: 'সিভির জন্য পেশাদার ছবি' } },
   ],
@@ -102,6 +104,9 @@ export const LETTER_TOOL_GUIDE: ToolGuideData = {
     { q: { en: 'What is the difference between an application letter and a cover letter?', bn: 'আবেদনপত্র আর কভার লেটারের পার্থক্য কী?' }, a: { en: 'They do the same job. “Application letter” is the common term for government and traditional jobs; “cover letter” is common with a CV for private and international jobs.', bn: 'কাজ একই। সরকারি ও প্রচলিত চাকরিতে “আবেদনপত্র” বেশি বলা হয়; বেসরকারি ও আন্তর্জাতিক চাকরিতে সিভির সাথে “কভার লেটার” বেশি চলে।' } },
   ],
   related: [
+    { href: '/blog/chakrir-dorkhasto', label: { en: 'Guide: how to write a job application (দরখাস্ত)', bn: 'গাইড: চাকরির দরখাস্ত লেখার নিয়ম' } },
+    { href: '/blog/cover-letter', label: { en: 'Guide: cover letter', bn: 'গাইড: কভার লেটার লেখার নিয়ম' } },
+    { href: '/blog/job-application-email', label: { en: 'Guide: applying by email', bn: 'গাইড: ইমেইলে চাকরির আবেদন' } },
     { href: '/tools/cv-checker', label: { en: 'Free CV checker', bn: 'ফ্রি সিভি চেকার' } },
     { href: '/builder', label: { en: 'Free CV builder', bn: 'ফ্রি সিভি বিল্ডার' } },
     { href: '/tools/photo-signature-resizer', label: { en: 'Photo and signature resizer', bn: 'ছবি ও স্বাক্ষর রিসাইজার' } },
@@ -141,6 +146,7 @@ export const JOB_MATCH_GUIDE: ToolGuideData = {
     { q: { en: 'Will a high match score get me the job?', bn: 'বেশি ম্যাচ স্কোর মানেই কি চাকরি?' }, a: { en: 'No. It shows how well your wording covers the ad. Employers also look at experience, results and the interview.', bn: 'না। এটি দেখায় আপনার লেখা বিজ্ঞাপনের কতটা কভার করছে। নিয়োগকর্তা অভিজ্ঞতা, ফলাফল ও ইন্টারভিউও দেখেন।' } },
   ],
   related: [
+    { href: '/blog/cv-lekhar-niyom', label: { en: 'Guide: how to write a CV', bn: 'গাইড: সিভি লেখার নিয়ম' } },
     { href: '/tools/cv-checker', label: { en: 'Free CV checker', bn: 'ফ্রি সিভি চেকার' } },
     { href: '/builder', label: { en: 'Edit in the CV builder', bn: 'সিভি বিল্ডারে এডিট করুন' } },
     { href: '/tools/application-letter', label: { en: 'Application letter generator', bn: 'আবেদনপত্র জেনারেটর' } },
@@ -224,13 +230,13 @@ export const HUB_FAQ: ToolFaq[] = [
 export const HUB_PATH = '/tools';
 
 /** The tools on the hub: one list for the page cards and the prerendered HTML. */
-export const HUB_TOOLS: { href: string; name: Bi; body: Bi; cta: Bi }[] = [
+export const HUB_TOOLS: { href: string; name: Bi; body: Bi; cta: Bi; guide?: { href: string; label: Bi } }[] = [
   { href: '/builder', name: { en: 'CV builder', bn: 'সিভি বিল্ডার' }, body: { en: `Fill in a simple form, choose from ${DESIGN_LIST.length} designs (${FREE_DESIGN_COUNT} free) and download a PDF. Saved on your device.`, bn: `সহজ ফর্ম পূরণ করুন, ${bnD(DESIGN_LIST.length)}টি ডিজাইন থেকে বেছে নিন (${bnD(FREE_DESIGN_COUNT)}টি ফ্রি), PDF ডাউনলোড করুন। আপনার ডিভাইসেই সেভ থাকে।`, }, cta: { en: 'Build my CV', bn: 'সিভি বানান' } },
-  { href: '/tools/cv-checker', name: { en: 'CV checker', bn: 'সিভি চেকার' }, body: { en: 'Upload your CV as a PDF and get a score out of 100, with the exact fixes for ATS software and recruiters.', bn: 'PDF সিভি আপলোড করে ১০০-এর মধ্যে স্কোর পান, সাথে ATS সফটওয়্যার ও রিক্রুটারের জন্য নির্দিষ্ট সংশোধন।', }, cta: { en: 'Check my CV', bn: 'সিভি চেক করুন' } },
-  { href: '/tools/photo-signature-resizer', name: { en: 'Photo and signature resizer', bn: 'ছবি ও স্বাক্ষর রিসাইজার' }, body: { en: 'Photo 300×300 and signature 300×80 for government job forms, plus passport size, stamp size and KB targets. Runs in your browser.', bn: 'সরকারি চাকরির ফর্মের জন্য ছবি ৩০০×৩০০ ও স্বাক্ষর ৩০০×৮০, সাথে পাসপোর্ট সাইজ, স্ট্যাম্প সাইজ ও KB লক্ষ্য। ব্রাউজারেই চলে।', }, cta: { en: 'Resize a photo', bn: 'ছবি রিসাইজ করুন' } },
+  { href: '/tools/cv-checker', name: { en: 'CV checker', bn: 'সিভি চেকার' }, body: { en: 'Upload your CV as a PDF and get a score out of 100, with the exact fixes for ATS software and recruiters.', bn: 'PDF সিভি আপলোড করে ১০০-এর মধ্যে স্কোর পান, সাথে ATS সফটওয়্যার ও রিক্রুটারের জন্য নির্দিষ্ট সংশোধন।', }, cta: { en: 'Check my CV', bn: 'সিভি চেক করুন' }, guide: { href: '/blog/free-resume-checker', label: { en: 'Read: check your CV for free', bn: 'পড়ুন: ফ্রিতে সিভি চেক' } } },
+  { href: '/tools/photo-signature-resizer', name: { en: 'Photo and signature resizer', bn: 'ছবি ও স্বাক্ষর রিসাইজার' }, body: { en: 'Photo 300×300 and signature 300×80 for government job forms, plus passport size, stamp size and KB targets. Runs in your browser.', bn: 'সরকারি চাকরির ফর্মের জন্য ছবি ৩০০×৩০০ ও স্বাক্ষর ৩০০×৮০, সাথে পাসপোর্ট সাইজ, স্ট্যাম্প সাইজ ও KB লক্ষ্য। ব্রাউজারেই চলে।', }, cta: { en: 'Resize a photo', bn: 'ছবি রিসাইজ করুন' }, guide: { href: '/blog/photo-signature-size', label: { en: 'Read: photo and signature size', bn: 'পড়ুন: ছবি ও স্বাক্ষরের সাইজ' } } },
   { href: '/tools/passport-size-photo-maker', name: { en: 'Passport size photo maker', bn: 'পাসপোর্ট সাইজ ছবি মেকার' }, body: { en: 'Make a passport size (35×45 mm), stamp size or 2×2 inch photo from any picture. Free, in your browser, nothing is uploaded.', bn: 'যেকোনো ছবি থেকে পাসপোর্ট সাইজ (৩৫×৪৫ মিমি), স্ট্যাম্প সাইজ বা ২×২ ইঞ্চি ছবি বানান। ফ্রি, ব্রাউজারেই চলে, আপলোড হয় না।' }, cta: { en: 'Make a passport photo', bn: 'পাসপোর্ট ছবি বানান' } },
   { href: '/tools/professional-cv-photo', name: { en: 'Professional CV photo', bn: 'সিভির জন্য পেশাদার ছবি' }, body: { en: 'Remove the background, put your photo on white or a light colour and frame head and shoulders. Free, runs in your browser, nothing is uploaded.', bn: 'ব্যাকগ্রাউন্ড সরিয়ে সাদা বা হালকা রং বসান এবং মাথা-কাঁধ ফ্রেমে সাজান। ফ্রি, ব্রাউজারেই চলে, ছবি আপলোড হয় না।', }, cta: { en: 'Make a CV photo', bn: 'সিভির ছবি বানান' } },
-  { href: '/tools/application-letter', name: { en: 'Application letter generator', bn: 'আবেদনপত্র জেনারেটর' }, body: { en: 'A neat application letter for a government or private job, in Bangla or English. Edit, copy or download as Word.', bn: 'সরকারি বা বেসরকারি চাকরির গোছানো আবেদনপত্র, বাংলা বা ইংরেজিতে। এডিট, কপি বা Word-এ ডাউনলোড করুন।', }, cta: { en: 'Write a letter', bn: 'চিঠি লিখুন' } },
+  { href: '/tools/application-letter', name: { en: 'Application letter generator', bn: 'আবেদনপত্র জেনারেটর' }, body: { en: 'A neat application letter for a government or private job, in Bangla or English. Edit, copy or download as Word.', bn: 'সরকারি বা বেসরকারি চাকরির গোছানো আবেদনপত্র, বাংলা বা ইংরেজিতে। এডিট, কপি বা Word-এ ডাউনলোড করুন।', }, cta: { en: 'Write a letter', bn: 'চিঠি লিখুন' }, guide: { href: '/blog/chakrir-dorkhasto', label: { en: 'Read: how to write a job application', bn: 'পড়ুন: দরখাস্ত লেখার নিয়ম' } } },
   { href: '/tools/job-match', name: { en: 'CV vs job ad match', bn: 'সিভি বনাম বিজ্ঞাপন ম্যাচ' }, body: { en: 'Paste a job ad and your CV. See which key words your CV is missing before you apply.', bn: 'চাকরির বিজ্ঞাপন ও সিভি দিন। আবেদনের আগে দেখুন সিভিতে কোন মূল শব্দ বাদ পড়েছে।', }, cta: { en: 'Check the match', bn: 'ম্যাচ দেখুন' } },
   { href: '/tools/scam-shield', name: { en: 'Fake job checker', bn: 'ভুয়া চাকরির বিজ্ঞপ্তি চেকার' }, body: { en: 'Paste a job circular or message. See red flags like fees, bKash payments, no interview and risky countries.', bn: 'চাকরির বিজ্ঞপ্তি বা মেসেজ পেস্ট করুন। ফি, বিকাশে টাকা, ইন্টারভিউ ছাড়া চাকরি ও ঝুঁকিপূর্ণ দেশের মতো লাল পতাকা দেখুন।', }, cta: { en: 'Check a job offer', bn: 'অফার চেক করুন' } },
 ];

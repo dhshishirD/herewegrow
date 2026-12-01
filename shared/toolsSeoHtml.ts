@@ -14,7 +14,7 @@ export function toolGuideBody(h1: string, lead: string, g: ToolGuideData): strin
 
 export const toolGuideLd = (g: ToolGuideData) => faqLd(g.faq);
 
-export function hubBody(items: { href: string; name: string; body: string }[]): string {
-  return `<h1>চাকরিপ্রার্থীদের জন্য ফ্রি টুলস</h1><p>${esc(HUB_INTRO.bn)}</p><h2>সব ফ্রি টুল</h2><ul>${items.map((x) => `<li>${link(x.href, x.name)}: ${esc(x.body)}</li>`).join('')}</ul><h2>${esc(HUB_CHOOSER_HEADING.bn)}</h2><ul>${HUB_CHOOSER.map((x) => `<li>${esc(x.need.bn)}: ${link(x.href, x.tool.bn)}</li>`).join('')}</ul><h2>প্রশ্ন ও উত্তর</h2><ul>${HUB_FAQ.map((f) => `<li><strong>${esc(f.q.bn)}</strong> ${esc(f.a.bn)}</li>`).join('')}</ul><p>সর্বশেষ হালনাগাদ ${TOOLS_GUIDE_UPDATED_LABEL.bn}।</p>`;
+export function hubBody(items: { href: string; name: string; body: string; guide?: { href: string; label: string } }[]): string {
+  return `<h1>চাকরিপ্রার্থীদের জন্য ফ্রি টুলস</h1><p>${esc(HUB_INTRO.bn)}</p><h2>সব ফ্রি টুল</h2><ul>${items.map((x) => `<li>${link(x.href, x.name)}: ${esc(x.body)}</li>`).join('')}</ul><h2>টুলের সাথে পড়ার গাইড</h2><ul>${items.filter((x) => x.guide).map((x) => `<li>${link(x.guide!.href, x.guide!.label)} · ${esc(x.name)}</li>`).join('')}</ul><h2>${esc(HUB_CHOOSER_HEADING.bn)}</h2><ul>${HUB_CHOOSER.map((x) => `<li>${esc(x.need.bn)}: ${link(x.href, x.tool.bn)}</li>`).join('')}</ul><h2>প্রশ্ন ও উত্তর</h2><ul>${HUB_FAQ.map((f) => `<li><strong>${esc(f.q.bn)}</strong> ${esc(f.a.bn)}</li>`).join('')}</ul><p>সর্বশেষ হালনাগাদ ${TOOLS_GUIDE_UPDATED_LABEL.bn}।</p>`;
 }
 export const hubFaqLd = () => faqLd(HUB_FAQ);

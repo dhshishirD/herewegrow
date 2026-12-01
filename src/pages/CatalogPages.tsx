@@ -211,6 +211,12 @@ export function ToolsPage() {
       <section className="wrap pb-14" aria-labelledby="hub-about">
         <h2 id="hub-about" className="text-3xl">{t({ en: 'Free job tools for Bangladesh', bn: 'বাংলাদেশের চাকরিপ্রার্থীদের ফ্রি জব টুলস' })}</h2>
         <p className="mt-4 max-w-3xl text-lg text-muted">{t(HUB_INTRO)}</p>
+        <h2 className="mt-12 text-3xl">{t({ en: 'Guides that go with the tools', bn: 'টুলের সাথে পড়ার গাইড' })}</h2>
+        <ul className="mt-4 space-y-2">
+          {HUB_TOOLS.filter((x) => x.guide).map((x) => (
+            <li key={x.href}><Link href={x.guide!.href} className="font-semibold text-leaf underline underline-offset-4">{t(x.guide!.label)}</Link><span className="text-muted"> · {t(x.name)}</span></li>
+          ))}
+        </ul>
         <h2 className="mt-12 text-3xl">{t(HUB_CHOOSER_HEADING)}</h2>
         <ul className="mt-6 grid max-w-4xl gap-3 sm:grid-cols-2">
           {HUB_CHOOSER.map((x) => (

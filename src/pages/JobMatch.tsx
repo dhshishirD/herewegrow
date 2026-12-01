@@ -1,3 +1,5 @@
+import { ExampleStrip, ExampleNote } from '../components/ExampleStrip';
+import { EXAMPLE_AD, EXAMPLE_CV } from '../lib/toolExamples';
 import { ToolGuide } from '../components/ToolGuide';
 import { JOB_MATCH_GUIDE } from '../../shared/toolsSeo';
 import { MatchRequirements } from '../components/MatchRequirements';
@@ -17,6 +19,7 @@ export function JobMatch() {
   const [fileName, setFileName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MatchResult | null>(null);
+  const [isExample, setIsExample] = useState(false);
 
   useEffect(() => {
     setPageMeta(
@@ -51,8 +54,21 @@ export function JobMatch() {
     setBusy(false);
   };
 
+  const runExample = () => {
+    setError(null);
+    setAd(EXAMPLE_AD);
+    setCv(EXAMPLE_CV);
+    setFileName('');
+    const r = matchCv(EXAMPLE_CV, EXAMPLE_AD);
+    setResult(r);
+    setIsExample(true);
+    track('job_match_example', { score: r.score });
+  };
+  const clearExample = () => { setIsExample(false); setResult(null); setAd(''); setCv(''); };
+
   const run = () => {
     setError(null);
+    setIsExample(ad === EXAMPLE_AD && cv === EXAMPLE_CV);
     if (cv.trim().split(/\s+/).length < 20) {
       setError(t({ en: 'Add your CV first: upload a PDF or paste the text.', bn: 'আগে সিভি দিন: PDF আপলোড করুন বা টেক্সট পেস্ট করুন।' }));
       return;
@@ -80,6 +96,11 @@ export function JobMatch() {
       />
       <section className="wrap grid gap-10 py-10 lg:grid-cols-[1fr_1fr]">
         <div className="space-y-6">
+          <ExampleStrip
+            text={{ en: 'See how it works: we match a sample CV against a sample job ad.', bn: 'কীভাবে কাজ করে দেখুন: একটি নমুনা সিভি ও নমুনা বিজ্ঞাপন মিলিয়ে দেখানো হবে।' }}
+            button={{ en: 'Show an example match', bn: 'উদাহরণ ম্যাচ দেখুন' }}
+            onRun={runExample}
+          />
           <div>
             <label className="label" htmlFor="jm-ad">{t({ en: '1. Job ad (paste the text)', bn: '১. চাকরির বিজ্ঞাপন (টেক্সট পেস্ট করুন)' })}</label>
             <textarea id="jm-ad" rows={8} className="field" value={ad} onChange={(e) => setAd(e.target.value)} />
@@ -105,6 +126,7 @@ export function JobMatch() {
             </div>
           ) : (
             <div className="rounded-2xl border border-line p-6" aria-live="polite">
+              {isExample && <ExampleNote onClear={clearExample} />}
               <div className="flex items-end gap-4 border-b border-line pb-5">
                 <p className={`font-display text-7xl font-bold leading-none ${tone}`}>{num(result.score, lang)}%</p>
                 <p className="pb-1 text-muted">{t({ en: 'of the ad’s key words are in your CV.', bn: 'বিজ্ঞাপনের মূল শব্দের এতটা আপনার সিভিতে আছে।' })}</p>

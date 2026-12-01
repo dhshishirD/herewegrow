@@ -1,6 +1,7 @@
 import { downloadLetterDocx } from '../lib/letterDocx';
 import { LETTER_SAMPLES } from '../lib/letterSamples';
 import { LetterSamples } from '../components/LetterSamples';
+import { ExampleStrip, ExampleNote } from '../components/ExampleStrip';
 import { ToolGuide } from '../components/ToolGuide';
 import { LETTER_TOOL_GUIDE } from '../../shared/toolsSeo';
 import { PageHead, TOOLS_CRUMB } from '../components/PageHead';
@@ -35,6 +36,7 @@ export function ApplicationLetter() {
   const [text, setText] = useState('');
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isExample, setIsExample] = useState(false);
 
   useEffect(() => {
     setPageMeta(
@@ -56,9 +58,20 @@ export function ApplicationLetter() {
       return;
     }
     setError(null);
+    setIsExample(false);
     setText(buildLetter(form));
     track('letter_generate', { kind: form.kind, lang: form.lang });
   };
+
+  const runExample = () => {
+    const ex = LETTER_SAMPLES.find((x) => x.input.lang === form.lang && x.input.kind === form.kind) ?? LETTER_SAMPLES[0];
+    setError(null);
+    setForm(ex.input);
+    setText(ex.text);
+    setIsExample(true);
+    track('letter_example', { id: ex.id });
+  };
+  const clearExample = () => { setIsExample(false); setText(''); setForm(emptyLetter(lang)); };
 
   const copy = async () => {
     try {
@@ -94,6 +107,11 @@ export function ApplicationLetter() {
       />
       <section className="wrap grid gap-10 py-10 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-5">
+          <ExampleStrip
+            text={{ en: 'Want to see a finished letter first? We fill the form with made-up details and write it.', bn: 'আগে তৈরি চিঠি দেখতে চান? কাল্পনিক তথ্য দিয়ে ফর্ম পূরণ করে চিঠি লিখে দেখানো হবে।' }}
+            button={{ en: 'Fill with an example', bn: 'উদাহরণ দিয়ে পূরণ করুন' }}
+            onRun={runExample}
+          />
           <a href="#samples" className="inline-block rounded-lg bg-mist px-4 py-2 text-sm font-semibold text-leaf">
             {t({ en: '5 ready sample letters below, with Word download ↓', bn: 'নিচে ৫টি তৈরি নমুনা আবেদনপত্র আছে, Word-এ নামানো যায় ↓' })}
           </a>
@@ -123,6 +141,7 @@ export function ApplicationLetter() {
         <div>
           {text ? (
             <>
+              {isExample && <ExampleNote onClear={clearExample} />}
               <label className="label" htmlFor="lt-out">{t({ en: 'Your letter (you can edit it)', bn: 'আপনার চিঠি (এডিট করা যাবে)' })}</label>
               <textarea id="lt-out" rows={22} className="field leading-relaxed" value={text} onChange={(e) => setText(e.target.value)} />
               <div className="mt-3 flex flex-wrap gap-3">

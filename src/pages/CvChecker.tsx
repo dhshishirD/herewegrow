@@ -1,3 +1,5 @@
+import { ExampleStrip, ExampleNote } from '../components/ExampleStrip';
+import { EXAMPLE_AD, EXAMPLE_CV } from '../lib/toolExamples';
 import { ToolGuide } from '../components/ToolGuide';
 import { CV_CHECKER_GUIDE } from '../../shared/toolsSeo';
 import { PageHead, TOOLS_CRUMB } from '../components/PageHead';
@@ -23,6 +25,7 @@ export function CvChecker() {
   const [cvText, setCvText] = useState('');
   const [fileName, setFileName] = useState('');
   const [drag, setDrag] = useState(false);
+  const [isExample, setIsExample] = useState(false);
   const review = findProduct('cv-review');
 
   useEffect(() => {
@@ -40,6 +43,7 @@ export function CvChecker() {
     if (!file) return;
     setError(null);
     setResult(null);
+    setIsExample(false);
     if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
       setError(t({ en: 'Choose a PDF file. For Word files, save as PDF first, or paste the text instead.', bn: 'PDF ফাইল বেছে নিন। Word ফাইল হলে আগে PDF হিসেবে সেভ করুন, অথবা টেক্সট পেস্ট করুন।' }));
       return;
@@ -69,11 +73,24 @@ export function CvChecker() {
       setError(t({ en: 'Paste your whole CV, at least a few paragraphs.', bn: 'পুরো সিভি পেস্ট করুন, অন্তত কয়েক অনুচ্ছেদ।' }));
       return;
     }
+    setIsExample(pasted === EXAMPLE_CV);
     const r = analyzeCv(pasted, { fromPdf: false, splitRowShare: 0 });
     setCvText(pasted);
     setResult(r);
     track('checker_score', { score: r.score });
   };
+
+  const runExample = () => {
+    setError(null);
+    setMode('text');
+    setPasted(EXAMPLE_CV);
+    const r = analyzeCv(EXAMPLE_CV, { fromPdf: false, splitRowShare: 0 });
+    setCvText(EXAMPLE_CV);
+    setResult(r);
+    setIsExample(true);
+    track('checker_example');
+  };
+  const clearExample = () => { setIsExample(false); setResult(null); setPasted(''); setCvText(''); setFileName(''); };
 
   const openInBuilder = () => {
     try { sessionStorage.setItem('hwg_checker_text', cvText); } catch { /* storage blocked: the builder opens empty */ }
@@ -104,6 +121,11 @@ export function CvChecker() {
 
       <section className="wrap grid gap-10 py-10 lg:grid-cols-[1fr_1.15fr]">
         <div>
+          <ExampleStrip
+            text={{ en: 'Not sure what you will get? See a real result in one click.', bn: 'কী ফল পাবেন বুঝতে পারছেন না? এক ক্লিকে আসল ফল দেখুন।' }}
+            button={{ en: 'Check a sample CV', bn: 'নমুনা সিভি চেক করুন' }}
+            onRun={runExample}
+          />
           <div role="tablist" aria-label={t({ en: 'How to add your CV', bn: 'সিভি কীভাবে দেবেন' })} className="inline-flex rounded-lg bg-mist p-1">
             {(['pdf', 'text'] as Mode[]).map((m) => (
               <button key={m} role="tab" type="button" aria-selected={mode === m} onClick={() => setMode(m)}
@@ -171,6 +193,7 @@ export function CvChecker() {
             </div>
           ) : (
             <div>
+              {isExample && <ExampleNote onClear={clearExample} />}
               <div className="flex items-end gap-5 border-b border-line pb-6">
                 <p className={`font-display text-7xl font-bold leading-none ${tone}`}>{num(result.score, lang)}</p>
                 <div className="pb-1">

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AuthEnv } from './auth';
-import { handleSalaryReport } from './salaryReports';
+import { countPendingReports, handleSalaryReport, listReports, setReportStatus } from './salaryReports';
 import { fakeD1, fakeKV } from './testkit';
 
 const setup = () => {
@@ -48,5 +48,17 @@ describe('handleSalaryReport', () => {
     for (let i = 0; i < 3; i++) expect((await send(valid)).status).toBe(201);
     expect((await send(valid)).status).toBe(429);
     expect((await send(valid, { origin: 'https://evil.example' })).status).toBe(403);
+  });
+
+  it('lists pending reports, approves one, and reports not_found for an unknown id', async () => {
+    const { send, db } = setup();
+    await send(valid);
+    await send({ ...valid, company: 'MTB', monthly: 83000 }, { ip: '9.9.9.9' });
+    expect(await countPendingReports(db)).toBe(2);
+    const [first] = await listReports(db);
+    expect(await setReportStatus(db, first.id, 'approved')).toBe(true);
+    expect(await countPendingReports(db)).toBe(1);
+    expect((await listReports(db, 'approved'))[0]).toMatchObject({ id: first.id, status: 'approved' });
+    expect(await setReportStatus(db, 'nope', 'rejected')).toBe(false);
   });
 });

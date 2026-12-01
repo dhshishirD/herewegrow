@@ -1,6 +1,7 @@
 // POST /api/salary-report (public): an anonymous salary a visitor wants to share. Stored as 'pending' and never shown on the site
 // until reviewed. No name or phone is collected. Visitor text is stored verbatim and only ever rendered as text.
 
+import type { D1Like } from './cf';
 import { allow, type AuthEnv } from './auth';
 import { clientIp, turnstileOk } from './authHandlers';
 import { isAllowedOrigin, json } from './paymently';
@@ -58,4 +59,37 @@ export async function handleSalaryReport(request: Request, env: AuthEnv): Promis
     .bind(crypto.randomUUID(), Date.now(), company, role, stage, monthly, yearsRaw, proof || null, vid)
     .run();
   return json({ ok: true }, 201);
+}
+
+export type ReportStatus = 'pending' | 'approved' | 'rejected';
+export const REPORT_STATUSES: readonly ReportStatus[] = ['pending', 'approved', 'rejected'];
+const LIST_LIMIT = 200;
+
+export interface ReportRow {
+  id: string; createdAt: number; company: string; role: string; stage: string; monthlyTk: number;
+  years: number | null; proofUrl: string | null; status: ReportStatus;
+}
+interface DbRow {
+  id: string; created_at: number; company: string; role: string; stage: string; monthly_tk: number;
+  years: number | null; proof_url: string | null; status: ReportStatus;
+}
+
+/** Newest first, at most 200. */
+export async function listReports(db: D1Like, status: ReportStatus = 'pending'): Promise<ReportRow[]> {
+  const r = await db.prepare(`SELECT * FROM salary_reports WHERE status = ? ORDER BY created_at DESC LIMIT ${LIST_LIMIT}`).bind(status).all<DbRow>();
+  return (r.results ?? []).map((m) => ({
+    id: m.id, createdAt: m.created_at, company: m.company, role: m.role, stage: m.stage, monthlyTk: m.monthly_tk,
+    years: m.years, proofUrl: m.proof_url, status: m.status,
+  }));
+}
+
+/** False when the id does not exist. */
+export async function setReportStatus(db: D1Like, id: string, status: ReportStatus): Promise<boolean> {
+  const r = await db.prepare('UPDATE salary_reports SET status = ? WHERE id = ?').bind(status, id).run();
+  return (r.meta?.changes ?? 0) > 0;
+}
+
+export async function countPendingReports(db: D1Like): Promise<number> {
+  const r = await db.prepare("SELECT COUNT(*) AS n FROM salary_reports WHERE status = 'pending'").first<{ n: number }>();
+  return r?.n ?? 0;
 }

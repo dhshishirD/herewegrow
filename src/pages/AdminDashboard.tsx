@@ -22,7 +22,7 @@ interface Funnel { steps: { key: 'visit' | 'viewed' | 'order_started' | 'paid'; 
 interface Revenue { today: number; week: number; proActivations: number; orders: number }
 interface Audience { devices: { device: string; visitors: number }[]; countries: { country: string; visitors: number }[]; newVsReturning: { new: number; returning: number } }
 interface Actions { actions: { name: string; n: number; visitors: number }[] }
-interface Live { count: number; visitors: { page: string; agoSec: number }[]; newMessages?: number }
+interface Live { count: number; visitors: { page: string; agoSec: number }[]; newMessages?: number; pendingReports?: number }
 type MsgStatus = 'new' | 'replied' | 'closed';
 interface Msg { id: string; createdAt: number; name: string; phone: string; email: string | null; message: string; page: string | null; utmSource: string | null; status: MsgStatus; note: string | null }
 
@@ -272,6 +272,92 @@ function Inbox({ newMessages }: { newMessages: number }) {
   );
 }
 
+type RepStatus = 'pending' | 'approved' | 'rejected';
+interface Rep { id: string; createdAt: number; company: string; role: string; stage: string; monthlyTk: number; years: number | null; proofUrl: string | null; status: RepStatus }
+const STAGE_LABEL: Record<string, string> = { training: 'Training / probation', confirmed: 'After confirmation', current: 'Current salary' };
+const REP_TABS: { id: RepStatus; label: string }[] = [{ id: 'pending', label: 'Pending' }, { id: 'approved', label: 'Approved' }, { id: 'rejected', label: 'Rejected' }];
+
+function SalaryReviews({ pending }: { pending: number }) {
+  const [tab, setTab] = useState<RepStatus>('pending');
+  const [reports, setReports] = useState<Rep[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    setReports(null);
+    setError(null);
+    void get<{ reports: Rep[] }>(`/api/admin/salary-reports?status=${tab}`).then((r) => {
+      if (cancelled) return;
+      if (r.ok) setReports(r.data.reports);
+      else setError(fail(r.error));
+    });
+    return () => { cancelled = true; };
+  }, [tab, reload]);
+
+  const save = async (id: string, status: RepStatus) => {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/admin/salary-reports/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) });
+      if (res.ok) setReload((n) => n + 1);
+      else setError(res.status === 401 ? MESSAGES.login : res.status === 403 ? MESSAGES.forbidden : `Could not save (http ${res.status}).`);
+    } catch {
+      setError(MESSAGES.network);
+    }
+    setBusy(false);
+  };
+
+  const sameCompany = (r: Rep) => (reports ?? []).filter((x) => x.company.toLowerCase() === r.company.toLowerCase()).length;
+
+  return (
+    <Card
+      className="mt-5"
+      title="Salary reports"
+      aside={
+        <div className="flex flex-wrap items-center gap-2">
+          {pending > 0 && <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white" aria-label={`${pending} pending`}>{pending} pending</span>}
+          <div role="group" aria-label="Filter reports" className="flex gap-1 rounded-xl bg-mist p-1">
+            {REP_TABS.map((x) => (
+              <button key={x.id} type="button" aria-pressed={tab === x.id} className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${tab === x.id ? 'bg-white text-leaf shadow-sm' : 'text-muted hover:text-ink'}`} onClick={() => setTab(x.id)}>{x.label}</button>
+            ))}
+          </div>
+        </div>
+      }
+    >
+      <p className="mb-3 text-xs text-muted">Nothing here is public. A company range should only go live after 5 or more approved reports and an outlier check.</p>
+      {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
+      {!reports && !error && <p className="text-sm text-muted">Loading…</p>}
+      {reports && reports.length === 0 && <p className="text-sm text-muted">No reports.</p>}
+      {reports && reports.length > 0 && (
+        <ul className="space-y-3">
+          {reports.map((r) => (
+            <li key={r.id} className="rounded-xl border border-line/80 p-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-semibold text-ink">{r.company} <span className="font-normal text-muted">· {r.role}</span></p>
+                <p className="text-lg font-bold text-leaf">{r.monthlyTk.toLocaleString('en-IN')} BDT</p>
+              </div>
+              <p className="mt-1 text-sm text-muted">
+                {STAGE_LABEL[r.stage] ?? r.stage}
+                {r.years !== null && ` · ${r.years} yr exp`}
+                {` · ${new Date(r.createdAt).toLocaleDateString('en-GB')}`}
+                {sameCompany(r) > 1 && ` · ${sameCompany(r)} in this list for ${r.company}`}
+              </p>
+              {r.proofUrl && <p className="mt-1 text-sm"><a className="underline" href={r.proofUrl} target="_blank" rel="noopener noreferrer nofollow">Proof link</a></p>}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {r.status !== 'approved' && <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void save(r.id, 'approved')}>Approve</button>}
+                {r.status !== 'rejected' && <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => void save(r.id, 'rejected')}>Reject</button>}
+                {r.status !== 'pending' && <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => void save(r.id, 'pending')}>Back to pending</button>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
 export function AdminDashboardPage() {
   const { user, ready, openLogin } = useAuth();
   const [preset, setPreset] = useState<Preset | null>('7d');
@@ -393,6 +479,7 @@ export function AdminDashboardPage() {
       </Card>
 
       <Inbox newMessages={live?.newMessages ?? 0} />
+      <SalaryReviews pending={live?.pendingReports ?? 0} />
 
       <div className="mt-8 flex flex-wrap items-end gap-3">
         <div role="group" aria-label="Date range" className="flex gap-1 rounded-xl bg-white p-1 shadow-sm ring-1 ring-line/80">

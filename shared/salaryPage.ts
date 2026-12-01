@@ -6,7 +6,7 @@ import type { Block, Faq, Source } from './seoPage';
 
 export const SALARY_PATH = '/top-companies-salary-bangladesh';
 /** Day this page's content last changed. Bump by hand when the copy or a figure is edited. */
-export const SALARY_UPDATED = '2026-11-29';
+export const SALARY_UPDATED = '2026-11-30';
 /** Day the outside sources below were opened and read. */
 export const SALARY_CHECKED = '2026-11-29';
 export const SALARY_AUTHOR = EUROPASS_AUTHOR;
@@ -100,7 +100,7 @@ export const SALARY_BLOCKS: Block[] = [
         ['টপ MNC ম্যানেজমেন্ট ট্রেইনি', `${bn('75,000')}–${bn('130,000')} টাকা`, 'Unilever, BAT, Nestlé'],
         ['আন্তর্জাতিক ব্যাংক', `${bn('75,000')}–${bn('110,000')} টাকা`, 'Standard Chartered, HSBC'],
         ['টেলিকম ও ফিনটেক', `${bn('65,000')}–${bn('90,000')} টাকা`, 'Grameenphone, bKash, Robi'],
-        ['টপ প্রাইভেট ব্যাংক', `${bn('55,000')}–${bn('83,000')} টাকা`, 'City Bank, BRAC Bank, IDCOL'],
+        ['টপ প্রাইভেট ব্যাংক', `${bn('55,000')}–${bn('83,000')} টাকা`, 'City Bank, BRAC Bank'],
         ['মিড-টিয়ার লোকাল কোম্পানি', `${bn('25,000')}–${bn('45,000')} টাকা`, 'ইন্ডাস্ট্রিভেদে ভিন্ন'],
         ['ছোট ফার্ম ও NGO', `${bn('10,000')}–${bn('25,000')} টাকা`, 'ইন্ডাস্ট্রিভেদে ভিন্ন'],
       ],
@@ -173,7 +173,7 @@ export const SALARY_FAQ: Faq[] = [
 
 export const SALARY_LINKS_HEADING = 'চাকরির প্রস্তুতির জন্য আরও';
 export const SALARY_LINKS: { href: string; text: string }[] = [
-  { href: '/blog/bank-job-cv-format', text: 'ব্যাংক জবের CV ফরম্যাট' },
+  { href: '/guides/bank-job-cv-format', text: 'ব্যাংক জবের সিভি ফরম্যাট' },
   { href: '/cv-format-bd', text: 'CV Format: সিভি লেখার নিয়ম' },
   { href: '/tools/cv-checker', text: 'ফ্রি CV চেকার' },
   { href: '/templates', text: 'সব CV টেমপ্লেট' },

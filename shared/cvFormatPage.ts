@@ -6,7 +6,7 @@ import type { Block, Faq, Source } from './seoPage';
 
 export const CV_FORMAT_PATH = '/cv-format-bd';
 /** Day this page's content last changed. Bump by hand when the copy is edited. */
-export const CV_FORMAT_UPDATED = '2026-11-29';
+export const CV_FORMAT_UPDATED = '2026-11-30';
 /** Day the outside sources below (ATS vendors, Microsoft) were opened and read. */
 export const CV_FORMAT_CHECKED = '2026-11-29';
 export const CV_FORMAT_AUTHOR = EUROPASS_AUTHOR;
@@ -235,6 +235,7 @@ export const CV_FORMAT_LINKS: { href: string; text: string }[] = [
   { href: '/guides/common-cv-mistakes', text: 'সিভির ১০টি সাধারণ ভুল' },
   { href: '/guides/fresher-cv-guide', text: 'ফ্রেশারের সিভি কীভাবে লিখবেন' },
   { href: '/guides/bank-job-cv-format', text: 'ব্যাংক জবের সিভি ফরম্যাট' },
+  { href: '/top-companies-salary-bangladesh', text: 'টপ ব্যাংক ও কোম্পানির ফ্রেশার বেতন (২০২৬)' },
   { href: '/cv-for-gulf-jobs', text: 'গাল্ফ চাকরির সিভি ফরম্যাট' },
   { href: '/europass-cv', text: 'Europass-ধাঁচের সিভি' },
   { href: '/biodata', text: 'বায়োডাটা বানান' },

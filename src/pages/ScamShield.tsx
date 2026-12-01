@@ -1,3 +1,4 @@
+import { ExampleStrip, ExampleNote } from '../components/ExampleStrip';
 import { ToolGuide } from '../components/ToolGuide';
 import { SCAM_SHIELD_GUIDE } from '../../shared/toolsSeo';
 import { useEffect, useState } from 'react';
@@ -32,6 +33,7 @@ export function ScamShield() {
   const [text, setText] = useState('');
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isExample, setIsExample] = useState(false);
 
   useEffect(() => {
     setPageMeta(
@@ -44,8 +46,19 @@ export function ScamShield() {
     );
   }, [t]);
 
+  const runExample = () => {
+    setError(null);
+    setText(EXAMPLE);
+    const r = analyze(EXAMPLE);
+    setResult(r);
+    setIsExample(true);
+    track('scam_example', { level: r.level, flags: r.flags.length });
+  };
+  const clearExample = () => { setIsExample(false); setResult(null); setText(''); };
+
   const check = () => {
     setError(null);
+    setIsExample(text === EXAMPLE);
     if (text.trim().length < 20) {
       setError(t({ en: 'Paste the whole circular or message, at least a couple of lines.', bn: 'পুরো বিজ্ঞপ্তি বা মেসেজ পেস্ট করুন, অন্তত দুই-তিন লাইন।' }));
       setResult(null);
@@ -79,13 +92,15 @@ export function ScamShield() {
 
       <section className="wrap grid gap-10 py-10 lg:grid-cols-[1fr_1.15fr]">
         <div>
+          <ExampleStrip
+            text={{ en: 'Curious what a scam message looks like to the checker? See a sample.', bn: 'ভুয়া বিজ্ঞপ্তি চেকারের চোখে কেমন দেখায়? একটি নমুনা দেখুন।' }}
+            button={{ en: 'Check a sample scam message', bn: 'নমুনা ভুয়া মেসেজ চেক করুন' }}
+            onRun={runExample}
+          />
           <label className="label" htmlFor="scam-text">{t({ en: 'Paste the circular or message', bn: 'বিজ্ঞপ্তি বা মেসেজ পেস্ট করুন' })}</label>
           <textarea id="scam-text" rows={10} className="field" value={text} onChange={(e) => setText(e.target.value)} />
           <div className="mt-3 flex flex-wrap gap-3">
             <button type="button" className="btn btn-primary" onClick={check}>{t({ en: 'Check for red flags', bn: 'লাল পতাকা দেখুন' })}</button>
-            <button type="button" className="btn" onClick={() => { setText(EXAMPLE); setResult(null); setError(null); }}>
-              {t({ en: 'Try an example', bn: 'একটি উদাহরণ দেখুন' })}
-            </button>
           </div>
           {error && <p role="alert" className="mt-4 rounded-lg bg-alert/10 px-4 py-3 text-alert">{error}</p>}
 
@@ -115,6 +130,7 @@ export function ScamShield() {
             </div>
           ) : (
             <div>
+              {isExample && <ExampleNote onClear={clearExample} />}
               <div className="border-b border-line pb-5">
                 <p className={`font-display text-3xl font-bold leading-tight sm:text-4xl ${tone}`}>{heading}</p>
                 <p className="mt-2 text-sm text-muted">{t(NOTE)}</p>

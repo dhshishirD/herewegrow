@@ -1,5 +1,5 @@
-// /free-cv-template: free CV downloads (Word, PDF, image). The files live in public/free-cv/ and are made by
-// scripts/free-cv/ (placeholder text only). Used by the build (shared/freeCvHtml.ts) and src/pages/FreeCvPage.tsx.
+// /free-cv-template: free CV downloads (Word, PDF, image). The files live in public/free-cv/: ten of HWG's own designed
+// Word CVs (sample data only), prepared by scripts/free-cv/. Used by the build (shared/freeCvHtml.ts) and src/pages/FreeCvPage.tsx.
 import { EUROPASS_AUTHOR } from './europassPages';
 import type { Block, Faq } from './seoPage';
 
@@ -13,20 +13,24 @@ export interface FreeCvFormat {
   name: string;
   bn: string;
   pages: number;
+  /** The made-up name printed in the sample. */
+  sample: string;
   bestFor: string;
   /** Image description; also used as the picture's name in search data. */
   alt: string;
 }
 
 export const FREE_CV_FORMATS: FreeCvFormat[] = [
-  { slug: 'simple-cv-format', name: 'Simple CV format', bn: 'সহজ সিভি ফরম্যাট', pages: 1, bestFor: 'সাধারণ অফিস চাকরির আবেদন। এক কলাম, রঙ ছাড়া, ছাপলেও পরিষ্কার থাকে।', alt: 'Simple CV format in Word, one page, black and white' },
-  { slug: 'fresher-cv-format', name: 'CV format for freshers', bn: 'ফ্রেশারদের সিভি ফরম্যাট', pages: 1, bestFor: 'অভিজ্ঞতা ছাড়া প্রথম চাকরি। শিক্ষা, প্রজেক্ট ও ট্রেনিং আগে আসে।', alt: 'CV format for freshers, one page with education and training first' },
-  { slug: 'professional-cv-format', name: 'Professional CV template', bn: 'অভিজ্ঞদের প্রফেশনাল সিভি', pages: 2, bestFor: 'কয়েক বছরের অভিজ্ঞতা। সারাংশ, মূল দক্ষতা ও অর্জনের জায়গা আছে।', alt: 'Professional two page CV template for experienced candidates' },
-  { slug: 'bank-job-cv-format', name: 'Bank job CV format', bn: 'ব্যাংক চাকরির সিভি ফরম্যাট', pages: 2, bestFor: 'ব্যাংকে আবেদন। শিক্ষার ফলাফলের টেবিল, ব্যক্তিগত তথ্য ও ঘোষণা আছে।', alt: 'Bank job CV format with education table and declaration, two pages' },
-  { slug: 'teacher-cv-format', name: 'Teacher CV format', bn: 'শিক্ষকের সিভি ফরম্যাট', pages: 1, bestFor: 'স্কুল, কলেজ বা কোচিংয়ে শিক্ষকতার আবেদন।', alt: 'Teacher CV format in Word with teaching experience section, one page' },
-  { slug: 'it-fresher-cv-template', name: 'IT fresher CV template', bn: 'আইটি ফ্রেশারের সিভি', pages: 1, bestFor: 'সফটওয়্যার ও আইটির শুরুর পদ। টেকনিক্যাল স্কিল ও প্রজেক্ট আগে।', alt: 'Free IT CV template for freshers with technical skills and projects' },
-  { slug: 'modern-cv-template', name: 'Modern two-column CV layout', bn: 'মডার্ন সিভি ডিজাইন', pages: 1, bestFor: 'হাতে বা ইমেইলে পাঠানোর সিভি, যেখানে একটু ডিজাইন চান। অনলাইন পোর্টালে এক কলামের ফরম্যাট নিন।', alt: 'Modern two column CV layout in Word with a side panel, one page' },
-  { slug: 'bd-job-cv-format-with-photo', name: 'Job CV format with photo', bn: 'ছবিসহ চাকরির সিভি', pages: 2, bestFor: 'যে বিজ্ঞপ্তিতে ছবি ও ব্যক্তিগত তথ্য চাওয়া হয়।', alt: 'Job CV format with photo box and personal information, two pages' },
+  { slug: 'fresher-cv-format', name: 'CV format for freshers', bn: 'ফ্রেশারদের সিভি ফরম্যাট', pages: 1, sample: 'Farhana Akter', bestFor: 'অভিজ্ঞতা ছাড়া প্রথম চাকরি। পড়াশোনার যাত্রা, ইন্টার্নশিপ ও প্রজেক্ট চোখে পড়ে।', alt: 'CV format for freshers in Word with education timeline and photo, blue design' },
+  { slug: 'bank-job-cv-format', name: 'Bank job CV format', bn: 'ব্যাংক চাকরির সিভি ফরম্যাট', pages: 1, sample: 'Nusrat Jahan', bestFor: 'ব্যাংকিং পেশা। ক্যারিয়ারের ধাপ, ক্রেডিট অভিজ্ঞতা ও সার্টিফিকেশনের জায়গা আছে।', alt: 'Bank job CV format in Word with career steps and photo, navy design' },
+  { slug: 'teacher-cv-format', name: 'Teacher CV format', bn: 'শিক্ষকের সিভি ফরম্যাট', pages: 1, sample: 'Sumaiya Rahman', bestFor: 'স্কুল, কলেজ বা কোচিংয়ে শিক্ষকতার আবেদন।', alt: 'Teacher CV format in Word with a green chalkboard header and photo' },
+  { slug: 'it-fresher-cv-template', name: 'IT fresher CV template', bn: 'আইটি ফ্রেশারের সিভি', pages: 1, sample: 'Rafiul Islam', bestFor: 'সফটওয়্যার ও আইটির শুরুর পদ। প্রজেক্ট, কোড স্কিল ও GitHub-এর জায়গা আছে।', alt: 'Free IT fresher CV template in Word with projects and skills, dark code design' },
+  { slug: 'accountant-cv-format', name: 'Accountant CV format', bn: 'অ্যাকাউন্ট্যান্ট সিভি ফরম্যাট', pages: 1, sample: 'Mahbub Alam', bestFor: 'অ্যাকাউন্টস ও ফাইন্যান্সের পদ। সফটওয়্যার দক্ষতা ও মূল সংখ্যা উপরে থাকে।', alt: 'Accountant CV format in Word with spreadsheet style header and photo' },
+  { slug: 'sales-marketing-cv-format', name: 'Sales and marketing CV', bn: 'সেলস ও মার্কেটিং সিভি', pages: 1, sample: 'Imran Hossain', bestFor: 'সেলস ও মার্কেটিং। টার্গেট ও অর্জনের সংখ্যা সবার আগে চোখে পড়ে।', alt: 'Sales and marketing CV template in Word with results panel, black and orange' },
+  { slug: 'ngo-job-cv-format', name: 'NGO job CV format', bn: 'এনজিও চাকরির সিভি ফরম্যাট', pages: 1, sample: 'Shamima Nasrin', bestFor: 'এনজিও ও ডেভেলপমেন্ট খাত। প্রজেক্ট, কর্মএলাকা ও রিপোর্টিং অভিজ্ঞতার জায়গা আছে।', alt: 'NGO job CV format in Word with green side panel and photo' },
+  { slug: 'office-admin-cv-format', name: 'Office admin CV format', bn: 'অফিস ও ডেটা এন্ট্রি সিভি', pages: 1, sample: 'Rakibul Hasan', bestFor: 'অফিস অ্যাডমিন, কম্পিউটার অপারেটর ও ডেটা এন্ট্রির পদ।', alt: 'Office admin and data entry CV format in Word with photo, teal design' },
+  { slug: 'nurse-cv-format', name: 'Nurse CV format', bn: 'নার্স সিভি ফরম্যাট', pages: 1, sample: 'Nasrin Sultana', bestFor: 'হাসপাতাল ও ক্লিনিকের নার্সিং পদ। রেজিস্ট্রেশনের আলাদা ঘর আছে।', alt: 'Nurse CV format in Word with registration box and photo' },
+  { slug: 'gulf-job-cv-format', name: 'Gulf job CV format', bn: 'গালফ জবের সিভি ফরম্যাট', pages: 1, sample: 'Mohammad Shahin Alam', bestFor: 'বিদেশে টেকনিক্যাল চাকরি। পাসপোর্টের মেয়াদ, ভিসা ও যোগদানের সময় উপরে থাকে।', alt: 'Gulf job CV format in Word with passport and visa details and photo' },
 ];
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
@@ -46,11 +50,11 @@ const N = bn(FREE_CV_FORMATS.length);
 
 export const FREE_CV_PAGE = {
   title: 'Free CV Template Download: Word, PDF & Image | HWG',
-  description: `${FREE_CV_FORMATS.length} free CV templates to download in Word, PDF or image: simple, fresher, bank job, teacher and IT. No login. ফ্রি সিভি ফরম্যাট ডাউনলোড করুন।`,
+  description: `${FREE_CV_FORMATS.length} free CV templates to download in Word, PDF or image: fresher, bank job, teacher, IT, accountant and more. No login. ফ্রি সিভি ফরম্যাট ডাউনলোড করুন।`,
   h1: 'Free CV Template Download: Word, PDF ও Image ফরম্যাট',
-  answer: `নিচের ${N}টি CV template ফ্রি ডাউনলোড করুন। প্রতিটি পাবেন Word (DOCX), PDF ও ছবি (PNG) হিসেবে। Free CV format download করতে লগইন বা পেমেন্ট লাগে না। নিজের তথ্য বসাতে Word ফাইলটি নিন।`,
+  answer: `নিচের ${N}টি CV template ফ্রি ডাউনলোড করুন। ছবি বসানোর জায়গাসহ রঙিন ডিজাইন, প্রতিটি পাবেন Word (DOCX), PDF ও ছবি (PNG) হিসেবে। Free CV format download করতে লগইন বা পেমেন্ট লাগে না। নিজের তথ্য বসাতে Word ফাইলটি নিন।`,
   jumpHeading: 'কোন CV format আপনার জন্য?',
-  note: 'ফাইলের নাম, প্রতিষ্ঠান ও যোগাযোগের সব তথ্য খালি ঘর বা উদাহরণ। নিজের সত্য তথ্য বসান। বিজ্ঞপ্তিতে আলাদা নিয়ম থাকলে সেটিই মানুন।',
+  note: 'নমুনার সব নাম, সংখ্যা ও অর্জন কাল্পনিক উদাহরণ। নিজের সত্য তথ্য বসান। বিজ্ঞপ্তিতে আলাদা নিয়ম থাকলে সেটিই মানুন।',
   license: 'নিজের চাকরি, ইন্টার্নশিপ বা ভর্তির আবেদনে এই টেমপ্লেটগুলো ফ্রি ব্যবহার ও এডিট করতে পারবেন। টেমপ্লেট বিক্রি করা বা নিজের নামে আবার প্রকাশ করা যাবে না।',
   faqHeading: 'ফ্রি CV template নিয়ে প্রশ্ন',
 } as const;
@@ -79,7 +83,8 @@ export const FREE_CV_BLOCKS: Block[] = [
     ol: [
       'পছন্দের ফরম্যাটের "Word (DOCX)" বোতামে চাপ দিন।',
       'ফাইলটি Microsoft Word-এ খুলুন। হলুদ বার দেখালে "Enable Editing" চাপুন।',
-      '[বন্ধনীর] লেখা, YOUR NAME ও 20XX বদলে নিজের তথ্য লিখুন। যে সেকশন লাগবে না, মুছে দিন।',
+      'নমুনা নাম, ফোন, ইমেইল ও [বন্ধনীর] লেখা বদলে নিজের তথ্য লিখুন। উপরের বড় সংখ্যাগুলোও উদাহরণ: নিজের সত্য সংখ্যা দিন, না থাকলে মুছে দিন।',
+      'ছবি বদলাতে ছবির উপর রাইট-ক্লিক করে "Change Picture" বেছে নিন।',
       'পৃষ্ঠা, বানান ও তারিখ মিলিয়ে দেখুন।',
       '"Save As" থেকে PDF বেছে সেভ করুন। ফাইলের নাম দিন যেমন Your-Name-CV.pdf।',
     ],
@@ -89,14 +94,14 @@ export const FREE_CV_BLOCKS: Block[] = [
     h2: 'মোবাইল ও Google Docs-এ ব্যবহার',
     p: [
       'ফোনে Word অ্যাপ বা Google Docs দিয়ে DOCX ফাইল খোলা যায়। Google Docs-এ খুলতে ফাইলটি Google Drive-এ আপলোড করে "Open with Google Docs" বেছে নিন।',
-      'অ্যাপ বদলালে ফন্ট বা টেবিল কিছুটা সরে যেতে পারে, বিশেষ করে দুই কলামের ডিজাইনে। PDF পাঠানোর আগে প্রতিটি পৃষ্ঠা খুলে দেখুন।',
+      'অ্যাপ বদলালে ফন্ট বা টেবিল কিছুটা সরে যেতে পারে, বিশেষ করে রঙিন ডিজাইনে। কম্পিউটারের Microsoft Word-এ এডিট করা সবচেয়ে নিরাপদ। PDF পাঠানোর আগে প্রতিটি পৃষ্ঠা খুলে দেখুন।',
     ],
   },
   {
     id: 'checklist',
     h2: 'পাঠানোর আগে ৬টি চেক',
     ul: [
-      'কোনো [বন্ধনী], YOUR NAME, XX বা example.com বাকি নেই।',
+      'নমুনা নাম, সংখ্যা, [বন্ধনী], XX বা example.com কিছুই বাকি নেই।',
       'ফোন নম্বর ও ইমেইল সঠিক।',
       'চাকরির বিজ্ঞপ্তিতে যে তথ্য, ছবি বা ফাইলের ধরন চেয়েছে, তা দেওয়া হয়েছে।',
       'ব্যক্তিগত তথ্য শুধু যতটুকু দরকার ততটুকু দিয়েছেন। NID বা ধর্মের ঘর বিজ্ঞপ্তিতে না চাইলে মুছে দিন।',
@@ -108,10 +113,10 @@ export const FREE_CV_BLOCKS: Block[] = [
 
 export const FREE_CV_FAQ: Faq[] = [
   { q: 'CV template free download করতে কি টাকা বা অ্যাকাউন্ট লাগে?', a: `না। এই পেজের ${N}টি ফরম্যাটের Word, PDF ও ছবি সরাসরি ডাউনলোড হয়।` },
-  { q: 'Free CV template Word ফাইল কি এডিট করা যায়?', a: 'হ্যাঁ। DOCX ফাইলের সব লেখা Word-এ বদলানো যায়। রঙ, ফন্ট ও সেকশনও বদলাতে পারবেন।' },
+  { q: 'Free CV template Word ফাইল কি এডিট করা যায়?', a: 'হ্যাঁ। DOCX ফাইলের লেখা Word-এ বদলানো যায়, ছবিও বদলানো যায়। পেছনের রঙিন নকশাটি একটি ছবি, তাই সেটির রঙ Word থেকে আলাদা করে বদলানো যায় না।' },
   { q: 'Download cv format in word করলে ফাইল কোথায় যায়?', a: 'সাধারণত ফোন বা কম্পিউটারের Downloads ফোল্ডারে। ফোনে না পেলে ব্রাউজারের Downloads তালিকা দেখুন।' },
   { q: 'কোন CV format ফ্রেশারের জন্য ভালো?', a: 'অভিজ্ঞতা না থাকলে "CV format for freshers" নিন। আইটির পদে "IT fresher CV template" বেশি মানানসই।' },
-  { q: 'অনলাইন পোর্টালে আপলোডের জন্য কোন ডিজাইন নেব?', a: 'এক কলামের সাদামাটা ফরম্যাট নিন, যেমন Simple, Fresher বা Teacher। কোনো ডিজাইন সব সফটওয়্যারে একইভাবে পড়বে, এমন নিশ্চয়তা দেওয়া যায় না।' },
+  { q: 'এই ডিজাইনগুলো কি অনলাইন পোর্টাল বা ATS-এর জন্য ভালো?', a: 'এগুলো ইমেইলে বা হাতে দেওয়ার জন্য ভালো। অনেক অনলাইন সফটওয়্যার রঙিন, একাধিক কলামের সিভি ঠিকমতো পড়তে পারে না। পোর্টালে আপলোডের জন্য এক কলামের সাদামাটা সিভি নিন, যেমন আমাদের সিভি বিল্ডারের ATS লেআউট।' },
 ];
 
 export const FREE_CV_LINKS_HEADING = 'আরও সিভি ফরম্যাট ও টুল';

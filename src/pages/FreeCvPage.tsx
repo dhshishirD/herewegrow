@@ -26,7 +26,7 @@ export function FreeCvPage() {
           </ul>
         </nav>
 
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {FREE_CV_FORMATS.map((f, i) => {
             const files = freeCvFiles(f);
             return (

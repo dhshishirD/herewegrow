@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import JSZip from 'jszip';
 import { describe, expect, it } from 'vitest';
 import { FREE_CV_FORMATS, FREE_CV_PAGE, FREE_CV_PATH, freeCvFiles } from '../shared/freeCvPage';
@@ -7,12 +8,30 @@ import { CV_FORMAT_LINKS } from '../shared/cvFormatPage';
 import { seoPagePaths, sitemapXml } from './seo';
 
 const pub = (url: string) => new URL(`../public${url}`, import.meta.url);
+const REVIEWED_MEDIA = [
+  '3d787bb3e1c5f2f8',
+  'ec1fdda1b68f4eb8',
+  'ada861c0e916b6ca',
+  'af1d7d241ca4ffac',
+  '1a4959916991f5db',
+  '19c0bb9f9ed54dfc',
+  '5eb911fb76b1b7bc',
+  'daec91224ea59a93',
+  'a818706f6f92bd9f',
+  'f1bb9e538dffb746',
+  '664f1fc70c710845',
+];
 
 describe('free CV files', () => {
   it('offers 5 to 10 formats with distinct names, uses and image descriptions', () => {
     expect(FREE_CV_FORMATS.length).toBeGreaterThanOrEqual(5);
     expect(FREE_CV_FORMATS.length).toBeLessThanOrEqual(10);
     for (const key of ['slug', 'name', 'bestFor', 'alt'] as const) expect(new Set(FREE_CV_FORMATS.map((f) => f[key])).size).toBe(FREE_CV_FORMATS.length);
+  });
+
+  it('publishes no file that no listed format uses', () => {
+    const used = FREE_CV_FORMATS.flatMap((f) => Object.values(freeCvFiles(f)).flat()).map((u) => u.replace('/free-cv/', ''));
+    expect(readdirSync(pub('/free-cv')).sort()).toEqual(used.sort());
   });
 
   it.each(FREE_CV_FORMATS)('$slug has a Word, PDF, image and preview file, with the stated page count', (f) => {
@@ -24,16 +43,23 @@ describe('free CV files', () => {
     expect(pdfPages).toBe(f.pages);
   });
 
-  it.each(FREE_CV_FORMATS)('$slug Word file holds placeholders only: no pictures, links, real contacts or personal metadata', async (f) => {
+  it.each(FREE_CV_FORMATS)('$slug Word file holds sample data only: reviewed pictures, no links, real contacts or personal metadata', async (f) => {
     const zip = await JSZip.loadAsync(readFileSync(pub(freeCvFiles(f).docx)));
     const names = Object.keys(zip.files);
-    expect(names.filter((n) => /media\/|embeddings\/|comments|\.wdp$/.test(n))).toEqual([]);
+    expect(names.filter((n) => n.endsWith('/') || /embeddings\/|comments|\.wdp$/.test(n))).toEqual([]);
+    // Only pictures that a person has looked at may ship (background artwork and the blank photo placeholder).
+    const media = names.filter((n) => n.startsWith('word/media/'));
+    expect(media).toHaveLength(2);
+    for (const n of media) expect(REVIEWED_MEDIA, n).toContain(createHash('sha256').update(await zip.files[n].async('nodebuffer')).digest('hex').slice(0, 16));
     let all = '';
     for (const n of names.filter((x) => /\.(xml|rels)$/.test(x))) all += await zip.files[n].async('string');
-    expect(all).not.toMatch(/TargetMode="External"|<w:hyperlink|<w:ins |<w:del /);
+    expect(all).not.toMatch(/TargetMode="External"|<w:hyperlink|<w:ins |<w:del |@gmail\.com|@yahoo\./);
     const text = (await zip.files['word/document.xml'].async('string')).replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '');
-    expect(text).toContain('YOUR NAME');
-    expect((text.match(/\S+@\S+\.\w+/g) ?? []).filter((e) => e !== 'yourname@example.com')).toEqual([]);
+    expect(text).toContain(f.sample);
+    const emails = text.match(/[\w.+-]+@[\w-]+\.\w+/g) ?? [];
+    expect(emails.length).toBeGreaterThan(0);
+    expect(emails.filter((e) => e !== 'yourname@example.com')).toEqual([]);
+    expect(text).toContain('1XXX-XXXXXX');
     expect(text).not.toMatch(/\d{6,}/);
     expect(await zip.files['docProps/core.xml'].async('string')).toContain('<dc:creator>HereWeGrow</dc:creator>');
   });

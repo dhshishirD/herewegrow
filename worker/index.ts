@@ -79,8 +79,20 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
     return env.ASSETS.fetch(request);
 }
 
+/** One public address: www. and plain http:// go to https://herewegrow.pro with a 301 (GET and HEAD only, so a POST is never turned into a GET). */
+export function canonicalHostRedirect(request: Request): Response | null {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null;
+  const u = new URL(request.url);
+  const wrongHost = u.hostname === 'www.herewegrow.pro';
+  const insecure = u.hostname === 'herewegrow.pro' && u.protocol === 'http:';
+  if (!wrongHost && !insecure) return null;
+  return Response.redirect(`https://herewegrow.pro${u.pathname}${u.search}`, 301);
+}
+
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
+    const moved = canonicalHostRedirect(request);
+    if (moved) return moved;
     return withSecurityHeaders(withBuilderRobots(request, await handle(request, env)));
   },
 

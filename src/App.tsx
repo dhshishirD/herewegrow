@@ -53,6 +53,7 @@ const ProCvPhotoLazy = lazy(() => import('./pages/ProCvPhoto').then((m) => ({ de
 const ProCvPhotoRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><ProCvPhotoLazy /></Suspense>;
 const SalaryLazy = lazy(() => import('./pages/SalaryPage').then((m) => ({ default: m.SalaryPage })));
 const CvFormatLazy = lazy(() => import('./pages/CvFormatPage').then((m) => ({ default: m.CvFormatPage })));
+const FreeCvLazy = lazy(() => import('./pages/FreeCvPage').then((m) => ({ default: m.FreeCvPage })));
 const LetterLazy = lazy(() => import('./pages/LetterPage').then((m) => ({ default: m.LetterPage })));
 const CategoryRoute = lazy(() => import('./pages/CategoryPage').then((m) => ({ default: m.CategoryPage })));
 const BiodataHub = lazy(() => import('./pages/BiodataPages').then((m) => ({ default: m.BiodataHubPage })));
@@ -68,6 +69,7 @@ const AcademicCvRoute = () => <Suspense fallback={<div className="wrap py-24 tex
 const ScholarshipCvRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><ScholarshipCv /></Suspense>;
 const HigherStudyRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><HigherStudyHub /></Suspense>;
 const SalaryRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><SalaryLazy /></Suspense>;
+const FreeCvRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><FreeCvLazy /></Suspense>;
 const CvFormatRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><CvFormatLazy /></Suspense>;
 const letterRoute = (path: string) => () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><LetterLazy path={path} /></Suspense>;
 const EuropassPillarRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><EuropassPillar /></Suspense>;
@@ -116,6 +118,7 @@ const ROUTES: Record<string, () => JSX.Element> = {
   '/bdjobs-profile-optimization': BdjobsPage,
   '/cv-for-gulf-jobs': GulfPage,
   '/cv-format-bd': CvFormatRoute,
+  '/free-cv-template': FreeCvRoute,
   '/top-companies-salary-bangladesh': SalaryRoute,
   '/cover-letter': letterRoute('/cover-letter'),
   '/application-letter-bangla': letterRoute('/application-letter-bangla'),

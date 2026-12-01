@@ -5,6 +5,7 @@ import { PageHead } from '../components/PageHead';
 import { EXPERT } from '../content/expert';
 import { num, useLang } from '../lib/lang';
 import { Link, navigate } from '../lib/router';
+import { freeCvCallout } from '../../shared/freeCvPage';
 import { useBlogReadTracking, trackCtaClick } from '../lib/blogTrack';
 import { setPageMeta } from '../lib/seo';
 import { NotFound } from './Policies';
@@ -132,6 +133,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
   if (loaded.state === 'missing') return <NotFound />;
   if (loaded.state === 'loading') return <div className="wrap py-24 text-muted">…</div>;
   if (!post) return <div className="wrap max-w-lg py-24 text-muted">{t({ en: 'This post could not be loaded. Please try again in a minute.', bn: 'পোস্টটি লোড হয়নি। এক মিনিট পর আবার চেষ্টা করুন।' })}</div>;
+  const box = freeCvCallout(post.slug);
   const more = (list.state === 'ok' ? list.value.posts : []).filter((x) => x.slug !== post.slug).slice(0, 3);
 
   // The body is plain HTML, so same-site links are handled here to keep page changes instant.
@@ -162,6 +164,13 @@ export function BlogPostPage({ slug }: { slug: string }) {
       />
       {/* eslint-disable-next-line */}
       <article ref={articleRef} lang="bn" className="blog-prose wrap max-w-3xl py-12 text-lg leading-[1.85]" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
+
+      {box && (
+        <aside className="wrap max-w-3xl pb-10">
+          {/* A plain link: the browser then scrolls to the matching format on the download page. */}
+          <a href={box.href} lang="bn" className="block rounded-2xl bg-mist p-6 text-lg font-semibold text-leaf ring-1 ring-line hover:ring-2 hover:ring-leaf">{box.text} →</a>
+        </aside>
+      )}
 
       <section className="wrap max-w-3xl pb-6">
         {more.length > 0 && (

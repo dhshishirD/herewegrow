@@ -26,6 +26,7 @@ import { SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, TEMPLATES_LASTMOD, shownPage
 import { templateGuide } from '../shared/templateCopy';
 import { categoryPages } from '../shared/categoryHtml';
 import { cvFormatPage } from '../shared/cvFormatHtml';
+import { freeCvPage } from '../shared/freeCvHtml';
 import { salaryPage } from '../shared/salaryHtml';
 import { letterPages } from '../shared/letterHtml';
 import { LETTER_LINKS, LETTER_LINKS_HEADING } from '../shared/letterLinks';
@@ -134,7 +135,7 @@ function pages(): Page[] {
       path: '/templates',
       ...seo('/templates'),
       image: `${SITE}/templates/${LISTED_TEMPLATES[0].id}/thumb.webp`,
-      body: `<h1>Word-এ এডিট করার মতো সিভি টেমপ্লেট</h1><ul>${INDEXABLE_LISTED.map((t) => `<li>${link(`/templates/${t.id}`, `${t.title.bn} (${t.title.en})`)}</li>`).join('')}</ul><p>${link('/cv-format-bd', 'সিভি ফরম্যাট: লেখার নিয়ম ও টিপস')}</p><h2>প্যাক</h2><ul>${packs.map((p) => `<li>${esc(p.name.bn)}: ৳${p.price}</li>`).join('')}</ul>`,
+      body: `<h1>Word-এ এডিট করার মতো সিভি টেমপ্লেট</h1><ul>${INDEXABLE_LISTED.map((t) => `<li>${link(`/templates/${t.id}`, `${t.title.bn} (${t.title.en})`)}</li>`).join('')}</ul><p>${link('/free-cv-template', 'ফ্রি CV template ডাউনলোড (Word, PDF, Image)')} · ${link('/cv-format-bd', 'সিভি ফরম্যাট: লেখার নিয়ম ও টিপস')}</p><h2>প্যাক</h2><ul>${packs.map((p) => `<li>${esc(p.name.bn)}: ৳${p.price}</li>`).join('')}</ul>`,
       jsonLd: [
         {
           '@type': 'ItemList',
@@ -436,6 +437,9 @@ function pages(): Page[] {
 
   // /cv-format-bd pillar (copy in shared/cvFormatPage.ts)
   list.push(cvFormatPage());
+
+  // /free-cv-template: free Word, PDF and image CV downloads (copy in shared/freeCvPage.ts)
+  list.push(freeCvPage());
 
   // /top-companies-salary-bangladesh: fresher salary guide (copy in shared/salaryPage.ts)
   list.push(salaryPage());

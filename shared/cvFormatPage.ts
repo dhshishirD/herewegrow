@@ -228,6 +228,7 @@ export const CV_FORMAT_FAQ: Faq[] = [
 /** Where this page sends readers: related guides, role pages and tools. Plain internal links. */
 export const CV_FORMAT_LINKS_HEADING = 'আরও পড়ুন ও ফরম্যাট বেছে নিন';
 export const CV_FORMAT_LINKS: { href: string; text: string }[] = [
+  { href: '/free-cv-template', text: 'ফ্রি সিভি ডাউনলোড: Word, PDF ও ছবি' },
   { href: '/templates', text: `সব Word CV template (প্রতিটি ৳${P})` },
   { href: '/builder', text: 'ফ্রি সিভি বিল্ডার' },
   { href: '/guides/ats-friendly-cv', text: 'ATS-ফ্রেন্ডলি সিভি কী, আর কেন দরকার' },

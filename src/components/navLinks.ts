@@ -30,6 +30,7 @@ export const LINK_GROUPS: LinkGroup[] = [
     links: [
       BUILDER_LINK,
       { href: '/templates', label: { en: 'CV templates', bn: 'সিভি টেমপ্লেট' } },
+      { href: '/free-cv-template', label: { en: 'Free CV download', bn: 'ফ্রি সিভি ডাউনলোড' } },
       { href: '/cv-for-gulf-jobs', label: { en: 'Gulf job CV', bn: 'গালফ চাকরির সিভি' } },
       { href: '/europass-cv', label: { en: 'Europass-style CV', bn: 'ইউরোপাস সিভি' } },
       { href: '/higher-study', label: { en: 'Higher study CV', bn: 'উচ্চশিক্ষার সিভি' } },

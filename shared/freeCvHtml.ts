@@ -2,7 +2,7 @@
 import { esc } from './pageHtml';
 import { SITE, a, blockHtml, crumbsLd, faqHtml, footerHtml, webPageLd } from './seoPageHtml';
 import {
-  FREE_CV_AUTHOR, FREE_CV_BLOCKS, FREE_CV_FAQ, FREE_CV_FORMATS, FREE_CV_LABELS, FREE_CV_LINKS, FREE_CV_LINKS_HEADING,
+  FREE_CV_AUTHOR, FREE_CV_BLOCKS, FREE_CV_FAQ, FREE_CV_FORMATS, FREE_CV_GROUPS, FREE_CV_LABELS, FREE_CV_LINKS, FREE_CV_LINKS_HEADING,
   FREE_CV_PAGE, FREE_CV_PATH, FREE_CV_UPDATED, freeCvFiles, imageLabel, pagesLabel, type FreeCvFormat,
 } from './freeCvPage';
 
@@ -11,16 +11,18 @@ const get = (url: string, text: string) => `<a href="${url}" download>${esc(text
 function card(f: FreeCvFormat): string {
   const files = freeCvFiles(f);
   const buttons = [get(files.docx, FREE_CV_LABELS.docx), get(files.pdf, FREE_CV_LABELS.pdf), ...files.images.map((u, i) => get(u, imageLabel(f.pages, i)))];
-  return `<section id="${f.slug}"><h2>${esc(f.name)} (${esc(f.bn)})</h2><p><img src="${files.previews[0]}" alt="${esc(f.alt)}" width="600" height="849" loading="lazy" /></p><p>${pagesLabel(f.pages)}. ${esc(f.bestFor)}</p><p>ফ্রি ডাউনলোড: ${buttons.join(' · ')}</p></section>`;
+  return `<section id="${f.slug}"><h3>${esc(f.name)} (${esc(f.bn)})</h3><p><img src="${files.previews[0]}" alt="${esc(f.alt)}" width="600" height="849" loading="lazy" /></p><p>${pagesLabel(f.pages)}. ${esc(f.bestFor)}</p><p>ফ্রি ডাউনলোড: ${buttons.join(' · ')}</p></section>`;
 }
+
+const inGroup = (id: string) => FREE_CV_FORMATS.filter((f) => f.group === id);
 
 export function freeCvPage() {
   const url = `${SITE}${FREE_CV_PATH}`;
   const license = `${url}#license`;
   const images = FREE_CV_FORMATS.flatMap((f) => freeCvFiles(f).images.map((i) => `${SITE}${i}`));
   const body = `<article><h1>${esc(FREE_CV_PAGE.h1)}</h1><p><strong>${esc(FREE_CV_PAGE.answer)}</strong></p>`
-    + `<nav><h2>${esc(FREE_CV_PAGE.jumpHeading)}</h2><ul>${FREE_CV_FORMATS.map((f) => `<li><a href="#${f.slug}">${esc(f.name)}</a></li>`).join('')}</ul></nav>`
-    + FREE_CV_FORMATS.map(card).join('')
+    + `<nav><h2>${esc(FREE_CV_PAGE.jumpHeading)}</h2><ul>${FREE_CV_GROUPS.map((g) => `<li><a href="#${g.id}">${esc(g.nav)}</a><ul>${inGroup(g.id).map((f) => `<li><a href="#${f.slug}">${esc(f.name)}</a></li>`).join('')}</ul></li>`).join('')}</ul></nav>`
+    + FREE_CV_GROUPS.map((g) => `<section id="${g.id}"><h2>${esc(g.h2)}</h2><p>${esc(g.intro)}</p>${inGroup(g.id).map(card).join('')}</section>`).join('')
     + FREE_CV_BLOCKS.map((b) => blockHtml(b)).join('')
     + faqHtml(FREE_CV_PAGE.faqHeading, FREE_CV_FAQ)
     + `<section id="license"><h2>ব্যবহারের শর্ত</h2><p>${esc(FREE_CV_PAGE.license)}</p></section>`

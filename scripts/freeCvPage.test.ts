@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import JSZip from 'jszip';
 import { describe, expect, it } from 'vitest';
-import { FREE_CV_FORMATS, FREE_CV_PAGE, FREE_CV_PATH, freeCvFiles } from '../shared/freeCvPage';
+import { FREE_CV_FORMATS, FREE_CV_GROUPS, FREE_CV_PAGE, FREE_CV_PATH, freeCvFiles } from '../shared/freeCvPage';
 import { freeCvPage } from '../shared/freeCvHtml';
 import { CV_FORMAT_LINKS } from '../shared/cvFormatPage';
 import { seoPagePaths, sitemapXml } from './seo';
@@ -20,13 +20,24 @@ const REVIEWED_MEDIA = [
   'a818706f6f92bd9f',
   'f1bb9e538dffb746',
   '664f1fc70c710845',
+  // doctor, driver, civil engineer, higher study backgrounds (viewed 1 Dec 2026)
+  '28a739c7f8eb3f0d',
+  '70d6dacbd1d2248f',
+  '2f082ac3556233ae',
+  '75ea51a11ea6fc63',
 ];
 
 describe('free CV files', () => {
-  it('offers 5 to 10 formats with distinct names, uses and image descriptions', () => {
-    expect(FREE_CV_FORMATS.length).toBeGreaterThanOrEqual(5);
-    expect(FREE_CV_FORMATS.length).toBeLessThanOrEqual(10);
+  it('offers 16 formats with distinct names, uses and image descriptions', () => {
+    expect(FREE_CV_FORMATS).toHaveLength(16);
     for (const key of ['slug', 'name', 'bestFor', 'alt'] as const) expect(new Set(FREE_CV_FORMATS.map((f) => f[key])).size).toBe(FREE_CV_FORMATS.length);
+  });
+
+  it('puts every format in one of three groups, listed group by group', () => {
+    const ids = FREE_CV_GROUPS.map((g) => g.id);
+    expect(ids).toEqual(['fresher-cv', 'job-cv', 'simple-cv']);
+    expect(FREE_CV_FORMATS.map((f) => f.group)).toEqual(ids.flatMap((id) => FREE_CV_FORMATS.filter((f) => f.group === id).map(() => id)));
+    for (const id of ids) expect(FREE_CV_FORMATS.filter((f) => f.group === id).length, id).toBeGreaterThanOrEqual(2);
   });
 
   it('publishes no file that no listed format uses', () => {
@@ -48,8 +59,9 @@ describe('free CV files', () => {
     const names = Object.keys(zip.files);
     expect(names.filter((n) => n.endsWith('/') || /embeddings\/|comments|\.wdp$/.test(n))).toEqual([]);
     // Only pictures that a person has looked at may ship (background artwork and the blank photo placeholder).
+    // The simple one-column CVs have no pictures at all.
     const media = names.filter((n) => n.startsWith('word/media/'));
-    expect(media).toHaveLength(2);
+    expect(media).toHaveLength(f.group === 'simple-cv' ? 0 : 2);
     for (const n of media) expect(REVIEWED_MEDIA, n).toContain(createHash('sha256').update(await zip.files[n].async('nodebuffer')).digest('hex').slice(0, 16));
     let all = '';
     for (const n of names.filter((x) => /\.(xml|rels)$/.test(x))) all += await zip.files[n].async('string');
@@ -84,6 +96,20 @@ describe(FREE_CV_PATH, () => {
     }
     expect(page.body).not.toContain('৳');
     for (const href of ['/cv-format-bd', '/builder', '/templates']) expect(page.body).toContain(`href="${href}"`);
+  });
+
+  it('gives each group its own keyword heading and jump link, with each CV under it', () => {
+    for (const g of FREE_CV_GROUPS) {
+      expect(page.body).toContain(`href="#${g.id}"`);
+      expect(page.body).toContain(`<section id="${g.id}"><h2>${g.h2}</h2>`);
+    }
+    expect(FREE_CV_GROUPS.find((g) => g.id === 'simple-cv')!.h2).toMatch(/simple cv format/i);
+    for (const f of FREE_CV_FORMATS) expect(page.body).toContain(`<section id="${f.slug}"><h3>${f.name}`);
+  });
+
+  it('answers the main download searches in headings or questions', () => {
+    for (const phrase of [/cv format free download/i, /cv template word/i, /simple cv/i, /pdf/i, /two page cv/i, /google docs/i, /with photo|ছবিসহ/i]) expect(page.body).toMatch(phrase);
+    expect(page.body).toContain('href="#simple-cv"');
   });
 
   it('describes the page images for image search and lists them in the sitemap', () => {

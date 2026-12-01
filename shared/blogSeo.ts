@@ -3,6 +3,7 @@
 
 import type { Post } from './blogParse';
 import { renderMarkdown } from './blogParse';
+import { freeCvCallout } from './freeCvPage';
 import { SITE, esc, type HeadPage } from './pageHtml';
 import { routeSeo } from './seo';
 
@@ -61,11 +62,12 @@ export function blogListPage(posts: PublicPost[]): HeadPage {
 
 export function blogPostPage(post: PublicPost, liveSlugs: ReadonlySet<string>): HeadPage {
   const url = `${SITE}/blog/${post.slug}`;
+  const box = freeCvCallout(post.slug);
   return {
     path: `/blog/${post.slug}`,
     title: post.metaTitle.includes('HereWeGrow') ? post.metaTitle : `${post.metaTitle} | HereWeGrow`,
     description: post.metaDescription,
-    body: `<article lang="bn"><h1>${esc(post.title)}</h1>${renderMarkdown(post.body ?? '', { liveSlugs })}</article>`,
+    body: `<article lang="bn"><h1>${esc(post.title)}</h1>${renderMarkdown(post.body ?? '', { liveSlugs })}</article>${box ? `<aside><p><a href="${box.href}">${esc(box.text)}</a></p></aside>` : ''}`,
     jsonLd: [
       {
         '@type': 'Article',

@@ -30,7 +30,9 @@ describe('/top-companies-salary-bangladesh', () => {
   });
   it('shows the published figures and no invented ones', () => {
     expect(text).toContain('১,০০,০০০ টাকা');
-    expect(text).toContain('৯৩,৫০০ টাকা');
+    expect(text).toContain('১,১৫,৫০০ টাকা');
+    expect(text).toContain('৯৭,৪৮৩ টাকা');
+    expect(text).toContain('৮৫,০০০ টাকা');
     expect(text).toContain('অনুমান করে সংখ্যা');
     expect(page.body).not.toMatch(/Square[^<]*৳|Beximco[^<]*৳|ACI[^<]*৳/);
   });

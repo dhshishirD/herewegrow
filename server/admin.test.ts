@@ -286,7 +286,7 @@ describe('GET /api/admin/stats/*', () => {
       ok: true, visitors: 0, sessions: 0, pageviews: 0, bounceRate: 0, pagesPerSession: 0, approximate: false, daily: [],
     });
     expect(await (await call('/api/admin/stats/sources?preset=7d', { cookie: c })).json()).toEqual({ ok: true, sources: [] });
-    expect(await (await call('/api/admin/stats/live', { cookie: c })).json()).toEqual({ ok: true, count: 0, visitors: [], newMessages: 0 });
+    expect(await (await call('/api/admin/stats/live', { cookie: c })).json()).toEqual({ ok: true, count: 0, visitors: [], newMessages: 0, pendingReports: 0 });
     expect(await (await call('/api/admin/stats/revenue', { cookie: c })).json()).toEqual({ ok: true, today: 0, week: 0, proActivations: 0, orders: 0 });
     expect(((await (await call('/api/admin/stats/funnel?preset=7d', { cookie: c })).json()) as { steps: unknown[] }).steps).toHaveLength(4);
   });

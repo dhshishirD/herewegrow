@@ -172,6 +172,7 @@ export const PHOTO_FAQ: { q: Bilingual; a: Bilingual }[] = [
 /** Links that exist in the app (checked against ROUTES in src/App.tsx and shared/guides.ts). */
 export const PHOTO_RELATED: { href: string; label: Bilingual }[] = [
   { href: '/guides/teletalk-photo-signature-size', label: { en: 'Guide: Teletalk photo and signature rules (Bangla)', bn: 'গাইড: টেলিটকের ছবি ও স্বাক্ষরের নিয়ম' } },
+  { href: '/blog/photo-signature-size', label: { en: 'Blog: photo and signature size for job applications', bn: 'ব্লগ: আবেদনের ছবি ও স্বাক্ষরের সাইজ' } },
   { href: '/tools/passport-size-photo-maker', label: { en: 'Passport size photo maker (35×45 mm and more)', bn: 'পাসপোর্ট সাইজ ছবি মেকার' } },
   { href: '/tools/professional-cv-photo', label: { en: 'Professional photo for your CV (white background, framing)', bn: 'সিভির জন্য পেশাদার ছবি (সাদা ব্যাকগ্রাউন্ড, ফ্রেমিং)' } },
   { href: '/builder', label: { en: 'Free CV builder', bn: 'ফ্রি সিভি বিল্ডার' } },

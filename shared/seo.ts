@@ -50,8 +50,8 @@ const STATIC: Record<string, RouteSeo> = {
     description: 'বাংলায় সিভি, দরখাস্ত, ইমেইলে আবেদন ও ইন্টারভিউয়ের গাইড, নমুনা ও চেকলিস্টসহ। বাংলাদেশের চাকরিপ্রার্থীদের জন্য।',
   },
   '/tools': {
-    title: 'চাকরিপ্রার্থীদের জন্য ফ্রি টুলস | Free job tools | HereWeGrow',
-    description: 'ফ্রি সিভি চেকার, সিভির ছবি মেকার, ছবি-স্বাক্ষর রিসাইজার ও পাসপোর্ট সাইজ ছবি মেকার। Free CV checker, CV photo maker and photo resizer.',
+    title: 'ফ্রি জব টুলস: সিভি চেকার, ছবি রিসাইজার, আবেদনপত্র | HereWeGrow',
+    description: 'চাকরির আবেদনের ফ্রি টুল: সিভি চেকার (ATS স্কোর), ছবি-স্বাক্ষর রিসাইজার, পাসপোর্ট সাইজ ছবি, আবেদনপত্র ও ভুয়া বিজ্ঞপ্তি চেকার। Free job tools for Bangladesh, no sign-up.',
   },
   '/builder': {
     title: 'Free CV Maker Bangladesh: ফ্রি সিভি তৈরি অনলাইনে, PDF | HereWeGrow',
@@ -74,24 +74,24 @@ const STATIC: Record<string, RouteSeo> = {
     description: '৳৪৯ থেকে প্রো পাস: মার্কছাড়া PDF ও Word, প্রিমিয়াম সিভি ডিজাইন, অনলাইনে সিভি সেভ ও টেমপ্লেটে ছাড়। বিকাশ বা নগদে একবার পেমেন্ট, নিজে থেকে নবায়ন নেই।',
   },
   '/tools/cv-checker': {
-    title: 'ফ্রি সিভি চেকার: ATS স্কোর | Free CV checker and ATS score | HereWeGrow',
-    description: 'আপনার সিভি PDF আপলোড করে ১০০-এর মধ্যে স্কোর ও সংশোধনের তালিকা পান। Free ATS CV checker for Bangladeshi job seekers. ফাইল আপনার ব্রাউজারেই থাকে।',
+    title: 'ফ্রি সিভি চেকার: ATS স্কোর ও সংশোধন | Free CV checker Bangladesh | HereWeGrow',
+    description: 'সিভি PDF আপলোড করে ১০০-এর মধ্যে ATS-ধাঁচের স্কোর ও সংশোধনের তালিকা পান। ফ্রি, সাইন-আপ ছাড়া, ফাইল ব্রাউজারেই থাকে। Free ATS CV checker for Bangladeshi job seekers.',
   },
   '/tools/application-letter': {
-    title: 'ফ্রি আবেদনপত্র জেনারেটর (বাংলা ও ইংরেজি) | Job application letter generator | HereWeGrow',
-    description: 'সরকারি বা বেসরকারি চাকরির আবেদনপত্র মিনিটেই লিখুন, কপি করুন বা Word ফাইল নামান। Free job application letter generator in Bangla and English.',
+    title: 'চাকরির আবেদনপত্র লেখার নিয়ম ও জেনারেটর | Job application letter | HereWeGrow',
+    description: 'সরকারি বা বেসরকারি চাকরির আবেদনপত্র বাংলা ও ইংরেজিতে মিনিটেই লিখুন, কপি করুন বা Word নামান। ফ্রি। Free job application letter generator for Bangladesh.',
   },
   '/tools/scam-shield': {
-    title: 'ভুয়া চাকরির বিজ্ঞপ্তি চেকার | Fake job circular checker Bangladesh | HereWeGrow',
-    description: 'চাকরির বিজ্ঞপ্তি বা মেসেজ পেস্ট করে লাল পতাকা দেখুন: আগে টাকা চাওয়া, বিকাশে পেমেন্ট, ইন্টারভিউ ছাড়া চাকরি। Free fake job and overseas job scam checker for Bangladesh.',
+    title: 'ভুয়া চাকরির বিজ্ঞপ্তি চেনার উপায় ও চেকার | Fake job checker BD | HereWeGrow',
+    description: 'বিজ্ঞপ্তি বা মেসেজ পেস্ট করে লাল পতাকা দেখুন: আগে টাকা চাওয়া, বিকাশে পেমেন্ট, RL নম্বর নেই। ফ্রি, ব্রাউজারেই চলে। Free fake job and overseas job scam checker.',
   },
   '/tools/job-match': {
-    title: 'সিভি বনাম চাকরির বিজ্ঞাপন ম্যাচ চেকার | Free CV job match checker | HereWeGrow',
-    description: 'চাকরির বিজ্ঞাপন ও সিভি দিয়ে দেখুন কোন কীওয়ার্ড বাদ পড়েছে। Free tool to match your CV against a job ad, in your browser.',
+    title: 'সিভি ও চাকরির বিজ্ঞাপন ম্যাচ চেকার | CV keyword match | HereWeGrow',
+    description: 'চাকরির বিজ্ঞাপন ও সিভি পেস্ট করে দেখুন কোন দক্ষতা ও কীওয়ার্ড বাদ পড়েছে। ফ্রি, ব্রাউজারেই চলে। Match your CV to a job description for free.',
   },
   '/tools/photo-signature-resizer': {
-    title: 'Photo resizer: ছবি ও স্বাক্ষর ৩০০×৩০০, ৩০০×৮০, পাসপোর্ট | HereWeGrow',
-    description: 'টেলিটক চাকরির ফর্মের ছবি ৩০০×৩০০ ও স্বাক্ষর ৩০০×৮০, পাসপোর্ট ও স্ট্যাম্প সাইজ, KB কমানো। ফ্রি, ব্রাউজারেই চলে। Free photo and signature resizer.',
+    title: 'ছবি ও স্বাক্ষর রিসাইজার: ৩০০×৩০০, ৩০০×৮০ | Photo resizer | HereWeGrow',
+    description: 'টেলিটক ও সরকারি চাকরির ফর্মের ছবি ৩০০×৩০০ ও স্বাক্ষর ৩০০×৮০, পাসপোর্ট ও স্ট্যাম্প সাইজ, KB কমানো। ফ্রি, ব্রাউজারেই চলে। Free photo and signature resizer.',
   },
   '/tools/professional-cv-photo': {
     title: 'সিভির জন্য ছবি: সাদা ব্যাকগ্রাউন্ড | CV photo maker | HereWeGrow',

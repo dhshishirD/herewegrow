@@ -108,3 +108,12 @@
 .sal-share button:disabled { opacity:.6; cursor:wait; }
 .sal-done { text-align:center; padding:2.5rem 1.5rem; } .sal-done h3 { color:var(--g8); font-size:1.4rem; margin-top:.6rem; } .sal-done p { color:#5d6d64; margin-top:.3rem; }
 .sal-tick { width:3.2rem; height:3.2rem; margin:0 auto; border-radius:50%; display:grid; place-items:center; font-size:1.5rem; color:#fff; background:var(--g5); }
+
+.sal-prog { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; }
+.sal-prog li { display:flex; flex-direction:column; gap:.3rem; font-size:.78rem; color:#5d6d64; border-top:3px solid #e3e9e4; padding-top:.45rem; }
+.sal-prog li b { font-weight:700; } .sal-prog li.on { border-color:var(--au); color:var(--g8); } .sal-prog li.ok { border-color:var(--g5); color:var(--g7); }
+@media (max-width:520px) { .sal-prog li span { display:none; } .sal-prog li.on span { display:block; grid-column:1 / -1; } .sal-prog { grid-template-columns:repeat(4,1fr); } }
+.sal-step { display:grid; gap:1rem; min-height:9.5rem; align-content:start; }
+.sal-recap { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1rem; margin:0; padding:.9rem 1rem; background:var(--g1); border-radius:.75rem; }
+.sal-recap dt { font-size:.75rem; color:#5d6d64; } .sal-recap dd { margin:0; font-weight:700; color:var(--g8); overflow-wrap:anywhere; }
+.sal-ghost { min-height:2.75rem; padding:.55rem 1rem; border:1px solid #cfd8d2; border-radius:.75rem; background:#fff; color:var(--g8); font:inherit; font-weight:600; cursor:pointer; }

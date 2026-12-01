@@ -1,3 +1,5 @@
+import { downloadLetterDocx } from '../lib/letterDocx';
+import { LetterSamples } from '../components/LetterSamples';
 import { ToolGuide } from '../components/ToolGuide';
 import { LETTER_TOOL_GUIDE } from '../../shared/toolsSeo';
 import { PageHead, TOOLS_CRUMB } from '../components/PageHead';
@@ -68,23 +70,7 @@ export function ApplicationLetter() {
   };
 
   const word = async () => {
-    const { Document, Packer, Paragraph, TextRun } = await import('docx');
-    const bn = form.lang === 'bn';
-    const font = bn ? 'Nirmala UI' : 'Times New Roman';
-    const doc = new Document({
-      styles: { default: { document: { run: { font: { ascii: font, hAnsi: font, cs: 'Nirmala UI' }, size: 24 } } } },
-      sections: [{
-        properties: { page: { margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } },
-        children: text.split('\n').map((line) => new Paragraph({ spacing: { after: 80 }, children: [new TextRun(line)] })),
-      }],
-    });
-    const blob = await Packer.toBlob(doc);
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'application-letter.docx';
-    a.click();
-    URL.revokeObjectURL(url);
+    await downloadLetterDocx(text, form.lang, 'application-letter.docx');
     track('letter_word');
   };
 
@@ -157,6 +143,7 @@ export function ApplicationLetter() {
           )}
         </div>
       </section>
+      <LetterSamples />
       <ToolGuide guide={LETTER_TOOL_GUIDE} />
     </>
   );

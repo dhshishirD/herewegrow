@@ -30,6 +30,7 @@ import { freeCvPage } from '../shared/freeCvHtml';
 import { salaryPage } from '../shared/salaryHtml';
 import { letterPages } from '../shared/letterHtml';
 import { CV_CHECKER_GUIDE, HUB_TOOLS, TOOLS_GUIDE_UPDATED, JOB_MATCH_GUIDE, LETTER_TOOL_GUIDE, SCAM_SHIELD_GUIDE } from '../shared/toolsSeo';
+import { LETTER_SAMPLES } from '../src/lib/letterSamples';
 import { hubBody, hubFaqLd, toolGuideBody, toolGuideLd } from '../shared/toolsSeoHtml';
 import { LETTER_LINKS, LETTER_LINKS_HEADING } from '../shared/letterLinks';
 import { canonicalPathFor, isListed, isRetired, isVariant, redirectsFile, shouldIndex } from '../shared/templateTiers';
@@ -234,7 +235,7 @@ function pages(): Page[] {
     {
       path: '/tools/application-letter',
       ...seo('/tools/application-letter'),
-      body: `${toolGuideBody('আবেদনপত্র জেনারেটর', 'সরকারি ও বেসরকারি চাকরির আবেদনপত্র, বাংলা ও ইংরেজিতে।', LETTER_TOOL_GUIDE)}<h2>${esc(LETTER_LINKS_HEADING)}</h2><ul>${LETTER_LINKS.map((l) => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>`,
+      body: `${toolGuideBody('আবেদনপত্র জেনারেটর', 'সরকারি ও বেসরকারি চাকরির আবেদনপত্র, বাংলা ও ইংরেজিতে।', LETTER_TOOL_GUIDE)}<h2>আবেদনপত্রের নমুনা (প্রিভিউ ও Word ডাউনলোড)</h2><p>সব নাম ও তথ্য কাল্পনিক।</p>${LETTER_SAMPLES.map((x) => `<h3>${esc(x.label.bn)}</h3><p>${esc(x.note.bn)}</p><pre>${esc(x.text)}</pre>`).join('')}<h2>${esc(LETTER_LINKS_HEADING)}</h2><ul>${LETTER_LINKS.map((l) => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>`,
       jsonLd: [
         { '@type': 'WebApplication', name: 'HereWeGrow application letter generator', dateModified: TOOLS_GUIDE_UPDATED, url: `${SITE}/tools/application-letter`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
         toolGuideLd(LETTER_TOOL_GUIDE),

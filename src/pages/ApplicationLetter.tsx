@@ -1,4 +1,5 @@
 import { downloadLetterDocx } from '../lib/letterDocx';
+import { LETTER_SAMPLES } from '../lib/letterSamples';
 import { LetterSamples } from '../components/LetterSamples';
 import { ToolGuide } from '../components/ToolGuide';
 import { LETTER_TOOL_GUIDE } from '../../shared/toolsSeo';
@@ -93,6 +94,9 @@ export function ApplicationLetter() {
       />
       <section className="wrap grid gap-10 py-10 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-5">
+          <a href="#samples" className="inline-block rounded-lg bg-mist px-4 py-2 text-sm font-semibold text-leaf">
+            {t({ en: '5 ready sample letters below, with Word download ↓', bn: 'নিচে ৫টি তৈরি নমুনা আবেদনপত্র আছে, Word-এ নামানো যায় ↓' })}
+          </a>
           <div className="flex flex-wrap gap-3">
             <div role="group" aria-label={t({ en: 'Job type', bn: 'চাকরির ধরন' })} className="inline-flex rounded-lg bg-mist p-1">
               {choice<LetterKind>('private', form.kind, { en: 'Private job', bn: 'বেসরকারি' }, (v) => set('kind', v))}
@@ -139,6 +143,17 @@ export function ApplicationLetter() {
           ) : (
             <div className="rounded-2xl border border-line p-6 text-muted">
               {t({ en: 'Your letter will appear here after you fill the form and press "Write my letter".', bn: 'ফর্ম পূরণ করে "চিঠি লিখুন" চাপলে আপনার চিঠি এখানে আসবে।' })}
+              <div className="mt-5 rounded-xl bg-mist p-4">
+                <p className="font-semibold text-ink">{t({ en: 'Not sure what to write? See a ready sample (free Word download):', bn: 'কী লিখবেন বুঝতে পারছেন না? তৈরি নমুনা দেখুন (Word-এ ফ্রি নামানো যায়):' })}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {LETTER_SAMPLES.map((x) => (
+                    <button key={x.id} type="button" className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-leaf ring-1 ring-line hover:ring-leaf"
+                      onClick={() => { window.dispatchEvent(new CustomEvent('letter-sample', { detail: x.id })); document.getElementById('samples')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                      {t(x.label)}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
         </div>

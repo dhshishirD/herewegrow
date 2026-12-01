@@ -8,7 +8,7 @@ export const SALARY_PATH = '/top-companies-salary-bangladesh';
 /** Day this page's content last changed. Bump by hand when the copy or a figure is edited. */
 export const SALARY_UPDATED = '2026-12-01';
 /** Day the outside sources below were opened and read. */
-export const SALARY_CHECKED = '2026-11-29';
+export const SALARY_CHECKED = '2026-12-01';
 export const SALARY_AUTHOR = EUROPASS_AUTHOR;
 
 const bn = (n: number | string): string => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
@@ -24,11 +24,14 @@ export interface TraineeRow { org: string; programme: string; during: number; af
 
 /** Ranked by the salary stated for the training period, ties broken by the figure after confirmation. Only programmes that published a figure. */
 export const TRAINEE_ROWS: TraineeRow[] = [
+  { org: 'Prime Bank', programme: 'Management Trainee', during: 85000, after: null },
+  { org: 'Mutual Trust Bank (MTB)', programme: 'MMT Programme (১ বছর)', during: 83000, after: 115500 },
   { org: 'The City Bank', programme: 'City Youth Leadership Programme', during: 80000, after: 100000 },
-  { org: 'Mutual Trust Bank (MTB)', programme: 'Management Trainee', during: 75000, after: 93500 },
   { org: 'AB Bank', programme: 'MTO programme (২৪ মাস)', during: 75000, after: 90000 },
   { org: 'IDLC Finance', programme: 'Youth Leadership Programme', during: 75000, after: null },
   { org: 'IPDC Finance', programme: 'Unbounders (১৮ মাস)', during: 75000, after: null },
+  { org: 'Dutch-Bangla Bank (DBBL)', programme: 'Management Trainee Officer (১ বছর)', during: 70000, after: 97483 },
+  { org: 'Bengal Commercial Bank', programme: 'Management Trainee Officer (১ বছর)', during: 60000, after: null },
 ];
 
 
@@ -51,13 +54,16 @@ export interface Company {
 }
 export const INDUSTRIES = ['ব্যাংকিং ও NBFI', 'টেলিকম ও ফিনটেক', 'FMCG ও MNC', 'ফার্মা', 'RMG ও কনগ্লোমারেট', 'টেক', 'NGO'] as const;
 const off = (id: string, name: string, programme: string, during: number, after: number | null): Company => ({ id, name, industry: 'ব্যাংকিং ও NBFI', programme, during, after, level: 'official' });
-/** 24 companies. A figure appears only when a source gives it; the rest say so. */
+/** 27 companies. A figure appears only when a source gives it; the rest say so. */
 export const COMPANIES: Company[] = [
+  off('prime-bank', 'Prime Bank', 'Management Trainee', 85000, null),
+  off('mtb', 'Mutual Trust Bank (MTB)', 'MMT Programme (১ বছর)', 83000, 115500),
   off('city-bank', 'The City Bank', 'City Youth Leadership Programme', 80000, 100000),
-  off('mtb', 'Mutual Trust Bank (MTB)', 'Management Trainee', 75000, 93500),
   off('ab-bank', 'AB Bank', 'MTO programme (২৪ মাস)', 75000, 90000),
   off('idlc', 'IDLC Finance', 'Youth Leadership Programme', 75000, null),
   off('ipdc', 'IPDC Finance', 'Unbounders (১৮ মাস)', 75000, null),
+  off('dbbl', 'Dutch-Bangla Bank (DBBL)', 'Management Trainee Officer (১ বছর)', 70000, 97483),
+  off('bengal-bank', 'Bengal Commercial Bank', 'Management Trainee Officer (১ বছর)', 60000, null),
   { id: 'brac-bank', name: 'BRAC Bank', industry: 'ব্যাংকিং ও NBFI', programme: 'Young Leaders Programme', level: 'self', selfNote: 'QA Engineer, ৫ বছর: ৭৫,০০০–১,০০,০০০ টাকা' },
   { id: 'ebl', name: 'Eastern Bank (EBL)', industry: 'ব্যাংকিং ও NBFI', programme: 'Future Leader Programme', level: 'none' },
   { id: 'grameenphone', name: 'Grameenphone', industry: 'টেলিকম ও ফিনটেক', programme: 'Next Business Leader', level: 'self', selfNote: 'Data Analyst, ১ বছর: ৫০,০০০ টাকা' },
@@ -81,14 +87,14 @@ export const COMPANIES: Company[] = [
 export const LEVEL_LABEL: Record<DataLevel, string> = { official: 'যাচাইকৃত সার্কুলার', self: 'স্ব-রিপোর্টেড', none: 'পাবলিক ডেটা নেই' };
 
 export const SALARY_STATS: { value: string; label: string }[] = [
-  { value: `${bn(75)}–${bn(80)} হাজার`, label: 'ট্রেনিং চলাকালে (ব্যাংক/NBFI)' },
-  { value: `${bn(90)} হাজার–${bn(1)} লাখ`, label: 'কনফার্মেশনের পর' },
+  { value: `${bn(60)}–${bn(85)} হাজার`, label: 'ট্রেনিং চলাকালে (ব্যাংক/NBFI)' },
+  { value: `${bn(90)} হাজার–${bn(1)}.${bn(15)} লাখ`, label: 'কনফার্মেশনের পর' },
   { value: bn(COMPANIES.length), label: 'কোম্পানি তালিকায়' },
   { value: bn(TRAINEE_ROWS.length), label: 'যাচাইকৃত এন্ট্রি বেতন' },
 ];
 
 export const SALARY_ANSWER =
-  `২০২৬ সালে বাংলাদেশের টপ ব্যাংক ও NBFI-র ম্যানেজমেন্ট ট্রেইনি প্রোগ্রামে ট্রেনিং চলাকালে মাসিক বেতন প্রকাশিত তথ্যে ${tk(75000)} থেকে ${tk(80000)}। ট্রেনিং শেষে কনফার্মেশনের পর City Bank-এ ${tk(100000)}, MTB-তে ${tk(93500)} ও AB Bank-এ ${tk(90000)}। বাকি ইন্ডাস্ট্রির ফ্রেশার বেতন ধরনভেদে অনেক কম হতে পারে। কোম্পানির নিজস্ব তথ্য না থাকলে আমরা অনুমান বসাইনি।`;
+  `২০২৬ সালে বাংলাদেশের টপ ব্যাংক ও NBFI-র ম্যানেজমেন্ট ট্রেইনি প্রোগ্রামে ট্রেনিং চলাকালে মাসিক বেতন প্রকাশিত তথ্যে ${tk(60000)} থেকে ${tk(85000)}। কনফার্মেশনের পর MTB-তে ${tk(115500)}, City Bank-এ ${tk(100000)}, Dutch-Bangla Bank-এ ${tk(97483)} ও AB Bank-এ ${tk(90000)}। বাকি ইন্ডাস্ট্রির ফ্রেশার বেতন ধরনভেদে অনেক কম হতে পারে। কোম্পানির নিজস্ব তথ্য না থাকলে আমরা অনুমান বসাইনি।`;
 
 const PA = { title: 'Prothom Alo English: 11 organisations offer jobs to those without prior experience', url: 'https://en.prothomalo.com/lifestyle/s0nj8vwh1l', checked: SALARY_CHECKED };
 
@@ -97,7 +103,7 @@ export const SALARY_BLOCKS: Block[] = [
     id: 'top-bank-trainee',
     h2: 'টপ ব্যাংক ও NBFI: ম্যানেজমেন্ট ট্রেইনি বেতনের র‍্যাংকিং',
     p: [
-      'নিচের তালিকা সাজানো হয়েছে ট্রেনিং চলাকালে ঘোষিত মাসিক বেতন অনুযায়ী। সমান হলে কনফার্মেশনের পরের বেতন ধরা হয়েছে। শুধু সেই প্রোগ্রামগুলো আছে যাদের বেতন প্রকাশ্যে জানা গেছে।',
+      'নিচের তালিকা সাজানো হয়েছে ট্রেনিং চলাকালে ঘোষিত মাসিক বেতন অনুযায়ী। সমান হলে কনফার্মেশনের পরের বেতন ধরা হয়েছে। শুধু সেই প্রোগ্রামগুলো আছে যাদের বেতন প্রকাশ্যে জানা গেছে। City Bank, AB Bank, IDLC ও IPDC-র অঙ্ক Prothom Alo-র এপ্রিল ২০২৬ প্রতিবেদন থেকে। MTB, Prime Bank, Dutch-Bangla Bank ও Bengal Commercial Bank-এর অঙ্ক ২০২৬ সালের নিয়োগ বিজ্ঞপ্তি থেকে, যা নিচের সোর্সে আছে।',
     ],
     table: {
       head: ['অবস্থান', 'প্রতিষ্ঠান', 'প্রোগ্রাম', 'ট্রেনিং চলাকালে (মাসিক)', 'কনফার্মেশনের পর (মাসিক)'],
@@ -111,17 +117,18 @@ export const SALARY_BLOCKS: Block[] = [
     ul: [
       'সংখ্যাগুলো মাসিক মোট বেতনের ঘোষিত অঙ্ক। বোনাস, প্রভিডেন্ট ফান্ড ও অন্যান্য সুবিধা আলাদা, প্রতিটি সার্কুলারে দেখে নিন।',
       'ট্রেনিংয়ের মেয়াদ প্রতিষ্ঠানভেদে আলাদা। AB Bank-এর প্রোগ্রাম ২৪ মাসের, IPDC-র ১৮ মাসের, আর City Bank-এ এক বছর পর কনফার্মেশন।',
-      'MTB-র সার্কুলারেও ৭৫,০০০ থেকে ৯৩,৫০০ টাকার একই কাঠামো আছে। পরবর্তী কোনো নিয়োগে অঙ্ক বদলাতে পারে, তাই আবেদনের আগে সর্বশেষ সার্কুলার দেখুন।',
+      'MTB-র আগের সার্কুলারে ছিল ৭৫,০০০ থেকে ৯৩,৫০০ টাকা, ২০২৬ সালের অক্টোবরের সার্কুলারে এসেছে ৮৩,০০০ থেকে ১,১৫,৫০০ টাকা। অর্থাৎ এক বছরেই অঙ্ক বদলায়, তাই আবেদনের আগে সর্বশেষ সার্কুলার দেখুন।',
+      'Prime Bank, Dutch-Bangla Bank ও Bengal Commercial Bank-এর অঙ্ক ২০২৬ সালের নিয়োগ বিজ্ঞপ্তি থেকে নেওয়া। Prime Bank ও Bengal Commercial Bank-এর কনফার্মেশনের পরের বেতন আমরা এখানে দিইনি, কারণ তা এক সোর্সে মেলেনি।',
       'এগুলো নিয়োগ বিজ্ঞপ্তি ও সংবাদে প্রকাশিত অঙ্ক। চূড়ান্ত অফার ও বেতন নিয়োগকর্তার নীতি ও আপনার ফলাফলের ওপর নির্ভর করে।',
     ],
-    source: { title: 'Mutual Trust Bank Management Trainee circular (BDJobs)', url: 'https://hotjobs.bdjobs.com/jobs/mtb/mtb4.htm', checked: SALARY_CHECKED },
+    source: { title: 'MTB Management Trainee (MMT) circular, Oct 2026 (TheCVGuy, citing BDJobs)', url: 'https://thecvguy.net/bank-jobs/mutual-trust-bank-management-trainee-mmt-program-2026/', checked: SALARY_CHECKED },
   },
   {
     id: 'eligibility',
     h2: 'আবেদনের আগে যোগ্যতার শর্ত',
     p: ['বেতন ভালো হলে যোগ্যতার শর্তও কড়া হয়। প্রকাশিত তথ্য অনুযায়ী কয়েকটি শর্ত:'],
     ul: [
-      'MTB: ন্যূনতম CGPA ৩.২৫।',
+      'MTB (২০২৬ সার্কুলার): ন্যূনতম CGPA ৩.০০, SSC ও HSC-তে GPA ৪.০০ বা তার বেশি।',
       'IDLC: CGPA ৩.০০ প্রয়োজন।',
       'IPDC: SSC ও HSC-তে GPA ৪.৫০ প্রয়োজন।',
       'City Bank: IT ও ফিনটেক ব্যাকগ্রাউন্ডকে অগ্রাধিকার দেওয়ার কথা বলা হয়েছে।',
@@ -200,7 +207,7 @@ export const SALARY_FAQ: Faq[] = [
   },
   {
     q: 'ট্রেনিং শেষে বেতন কত হয়?',
-    a: `প্রকাশিত তথ্য অনুযায়ী City Bank-এ ${tk(80000)} থেকে ${tk(100000)}, AB Bank-এ ${tk(75000)} থেকে ${tk(90000)} এবং MTB-তে ${tk(75000)} থেকে ${tk(93500)}।`,
+    a: `প্রকাশিত তথ্য অনুযায়ী City Bank-এ ${tk(80000)} থেকে ${tk(100000)}, AB Bank-এ ${tk(75000)} থেকে ${tk(90000)} এবং MTB-তে ${tk(83000)} থেকে ${tk(115500)}, Dutch-Bangla Bank-এ ${tk(70000)} থেকে ${tk(97483)}।`,
   },
   {
     q: 'কোন ব্যাংকের ম্যানেজমেন্ট ট্রেইনি বেতন সবচেয়ে বেশি?',
@@ -231,7 +238,9 @@ export const SALARY_LINKS: { href: string; text: string }[] = [
 
 export const SALARY_SOURCES: Source[] = [
   { title: PA.title, url: PA.url },
-  { title: 'Mutual Trust Bank Management Trainee circular (BDJobs)', url: 'https://hotjobs.bdjobs.com/jobs/mtb/mtb4.htm' },
+  { title: 'MTB Management Trainee (MMT) circular, Oct 2026 (TheCVGuy, citing BDJobs)', url: 'https://thecvguy.net/bank-jobs/mutual-trust-bank-management-trainee-mmt-program-2026/' },
+  { title: 'TheCVGuy: Bank MTO jobs 2026, every circular compared (Dutch-Bangla Bank, Bengal Commercial Bank, Prime Bank)', url: 'https://thecvguy.net/career-tips/bank-mto-jobs-bangladesh/' },
+  { title: 'ITV Bangladesh: Prime Bank management trainee, Tk 85,000 (circular deadline 26 March)', url: 'https://www.itvbd.com/jobs/circular/260726/%E0%A7%AE%E0%A7%AB-%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0-%E0%A6%9F%E0%A6%BE%E0%A6%95%E0%A6%BE-%E0%A6%AC%E0%A7%87%E0%A6%A4%E0%A6%A8%E0%A7%87-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AE-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95%E0%A7%87-%E0%A6%9A%E0%A6%BE%E0%A6%95%E0%A6%B0%E0%A6%BF-%E0%A6%86%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A6%A8' },
   { title: 'NextJobz: Fresh Graduate Salary in Bangladesh 2026', url: 'https://blog.nextjobz.com.bd/?p=606' },
   { title: 'Tahanima Chowdhury: tech pay survey 2026 (self-reported)', url: 'https://tahanima.github.io/what-bangladeshi-tech-companies-are-paying-employees-in-2026/' },
 ];

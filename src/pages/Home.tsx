@@ -23,7 +23,7 @@ const PATHS = [
     href: '/templates',
     price: { en: 'From ৳29', bn: '৳২৯ থেকে' },
     title: { en: 'Do it yourself', bn: 'নিজে করুন' },
-    body: { en: '239 Word templates for bank, corporate, engineering, teaching, fresher and more. Download instantly.', bn: 'ব্যাংক, কর্পোরেট, ইঞ্জিনিয়ারিং, শিক্ষকতা, ফ্রেশারসহ ২৩৯টি Word টেমপ্লেট। সাথে সাথে ডাউনলোড।' },
+    body: { en: `${ON_SALE_COUNT} Word templates for bank, corporate, engineering, teaching, fresher and more. Download instantly.`, bn: `ব্যাংক, কর্পোরেট, ইঞ্জিনিয়ারিং, শিক্ষকতা, ফ্রেশারসহ ${num(String(ON_SALE_COUNT), 'bn')}টি Word টেমপ্লেট। সাথে সাথে ডাউনলোড।` },
     cta: { en: 'Browse templates', bn: 'টেমপ্লেট দেখুন' },
   },
   {

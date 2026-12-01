@@ -1,0 +1,69 @@
+// Static HTML for the home page, written into #root at build time so search engines see the same sections
+// a visitor sees, without running JavaScript. Every sentence comes from data the site already holds
+// (catalog prices, FAQ, steps, tools, guides, category pages), so nothing here can drift from the live page.
+import { FAQ, STEPS } from '../src/content/faq';
+import { PRODUCTS } from './catalog';
+import { CATEGORY_PAGES, categoryPath } from './categoryCopy';
+import { esc } from './pageHtml';
+import { GUIDES } from './guides';
+import { ON_SALE_COUNT } from './templateTiers';
+import { HUB_TOOLS } from './toolsSeo';
+
+const bnNum = (n: number | string) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+const a = (href: string, text: string) => `<a href="${href}">${esc(text)}</a>`;
+const taka = (n: number) => `৳${bnNum(n.toLocaleString('en-US'))}`;
+
+/** Links to the main sections of the site, written as a plain overview. Only pages that are always live. */
+const SECTIONS: [string, string][] = [
+  ['/templates', 'সিভি টেমপ্লেট'],
+  ['/services', 'সিভি রাইটিং ও সার্ভিস'],
+  ['/tools', 'ফ্রি টুলস'],
+  ['/builder', 'অনলাইন সিভি বিল্ডার'],
+  ['/guides', 'ক্যারিয়ার গাইড'],
+  ['/careers', 'ক্যারিয়ার ও বেতন গাইড'],
+  ['/blog', 'ব্লগ'],
+  ['/europass-cv', 'ইউরোপাস সিভি'],
+  ['/cv-for-gulf-jobs', 'গাল্ফ চাকরির সিভি'],
+  ['/top-companies-salary-bangladesh', 'টপ কোম্পানির ফ্রেশার বেতন'],
+  ['/about', 'আমাদের সম্পর্কে'],
+  ['/contact', 'যোগাযোগ'],
+];
+
+export const HOME_H1 = 'সিভি রাইটিং, সিভি টেমপ্লেট ও ফ্রি জব টুলস';
+
+export const HOME_INTRO =
+  'HereWeGrow বাংলাদেশের চাকরিপ্রার্থীদের জন্য: বিশেষজ্ঞের সিভি রাইটিং ও রিভিউ, Word-এ এডিটযোগ্য সিভি টেমপ্লেট, আর সিভি চেকার, আবেদনপত্র জেনারেটর ও ছবি রিসাইজারের মতো ফ্রি টুলস। বিকাশ, নগদ বা রকেটে পেমেন্ট করা যায়।';
+
+export const HOME_PATHS: { href: string; price: string; title: string; body: string }[] = [
+  { href: '/templates', price: '৳২৯ থেকে', title: 'নিজে করুন', body: `ব্যাংক, কর্পোরেট, ইঞ্জিনিয়ারিং, শিক্ষকতা, ফ্রেশারসহ ${bnNum(ON_SALE_COUNT)}টি Word টেমপ্লেট। সাথে সাথে ডাউনলোড।` },
+  { href: '/services', price: '৳১৯৯ থেকে', title: 'লিখিয়ে নিন', body: 'বিশেষজ্ঞ ২৪–৪৮ ঘণ্টায় আপনার সিভি রিভিউ বা নতুন করে লিখে দেন, সংশোধনসহ।' },
+  { href: '/tools', price: 'ফ্রি', title: 'ফ্রি টুলস', body: 'অনলাইনে সিভি বানান, ১০০-এর মধ্যে স্কোর দেখুন, টেলিটক ফর্মের জন্য ছবি রিসাইজ করুন। সাইন-আপ লাগে না।' },
+];
+
+export function homeBody(): string {
+  const services = PRODUCTS.filter((p) => p.kind === 'service');
+  return [
+    `<h1>${esc(HOME_H1)}</h1>`,
+    `<p>${esc(HOME_INTRO)}</p>`,
+    `<p>${a('/builder', 'ফ্রি সিভি বানান')} · ${a('/services', 'সার্ভিস ও দাম দেখুন')}</p>`,
+    `<h2>তিনটি উপায়ে সিভি তৈরি</h2><ul>${HOME_PATHS.map((p) => `<li>${a(p.href, p.title)} (${esc(p.price)}): ${esc(p.body)}</li>`).join('')}</ul>`,
+    `<h2>সার্ভিস ও দাম</h2><ul>${services.map((s) => `<li>${a('/services', s.name.bn)}, ${taka(s.price)}: ${esc(s.summary.bn)}</li>`).join('')}</ul>`,
+    `<h2>ফ্রি টুলস</h2><ul>${HUB_TOOLS.map((t) => `<li>${a(t.href, t.name.bn)}: ${esc(t.body.bn)}</li>`).join('')}</ul>`,
+    `<h2>কীভাবে কাজ করে</h2><ol>${STEPS.map((s) => `<li><strong>${esc(s.title.bn)}</strong>: ${esc(s.body.bn)}</li>`).join('')}</ol>`,
+    `<h2>পেশা অনুযায়ী সিভি টেমপ্লেট</h2><ul>${CATEGORY_PAGES.map((c) => `<li>${a(categoryPath(c.slug), c.h1)}</li>`).join('')}</ul>`,
+    `<h2>ক্যারিয়ার গাইড</h2><ul>${GUIDES.map((g) => `<li>${a(`/guides/${g.slug}`, g.title.bn)}</li>`).join('')}</ul>`,
+    `<h2>যে প্রশ্নগুলো বেশি আসে</h2>${FAQ.map((f) => `<h3>${esc(f.q.bn)}</h3><p>${esc(f.a.bn)}</p>`).join('')}`,
+    `<h2>পুরো সাইট এক নজরে</h2><ul>${SECTIONS.map(([h, t]) => `<li>${a(h, t)}</li>`).join('')}</ul>`,
+  ].join('');
+}
+
+export const homeFaqLd = () => ({
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q.bn, acceptedAnswer: { '@type': 'Answer', text: f.a.bn } })),
+});
+
+export const homeServicesLd = () => ({
+  '@type': 'ItemList',
+  name: 'HereWeGrow সার্ভিস',
+  itemListElement: PRODUCTS.filter((p) => p.kind === 'service').map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name.bn, url: 'https://herewegrow.pro/services' })),
+});

@@ -32,6 +32,7 @@ import { letterPages } from '../shared/letterHtml';
 import { CV_CHECKER_GUIDE, HUB_TOOLS, TOOLS_GUIDE_UPDATED, JOB_MATCH_GUIDE, LETTER_TOOL_GUIDE, SCAM_SHIELD_GUIDE } from '../shared/toolsSeo';
 import { LETTER_SAMPLES } from '../src/lib/letterSamples';
 import { hubBody, hubFaqLd, toolGuideBody, toolGuideLd } from '../shared/toolsSeoHtml';
+import { homeBody, homeFaqLd, homeServicesLd } from '../shared/homeHtml';
 import { LETTER_LINKS, LETTER_LINKS_HEADING } from '../shared/letterLinks';
 import { canonicalPathFor, isListed, isRetired, isVariant, redirectsFile, shouldIndex } from '../shared/templateTiers';
 
@@ -104,16 +105,8 @@ function pages(): Page[] {
     {
       path: '/',
       ...seo('/'),
-      body: `<h1>সিভি রাইটিং, সিভি টেমপ্লেট ও ফ্রি জব টুলস</h1><p>বাংলাদেশের চাকরিপ্রার্থীদের জন্য।</p><ul>${[
-        link('/services', 'সিভি রাইটিং ও রিভিউ'),
-        link('/templates', 'সিভি টেমপ্লেট'),
-        link('/tools/cv-checker', 'ফ্রি সিভি চেকার'),
-        link('/europass-cv', 'ইউরোপাস সিভি (Europass-style CV)'),
-        link('/top-companies-salary-bangladesh', 'টপ কোম্পানির ফ্রেশার বেতন'),
-        link('/cv-for-gulf-jobs', 'গাল্ফ চাকরির সিভি'),
-        link('/tools/photo-signature-resizer', 'ছবি ও স্বাক্ষর রিসাইজার'),
-      ].map((l) => `<li>${l}</li>`).join('')}</ul>`,
-      jsonLd: [ORG, { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'HereWeGrow', url: `${SITE}/`, inLanguage: ['bn', 'en'], publisher: { '@id': `${SITE}/#org` } }],
+      body: homeBody(),
+      jsonLd: [ORG, { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'HereWeGrow', url: `${SITE}/`, inLanguage: ['bn', 'en'], publisher: { '@id': `${SITE}/#org` } }, homeFaqLd(), homeServicesLd()],
       priority: 1,
     },
     {

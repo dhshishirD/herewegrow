@@ -1,3 +1,5 @@
+import { ToolGuide } from '../components/ToolGuide';
+import { LETTER_TOOL_GUIDE } from '../../shared/toolsSeo';
 import { PageHead, TOOLS_CRUMB } from '../components/PageHead';
 import { useEffect, useMemo, useState } from 'react';
 import { buildLetter, emptyLetter, missingFields, type LetterInput, type LetterKind, type LetterLang } from '../lib/applicationLetter';
@@ -155,6 +157,7 @@ export function ApplicationLetter() {
           )}
         </div>
       </section>
+      <ToolGuide guide={LETTER_TOOL_GUIDE} />
     </>
   );
 }

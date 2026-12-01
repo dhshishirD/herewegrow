@@ -1,3 +1,5 @@
+import { ToolGuide } from '../components/ToolGuide';
+import { CV_CHECKER_GUIDE } from '../../shared/toolsSeo';
 import { PageHead, TOOLS_CRUMB } from '../components/PageHead';
 import { useEffect, useState } from 'react';
 import { findProduct } from '../../shared/catalog';
@@ -235,6 +237,7 @@ export function CvChecker() {
           )}
         </div>
       </section>
+      <ToolGuide guide={CV_CHECKER_GUIDE} />
     </>
   );
 }

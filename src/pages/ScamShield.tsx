@@ -1,3 +1,5 @@
+import { ToolGuide } from '../components/ToolGuide';
+import { SCAM_SHIELD_GUIDE } from '../../shared/toolsSeo';
 import { useEffect, useState } from 'react';
 import { PageHead, TOOLS_CRUMB } from '../components/PageHead';
 import { num, useLang } from '../lib/lang';
@@ -159,6 +161,7 @@ export function ScamShield() {
           )}
         </div>
       </section>
+      <ToolGuide guide={SCAM_SHIELD_GUIDE} />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { ToolGuide } from '../components/ToolGuide';
+import { JOB_MATCH_GUIDE } from '../../shared/toolsSeo';
 import { MatchRequirements } from '../components/MatchRequirements';
 import { PageHead, TOOLS_CRUMB } from '../components/PageHead';
 import { useEffect, useState } from 'react';
@@ -139,6 +141,7 @@ export function JobMatch() {
           )}
         </div>
       </section>
+      <ToolGuide guide={JOB_MATCH_GUIDE} />
     </>
   );
 }

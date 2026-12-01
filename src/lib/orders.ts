@@ -54,6 +54,6 @@ export async function verifyInvoice(invoiceId: string): Promise<VerifyResponse> 
 /** The product an order was for, including a cart of chosen templates. */
 export function productFor(productId?: string | null, templateIds?: string[]): Product | undefined {
   if (!productId) return undefined;
-  if (productId === CART_PRODUCT_ID) return templateIds?.length ? cartProduct(quoteCart(templateIds)) : undefined;
+  if (productId === CART_PRODUCT_ID) return templateIds?.length ? cartProduct(quoteCart(templateIds, { includeFree: true })) : undefined;
   return findProduct(productId);
 }

@@ -73,7 +73,7 @@ export async function handleDownload(request: Request, env: Env): Promise<Respon
   });
 }
 
-function page(status: number, message: string): Response {
+export function page(status: number, message: string): Response {
   const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Download</title>
 <body style="font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1.25rem;color:#15241d">
 <h1 style="font-size:1.5rem">Download problem</h1><p>${message}</p>

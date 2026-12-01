@@ -2,6 +2,7 @@
 // and the React page (src/pages/CategoryPage.tsx). The pages stay noindex and out of the sitemap while CATEGORY_PAGES_LIVE is false.
 // Copy here is general advice and facts from the template data. Owner: replace with the final copy when ready; keep titles <= 60 and descriptions <= 155 characters.
 import { SINGLE_TEMPLATE_PRICE, findTemplate } from './templates';
+import { isFreeTemplate } from './freeTemplates';
 import { CATEGORY_PAGES_LIVE } from './templateTiers';
 
 export interface CategoryFaq {
@@ -35,7 +36,7 @@ export const categoryPath = (slug: string): string => `${CATEGORY_BASE}/${slug}`
 const bn = (n: number | string): string => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
 const P = bn(SINGLE_TEMPLATE_PRICE);
 
-export const CATEGORY_PAGES: CategoryPage[] = [
+const PAID_PAGES: CategoryPage[] = [
   {
     slug: 'teacher-cv',
     hub: 'teacher',
@@ -209,6 +210,20 @@ export const CATEGORY_PAGES: CategoryPage[] = [
   },
 ];
 
+/** A category with free formats must not say every format is paid: reword its price lines. */
+function withFree(c: CategoryPage): CategoryPage {
+  const n = c.templateIds.filter(isFreeTemplate).length;
+  if (!n) return c;
+  const count = bn(n);
+  return {
+    ...c,
+    description: c.description.replace(`প্রতিটি ৳${P}`, `${count}টি ফ্রি, বাকিগুলো ৳${P}`).replace(', সঙ্গে সঙ্গে ডাউনলোড', ''),
+    intro: c.intro.map((x) => x.replace(`প্রতিটি ফরম্যাট ৳${P},`, `এর মধ্যে ${count}টি ফরম্যাট ফ্রি। বাকি প্রতিটি ৳${P},`)),
+    faq: c.faq.map((f) => (f.q === 'পেমেন্টের পর কখন ডাউনলোড করা যায়?' ? { q: f.q, a: `ফ্রি ফরম্যাট পেমেন্ট ছাড়াই ডাউনলোড করা যায়। পেইড ফরম্যাটে ${f.a}` } : f)),
+  };
+}
+export const CATEGORY_PAGES: CategoryPage[] = PAID_PAGES.map(withFree);
+
 export const findCategory = (slug: string): CategoryPage | undefined => CATEGORY_PAGES.find((c) => c.slug === slug);
 export const categoryForHub = (hub: string): CategoryPage | undefined => CATEGORY_PAGES.find((c) => !c.sector && c.hub === hub);
 
@@ -233,4 +248,4 @@ export function categoryCards(c: CategoryPage): CategoryCard[] {
   });
 }
 export const cardLine = (k: CategoryCard): string =>
-  `${bn(k.pages)} পৃষ্ঠা, ${k.styleBn}${k.photo === true ? ', ছবিসহ' : k.photo === false ? ', ছবি ছাড়া' : ''}। Word ফাইল ৳${P}।`;
+  `${bn(k.pages)} পৃষ্ঠা, ${k.styleBn}${k.photo === true ? ', ছবিসহ' : k.photo === false ? ', ছবি ছাড়া' : ''}। Word ফাইল ${isFreeTemplate(k.id) ? 'ফ্রি' : `৳${P}`}।`;

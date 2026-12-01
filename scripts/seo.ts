@@ -22,6 +22,7 @@ import { PROFILE_PAGES } from '../shared/profilePages';
 import { routeSeo } from '../shared/seo';
 import { APP_ONLY_PATHS } from '../shared/appPaths';
 import { BIODATA_FAQ, BIODATA_HUB, BIODATA_HUB_BN, BIODATA_HUB_PATH, BIODATA_MAKER, BIODATA_MAKER_PATH, BIODATA_STYLES, BIODATA_UPDATED, biodataPreview, biodataStylePath } from '../shared/biodataStyles';
+import { FREE_BUTTON, FREE_LABEL, freeDownloadUrl, isFreeTemplate } from '../shared/freeTemplates';
 import { SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, TEMPLATES_LASTMOD, shownPages, type Template } from '../shared/templates';
 import { templateGuide } from '../shared/templateCopy';
 import { categoryPages } from '../shared/categoryHtml';
@@ -80,6 +81,7 @@ function templateBody(t: Template): string {
   return [
     `<h1>${esc(t.title.bn)}</h1>`,
     `<p>${esc(g.summary)}</p>`,
+    isFreeTemplate(t.id) ? `<p><a href="${esc(freeDownloadUrl(t.id, `/templates/${t.id}`))}" rel="nofollow">${esc(FREE_BUTTON.bn)}</a></p>` : '',
     `<h2>${esc(g.forWhomHeading)}</h2><p>${esc(g.forWhom)}</p>`,
     `<h2>${esc(g.contentsHeading)}</h2><ul>${g.contents.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`,
     `<h2>${esc(g.editHeading)}</h2><ol>${g.steps.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>`,
@@ -91,6 +93,8 @@ function templateBody(t: Template): string {
 /** Paths of every page the build writes (used by tests). */
 export const seoPagePaths = () => pages().map((p) => p.path);
 export const seoPageBodies = () => pages().map((p) => ({ path: p.path, body: p.body }));
+/** Full prerendered pages (used by tests). */
+export const prerenderedPages = () => pages();
 
 function pages(): Page[] {
   const services = PRODUCTS.filter((p) => p.kind === 'service');
@@ -134,7 +138,7 @@ function pages(): Page[] {
       path: '/templates',
       ...seo('/templates'),
       image: `${SITE}/templates/${LISTED_TEMPLATES[0].id}/thumb.webp`,
-      body: `<h1>Word-এ এডিট করার মতো সিভি টেমপ্লেট</h1><ul>${INDEXABLE_LISTED.map((t) => `<li>${link(`/templates/${t.id}`, `${t.title.bn} (${t.title.en})`)}</li>`).join('')}</ul><p>${link('/cv-format-bd', 'সিভি ফরম্যাট: লেখার নিয়ম ও টিপস')}</p><h2>প্যাক</h2><ul>${packs.map((p) => `<li>${esc(p.name.bn)}: ৳${p.price}</li>`).join('')}</ul>`,
+      body: `<h1>Word-এ এডিট করার মতো সিভি টেমপ্লেট</h1><ul>${INDEXABLE_LISTED.map((t) => `<li>${link(`/templates/${t.id}`, `${t.title.bn} (${t.title.en})`)}${isFreeTemplate(t.id) ? ` ${FREE_LABEL.bn}` : ''}</li>`).join('')}</ul><p>${link('/cv-format-bd', 'সিভি ফরম্যাট: লেখার নিয়ম ও টিপস')}</p><h2>প্যাক</h2><ul>${packs.map((p) => `<li>${esc(p.name.bn)}: ৳${p.price}</li>`).join('')}</ul>`,
       jsonLd: [
         {
           '@type': 'ItemList',
@@ -476,7 +480,7 @@ function pages(): Page[] {
           offers: {
             '@type': 'Offer',
             url,
-            price: SINGLE_TEMPLATE_PRICE,
+            price: isFreeTemplate(t.id) ? 0 : SINGLE_TEMPLATE_PRICE,
             priceCurrency: 'BDT',
             availability: 'https://schema.org/InStock',
             seller: { '@id': `${SITE}/#org` },

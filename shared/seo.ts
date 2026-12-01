@@ -9,6 +9,7 @@ import { europassSeo } from './europassPages';
 import { findGuide } from './guides';
 import { higherStudySeo } from './higherStudyPages';
 import { SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, findTemplate } from './templates';
+import { FREE_TEMPLATE_IDS, isFreeTemplate } from './freeTemplates';
 import { isVariant, shouldIndex } from './templateTiers';
 
 export interface RouteSeo {
@@ -31,7 +32,7 @@ const STATIC: Record<string, RouteSeo> = {
   },
   '/templates': {
     title: 'Word CV Template ও সিভি টেমপ্লেট, বাংলাদেশ | HereWeGrow',
-    description: `ATS-ফ্রেন্ডলি ও ডিজাইনড Word CV template, নিজে এডিটযোগ্য। প্রতিটি টেমপ্লেট ৳${bn(SINGLE_TEMPLATE_PRICE)}, bKash বা Nagad-এ পেমেন্টের পরই ডাউনলোড।`,
+    description: `ATS-ফ্রেন্ডলি ও ডিজাইনড Word CV template, নিজে এডিটযোগ্য। ${bn(FREE_TEMPLATE_IDS.length)}টি ফ্রি, বাকিগুলো ৳${bn(SINGLE_TEMPLATE_PRICE)} করে, bKash বা Nagad-এ পেমেন্টের পরই ডাউনলোড।`,
   },
   '/about': {
     title: 'About HereWeGrow and Career Solutions | CV expert in Bangladesh',
@@ -137,6 +138,10 @@ export function templateTitle(t: SeoTemplate): string {
 export function templateDescription(t: SeoTemplate): string {
   const sector = SECTORS.find((s) => s.id === t.sector)!;
   const style = t.style === 'ats' ? 'ATS-ফ্রেন্ডলি' : 'ডিজাইনড';
+  if (isFreeTemplate(t.id)) {
+    const full = `${t.title.bn}: ${bn(t.pages)} পৃষ্ঠার ${style} সিভি, Word-এ এডিট করুন। ${sector.name.bn} চাকরির জন্য। ফ্রি ডাউনলোড, পেমেন্ট বা লগইন লাগে না।`;
+    return full.length <= 155 ? full : `${t.title.bn}: Word সিভি ফ্রি ডাউনলোড। পেমেন্ট বা লগইন লাগে না।`;
+  }
   const p = `৳${bn(SINGLE_TEMPLATE_PRICE)}`;
   const a = `${t.title.bn}: ${bn(t.pages)} পৃষ্ঠার ${style} সিভি, Word-এ এডিট করুন। ${sector.name.bn} চাকরির জন্য। ${p}, বিকাশ/নগদে পেমেন্ট করে সাথে সাথে ডাউনলোড।`;
   if (a.length <= 155) return a;

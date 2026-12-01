@@ -2,6 +2,7 @@
 // The amount always comes from the shared catalogue, never from the request.
 
 import { CART_PRODUCT_ID, cartProduct, quoteCart } from '../shared/cart';
+import { isFreeTemplate } from '../shared/freeTemplates';
 import { findProduct } from '../shared/catalog';
 import { findPlan, isPartnerPlan, templatePrice, type Plan } from '../shared/plans';
 import { scopeFor } from '../shared/promo';
@@ -244,7 +245,7 @@ export async function handleVerify(request: Request, env: Env): Promise<Response
     const product =
       productId === CART_PRODUCT_ID
         ? (() => {
-            const quote = quoteCart(String(meta.template_ids ?? '').split(','));
+            const quote = quoteCart(String(meta.template_ids ?? '').split(','), { includeFree: true });
             return quote.count > 1 && !quote.upgrade ? cartProduct(quote) : undefined;
           })()
         : findProduct(productId);
@@ -387,6 +388,8 @@ export function resolveTemplateProduct(body: CheckoutBody) {
     product = cartProduct(quote);
     if (product.id === CART_PRODUCT_ID) cartIds = quote.ids;
   }
+  // A free template is never sold or claimed. (/api/verify looks products up separately, so old orders still work.)
+  if (product?.kind === 'template' && product.templates?.length === 1 && isFreeTemplate(product.templates[0])) product = undefined;
   return { product, cartIds };
 }
 

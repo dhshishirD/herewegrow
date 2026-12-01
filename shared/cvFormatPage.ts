@@ -3,6 +3,7 @@
 import { EUROPASS_AUTHOR } from './europassPages';
 import { SINGLE_TEMPLATE_PRICE, findTemplate, type Template } from './templates';
 import type { Block, Faq, Source } from './seoPage';
+import { FREE_LABEL, FREE_TEMPLATE_IDS, isFreeTemplate } from './freeTemplates';
 
 export const CV_FORMAT_PATH = '/cv-format-bd';
 /** Day this page's content last changed. Bump by hand when the copy is edited. */
@@ -13,15 +14,73 @@ export const CV_FORMAT_AUTHOR = EUROPASS_AUTHOR;
 
 const bn = (n: number | string): string => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
 const P = bn(SINGLE_TEMPLATE_PRICE);
+const FREE_COUNT = bn(FREE_TEMPLATE_IDS.length);
 
 export const CV_FORMAT_SEO = {
   title: 'CV Format Bangladesh: সিভি ফরম্যাট ও লেখার নিয়ম | HWG',
-  description: `বাংলাদেশে চাকরির সিভির সঠিক ফরম্যাট: সেকশনের ক্রম, দৈর্ঘ্য, ফন্ট, ছবি ও ATS টিপস। ফ্রেশার ও অভিজ্ঞদের জন্য। Word CV template ৳${P}।`,
+  description: `বাংলাদেশি CV ফরম্যাট (Word): ${FREE_COUNT}টি DOCX ফাইল ফ্রি ডাউনলোড করুন। সাথে সেকশনের ক্রম, নমুনা সিভি ও চেকলিস্ট।`,
   h1: 'CV Format (সিভি ফরম্যাট): বাংলাদেশে চাকরির সিভি লেখার নিয়ম',
 } as const;
 
 export const CV_FORMAT_ANSWER =
   'CV format বা curriculum vitae format মানে সিভির সেকশনগুলো কোন ক্রমে ও কী লেআউটে সাজানো হবে। বাংলাদেশে চাকরির আবেদনে সাধারণত নিরাপদ ফরম্যাট হলো: নাম ও যোগাযোগ, সংক্ষিপ্ত সারাংশ, অভিজ্ঞতা, শিক্ষা, দক্ষতা ও প্রশিক্ষণ। এক বা দুই পৃষ্ঠায়, সাদামাটা ফন্টে ও পরিষ্কার হেডিংসহ।';
+
+/** Part of a sentence: plain text, a link or a file name. */
+export type Piece = string | { href: string; text: string } | { code: string };
+
+/** The free Word download section, shown right after the intro answer. */
+export const CV_FORMAT_FREE = {
+  id: 'free-word',
+  h2: 'Bangladeshi CV Format Word File: ফ্রি ডাউনলোড (DOCX)',
+  intro: `নিচের ${FREE_COUNT}টি CV ফরম্যাট Word (DOCX) ফাইলে ফ্রি ডাউনলোড করতে পারবেন। পেমেন্ট বা লগইন লাগবে না। আপনার অভিজ্ঞতা ও পদের সঙ্গে মেলে এমন ফাইল বেছে নিন, নমুনা তথ্য বদলে নিজের সঠিক তথ্য লিখুন, তারপর যাচাই করে চাকরির বিজ্ঞপ্তিতে চাওয়া ফরম্যাটে জমা দিন।`,
+  pickHeading: 'কোন ফাইলটি আপনার জন্য?',
+  table: {
+    head: ['আপনার অবস্থা', 'ফরম্যাট', 'পৃষ্ঠা', 'যে অংশে বেশি মন দেবেন'],
+    rows: [
+      ['ফ্রেশার বা অল্প অভিজ্ঞতা', 'মিনিমাল এক পৃষ্ঠার সিভি', '১', 'শিক্ষা, ইন্টার্নশিপ, প্রজেক্ট, দক্ষতা'],
+      ['কয়েক বছরের কাজের অভিজ্ঞতা', 'ক্লাসিক প্রফেশনাল সিভি', '২', 'দায়িত্ব, কাজের ফল, সাম্প্রতিক অভিজ্ঞতা'],
+      ['ব্যাংক চাকরির আবেদন', 'ব্যাংক জব সিভি (বাংলাদেশি ফরম্যাট)', '২', 'শিক্ষাগত ফল, প্রশিক্ষণ, কম্পিউটার দক্ষতা'],
+    ],
+  },
+  cards: [
+    { id: 'ats-minimalist-single-page', title: 'ফ্রেশারের CV ফরম্যাট', alt: 'ফ্রেশারের এক পৃষ্ঠার CV format, Word ফাইলের প্রিভিউ' },
+    { id: 'ats-classic-professional-2page', title: 'অভিজ্ঞদের প্রফেশনাল CV ফরম্যাট', alt: 'অভিজ্ঞদের দুই পৃষ্ঠার প্রফেশনাল CV format প্রিভিউ' },
+    { id: 'ats-banking-standard-bd', title: 'ব্যাংক চাকরির CV ফরম্যাট', alt: 'ব্যাংক চাকরির CV format Bangladesh, Word ফাইল প্রিভিউ' },
+  ],
+  templateLinkText: 'প্রিভিউ ও বিস্তারিত',
+  cautionLead: 'ব্যাংকে আবেদনের আগে:',
+  caution: 'অনেক সরকারি ও ব্যাংকের আবেদনে অনলাইন ফর্ম, নির্দিষ্ট মাপের ছবি ও স্বাক্ষর চাওয়া হয়। বিজ্ঞপ্তিতে যে নিয়ম আছে, সেটাই মানুন।',
+  editHeading: 'লেআউট ঠিক রেখে Word CV কীভাবে এডিট করবেন?',
+  steps: [
+    { lead: 'আগে একটি কপি রাখুন।', text: 'মূল ফাইল অক্ষত থাকলে ভুল হলে আবার শুরু করতে পারবেন।' },
+    { lead: 'নমুনা লেখা এক লাইন করে বদলান।', text: 'পুরো পাতা মুছে নতুন করে পেস্ট করবেন না।' },
+    { lead: 'অন্য জায়গা থেকে কপি করলে শুধু লেখা আনুন।', text: 'কম্পিউটারের Word-এ "Keep Text Only" বেছে নিন, যাতে বাইরের ফন্ট ও স্টাইল না ঢোকে।' },
+    { lead: 'যা আপনার নেই, তা মুছে দিন।', text: 'খালি শিরোনাম বা নমুনার দক্ষতা, প্রশিক্ষণ ও রেফারেন্স রেখে দেবেন না।' },
+    { lead: 'পৃষ্ঠা বেড়ে গেলে আগে লেখা ছাঁটুন।', text: 'ফন্ট খুব ছোট করার চেয়ে পুরনো ও অপ্রাসঙ্গিক তথ্য বাদ দেওয়া ভালো।' },
+    { lead: 'PDF বানিয়ে প্রতিটি পৃষ্ঠা দেখুন।', text: 'Windows-এর Word-এ File → Save As (বা Save a Copy) → ফাইলের ধরন PDF → Save।' },
+  ],
+  mobileHeading: 'মোবাইলে এডিট করা যাবে?',
+  mobile: [
+    'যাবে, Word অ্যাপে DOCX ফাইল খুলে লেখা বদলাতে পারবেন। তবে ফোন বা অন্য অ্যাপে ফন্ট, লাইন ও পৃষ্ঠা আলাদা দেখাতে পারে। জমা দেওয়ার আগে PDF খুলে মিলিয়ে নিন। লেআউট বেশি নড়ে গেলে কম্পিউটারে ঠিক করুন, অথবা ',
+    { href: '/builder', text: 'ফ্রি CV Builder' },
+    ' ব্যবহার করে দেখুন।',
+  ] as Piece[],
+  changeHeading: 'ডাউনলোডের পর যে ৫টি জিনিস অবশ্যই বদলাবেন',
+  change: [
+    ['নমুনার নাম, ফোন ও ইমেইল'],
+    ['Career summary বা objective: যে পদে আবেদন করছেন, সেই অনুযায়ী'],
+    ['নমুনার প্রতিষ্ঠান, তারিখ ও ফল'],
+    ['দক্ষতা: শুধু যা সত্যিই পারেন'],
+    ['ফাইলের নাম, যেমন ', { code: 'Your_Name_Position.pdf' }],
+  ] as Piece[][],
+  help: [
+    'লেখার অংশে সাহায্য লাগলে পড়ুন ',
+    { href: '/blog/cv-lekhar-niyom', text: 'সিভি লেখার নিয়ম' },
+    '। অন্য ডিজাইন চাইলে ',
+    { href: '/templates', text: 'আরও CV টেমপ্লেট দেখুন' },
+    '।',
+  ] as Piece[],
+};
 
 export const CV_FORMAT_BLOCKS: Block[] = [
   {
@@ -159,10 +218,10 @@ export const CV_FORMAT_BLOCKS: Block[] = [
       'Word-এ সিভি রাখলে নিজে যখন-তখন বদলানো যায়। আমাদের এখানে বিকল্প তিনটি, সোজাসুজি।',
     ],
     ul: [
-      'ফ্রি: সিভি বিল্ডারে ফর্ম পূরণ করে ফ্রি ডিজাইনে PDF নামানো যায়। প্রিমিয়াম ডিজাইনের জন্য Pro লাগে। বিল্ডারে সাধারণ, পরিষ্কার লেআউটের Word ডাউনলোডও আছে, তবে তাতে প্রতিটি ডিজাইনের পুরো আর্টওয়ার্ক থাকে না।',
-      `পেইড: রেডি Word template, প্রতিটি ৳${P}। bKash বা Nagad-এ পেমেন্টের পর .docx ডাউনলোড করে নিজের তথ্য বসান। এগুলো আলাদা ডিজাইনের পূর্ণ টেমপ্লেট।`,
+      `ফ্রি Word ফাইল: ${FREE_COUNT}টি রেডি CV ফরম্যাট (DOCX) ফ্রি, পেমেন্ট বা লগইন লাগে না। ডাউনলোড বোতাম এই পেজের ওপরের অংশে।`,
+      'ফ্রি বিল্ডার: সিভি বিল্ডারে ফর্ম পূরণ করে ফ্রি ডিজাইনে PDF নামানো যায়। প্রিমিয়াম ডিজাইনের জন্য Pro লাগে। বিল্ডারে সাধারণ, পরিষ্কার লেআউটের Word ডাউনলোডও আছে, তবে তাতে প্রতিটি ডিজাইনের পুরো আর্টওয়ার্ক থাকে না।',
+      `পেইড: অন্য রেডি Word template, প্রতিটি ৳${P}। bKash বা Nagad-এ পেমেন্টের পর .docx ডাউনলোড করে নিজের তথ্য বসান। এগুলো আলাদা ডিজাইনের পূর্ণ টেমপ্লেট।`,
     ],
-    // TODO(prompt-5): the free starter .docx goes here. Add a third bullet and a download link once the file is merged and served.
   },
   {
     id: 'language',
@@ -200,7 +259,7 @@ export const CV_FORMAT_BLOCKS: Block[] = [
     id: 'where',
     h2: 'রেডি ফরম্যাট কোথায় পাবেন',
     p: [
-      `নিজে ফর্ম পূরণ করে সিভি বানাতে চাইলে HereWeGrow-এর ফ্রি সিভি বিল্ডার ব্যবহার করতে পারেন (ফ্রি ডিজাইন আছে, কিছু ডিজাইন Pro-তে)। Word-এ এডিট করার মতো তৈরি ফরম্যাট চাইলে প্রতিটি Word টেমপ্লেট ৳${P}। bKash বা Nagad-এ পেমেন্টের পর .docx ফাইল ডাউনলোড করে নিজের তথ্য বসান।`,
+      `নিজে ফর্ম পূরণ করে সিভি বানাতে চাইলে HereWeGrow-এর ফ্রি সিভি বিল্ডার ব্যবহার করতে পারেন (ফ্রি ডিজাইন আছে, কিছু ডিজাইন Pro-তে)। Word-এ এডিট করার মতো তৈরি ফরম্যাট চাইলে ওপরের ${FREE_COUNT}টি ফ্রি ডাউনলোড করতে পারেন। অন্য Word টেমপ্লেট প্রতিটি ৳${P}; সেগুলোতে bKash বা Nagad-এ পেমেন্টের পর .docx ফাইল ডাউনলোড করে নিজের তথ্য বসান।`,
     ],
   },
 ];
@@ -215,8 +274,11 @@ export const CV_FORMAT_FAQ: Faq[] = [
   { q: 'Professional curriculum vitae format কেমন হয়?', a: 'পরিষ্কার হেডিং, একই ধরনের বুলেট ও তারিখ, সাধারণ ফন্ট, যথেষ্ট ফাঁকা জায়গা এবং পদের সঙ্গে মেলে এমন তথ্য। ডিজাইন যতই সুন্দর হোক, লেখা পড়া কঠিন হলে সেটি পেশাদার দেখায় না।' },
   { q: 'CV format BD আর সাধারণ সিভি ফরমেটে কি তফাত আছে?', a: 'বাংলাদেশের জন্য আলাদা কোনো বাধ্যতামূলক সরকারি সিভি ফরম্যাটের সূত্র আমরা পাইনি। নিয়োগকর্তা বা পোর্টাল যে ফরম্যাট চেয়েছে, সেটি ধরুন। কিছু বলা না থাকলে এই পেজের ক্রম ও লেআউট নিরাপদ।' },
   { q: 'Resume format ও resume templates কি CV থেকে আলাদা?', a: 'বাংলাদেশের চাকরির আবেদনে সাধারণত একই জিনিস বোঝায়, তাই এই পেজের সেকশন-ক্রমই আপনার কাজে লাগবে। টেমপ্লেট খুঁজলে ওপরের প্রিভিউ গ্যালারির Word টেমপ্লেটগুলো দেখুন; অনেকে এগুলোকে resume template বলেও খোঁজেন।' },
-  { q: 'Curriculum vitae template free download পাওয়া যাবে কি?', a: `ফ্রিতে নিজের তথ্য বসিয়ে ফ্রি ডিজাইনে PDF বানানো যায়, আর বিল্ডারের সাধারণ লেআউটে Word-ও নামানো যায়। পূর্ণ ডিজাইনের Word template প্রতিটি ৳${P}। আলাদা free curriculum vitae template (.docx নমুনা ফাইল) এখনো দেওয়া হয়নি।` },
-  { q: 'CV format free download ও CV template free download কীভাবে করব?', a: `ফ্রি সিভি বিল্ডারে ফর্ম পূরণ করে ফ্রি ডিজাইন বেছে PDF ডাউনলোড করুন (প্রিমিয়াম ডিজাইনের জন্য Pro লাগে)। CV format template free download হিসেবে পূর্ণ ডিজাইনের আলাদা Word ফাইল ফ্রিতে দেওয়া হয় না; সেগুলো প্রতিটি ৳${P}।` },
+  { q: 'Bangladeshi CV format Word file কি ফ্রি?', a: `ওপরের ডাউনলোড অংশের ${FREE_COUNT}টি ফাইল ফ্রি। অন্য Word টেমপ্লেটগুলো পেইড।` },
+  { q: 'ফাইল কি DOC, না DOCX?', a: 'ফাইলগুলো DOCX ফরম্যাটে। অনেকে একে DOC file বলেও খোঁজেন, তবে এখানে আলাদা .doc ফাইল নেই।' },
+  { q: 'Word না PDF, কোনটি পাঠাব?', a: 'বিজ্ঞপ্তিতে যা চেয়েছে সেটি। কিছু বলা না থাকলে সাধারণত PDF পাঠানো ভালো, আর পরে বদলানোর জন্য Word কপি রেখে দিন।' },
+  { q: 'Curriculum vitae template free download পাওয়া যাবে কি?', a: `হ্যাঁ। ওপরের ডাউনলোড অংশে ${FREE_COUNT}টি Word (DOCX) ফাইল আছে। এগুলোই আমাদের free curriculum vitae template; বাকি পূর্ণ ডিজাইনের ফাইল প্রতিটি ৳${P}।` },
+  { q: 'CV format free download ও CV template free download কীভাবে করব?', a: 'ওপরের ডাউনলোড অংশে পছন্দের ফরম্যাটের বোতামে চাপ দিন, Word ফাইল নামবে। CV format template free download-এর বাইরে ফ্রি সিভি বিল্ডারে ফর্ম পূরণ করে ফ্রি ডিজাইনে PDF-ও নামানো যায় (প্রিমিয়াম ডিজাইনের জন্য Pro লাগে)।' },
   { q: 'CV format PDF ফ্রি ডাউনলোড করা যাবে কি?', a: 'হ্যাঁ, নিজের সিভির PDF ফ্রিতে বানানো যায়: ফ্রি সিভি বিল্ডারে তথ্য দিয়ে ফ্রি ডিজাইন বেছে PDF নামান (প্রিমিয়াম ডিজাইনে Pro লাগে)। তবে আগে থেকে তৈরি কোনো নমুনা PDF ফাইল আমরা এখনো ডাউনলোডের জন্য দিইনি। ওপরের নমুনা দেখে নিজের তথ্য বসালেই আপনার সিভি ফরমেট পিডিএফ হিসেবে তৈরি হয়ে যাবে।' },
   { q: 'Curriculum vitae sample PDF কোথায় পাব?', a: 'এই পেজে ফ্রেশার ও অভিজ্ঞ প্রার্থীর দুটি পূর্ণ নমুনা সিভি আছে, সব তথ্য কাল্পনিক। আলাদা CV sample PDF ফাইল ডাউনলোডের জন্য এখনো দেওয়া হয়নি। নমুনা দেখে নিজের তথ্য বসিয়ে সিভি বিল্ডারে PDF বানিয়ে নিতে পারেন।' },
   { q: 'Job CV template কোনটি বেছে নেব?', a: 'অনলাইন পোর্টালে আপলোড করলে সাদামাটা, এক-কলামের (ATS ধাঁচ) টেমপ্লেট নিরাপদ। যেখানে মানুষ সরাসরি সিভি পড়বেন, সেখানে ডিজাইনড টেমপ্লেটও চলে। একটি professional CV template আসলে সেটিই, যেখানে লেখা সহজে পড়া যায়। বাছাইয়ের আগে প্রিভিউ দেখে নিন।' },
@@ -228,7 +290,7 @@ export const CV_FORMAT_FAQ: Faq[] = [
 /** Where this page sends readers: related guides, role pages and tools. Plain internal links. */
 export const CV_FORMAT_LINKS_HEADING = 'আরও পড়ুন ও ফরম্যাট বেছে নিন';
 export const CV_FORMAT_LINKS: { href: string; text: string }[] = [
-  { href: '/templates', text: `সব Word CV template (প্রতিটি ৳${P})` },
+  { href: '/templates', text: `সব Word CV template (${FREE_COUNT}টি ফ্রি, বাকিগুলো ৳${P})` },
   { href: '/builder', text: 'ফ্রি সিভি বিল্ডার' },
   { href: '/guides/ats-friendly-cv', text: 'ATS-ফ্রেন্ডলি সিভি কী, আর কেন দরকার' },
   { href: '/guides/common-cv-mistakes', text: 'সিভির ১০টি সাধারণ ভুল' },
@@ -334,13 +396,13 @@ export function cvFormatGallery(): GalleryItem[] {
       img: `/templates/${id}/thumb.webp`,
       alt: `${t.title.en}: Word CV template preview`,
       label: t.title.bn,
-      kind: `${t.style === 'ats' ? 'সাদামাটা (ATS ধাঁচ)' : 'ডিজাইনড'}, ${pagesBn(t.pages)}`,
+      kind: `${t.style === 'ats' ? 'সাদামাটা (ATS ধাঁচ)' : 'ডিজাইনড'}, ${pagesBn(t.pages)}${isFreeTemplate(id) ? `, ${FREE_LABEL.bn}` : ''}`,
     };
   });
 }
 
 export const CV_FORMAT_GALLERY_HEADING = 'টেমপ্লেট প্রিভিউ';
-export const CV_FORMAT_GALLERY_NOTE = `প্রতিটি Word template ৳${P}। ছবিতে ক্লিক করে পুরো প্রিভিউ ও বিস্তারিত দেখুন।`;
+export const CV_FORMAT_GALLERY_NOTE = `“ফ্রি” লেখা টেমপ্লেটগুলো বিনামূল্যে, বাকি Word template ৳${P} করে। ছবিতে ক্লিক করে পুরো প্রিভিউ ও বিস্তারিত দেখুন।`;
 export const CV_FORMAT_GALLERY_LINKS: { href: string; text: string }[] = [
   { href: '/templates', text: 'সব Word CV template দেখুন' },
   { href: '/templates/category/fresher-cv', text: 'ফ্রেশার সিভি টেমপ্লেট' },
@@ -382,6 +444,7 @@ export function cvFormatSections(): CvFormatSection[] {
 /** Table of contents entries: every section, then the FAQ and the links. */
 export function cvFormatToc(): { id: string; text: string }[] {
   return [
+    { id: CV_FORMAT_FREE.id, text: CV_FORMAT_FREE.h2 },
     ...cvFormatSections().map((x) => (x.kind === 'block' ? { id: x.b.id, text: x.b.h2 } : { id: x.s.id, text: x.s.h2 })),
     { id: 'faq', text: CV_FORMAT_FAQ_HEADING },
     { id: 'more', text: CV_FORMAT_LINKS_HEADING },

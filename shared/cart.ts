@@ -9,6 +9,7 @@
 
 import { findProduct, type Bilingual, type Product } from './catalog';
 import { SINGLE_TEMPLATE_PRICE, findTemplate } from './templates';
+import { isFreeTemplate } from './freeTemplates';
 
 export const CART_PRODUCT_ID = 'cart';
 
@@ -48,8 +49,12 @@ export interface CartQuote {
   upgrade?: Product;
 }
 
-export function quoteCart(rawIds: string[]): CartQuote {
-  const ids = [...new Set(rawIds)].filter((id) => !!findTemplate(id));
+/**
+ * Free templates are left out, so they are never charged. `includeFree` is only for re-reading an order that was
+ * already paid (some were bought before they became free), so the buyer keeps every file.
+ */
+export function quoteCart(rawIds: string[], { includeFree = false }: { includeFree?: boolean } = {}): CartQuote {
+  const ids = [...new Set(rawIds)].filter((id) => !!findTemplate(id) && (includeFree || !isFreeTemplate(id)));
   const count = ids.length;
   const listTotal = count * SINGLE_TEMPLATE_PRICE;
   let total = tierTotal(count);

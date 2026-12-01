@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { findTemplate } from '../../shared/templates';
+import { isFreeTemplate } from '../../shared/freeTemplates';
 
 // The template cart: ids only, kept on this device between visits.
 
@@ -21,7 +22,7 @@ const CartContext = createContext<CartValue | null>(null);
 const read = (): string[] => {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(v) ? v.filter((id): id is string => typeof id === 'string' && !!findTemplate(id)) : [];
+    return Array.isArray(v) ? v.filter((id): id is string => typeof id === 'string' && !!findTemplate(id) && !isFreeTemplate(id)) : [];
   } catch {
     return [];
   }
@@ -43,7 +44,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     ids,
     has: (id) => ids.includes(id),
     toggle: (id) => setIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id])),
-    addMany: (more) => setIds((cur) => [...cur, ...more.filter((id) => !cur.includes(id))]),
+    addMany: (more) => setIds((cur) => [...cur, ...more.filter((id) => !cur.includes(id) && !isFreeTemplate(id))]),
     remove: (id) => setIds((cur) => cur.filter((x) => x !== id)),
     clear: () => setIds([]),
     isOpen,

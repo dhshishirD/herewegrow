@@ -4,9 +4,10 @@ import { BlockView, FaqView, Foot, LINK } from '../components/seo/Blocks';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
 import {
-  CV_FORMAT_ANSWER, CV_FORMAT_AUTHOR, CV_FORMAT_CHECKED, CV_FORMAT_FAQ, CV_FORMAT_FAQ_HEADING, CV_FORMAT_GALLERY_HEADING, CV_FORMAT_GALLERY_LINKS, CV_FORMAT_GALLERY_NOTE, CV_FORMAT_LINKS, CV_FORMAT_LINKS_HEADING, CV_FORMAT_NOTE, CV_FORMAT_PATH, CV_FORMAT_SEO, CV_FORMAT_SOURCES, CV_FORMAT_TOC_HEADING, CV_FORMAT_UPDATED, CV_FORMAT_WRITE_LINK,
-  cvFormatGallery, cvFormatSections, cvFormatToc, type SampleCv,
+  CV_FORMAT_ANSWER, CV_FORMAT_AUTHOR, CV_FORMAT_CHECKED, CV_FORMAT_FAQ, CV_FORMAT_FAQ_HEADING, CV_FORMAT_FREE, CV_FORMAT_GALLERY_HEADING, CV_FORMAT_GALLERY_LINKS, CV_FORMAT_GALLERY_NOTE, CV_FORMAT_LINKS, CV_FORMAT_LINKS_HEADING, CV_FORMAT_NOTE, CV_FORMAT_PATH, CV_FORMAT_SEO, CV_FORMAT_SOURCES, CV_FORMAT_TOC_HEADING, CV_FORMAT_UPDATED, CV_FORMAT_WRITE_LINK,
+  cvFormatGallery, cvFormatSections, cvFormatToc, type Piece, type SampleCv,
 } from '../../shared/cvFormatPage';
+import { FREE_BUTTON, freeDownloadUrl } from '../../shared/freeTemplates';
 
 function SampleCvView({ c }: { c: SampleCv }) {
   return (
@@ -30,6 +31,48 @@ function SampleCvView({ c }: { c: SampleCv }) {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+const Pieces = ({ list }: { list: Piece[] }) => (
+  <>{list.map((x, i) => (typeof x === 'string' ? x : 'code' in x ? <code key={i} className="rounded bg-mist px-1 text-[0.95em] break-all">{x.code}</code> : <Link key={i} href={x.href} className={LINK}>{x.text}</Link>))}</>
+);
+
+/** The free Word downloads. The download buttons are plain links, so the browser saves the file directly. */
+function FreeDownloads() {
+  const f = CV_FORMAT_FREE;
+  return (
+    <section id={f.id} className="scroll-mt-24 space-y-4">
+      <h2 className="max-w-3xl text-2xl sm:text-3xl">{f.h2}</h2>
+      <p className="max-w-3xl leading-relaxed">{f.intro}</p>
+      <ul className="grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-3">
+        {f.cards.map((c) => (
+          <li key={c.id} className="mx-auto flex w-full max-w-xs flex-col rounded-xl border border-line bg-white p-3">
+            <Link href={`/templates/${c.id}`} className="block">
+              <img src={`/templates/${c.id}/thumb.webp`} alt={c.alt} width={420} height={544} loading="lazy" decoding="async" className="aspect-[420/544] w-full rounded object-cover object-top ring-1 ring-line" />
+            </Link>
+            <p className="mt-2 grow font-semibold leading-snug">{c.title}</p>
+            <a href={freeDownloadUrl(c.id, CV_FORMAT_PATH)} rel="nofollow" className="btn btn-primary mt-3 w-full !px-3 text-center text-sm">{FREE_BUTTON.bn}</a>
+            <Link href={`/templates/${c.id}`} className={`${LINK} mt-2 text-center text-sm`}>{f.templateLinkText}</Link>
+          </li>
+        ))}
+      </ul>
+      <h3 className="text-xl font-semibold">{f.pickHeading}</h3>
+      <div className="max-w-3xl overflow-x-auto">
+        <table className="w-full min-w-[30rem] border-collapse text-sm">
+          <thead><tr>{f.table.head.map((h) => <th key={h} className="border border-line bg-mist p-2 text-left">{h}</th>)}</tr></thead>
+          <tbody>{f.table.rows.map((r) => <tr key={r[0]}>{r.map((x, i) => <td key={i} className="border border-line bg-white p-2 align-top">{x}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p className="max-w-3xl"><strong>{f.cautionLead}</strong> {f.caution}</p>
+      <h3 className="text-xl font-semibold">{f.editHeading}</h3>
+      <ol className="max-w-3xl list-decimal space-y-1.5 pl-5">{f.steps.map((x) => <li key={x.lead}><strong>{x.lead}</strong> {x.text}</li>)}</ol>
+      <h3 className="text-xl font-semibold">{f.mobileHeading}</h3>
+      <p className="max-w-3xl leading-relaxed"><Pieces list={f.mobile} /></p>
+      <h3 className="text-xl font-semibold">{f.changeHeading}</h3>
+      <ul className="max-w-3xl list-disc space-y-1.5 pl-5">{f.change.map((x, i) => <li key={i}><Pieces list={x} /></li>)}</ul>
+      <p className="max-w-3xl"><Pieces list={f.help} /></p>
     </section>
   );
 }
@@ -62,6 +105,7 @@ export function CvFormatPage() {
     <>
       <PageHead crumbs={[]} title={CV_FORMAT_SEO.h1} intro={<p className="text-base font-medium text-ink sm:text-lg">{CV_FORMAT_ANSWER}</p>} />
       <div className="wrap space-y-10 py-8 text-base sm:space-y-12 sm:py-10">
+        <FreeDownloads />
         <div className="max-w-3xl space-y-10">
           <nav id="toc" aria-label={CV_FORMAT_TOC_HEADING} className="rounded-xl border border-line bg-white p-4 sm:p-5">
             <p className="font-semibold">{CV_FORMAT_TOC_HEADING}</p>

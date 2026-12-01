@@ -17,7 +17,7 @@ const noContent = () => new Response(null, { status: 204 });
  * client hammering one isolate; the real guard is a Cloudflare WAF rate-limiting rule on /api/t. IPs are never stored in D1.
  * The map is bounded: expired windows are swept once a minute, and past maxKeys the oldest entries are dropped.
  */
-function createIpLimiter(limit: number, windowMs: number, maxKeys: number) {
+export function createIpLimiter(limit: number, windowMs: number, maxKeys: number) {
   const hits = new Map<string, { start: number; n: number }>();
   let lastSweep = 0;
   const sweep = (now: number) => {

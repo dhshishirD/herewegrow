@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { findProduct } from '../../shared/catalog';
 import { GUIDES } from '../../shared/guides';
 import { SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, findTemplate } from '../../shared/templates';
+import { FREE_LABEL, isFreeTemplate } from '../../shared/freeTemplates';
 import { ON_SALE_COUNT, isListed } from '../../shared/templateTiers';
 import { ServiceRateCard } from '../components/Catalog';
 import { useCheckout } from '../components/Checkout';
@@ -207,7 +208,7 @@ export function Home() {
                 </div>
                 <div className="mt-3 flex items-start justify-between gap-3">
                   <h3 className="font-body text-base font-semibold leading-snug group-hover:text-leaf">{t(tpl.title)}</h3>
-                  <p className="font-display font-semibold text-leaf">{taka(SINGLE_TEMPLATE_PRICE, lang)}</p>
+                  <p className="font-display font-semibold text-leaf">{isFreeTemplate(tpl.id) ? t(FREE_LABEL) : taka(SINGLE_TEMPLATE_PRICE, lang)}</p>
                 </div>
               </Link>
             </li>

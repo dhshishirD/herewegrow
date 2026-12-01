@@ -49,8 +49,8 @@ describe('template page titles and descriptions', () => {
       expect(seoOf(t.id).description, t.id).toBe(t.meta!.description);
     }
   });
-  it('show the price from SINGLE_TEMPLATE_PRICE in every generated description', () => {
-    for (const t of INDEXABLE.filter((x) => !x.meta)) {
+  it('show the price from SINGLE_TEMPLATE_PRICE in every generated description of a paid template', () => {
+    for (const t of INDEXABLE.filter((x) => !x.meta && !isFreeTemplate(x.id))) {
       expect(seoOf(t.id).description, t.id).toContain(`৳${bn(SINGLE_TEMPLATE_PRICE)}`);
     }
   });
@@ -58,6 +58,7 @@ describe('template page titles and descriptions', () => {
 
 // ---- Prompt 2: real body content ----
 import { templateGuide, bnNum } from './templateCopy';
+import { isFreeTemplate } from './freeTemplates';
 import { SINGLE_TEMPLATE_PRICE as PRICE } from './templates';
 import { CATEGORY_PAGES_LIVE as LIVE } from './templateTiers';
 
@@ -86,7 +87,7 @@ describe('template page body content', () => {
       expect((h.match(/<h2>/g) ?? []).length, t.id).toBeGreaterThanOrEqual(2);
       expect((h.match(/<h1>/g) ?? []).length, t.id).toBe(1);
       expect(h, t.id).not.toMatch(/undefined|NaN|\[object/);
-      expect(h, t.id).toContain(`৳${bnNum(PRICE)}`);
+      if (!isFreeTemplate(t.id)) expect(h, t.id).toContain(`৳${bnNum(PRICE)}`);
     }
   });
   it('links only to indexable pages', () => {
@@ -115,14 +116,14 @@ describe('template page copy: keywords and variety', () => {
     const g = templateGuide(t);
     return new Set([g.summary, ...g.forWhom.split(/(?<=[।?])\s+/), ...g.contents, ...g.faq.flatMap((f) => [f.q, f.a]), ...g.steps].map((x) => x.trim()));
   };
-  it('puts the search phrases on every page and never promises "free"', () => {
+  it('puts the search phrases on every page and never promises "free" for a paid template', () => {
     for (const t of INDEXABLE) {
       const g = templateGuide(t);
       const text = [g.summary, g.forWhom, ...g.contents, ...g.faq.flatMap((f) => [f.q, f.a])].join(' ');
       expect(text, t.id).toMatch(/CV|biodata/i);
       expect(text, t.id).toContain('Word');
       expect(text, t.id).toContain('বাংলাদেশ');
-      expect(text, t.id).not.toMatch(/\bfree\b|ফ্রি/i);
+      if (!isFreeTemplate(t.id)) expect(text, t.id).not.toMatch(/\bfree\b|ফ্রি/i);
     }
   });
   it('keeps pages different from each other', () => {

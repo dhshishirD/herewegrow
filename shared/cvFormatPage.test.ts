@@ -117,7 +117,7 @@ describe('/cv-format-bd pillar page', () => {
     expect(t).toContain('ফ্রি');
     expect(t).toContain('পেইড');
     expect(t).toContain('৳২৯');
-    // the free starter .docx is not built yet: no link to a file that does not exist
+    // downloads go through the checked server route, never a raw file address
     expect(page.body).not.toMatch(/href="[^"]*\.docx"/);
   });
 });
@@ -140,7 +140,7 @@ const CV_BIG_PLACED = [
 /** Long-tail variants of a placed group, used once in a sentence of an FAQ answer (an answer to the matching question). */
 const CV_BIG_IN_ANSWER = ['cv format template free download', 'cv sample pdf', 'cv template pdf', 'free curriculum vitae template'];
 /** Other cluster phrases used somewhere on the page; listed so longest-match counting does not blame a short phrase for a longer one. */
-const CV_EXTRA = ['cv format bangladesh', '1 page cv format', '2 page cv format', 'standard cv format', 'simple cv format', 'bangla cv format', 'english cv format', 'professional cv template', 'সিভি ফরমেট বাংলা'];
+const CV_EXTRA = ['bangladeshi cv format word file', 'cv format bangladesh', '1 page cv format', '2 page cv format', 'standard cv format', 'simple cv format', 'bangla cv format', 'english cv format', 'professional cv template', 'সিভি ফরমেট বাংলা'];
 
 /** Uses of `phrase` that are not part of a longer listed phrase at the same spot. */
 function uses(text: string, phrase: string, all: string[]): number {
@@ -176,11 +176,11 @@ describe('/cv-format-bd keyword coverage', () => {
       }
     }
   });
-  it('keeps the free-versus-paid statements true: no free .docx link yet, 29 BDT paid, builder PDF free', () => {
+  it('keeps the free-versus-paid statements true: 3 free Word files, 29 BDT for the others, no sample PDF, no raw file link', () => {
     const faq = CV_FORMAT_FAQ.map((f) => `${f.q} ${f.a}`).join(' ');
     expect(faq).toContain('৳২৯');
-    expect(faq).toContain('এখনো দেওয়া হয়নি');
-    expect(faq).not.toMatch(/ফ্রি Word template|free Word template/i);
+    expect(faq).toContain('৩টি');
+    expect(faq).toContain('আলাদা CV sample PDF ফাইল ডাউনলোডের জন্য এখনো দেওয়া হয়নি');
     expect(page.body).not.toMatch(/href="[^"]*\.docx"/);
   });
   it('uses the Bangla spellings people type', () => {

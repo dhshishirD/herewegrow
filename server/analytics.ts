@@ -43,7 +43,7 @@ function metaString(v: unknown): string | null {
 }
 
 /** Event names only the server may write (e.g. purchase from the verify path). A beacon using one is dropped. */
-export const RESERVED_EVENT_NAMES: ReadonlySet<string> = new Set(['purchase']);
+export const RESERVED_EVENT_NAMES: ReadonlySet<string> = new Set(['purchase', 'free_template_download']);
 
 /** Real purchase rows always carry this dedupe key prefix; stats count only those, never a forged name. */
 export const PURCHASE_KEY_SQL = "dedupe_key LIKE 'purchase:%'";
@@ -98,7 +98,8 @@ const INSERT = `INSERT INTO events (ts, day, vid, sid, type, name, path, ref_hos
 
 export async function recordEvent(
   db: D1Like,
-  input: TrackInput,
+  /** vid is null for events with no visitor (a plain download link), so they never count as a visitor. */
+  input: Omit<TrackInput, 'vid'> & { vid: string | null },
   ctx: { ts: number; country: string | null; device: string; userId: string | null },
 ): Promise<void> {
   await db

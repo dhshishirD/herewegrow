@@ -9,6 +9,7 @@ import { useCheckout } from '../components/Checkout';
 import { PageHead } from '../components/PageHead';
 import { DiscountLadder } from '../components/CartDrawer';
 import { useCart } from '../lib/cart';
+import { FREE_BUTTON, FREE_LABEL, FREE_TEMPLATE_IDS, freeDownloadUrl, isFreeTemplate } from '../../shared/freeTemplates';
 import { num, taka, useLang } from '../lib/lang';
 import { Link } from '../lib/router';
 import { BIODATA_HUB_PATH, BIODATA_STYLES, biodataPreview, biodataStylePath } from '../../shared/biodataStyles';
@@ -60,6 +61,7 @@ function AddToCart({ id, compact = false }: { id: string; compact?: boolean }) {
   const { t } = useLang();
   const { has, toggle } = useCart();
   const added = has(id);
+  if (isFreeTemplate(id)) return null;
   return (
     <button type="button" aria-pressed={added} onClick={() => toggle(id)}
       className={compact
@@ -101,7 +103,7 @@ function TemplateCard({ tpl }: { tpl: Template }) {
       <Link href={`/templates/${tpl.id}`} className="block">
         <div className="mt-3 flex items-start justify-between gap-3">
           <h3 className="text-base font-semibold leading-snug group-hover:text-leaf">{t(tpl.title)}</h3>
-          <p className="font-display text-lg font-bold text-leaf whitespace-nowrap">{taka(SINGLE_TEMPLATE_PRICE, lang)}</p>
+          <p className="font-display text-lg font-bold text-leaf whitespace-nowrap">{isFreeTemplate(tpl.id) ? t(FREE_LABEL) : taka(SINGLE_TEMPLATE_PRICE, lang)}</p>
         </div>
         <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
           <StyleBadge style={tpl.style} />
@@ -126,8 +128,8 @@ export function TemplatesPage() {
 
   const title = t({ en: 'CV templates you can edit in Word', bn: 'Word-এ এডিট করার মতো সিভি টেমপ্লেট' });
   const intro = t({
-    en: `${ON_SALE_COUNT} templates made by our CV team. See every page before you buy, pay ${taka(SINGLE_TEMPLATE_PRICE, 'en')} with bKash or Nagad, and download the Word file straight away.`,
-    bn: `আমাদের সিভি টিমের তৈরি ${num(String(ON_SALE_COUNT), 'bn')}টি টেমপ্লেট। কেনার আগে প্রতিটি পৃষ্ঠা দেখুন, বিকাশ বা নগদে ${taka(SINGLE_TEMPLATE_PRICE, 'bn')} দিন, সাথে সাথে Word ফাইল ডাউনলোড করুন।`,
+    en: `${ON_SALE_COUNT} templates made by our CV team, ${FREE_TEMPLATE_IDS.length} of them free. See every page first. For a paid one, pay ${taka(SINGLE_TEMPLATE_PRICE, 'en')} with bKash or Nagad and download the Word file straight away.`,
+    bn: `আমাদের সিভি টিমের তৈরি ${num(String(ON_SALE_COUNT), 'bn')}টি টেমপ্লেট, এর মধ্যে ${num(String(FREE_TEMPLATE_IDS.length), 'bn')}টি ফ্রি। আগে প্রতিটি পৃষ্ঠা দেখুন। পেইড টেমপ্লেটে বিকাশ বা নগদে ${taka(SINGLE_TEMPLATE_PRICE, 'bn')} দিয়ে সাথে সাথে Word ফাইল ডাউনলোড করুন।`,
   });
   useEffect(() => setPageMeta(title, intro, '/templates'), [title, intro]);
 
@@ -153,6 +155,7 @@ export function TemplatesPage() {
 
   const best = findProduct('pack-best-40');
   const { addMany, setOpen } = useCart();
+  const sellable = list.filter((x) => !isFreeTemplate(x.id));
 
   return (
     <>
@@ -250,12 +253,12 @@ export function TemplatesPage() {
           <p className="text-sm text-muted" aria-live="polite">
             {t({ en: `${list.length} templates`, bn: `${num(String(list.length), 'bn')}টি টেমপ্লেট` })}
           </p>
-          {list.length > 1 && (
+          {sellable.length > 1 && (
             <button type="button" className="font-display font-semibold text-leaf underline decoration-2 underline-offset-[6px] hover:text-leaf-dark"
-              onClick={() => { addMany(list.map((x) => x.id)); setOpen(true); }}>
+              onClick={() => { addMany(sellable.map((x) => x.id)); setOpen(true); }}>
               {style === 'all' && sector === 'all' && category === 'all' && !query
-                ? t({ en: `Add all ${list.length} to cart`, bn: `সব ${num(String(list.length), 'bn')}টি কার্টে যোগ করুন` })
-                : t({ en: `Add these ${list.length} to cart`, bn: `এই ${num(String(list.length), 'bn')}টি কার্টে যোগ করুন` })}
+                ? t({ en: `Add all ${sellable.length} paid to cart`, bn: `সব ${num(String(sellable.length), 'bn')}টি পেইড কার্টে যোগ করুন` })
+                : t({ en: `Add these ${sellable.length} to cart`, bn: `এই ${num(String(sellable.length), 'bn')}টি কার্টে যোগ করুন` })}
             </button>
           )}
         </div>
@@ -361,8 +364,12 @@ export function TemplateDetail({ id }: { id: string }) {
   const tpl = base ? applyOverrides([base], map, { keepHidden: true })[0] : undefined;
 
   const title = tpl ? t(tpl.title) : '';
+  const free = isFreeTemplate(id);
   const desc = tpl
-    ? t({
+    ? t(free ? {
+        en: `Editable Word CV template, ${tpl.pages} ${tpl.pages === 1 ? 'page' : 'pages'}, ${STYLE_LABEL[tpl.style].en}. Free download, no payment or login.`,
+        bn: `এডিটযোগ্য Word সিভি টেমপ্লেট, ${num(String(tpl.pages), 'bn')} পৃষ্ঠা, ${STYLE_LABEL[tpl.style].bn}। ফ্রি ডাউনলোড, পেমেন্ট বা লগইন লাগে না।`,
+      } : {
         en: `Editable Word CV template, ${tpl.pages} ${tpl.pages === 1 ? 'page' : 'pages'}, ${STYLE_LABEL[tpl.style].en}. See every page, pay ${taka(SINGLE_TEMPLATE_PRICE, 'en')} with bKash or Nagad and download instantly.`,
         bn: `এডিটযোগ্য Word সিভি টেমপ্লেট, ${num(String(tpl.pages), 'bn')} পৃষ্ঠা, ${STYLE_LABEL[tpl.style].bn}। প্রতিটি পৃষ্ঠা দেখুন, বিকাশ বা নগদে ${taka(SINGLE_TEMPLATE_PRICE, 'bn')} দিয়ে সাথে সাথে ডাউনলোড করুন।`,
       })
@@ -454,12 +461,12 @@ export function TemplateDetail({ id }: { id: string }) {
             <p className="mt-3 text-muted">{t(STYLE_HINT[tpl.style])}</p>
 
             <div className="mt-6 rounded-2xl p-6 ring-1 ring-line">
-              <p className="font-display text-4xl font-bold text-leaf">{taka(SINGLE_TEMPLATE_PRICE, lang)}</p>
+              <p className="font-display text-4xl font-bold text-leaf">{free ? t(FREE_LABEL) : taka(SINGLE_TEMPLATE_PRICE, lang)}</p>
               <ul className="mt-4 space-y-1.5">
                 {[
                   { en: 'Editable Word file (.docx), opens in Word and Google Docs', bn: 'এডিটযোগ্য Word ফাইল (.docx), Word ও Google Docs-এ খোলে' },
                   { en: 'Sample text to replace with your own details', bn: 'নিজের তথ্য বসানোর জন্য নমুনা লেখা' },
-                  { en: 'Download right after you pay', bn: 'পেমেন্টের পরই ডাউনলোড' },
+                  free ? { en: 'No payment or login', bn: 'পেমেন্ট বা লগইন লাগে না' } : { en: 'Download right after you pay', bn: 'পেমেন্টের পরই ডাউনলোড' },
                   ...(tpl.bonus ? [{ en: 'Free bonus: plain ATS version and a how-to guide (PDF)', bn: 'ফ্রি বোনাস: সাধারণ ATS ভার্সন ও কীভাবে ব্যবহার করবেন গাইড (PDF)' }] : []),
                 ].map((line) => (
                   <li key={line.en} className="flex gap-2.5">
@@ -474,16 +481,25 @@ export function TemplateDetail({ id }: { id: string }) {
                 </p>
               ) : (
                 <>
-              <button type="button" className="btn btn-primary mt-5 w-full" onClick={() => order(`tpl-${tpl.id}`)}>
-                {t({ en: `Buy for ${taka(SINGLE_TEMPLATE_PRICE, 'en')}`, bn: `${taka(SINGLE_TEMPLATE_PRICE, 'bn')}-এ কিনুন` })}
-              </button>
+              {free ? (
+                <a href={freeDownloadUrl(tpl.id, `/templates/${tpl.id}`)} rel="nofollow" className="btn btn-primary mt-5 w-full text-center">{t(FREE_BUTTON)}</a>
+              ) : (
+                <button type="button" className="btn btn-primary mt-5 w-full" onClick={() => order(`tpl-${tpl.id}`)}>
+                  {t({ en: `Buy for ${taka(SINGLE_TEMPLATE_PRICE, 'en')}`, bn: `${taka(SINGLE_TEMPLATE_PRICE, 'bn')}-এ কিনুন` })}
+                </button>
+              )}
               {presetFor(tpl.id) && (
                 <Link href={`/builder?template=${tpl.id}`} className="btn btn-quiet mt-3 w-full text-center">
                   {t({ en: 'Or build it online with your details, free to try', bn: 'অথবা নিজের তথ্য দিয়ে অনলাইনেই বানান, ফ্রি ট্রাই' })}
                 </Link>
               )}
-              <div className="mt-3"><AddToCart id={tpl.id} /></div>
-              <p className="mt-2 text-center text-sm text-muted">{t({ en: 'Buying more than one? Add to cart: up to 35% off each.', bn: 'একাধিক কিনবেন? কার্টে যোগ করুন: প্রতিটিতে ৩৫% পর্যন্ত ছাড়।' })}</p>                </>
+              {!free && (
+                <>
+                  <div className="mt-3"><AddToCart id={tpl.id} /></div>
+                  <p className="mt-2 text-center text-sm text-muted">{t({ en: 'Buying more than one? Add to cart: up to 35% off each.', bn: 'একাধিক কিনবেন? কার্টে যোগ করুন: প্রতিটিতে ৩৫% পর্যন্ত ছাড়।' })}</p>
+                </>
+              )}
+                </>
               )}
 
             </div>
@@ -497,7 +513,7 @@ export function TemplateDetail({ id }: { id: string }) {
               </p>
             )}
 
-            {packs.length > 0 && (
+            {!free && packs.length > 0 && (
               <div className="mt-6">
                 <h2 className="font-display text-lg font-bold">{t({ en: 'Also in these packs', bn: 'এই প্যাকগুলোতেও আছে' })}</h2>
                 <ul className="mt-2 divide-y divide-line border-y border-line">

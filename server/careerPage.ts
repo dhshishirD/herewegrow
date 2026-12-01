@@ -7,6 +7,7 @@ import type { RolePack } from './rolePack';
 import { renderSiteFooter, renderSiteHeader, SHELL_CSS } from './careerShell';
 import { relatedTemplates } from '../shared/careerTemplates';
 import { SINGLE_TEMPLATE_PRICE } from '../shared/templates';
+import { isFreeTemplate } from '../shared/freeTemplates';
 
 const SITE = 'https://herewegrow.pro';
 
@@ -85,7 +86,7 @@ function renderRelatedTemplates(pack: RolePack): string {
   return `<h2>CV formats for this role</h2><ul class="tpls">${tpls
     .map(
       (t) =>
-        `<li><a class="tpl" href="/templates/${esc(t.id)}"><img src="/templates/${esc(t.id)}/thumb.webp" alt="${esc(t.title.en)} preview" width="420" height="594" loading="lazy" decoding="async" /><strong>${esc(t.title.en)}</strong><span>${t.pages} ${t.pages === 1 ? 'page' : 'pages'} · BDT ${SINGLE_TEMPLATE_PRICE}</span></a></li>`,
+        `<li><a class="tpl" href="/templates/${esc(t.id)}"><img src="/templates/${esc(t.id)}/thumb.webp" alt="${esc(t.title.en)} preview" width="420" height="594" loading="lazy" decoding="async" /><strong>${esc(t.title.en)}</strong><span>${t.pages} ${t.pages === 1 ? 'page' : 'pages'} · ${isFreeTemplate(t.id) ? 'Free' : `BDT ${SINGLE_TEMPLATE_PRICE}`}</span></a></li>`,
     )
     .join('')}</ul><p><a href="/templates">See all CV templates</a></p>`;
 }

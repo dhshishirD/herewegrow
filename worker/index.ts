@@ -16,6 +16,7 @@ import { handleAccount } from '../server/account';
 import { handleCvs } from '../server/cvs';
 import { handlePartner } from '../server/partner';
 import { handleDownload } from '../server/downloads';
+import { handleFreeDownload } from '../server/freeDownload';
 import { sendReminders } from '../server/entitlements';
 import { rollupOld } from '../server/retention';
 import { weeklyBackup } from '../server/backup';
@@ -44,6 +45,7 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
       if (pathname.startsWith('/api/account/')) return handleAccount(request, env, pathname);
       if (pathname.startsWith('/api/partner/')) return handlePartner(request, env, pathname);
       if (pathname === '/api/download' && request.method === 'GET') return handleDownload(request, env);
+      if (pathname === '/api/free-download' && request.method === 'GET') return handleFreeDownload(request, env);
       if (pathname === '/api/t' && request.method === 'POST') return handleTrack(request, env);
       if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
       if (pathname === '/api/contact') return handleContact(request, env);

@@ -1,6 +1,7 @@
 // Real body copy for every template page. One builder feeds both the pre-rendered HTML (scripts/seo.ts)
 // and the React page (src/pages/Templates.tsx), so crawlers and visitors read the same text.
 // Everything here comes from template data or from short, general sentences. No invented facts.
+import { isFreeTemplate } from './freeTemplates';
 import { TEMPLATES, SECTORS, SINGLE_TEMPLATE_PRICE, CATEGORIES, hubOf, type Template } from './templates';
 import { isRetired, isVariant, shouldIndex } from './templateTiers';
 import { categoryPath, liveCategoryFor } from './categoryCopy';
@@ -287,11 +288,12 @@ export function templateGuide(t: Template, all: readonly Template[] = TEMPLATES)
   /** Independent 0/1 choice for a named slot of this template. */
   const pick = (slot: string): 0 | 1 => (hashId(`${t.id}#${slot}`) % 2) as 0 | 1;
   const price = bnPrice();
+  const free = isFreeTemplate(t.id);
   const styleBn = t.style === 'ats' ? 'ATS-ফ্রেন্ডলি' : 'ডিজাইনড';
   const field = hubCopy ? (CATEGORIES.find((c) => c.id === hub)?.name.bn ?? sector.name.bn) : sector.name.bn;
 
   const topic = TOPIC_HUB[hub] ?? TOPIC_SECTOR[t.sector];
-  const summary = `${t.title.bn}: ${bnNum(t.pages)} পৃষ্ঠার ${styleBn} Word ${noun} ফরম্যাট (${topic}), ${field} ক্ষেত্রের জন্য। মূল্য ${price}।`;
+  const summary = `${t.title.bn}: ${bnNum(t.pages)} পৃষ্ঠার ${styleBn} Word ${noun} ফরম্যাট (${topic}), ${field} ক্ষেত্রের জন্য। ${free ? 'ফ্রি ডাউনলোড, পেমেন্ট বা লগইন লাগে না।' : `মূল্য ${price}।`}`;
   const pageNote =
     t.pages === 1
       ? 'এক পৃষ্ঠার ফরম্যাট, তাই সিভি সংক্ষিপ্ত ও এক নজরে পড়ার মতো রাখা সহজ।'
@@ -304,7 +306,7 @@ export function templateGuide(t: Template, all: readonly Template[] = TEMPLATES)
       : t.photo === false
         ? 'এতে ছবির জায়গা নেই, তাই ছবি ছাড়া আবেদনের জন্য সুবিধা।'
         : '';
-  const kwLine = [
+  const kwLine = free ? `${topic} খুঁজছেন? বাংলাদেশের চাকরির আবেদনের জন্য সাজানো এই Word CV template ফ্রি ডাউনলোড করে সরাসরি নিজের তথ্য বসাতে পারবেন।` : [
     `${topic} খুঁজছেন? বাংলাদেশের চাকরির আবেদনের জন্য সাজানো এই Word CV template কিনে সরাসরি নিজের তথ্য বসাতে পারবেন।`,
     `বাংলাদেশে চাকরির আবেদনে ${topic} হিসেবে ব্যবহার করার মতো একটি ${styleBn} Word ফাইল। কেনার পর নিজের মতো এডিট করা যায়।`,
   ][pick('kw')];
@@ -339,6 +341,11 @@ export function templateGuide(t: Template, all: readonly Template[] = TEMPLATES)
     ['শেষে Word থেকেই PDF হিসেবে সেভ করে আবেদনে ব্যবহার করুন।', 'সবশেষে "Save as" দিয়ে PDF করে নিন, তারপর আবেদনে বা ইমেইলে পাঠান।'][pick('s4')],
   ];
 
+  if (free) {
+    steps[0] = 'ডাউনলোড বোতামে চাপ দিন। পেমেন্ট বা লগইন লাগে না।';
+    steps[1] = '.docx ফাইলটি নিজের ডিভাইসে সেভ করুন।';
+  }
+
   const faq = [
     [
       {
@@ -350,7 +357,9 @@ export function templateGuide(t: Template, all: readonly Template[] = TEMPLATES)
         a: `হ্যাঁ। ${t.title.bn} একটি .docx ফাইল, তাই Word বা Google Docs-এ লেখা, ফন্ট ও সেকশন নিজের মতো বদলে নিতে পারবেন।`,
       },
     ][pick('faq1')],
-    [
+    free
+      ? { q: 'এই ফরম্যাট কি সত্যিই ফ্রি?', a: 'হ্যাঁ। পেমেন্ট বা লগইন ছাড়াই Word (.docx) ফাইলটি ডাউনলোড করা যায়।' }
+      : [
       {
         q: 'পেমেন্টের পর কখন ডাউনলোড করতে পারব?',
         a: `bKash বা Nagad-এ ${price} পরিশোধের পরেই ডাউনলোড করা যায়।`,

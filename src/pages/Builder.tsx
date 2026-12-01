@@ -39,6 +39,7 @@ import { SummaryHelper } from '../builder/SummaryHelper';
 import { BuilderInfo } from '../builder/BuilderInfo';
 import { DESIGN_GROUPS, templateForDesign } from '../../shared/builderContent';
 import { SINGLE_TEMPLATE_PRICE, TEMPLATES } from '../../shared/templates';
+import { isFreeTemplate } from '../../shared/freeTemplates';
 import { JobTailor, type CopyResult } from '../builder/JobTailor';
 import { addSkill } from '../builder/tailor';
 import { PageHead } from '../components/PageHead';
@@ -323,7 +324,9 @@ function DesignGallery({ state, pro, onPick, t }: { state: BuilderState; pro: bo
         <p className="mt-3 text-sm text-muted">
           {t({ en: 'This look matches our Word template ', bn: 'এই ডিজাইন আমাদের Word টেমপ্লেটের মতো: ' })}
           <Link href={`/templates/${tpl.id}`} className="font-semibold text-leaf underline underline-offset-4">{t(tpl.title)}</Link>
-          {t({ en: ` (৳${SINGLE_TEMPLATE_PRICE}). Try it free here first.`, bn: ` (৳${num(String(SINGLE_TEMPLATE_PRICE), 'bn')})। আগে এখানে ফ্রি-তে দেখে নিন।` })}
+          {t(isFreeTemplate(tpl.id)
+            ? { en: ' (free Word download).', bn: ' (ফ্রি Word ডাউনলোড)।' }
+            : { en: ` (৳${SINGLE_TEMPLATE_PRICE}). Try it free here first.`, bn: ` (৳${num(String(SINGLE_TEMPLATE_PRICE), 'bn')})। আগে এখানে ফ্রি-তে দেখে নিন।` })}
         </p>
       )}
     </div>

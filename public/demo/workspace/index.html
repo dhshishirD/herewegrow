@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ওয়ার্কস্পেস ম্যানেজমেন্ট ডেমো</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="টিম টাস্ক, উপস্থিতি, ছুটি অনুমোদন ও মাসিক রিপোর্টসহ অফিস ম্যানেজমেন্ট সিস্টেমের লাইভ ডেমো।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HereWeGrow Development">
+<meta property="og:title" content="ওয়ার্কস্পেস ম্যানেজমেন্ট ড্যাশবোর্ড ডেমো | HereWeGrow Development">
+<meta property="og:description" content="টিম টাস্ক, উপস্থিতি, ছুটি অনুমোদন ও মাসিক রিপোর্টসহ অফিস ম্যানেজমেন্ট সিস্টেমের লাইভ ডেমো।">
+<meta property="og:url" content="https://herewegrow.pro/demo/workspace/">
+<meta property="og:image" content="https://herewegrow.pro/demo/assets/thumbs/workspace.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{--navy:#050E2D;--accent:#1F4FD8;--accent-soft:#EAF0FD;--ink:#0B1535;--mute:#5E6683;--paper:#F7F5F0;--card:#FFFFFF;--line:#DDD9CE;--good:#157A3F;--warn:#A8650A;--bad:#B4261E;--display:'Noto Serif Bengali','FreeSerif',serif;--body:'Hind Siliguri','DejaVu Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;color-scheme:light}
+button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);text-wrap:balance;line-height:1.3}
+.ribbon{background:var(--navy);color:#fff;font-size:15px}
+.ribbon .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.tag{background:#F5B73B;color:var(--navy);font-weight:600;font-size:13px;padding:2px 10px;border-radius:999px}
+.ribbon label{display:flex;align-items:center;gap:8px}
+.ribbon input[type=text]{background:#12214F;border:1px solid #31427E;border-radius:8px;color:#fff;padding:5px 10px;width:190px;font-size:15px}
+.sw{display:flex;gap:6px}.sw button{width:22px;height:22px;border-radius:50%;border:2px solid #fff3;cursor:pointer}.sw button[aria-pressed=true]{border-color:#fff}
+.grow{flex:1}
+.pill{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:7px 16px;font-weight:600;cursor:pointer;font-size:15px}.pill:hover{background:#F5B73B}
+.pill.ghost{background:transparent;color:#fff;border:1.5px solid #fff6}
+.try{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:15px}
+.try .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:8px;padding-bottom:8px;color:var(--mute)}
+.try .c{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--navy);font-weight:500}
+header.site{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff}
+nav{display:flex;gap:22px;margin-left:auto}nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:16px}nav a:hover{color:var(--accent)}
+@media(max-width:760px){nav{display:none}header.site .btn{margin-left:auto}}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}.btn:hover{filter:brightness(.92)}
+.btn.line{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+section{padding:48px 0}section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}.sec-h h2{font-size:clamp(26px,3.4vw,36px)}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:.06em;font-size:14px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px #0B15351a,0 24px 48px -28px #050E2D66}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 16px;cursor:pointer;font-weight:500}.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.f{margin-top:12px}.f label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.close{background:var(--navy);color:#fff;padding:56px 0}.close h2{color:#fff;font-size:clamp(28px,4vw,42px);max-width:640px}.close h2 em{color:#8FB0FF;font-style:italic}
+.close ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 24px;margin:24px 0 28px;max-width:880px}
+.close li{padding-left:26px;position:relative;color:#D5DCF2}.close li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:3px solid #8FB0FF;border-bottom:3px solid #8FB0FF;transform:rotate(-45deg)}
+.close .pill{font-size:18px;padding:12px 28px}.close small{display:block;margin-top:14px;color:#9AA7D1;font-size:14px}
+footer.s{padding:18px 0;font-size:14px;color:var(--mute);text-align:center}
+.modal{position:fixed;inset:0;background:#050E2D99;display:none;place-items:center;z-index:60;padding:16px}.modal.on{display:grid}
+.sheet{background:#fff;border-radius:20px;max-width:540px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+.sheet h3{font-size:24px;margin-bottom:6px}.sheet p{color:var(--mute);margin-bottom:10px}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.receipt{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:15px}.receipt div{display:flex;justify-content:space-between;padding:3px 0;gap:12px}
+.msg{background:#F0EEE7;border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;display:none;z-index:70}.toast.on{display:block}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#F0EEE7;border-radius:999px;padding:4px;margin:12px 0}.tabs button{border:0;background:transparent;padding:8px;border-radius:999px;cursor:pointer;font-weight:500;color:var(--mute)}.tabs button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 3px #0003}
+.bar{height:8px;background:#ECE9E0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+.shell{display:grid;grid-template-columns:220px 1fr;gap:0;margin:28px auto;background:#fff;border-radius:22px;box-shadow:0 0 0 1px #0B15351a,0 40px 80px -40px #050E2D88;overflow:hidden;min-height:640px}
+@media(max-width:820px){.shell{grid-template-columns:1fr}}
+.sb{background:var(--navy);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:820px){.sb{flex-direction:row;overflow:auto;padding:10px}}
+.sb .lg{font:700 18px var(--display);padding:6px 10px 16px;display:flex;gap:10px;align-items:center}@media(max-width:820px){.sb .lg{display:none}}
+.sb .lg i{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-style:normal;font-size:15px}
+.sb button{background:transparent;border:0;color:#B9C3E6;text-align:left;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:500;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.sb button[aria-selected=true]{background:#ffffff1c;color:#fff}.sb button b{background:var(--accent);color:#fff;border-radius:99px;padding:0 8px;font-size:13px}
+.sb .me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;font-size:14px;color:#B9C3E6}@media(max-width:820px){.sb .me{display:none}}
+.sb .me i{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none}.sb .me svg{width:100%;height:100%;display:block}
+.mn{padding:24px;background:var(--paper);min-width:0}
+.top2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}.top2 h2{font-size:26px}.top2 small{color:var(--mute)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:900px){.kp{grid-template-columns:1fr 1fr}}
+.kp div{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 0 0 1px #0B15351a}.kp b{display:block;font:700 28px var(--display);color:var(--accent)}.kp span{font-size:14px;color:var(--mute)}
+.pn{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 0 0 1px #0B15351a}.pn h3{font:600 17px var(--body);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:12px}@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.act{list-style:none}.act li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.act li:last-child{border:0}.act i{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none}.act svg{width:100%;height:100%;display:block}.act small{color:var(--mute);margin-left:auto;white-space:nowrap}
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:820px){.kb{grid-template-columns:1fr}}
+.col{background:#EFEDE6;border-radius:14px;padding:10px;min-height:260px}.col h3{font:600 15px var(--body);padding:4px 6px 8px;display:flex;justify-content:space-between}.col h3 b{color:var(--mute)}
+.tk{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 2px #0003;animation:in .3s}.tk p{font-size:15px;font-weight:500}.tk .m{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--mute)}.tk .m i{width:22px;height:22px;border-radius:50%;overflow:hidden;flex:none}.tk .m svg{width:100%;height:100%;display:block}
+.pr{border-radius:99px;padding:0 8px;font-size:12px;font-weight:600}.pr.h{background:#FDE7E5;color:var(--bad)}.pr.m2{background:#FFF1D9;color:var(--warn)}.pr.l{background:#E5F6EC;color:var(--good)}
+.mv{margin-left:auto;display:flex;gap:4px}.mv button{border:1px solid var(--line);background:#fff;border-radius:8px;width:28px;height:26px;cursor:pointer}
+.addt{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.addt input{flex:1;min-width:180px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}.addt select{border:1.5px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.at{width:100%;border-collapse:collapse}.at td{padding:9px 6px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}.at .av{width:34px;height:34px;border-radius:50%;overflow:hidden;display:block}.at .av svg{width:100%;height:100%;display:block}
+.seg{display:inline-flex;background:#EFEDE6;border-radius:99px;padding:3px}.seg button{border:0;background:transparent;border-radius:99px;padding:3px 12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--mute)}.seg button.on.p{background:var(--good);color:#fff}.seg button.on.a{background:var(--bad);color:#fff}.seg button.on.l{background:var(--warn);color:#fff}
+.lv{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.lv:last-child{border:0}.lv .av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none}.lv .av svg{width:100%;height:100%}.lv div.t{flex:1;font-size:15px}.lv small{color:var(--mute);display:block}.lv .ok,.lv .no{border:0;border-radius:99px;padding:5px 14px;font-weight:600;cursor:pointer;font-size:14px}.lv .ok{background:var(--good);color:#fff}.lv .no{background:#FDE7E5;color:var(--bad)}
+.st{font-weight:600;font-size:14px;border-radius:99px;padding:2px 12px}
+
+.back-demo{color:#D5DCF2;text-decoration:none;font-weight:500;font-size:13px;padding:2px 9px;border:1px solid #31427E;border-radius:999px;white-space:nowrap;transition:border-color .15s,color .15s}.back-demo:hover{color:#fff;border-color:#8FB0FF}.ribbon .wrap{gap:8px 10px!important}.ribbon input[type=text]{width:155px!important;max-width:155px}
+</style></head><body><div class="ribbon"><div class="wrap"><a class="back-demo" href="../">← সব ডেমো</a>
+  <span class="tag">লাইভ ডেমো</span><span>নমুনা কর্মী ও তথ্য, সবকিছু ক্লিক করে চালিয়ে দেখুন</span>
+<label>সংস্থার নাম <input type="text" id="orgIn" value="নমুনা অফিস" maxlength="30" aria-label="সংস্থার নাম"></label>
+<span class="sw" role="group" aria-label="রং"><button style="background:#1F4FD8" data-c="#1F4FD8" aria-pressed="true" aria-label="নীল"></button><button style="background:#0E7C66" data-c="#0E7C66" aria-pressed="false" aria-label="সবুজ"></button><button style="background:#B4472B" data-c="#B4472B" aria-pressed="false" aria-label="মেরুন"></button><button style="background:#6B3FA0" data-c="#6B3FA0" aria-pressed="false" aria-label="বেগুনি"></button></span>
+<span class="grow"></span><button class="pill" data-cta>এমন সিস্টেম চাই</button></div></div>
+<div class="try"><div class="wrap"><span>চেষ্টা করুন:</span><span class="c">১. টাস্কে নতুন কাজ যোগ করুন</span><span class="c">২. টাস্ক সরিয়ে ড্যাশবোর্ডের চার্ট দেখুন</span><span class="c">৩. উপস্থিতি বদলান</span><span class="c">৪. ছুটির আবেদন অনুমোদন করুন</span></div></div>
+<main class="wrap"><div class="shell">
+<aside class="sb" role="tablist"><div class="lg"><i>◧</i><span class="orgName">নমুনা অফিস</span></div>
+<button role="tab" data-t="dash" aria-selected="true">ড্যাশবোর্ড</button><button role="tab" data-t="task" aria-selected="false">টাস্ক</button><button role="tab" data-t="att" aria-selected="false">উপস্থিতি</button><button role="tab" data-t="lv" aria-selected="false">ছুটি <b id="lvb">৩</b></button>
+<div class="me"><i id="meav"></i><span>ম্যানেজার<br><small>নমুনা ব্যবহারকারী</small></span></div></aside>
+<div class="mn" id="mn"></div></div></main>
+<section class="close"><div class="wrap"><h2>আপনার অফিস বা সংস্থার জন্য এমন একটি <em>সিস্টেম</em> চান?</h2><ul><li>টাস্ক, উপস্থিতি ও ছুটি এক জায়গায়</li><li>মাসের রিপোর্ট নিজে থেকেই তৈরি</li><li>কে কী করছে এক নজরে</li><li>আপনার কাজের ধরন অনুযায়ী সাজানো</li><li>ফোনেও চলে, বাংলায় তৈরি</li><li>এক্সেল ও খাতার ঝামেলা থেকে মুক্তি</li></ul><button class="pill" data-cta>WhatsApp-এ মূল্য জানুন</button><small>HereWeGrow Development · এটি একটি ডেমো, সব কর্মী ও সংখ্যা নমুনা</small></div></section>
+<footer class="s">© নমুনা ডেমো · HereWeGrow Development</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div><div class="toast" id="toast" role="status"></div><script>/* generated illustrations: seeded, vector, no external images */
+const ART=(()=>{
+const rng=s=>{let a=(s|0)+0x6D2B79F5;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const mix=(h,w,a)=>{const p=x=>parseInt(x,16),r=[1,3,5].map(i=>p(h.slice(i,i+2))),q=[1,3,5].map(i=>p(w.slice(i,i+2)));return'#'+r.map((v,i)=>Math.round(v*(1-a)+q[i]*a).toString(16).padStart(2,'0')).join('')};
+const SK=['#F1C9A5','#E0B08A','#C98F65','#9A6A47','#6F4A33'],HR=['#1A1A1F','#2E2019','#4A3326','#14141C'],SH=['#1F4FD8','#0E7C66','#B4472B','#6B3FA0','#C98A1B','#0B1535'];
+let uid=0;
+function avatar(seed,bg){const r=rng(hash(seed)),sk=SK[Math.floor(r()*SK.length)],hr=HR[Math.floor(r()*HR.length)],sh=SH[Math.floor(r()*SH.length)],st=Math.floor(r()*4),id='av'+(uid++);bg=bg||mix(sh,'#ffffff',.78);
+ const hair=[`<path d="M30 46c0-16 9-24 20-24s20 8 20 24c-4-9-10-13-20-13s-16 4-20 13z" fill="${hr}"/>`,
+  `<path d="M28 50c-2-20 8-28 22-28s24 8 22 28c-2-10-6-17-22-17S30 40 28 50z" fill="${hr}"/><circle cx="50" cy="20" r="8" fill="${hr}"/>`,
+  `<path d="M26 62c-4-26 6-40 24-40s28 14 24 40c-3-12-6-24-24-24S29 50 26 62z" fill="${hr}"/>`,
+  `<path d="M30 44c0-14 9-20 20-20s20 6 20 20z" fill="${hr}"/><rect x="28" y="40" width="44" height="6" rx="3" fill="${sh}"/>`][st];
+ return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/><path d="M12 100c2-20 16-28 38-28s36 8 38 28z" fill="${sh}"/><path d="M42 66h16v12c-4 4-12 4-16 0z" fill="${mix(sk,'#000000',.12)}"/>${st===2?hair:''}<ellipse cx="50" cy="48" rx="19" ry="21" fill="${sk}"/>${st!==2?hair:''}<circle cx="43" cy="49" r="1.8" fill="#1A1A1F"/><circle cx="57" cy="49" r="1.8" fill="#1A1A1F"/><path d="M44 58q6 5 12 0" stroke="#7A3B2E" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
+function kid(x,y,s,c1,sk,hr){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="0" width="12" height="18" rx="5" fill="${c1}"/><rect x="-5" y="18" width="4" height="9" rx="2" fill="#2B2F45"/><rect x="1" y="18" width="4" height="9" rx="2" fill="#2B2F45"/><circle cx="0" cy="-6" r="6" fill="${sk}"/><path d="M-6 -7a6 6 0 0 1 12 0c-3-3-9-3-12 0z" fill="${hr}"/><rect x="-9" y="4" width="5" height="8" rx="1.5" fill="#F5B73B"/></g>`}
+function tree(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="0" width="6" height="22" rx="2" fill="#6B4A32"/><circle cx="0" cy="-6" r="16" fill="${c}"/><circle cx="-10" cy="4" r="11" fill="${mix(c,'#000000',.1)}"/><circle cx="10" cy="3" r="11" fill="${mix(c,'#ffffff',.1)}"/></g>`}
+function scene(kind,acc,seed){acc=acc||'#1F4FD8';const r=rng(hash((seed||'')+kind)),sky1=mix(acc,'#ffffff',.82),sky2=mix(acc,'#ffffff',.55),g1=mix('#2F8F5B',acc,.08),g2=mix('#5CB27D',acc,.05),id='sc'+(uid++);
+ let body='';
+ if(kind==='school'){body=`<circle cx="320" cy="58" r="26" fill="#FFE29A"/><circle cx="320" cy="58" r="40" fill="#FFE29A" opacity=".25"/>
+  <path d="M0 170c60-30 120-30 190-8s140 18 210-12v90H0z" fill="${mix(g1,'#ffffff',.35)}"/>
+  <g><rect x="120" y="92" width="170" height="86" fill="#F4E8D3"/><path d="M108 94l97-44 97 44z" fill="${acc}"/><rect x="190" y="130" width="30" height="48" rx="4" fill="${mix(acc,'#000000',.3)}"/>
+  ${[0,1,2].map(i=>`<rect x="${134+i*0}" y="${104+i*0}" width="0" height="0"/>`).join('')}
+  ${[136,156,236,258].map(x=>`<rect x="${x}" y="108" width="16" height="20" rx="2" fill="#BFD5F2"/><rect x="${x}" y="140" width="16" height="20" rx="2" fill="#BFD5F2"/>`).join('')}
+  <rect x="204" y="28" width="3" height="26" fill="#6B4A32"/><path d="M207 28h26l-6 7 6 7h-26z" fill="#D9392B"/></g>
+  <path d="M0 176c80-10 160-8 400 0v64H0z" fill="${g2}"/><path d="M160 178c20 14 40 26 40 62h-40c0-28-16-44-40-62z" fill="#E9DDC3"/>
+  ${tree(60,150,1,'#3D9A63')}${tree(350,146,1.1,'#2F8F5B')}${kid(228,196,1.3,'#D9392B',SK[2],HR[0])}${kid(262,200,1.2,acc,SK[1],HR[1])}${kid(300,198,1.25,'#F5B73B',SK[3],HR[0])}`}
+ else if(kind==='city'||kind==='office'){const bs=[];let x=10;for(let i=0;i<9;i++){const w=30+Math.floor(r()*26),h=70+Math.floor(r()*110);bs.push(`<rect x="${x}" y="${230-h}" width="${w}" height="${h}" fill="${mix(acc,'#0B1535',.35+r()*.35)}"/>`+Array.from({length:Math.floor(h/18)},(_,j)=>`<rect x="${x+6}" y="${238-h+j*18}" width="${Math.max(6,w-12)}" height="7" rx="1" fill="${r()>.45?'#FFE29A':mix(acc,'#ffffff',.5)}" opacity=".85"/>`).join(''));x+=w+4}
+  body=`<circle cx="330" cy="50" r="22" fill="#FFE29A" opacity=".9"/>${bs.join('')}<rect y="228" width="400" height="12" fill="${mix(acc,'#0B1535',.6)}"/>`}
+ else{body=`<circle cx="200" cy="120" r="46" fill="#FFE29A" opacity=".9"/><path d="M0 150c70-40 130-10 200-30s130-30 200 10v110H0z" fill="${mix(g1,acc,.2)}"/><path d="M0 190c90-30 150 0 220-14s120-20 180 4v60H0z" fill="${g2}"/>${tree(70,172,1,'#3D9A63')}${tree(330,170,1.2,'#2F8F5B')}`}
+ return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky2}"/><stop offset="1" stop-color="${sky1}"/></linearGradient></defs><rect width="400" height="240" fill="url(#${id})"/>${body}</svg>`}
+function abstract(seed,pal){const r=rng(hash(seed)),P=pal||['#1F4FD8','#F5B73B','#0B1535','#E85D75','#2FB6A0'],id='ab'+(uid++);const sh=[];
+ for(let i=0;i<7;i++){const c=P[Math.floor(r()*P.length)],x=r()*400,y=r()*300,s=40+r()*130,o=.55+r()*.4,t=Math.floor(r()*4);
+  sh.push(t===0?`<circle cx="${x}" cy="${y}" r="${s/2}" fill="${c}" opacity="${o}"/>`:t===1?`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s*.6}" rx="${s*.08}" fill="${c}" opacity="${o}" transform="rotate(${Math.floor(r()*90-45)} ${x} ${y})"/>`:t===2?`<path d="M${x-s/2} ${y+s/3}A${s/2} ${s/2} 0 0 1 ${x+s/2} ${y+s/3}z" fill="${c}" opacity="${o}"/>`:`<path d="M${x} ${y-s/2}L${x+s/2} ${y+s/2}L${x-s/2} ${y+s/2}z" fill="${c}" opacity="${o}"/>`)}
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(P[0],'#ffffff',.2)}"/><stop offset="1" stop-color="${mix(P[2],'#ffffff',.1)}"/></linearGradient></defs><rect width="400" height="300" fill="url(#${id})"/>${sh.join('')}</svg>`}
+return{avatar,scene,abstract,mix,rng,hash}})();
+const WA_NUMBER="8801981505761"; // WhatsApp নম্বর (দেশকোডসহ, যেমন 8801XXXXXXXXX) বসালে CTA বাটন সরাসরি WhatsApp খুলবে
+const bn=n=>Number(n).toLocaleString('bn-BD');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function modal(h){$('#sheet').innerHTML=h;$('#modal').classList.add('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))$('#modal').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+function setAccent(c){const r=document.documentElement.style;r.setProperty('--accent',c);r.setProperty('--accent-soft',c+'1A')}
+$$('.sw button').forEach(b=>b.addEventListener('click',()=>{$$('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));setAccent(b.dataset.c);if(window.onAccent)onAccent(b.dataset.c)}));
+function ctaOpen(what,name){const m=`আসসালামু আলাইকুম, আমি "${name}" এর জন্য ${what} করাতে চাই। ডেমো দেখে যোগাযোগ করছি। মূল্য ও সময় জানাবেন।`;
+ modal(`<h3>এটি আপনার জন্য বানাই</h3><p>নিচের মেসেজটি WhatsApp-এ পাঠান। আপনার নাম আগেই বসানো আছে।</p><div class="msg" id="ctaMsg"></div><div class="row">${WA_NUMBER?`<a class="btn" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}">WhatsApp-এ পাঠান</a>`:`<button class="btn" id="copyMsg">মেসেজ কপি করুন</button>`}<button class="btn line" data-close>বন্ধ করুন</button></div>${WA_NUMBER?'':'<p style="margin-top:10px;font-size:14px">কপি করে আমাদের WhatsApp-এ পাঠান। নম্বর শীঘ্রই এখানে যুক্ত হবে।</p>'}`);
+ $('#ctaMsg').textContent=m;const c=$('#copyMsg');if(c)c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(m);toast('কপি হয়েছে')}catch(_){toast('নির্বাচন করে কপি করুন')}})}
+let org="নমুনা অফিস",tab='dash';
+const ST=[['সালমা আক্তার','হিসাব'],['রফিকুল ইসলাম','প্রকল্প'],['নাজমা খাতুন','মানবসম্পদ'],['তৌহিদ হাসান','আইটি'],['শিরিন সুলতানা','প্রশাসন'],['আব্দুল করিম','মাঠ কর্মসূচি'],['ফারজানা ইয়াসমিন','হিসাব'],['মেহেদী হাসান','আইটি']];
+let at=ST.map((s,i)=>({n:s[0],d:s[1],s:i===3?'l':i===6?'a':'p',t:['৯:০২','৮:৫৫','৯:১০','','৯:০০','৮:৪৮','','৯:২১'][i]}));
+let tasks=[{id:1,t:'মাসিক রিপোর্ট চূড়ান্ত করা',a:0,s:'doing',p:'h'},{id:2,t:'দাতা সভার নোট প্রস্তুত',a:1,s:'todo',p:'m2'},{id:3,t:'কর্মী প্রশিক্ষণের সূচি',a:2,s:'todo',p:'l'},{id:4,t:'সার্ভার ব্যাকআপ যাচাই',a:3,s:'done',p:'m2'},{id:5,t:'বাজেট বনাম ব্যয় বিশ্লেষণ',a:6,s:'doing',p:'h'},{id:6,t:'অফিস সরবরাহ অর্ডার',a:4,s:'done',p:'l'},{id:7,t:'মাঠ পরিদর্শনের প্রতিবেদন',a:5,s:'todo',p:'m2'}];
+let lv=[{n:0,w:'২ দিন, ৮–৯ ডিসেম্বর',r:'পারিবারিক কাজ'},{n:4,w:'১ দিন, ১০ ডিসেম্বর',r:'অসুস্থতা'},{n:7,w:'৩ দিন, ১৫–১৭ ডিসেম্বর',r:'বিয়ের অনুষ্ঠান'}];
+let feed=[['ম্যানেজার','রফিকুল ইসলামকে "দাতা সভার নোট" টাস্ক দিয়েছেন','১০ মিনিট আগে'],['সালমা আক্তার','"মাসিক রিপোর্ট" শুরু করেছেন','৩০ মিনিট আগে'],['তৌহিদ হাসান','"সার্ভার ব্যাকআপ" সম্পন্ন করেছেন','১ ঘণ্টা আগে']];
+const week=[['শনি',4],['রবি',6],['সোম',5],['মঙ্গল',8],['বুধ',7],['বৃহ',9]];
+const acc=()=>getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#1F4FD8';
+const nm={doing:'চলমান',todo:'করণীয়',done:'সম্পন্ন'};
+const av=n=>ART.avatar(ST[n][0]);
+function stats(){const pr=at.filter(x=>x.s==='p').length;return{pr,tot:at.length,doing:tasks.filter(t=>t.s==='doing').length,done:tasks.filter(t=>t.s==='done').length,todo:tasks.filter(t=>t.s==='todo').length}}
+function chart(done){const v=[...week,['আজ',done]],mx=Math.max(...v.map(x=>x[1]),10),W=520,H=200;
+ return `<svg viewBox="0 0 ${W} ${H+30}" style="width:100%" role="img" aria-label="সাপ্তাহিক সম্পন্ন টাস্ক">${[0,.5,1].map(f=>`<line x1="0" x2="${W}" y1="${H-f*H*.9}" y2="${H-f*H*.9}" stroke="#E5E2D8"/>`).join('')}${v.map((x,i)=>{const h=x[1]/mx*H*.9,w=46,gx=(W-v.length*w)/(v.length+1),xx=gx+i*(w+gx),last=i===v.length-1;return `<rect x="${xx}" y="${H-h}" width="${w}" height="${h}" rx="8" fill="${last?acc():ART.mix(acc(),'#ffffff',.65)}"/><text x="${xx+w/2}" y="${H-h-6}" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1535">${bn(x[1])}</text><text x="${xx+w/2}" y="${H+20}" text-anchor="middle" font-size="13" fill="#5E6683">${x[0]}</text>`}).join('')}</svg>`}
+function view(){const s=stats();$('#lvb').textContent=bn(lv.length);$('#lvb').style.display=lv.length?'':'none';
+ $$('.sb button[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+ const m=$('#mn');
+ if(tab==='dash'){m.innerHTML=`<div class="top2"><div><h2>শুভ সকাল, ম্যানেজার</h2><small><span class="orgName">${esc(org)}</span> · আজকের সারসংক্ষেপ</small></div><button class="btn" id="rep">মাসিক রিপোর্ট তৈরি করুন</button></div>
+ <div class="kp"><div><b>${bn(s.pr)}/${bn(s.tot)}</b><span>আজ উপস্থিত</span></div><div><b>${bn(s.doing)}</b><span>চলমান টাস্ক</span></div><div><b>${bn(s.done)}</b><span>আজ সম্পন্ন</span></div><div><b>${bn(lv.length)}</b><span>ছুটির আবেদন বাকি</span></div></div>
+ <div class="cols"><div class="pn"><h3>সপ্তাহের সম্পন্ন টাস্ক</h3>${chart(s.done)}</div><div class="pn"><h3>সাম্প্রতিক কার্যক্রম</h3><ul class="act">${feed.slice(0,6).map(f=>`<li><i>${ART.avatar(f[0])}</i><span>${esc(f[1])}</span><small>${f[2]}</small></li>`).join('')}</ul></div></div>`;
+  $('#rep').addEventListener('click',()=>{const pc=Math.round(s.pr/s.tot*100);modal(`<h3>মাসিক রিপোর্ট (নমুনা)</h3><p>${esc(org)} · ডিসেম্বর ২০২৬</p><div class="receipt"><div><span>গড় উপস্থিতি</span><b>${bn(pc)}%</b></div><div><span>সম্পন্ন টাস্ক</span><b>${bn(s.done+26)}</b></div><div><span>চলমান টাস্ক</span><b>${bn(s.doing)}</b></div><div><span>ছুটির আবেদন নিষ্পন্ন</span><b>${bn(12)}</b></div></div><p style="margin-top:10px">আসল সিস্টেমে এই রিপোর্ট নিজে থেকে তৈরি হয় এবং PDF বা এক্সেলে নামানো যায়।</p><div class="row"><button class="btn" data-close>ঠিক আছে</button><button class="btn line" data-cta>এমন সিস্টেম চাই</button></div>`)})}
+ if(tab==='task'){m.innerHTML=`<div class="top2"><div><h2>টাস্ক বোর্ড</h2><small>কার্ডের তীর বাটনে সরিয়ে দেখুন, ড্যাশবোর্ড সঙ্গে সঙ্গে বদলাবে</small></div></div>
+ <div class="addt"><input id="nt" placeholder="নতুন টাস্কের নাম" aria-label="নতুন টাস্ক"><select id="na" aria-label="দায়িত্বে">${ST.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select><select id="np" aria-label="অগ্রাধিকার"><option value="h">জরুরি</option><option value="m2" selected>মাঝারি</option><option value="l">কম</option></select><button class="btn" id="ad">যোগ করুন</button></div>
+ <div class="kb">${['todo','doing','done'].map(k=>`<div class="col"><h3>${nm[k]} <b>${bn(tasks.filter(t=>t.s===k).length)}</b></h3>${tasks.filter(t=>t.s===k).map(t=>`<div class="tk"><p>${esc(t.t)}</p><div class="m"><i>${av(t.a)}</i><span>${esc(ST[t.a][0])}</span><span class="pr ${t.p}">${{h:'জরুরি',m2:'মাঝারি',l:'কম'}[t.p]}</span><span class="mv">${k!=='todo'?`<button data-m="${t.id}" data-d="-1" aria-label="পেছনে">←</button>`:''}${k!=='done'?`<button data-m="${t.id}" data-d="1" aria-label="সামনে">→</button>`:''}</span></div></div>`).join('')||'<p style="color:var(--mute);font-size:14px;padding:8px">খালি</p>'}</div>`).join('')}</div>`;
+  $('#ad').addEventListener('click',()=>{const t=$('#nt').value.trim();if(!t){toast('টাস্কের নাম লিখুন');return}const a=+$('#na').value;tasks.push({id:Date.now(),t,a,s:'todo',p:$('#np').value});feed.unshift(['ম্যানেজার',`${ST[a][0]}-কে "${t}" টাস্ক দিয়েছেন`,'এইমাত্র']);view()});
+  $$('[data-m]').forEach(b=>b.addEventListener('click',()=>{const t=tasks.find(x=>x.id==b.dataset.m),o=['todo','doing','done'],n=o[o.indexOf(t.s)+ +b.dataset.d];t.s=n;feed.unshift([ST[t.a][0],`"${t.t}" ${n==='done'?'সম্পন্ন করেছেন':n==='doing'?'শুরু করেছেন':'আবার করণীয়তে রেখেছেন'}`,'এইমাত্র']);view()}))}
+ if(tab==='att'){const s=stats();m.innerHTML=`<div class="top2"><div><h2>আজকের উপস্থিতি</h2><small>${bn(Math.round(s.pr/s.tot*100))}% উপস্থিত · অবস্থা বদলে দেখুন</small></div></div><div class="pn"><table class="at">${at.map((x,i)=>`<tr><td style="width:44px"><span class="av">${av(i)}</span></td><td><b>${x.n}</b><br><small style="color:var(--mute)">${x.d}</small></td><td style="color:var(--mute);font-size:14px">${x.s==='p'?'এসেছেন '+x.t:''}</td><td style="text-align:right"><span class="seg">${[['p','উপস্থিত'],['a','অনুপস্থিত'],['l','ছুটিতে']].map(([k,l])=>`<button class="${k}${x.s===k?' on':''}" data-a="${i}" data-s="${k}">${l}</button>`).join('')}</span></td></tr>`).join('')}</table></div>`;
+  $$('[data-a]').forEach(b=>b.addEventListener('click',()=>{const x=at[+b.dataset.a];x.s=b.dataset.s;if(x.s==='p'&&!x.t)x.t='৯:৩০';view()}))}
+ if(tab==='lv'){m.innerHTML=`<div class="top2"><div><h2>ছুটির আবেদন</h2><small>অনুমোদন দিলে উপস্থিতিতে "ছুটিতে" হয়ে যাবে</small></div></div><div class="pn">${lv.length?lv.map((l,i)=>`<div class="lv"><div class="av">${av(l.n)}</div><div class="t"><b>${ST[l.n][0]}</b><small>${l.w} · ${l.r}</small></div><button class="ok" data-o="${i}">অনুমোদন</button><button class="no" data-r="${i}">বাতিল</button></div>`).join(''):'<p style="color:var(--mute);padding:20px;text-align:center">সব আবেদন নিষ্পন্ন হয়েছে।</p>'}</div>`;
+  $$('[data-o]').forEach(b=>b.addEventListener('click',()=>{const l=lv.splice(+b.dataset.o,1)[0];at[l.n].s='l';feed.unshift(['ম্যানেজার',`${ST[l.n][0]}-এর ছুটি অনুমোদন করেছেন`,'এইমাত্র']);toast('ছুটি অনুমোদিত, উপস্থিতিতে হালনাগাদ হয়েছে');view()}));
+  $$('[data-r]').forEach(b=>b.addEventListener('click',()=>{const l=lv.splice(+b.dataset.r,1)[0];feed.unshift(['ম্যানেজার',`${ST[l.n][0]}-এর ছুটির আবেদন বাতিল করেছেন`,'এইমাত্র']);toast('আবেদন বাতিল হয়েছে');view()}))}
+}
+$$('.sb button[data-t]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;view()}));
+$('#meav').innerHTML=ART.avatar('ম্যানেজার');
+$('#orgIn').addEventListener('input',e=>{org=e.target.value.trim()||'আপনার অফিস';$$('.orgName').forEach(x=>x.textContent=org);document.title=org+' · ডেমো'});
+window.onAccent=()=>view();
+document.addEventListener('click',e=>{if(e.target.closest('[data-cta]'))ctaOpen('এমন একটি ওয়ার্কস্পেস ম্যানেজমেন্ট সিস্টেম',org)});
+view();
+</script></body></html>

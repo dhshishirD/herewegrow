@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>পার্সোনাল পোর্টফোলিও ডেমো</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="কেস স্টাডি, ডার্ক মোড, দক্ষতা ও সরাসরি ক্লায়েন্ট যোগাযোগ ফর্মসহ পার্সোনাল পোর্টফোলিও ডেমো।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HereWeGrow Development">
+<meta property="og:title" content="পার্সোনাল পোর্টফোলিও লাইভ ডেমো | HereWeGrow Development">
+<meta property="og:description" content="কেস স্টাডি, ডার্ক মোড, দক্ষতা ও সরাসরি ক্লায়েন্ট যোগাযোগ ফর্মসহ পার্সোনাল পোর্টফোলিও ডেমো।">
+<meta property="og:url" content="https://herewegrow.pro/demo/portfolio/">
+<meta property="og:image" content="https://herewegrow.pro/demo/assets/thumbs/portfolio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{--navy:#050E2D;--accent:#1F4FD8;--accent-soft:#EAF0FD;--ink:#0B1535;--mute:#5E6683;--paper:#F7F5F0;--card:#FFFFFF;--line:#DDD9CE;--good:#157A3F;--warn:#A8650A;--bad:#B4261E;--display:'Noto Serif Bengali','FreeSerif',serif;--body:'Hind Siliguri','DejaVu Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;color-scheme:light}
+button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);text-wrap:balance;line-height:1.3}
+.ribbon{background:var(--navy);color:#fff;font-size:15px}
+.ribbon .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.tag{background:#F5B73B;color:var(--navy);font-weight:600;font-size:13px;padding:2px 10px;border-radius:999px}
+.ribbon label{display:flex;align-items:center;gap:8px}
+.ribbon input[type=text]{background:#12214F;border:1px solid #31427E;border-radius:8px;color:#fff;padding:5px 10px;width:190px;font-size:15px}
+.sw{display:flex;gap:6px}.sw button{width:22px;height:22px;border-radius:50%;border:2px solid #fff3;cursor:pointer}.sw button[aria-pressed=true]{border-color:#fff}
+.grow{flex:1}
+.pill{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:7px 16px;font-weight:600;cursor:pointer;font-size:15px}.pill:hover{background:#F5B73B}
+.pill.ghost{background:transparent;color:#fff;border:1.5px solid #fff6}
+.try{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:15px}
+.try .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:8px;padding-bottom:8px;color:var(--mute)}
+.try .c{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--navy);font-weight:500}
+header.site{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff}
+nav{display:flex;gap:22px;margin-left:auto}nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:16px}nav a:hover{color:var(--accent)}
+@media(max-width:760px){nav{display:none}header.site .btn{margin-left:auto}}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}.btn:hover{filter:brightness(.92)}
+.btn.line{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+section{padding:48px 0}section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}.sec-h h2{font-size:clamp(26px,3.4vw,36px)}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:.06em;font-size:14px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px #0B15351a,0 24px 48px -28px #050E2D66}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 16px;cursor:pointer;font-weight:500}.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.f{margin-top:12px}.f label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.close{background:var(--navy);color:#fff;padding:56px 0}.close h2{color:#fff;font-size:clamp(28px,4vw,42px);max-width:640px}.close h2 em{color:#8FB0FF;font-style:italic}
+.close ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 24px;margin:24px 0 28px;max-width:880px}
+.close li{padding-left:26px;position:relative;color:#D5DCF2}.close li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:3px solid #8FB0FF;border-bottom:3px solid #8FB0FF;transform:rotate(-45deg)}
+.close .pill{font-size:18px;padding:12px 28px}.close small{display:block;margin-top:14px;color:#9AA7D1;font-size:14px}
+footer.s{padding:18px 0;font-size:14px;color:var(--mute);text-align:center}
+.modal{position:fixed;inset:0;background:#050E2D99;display:none;place-items:center;z-index:60;padding:16px}.modal.on{display:grid}
+.sheet{background:#fff;border-radius:20px;max-width:540px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+.sheet h3{font-size:24px;margin-bottom:6px}.sheet p{color:var(--mute);margin-bottom:10px}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.receipt{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:15px}.receipt div{display:flex;justify-content:space-between;padding:3px 0;gap:12px}
+.msg{background:#F0EEE7;border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;display:none;z-index:70}.toast.on{display:block}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#F0EEE7;border-radius:999px;padding:4px;margin:12px 0}.tabs button{border:0;background:transparent;padding:8px;border-radius:999px;cursor:pointer;font-weight:500;color:var(--mute)}.tabs button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 3px #0003}
+.bar{height:8px;background:#ECE9E0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body.dark{--paper:#0A1020;--card:#121A2E;--ink:#E8ECF8;--mute:#9AA5C6;--line:#26304D;--accent-soft:#16224A;background:#0A1020}
+.dark h1,.dark h2,.dark h3{color:#fff}.dark header.site{background:#0A1020}.dark section.alt{background:#0E1628}.dark .f input,.dark .f select,.dark .f textarea{background:#0E1628;color:#fff}.dark .btn.line{color:#fff;border-color:#fff8}.dark .chips button{background:#121A2E;color:#fff}.dark .chips button[aria-pressed=true]{background:#fff;color:#0A1020}.dark .sheet{background:#121A2E;color:#E8ECF8}.dark .msg{background:#0E1628}.dark .brand{color:#fff}
+.grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.hero{padding:56px 0 40px}.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,6vw,66px);margin:10px 0 16px;line-height:1.2}.hero h1 em{color:var(--accent);font-style:italic}.lead{color:var(--mute);font-size:20px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.cta .btn{padding:12px 26px;font-size:17px}
+.portrait{position:relative;max-width:360px;margin-left:auto}@media(max-width:860px){.portrait{margin:0}}
+.portrait .ph{border-radius:36px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px #050E2D99}.portrait .ph svg{width:100%;height:100%;display:block}
+.portrait .ring{position:absolute;inset:-14px;border:2px dashed var(--accent);border-radius:44px;opacity:.5;pointer-events:none}
+.badge2{position:absolute;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:0 12px 30px -12px #050E2D66;font-size:14px;color:var(--mute)}.badge2 b{display:block;font:700 22px var(--display);color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}.nums div{padding:18px 20px;border-right:1px solid var(--line)}.nums div:last-child{border:0}.nums b{display:block;font:700 28px var(--display);color:var(--accent)}.nums span{font-size:14px;color:var(--mute)}@media(max-width:700px){.nums{grid-template-columns:1fr 1fr}}
+.pj{overflow:hidden;cursor:pointer;border:0;text-align:left;padding:0;width:100%;transition:transform .2s}.pj:hover{transform:translateY(-3px)}.pj .im{aspect-ratio:4/3;overflow:hidden}.pj .im svg{width:100%;height:100%;display:block}.pj .b{padding:14px 16px 16px}.pj small{color:var(--accent);font-weight:600;font-size:13px}.pj h3{font:600 18px var(--body);margin-top:2px;color:var(--ink)}
+.sk{display:grid;gap:14px}.sk div{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;font-size:16px}.sk span:last-child{color:var(--mute);font-size:14px;text-align:right}
+.tl{border-left:2px solid var(--line);padding-left:22px;display:grid;gap:22px}.tl div{position:relative}.tl div:before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}.tl small{color:var(--accent);font-weight:600}.tl h3{font:600 18px var(--body);color:var(--ink)}.tl p{color:var(--mute);font-size:15px}
+.cs{display:grid;gap:12px;margin-top:12px}.cs div{border-left:3px solid var(--accent);padding-left:12px}.cs b{display:block;font-size:14px;color:var(--accent)}.cs p{margin:0!important;color:var(--ink)!important}
+.sheet .cov{border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:14px}.sheet .cov svg{width:100%;height:100%;display:block}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.tg span{background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600}
+.thm{background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;color:var(--ink)}
+
+.back-demo{color:#D5DCF2;text-decoration:none;font-weight:500;font-size:13px;padding:2px 9px;border:1px solid #31427E;border-radius:999px;white-space:nowrap;transition:border-color .15s,color .15s}.back-demo:hover{color:#fff;border-color:#8FB0FF}.ribbon .wrap{gap:8px 10px!important}.ribbon input[type=text]{width:155px!important;max-width:155px}
+</style></head><body><div class="ribbon"><div class="wrap"><a class="back-demo" href="../">← সব ডেমো</a>
+  <span class="tag">লাইভ ডেমো</span><span>নমুনা কাজ, আপনার নাম ও পেশা বসিয়ে দেখুন</span>
+<label>নাম <input type="text" id="nameIn" value="আপনার নাম" maxlength="26" aria-label="আপনার নাম"></label>
+<label>পেশা <input type="text" id="roleIn" value="গ্রাফিক ডিজাইনার" maxlength="30" aria-label="আপনার পেশা"></label>
+<span class="sw" role="group" aria-label="রং"><button style="background:#1F4FD8" data-c="#1F4FD8" aria-pressed="true" aria-label="নীল"></button><button style="background:#0E7C66" data-c="#0E7C66" aria-pressed="false" aria-label="সবুজ"></button><button style="background:#B4472B" data-c="#B4472B" aria-pressed="false" aria-label="মেরুন"></button><button style="background:#6B3FA0" data-c="#6B3FA0" aria-pressed="false" aria-label="বেগুনি"></button></span>
+<span class="grow"></span><button class="pill" data-cta>এমন সাইট চাই</button></div></div>
+<div class="try"><div class="wrap"><span>চেষ্টা করুন:</span><span class="c">১. নাম ও পেশা বদলান</span><span class="c">২. ডার্ক মোড চালান</span><span class="c">৩. যেকোনো প্রজেক্টে ক্লিক করুন</span><span class="c">৪. যোগাযোগ ফর্ম পূরণ করুন</span></div></div>
+<header class="site"><div class="wrap"><a class="brand" href="#"><span class="mark" id="mk">আ</span><span class="nm">আপনার নাম</span></a><nav><a href="#work">কাজ</a><a href="#about">পরিচিতি</a><a href="#contact">যোগাযোগ</a></nav><button class="thm" id="thm" aria-pressed="false">ডার্ক মোড</button><a class="btn" href="#contact">কাজের জন্য বলুন</a></div></header>
+<main>
+<section class="hero"><div class="wrap"><div><div class="eyebrow">পোর্টফোলিও ২০২৬</div><h1>আমি <span class="nm">আপনার নাম</span>, একজন <em class="rl">গ্রাফিক ডিজাইনার</em></h1><p class="lead">ব্র্যান্ডের গল্প ডিজাইনে ফুটিয়ে তুলি। ছোট ব্যবসা থেকে এনজিও, সবার জন্য পরিষ্কার ও মনে রাখার মতো কাজ। (নমুনা পরিচিতি)</p><div class="cta"><a class="btn" href="#work">আমার কাজ দেখুন</a><button class="btn line" id="cv">সিভি ডাউনলোড</button></div></div>
+<div class="portrait"><div class="ring"></div><div class="ph" id="ph"></div><div class="badge2" style="left:-18px;bottom:28px"><b>৫+ বছর</b>অভিজ্ঞতা (নমুনা)</div><div class="badge2" style="right:-10px;top:24px"><b>৬০+</b>সম্পন্ন প্রজেক্ট</div></div></div></section>
+<div class="nums"><div><b>৬০+</b><span>প্রজেক্ট (নমুনা)</span></div><div><b>৩৫</b><span>খুশি ক্লায়েন্ট</span></div><div><b>৪৮ ঘণ্টা</b><span>প্রথম ড্রাফট</span></div><div><b>৩ বার</b><span>বিনামূল্যে সংশোধন</span></div></div>
+<section id="work"><div class="wrap"><div class="sec-h"><h2>নির্বাচিত কাজ</h2><div class="chips" id="pf"></div></div><div class="grid" id="pg"></div></div></section>
+<section class="alt" id="about"><div class="wrap two"><div><h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:16px">দক্ষতা</h2><div class="sk" id="sk"></div></div><div><h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:16px">অভিজ্ঞতা</h2><div class="tl"><div><small>২০২৪ থেকে এখন</small><h3>ফ্রিল্যান্স ডিজাইনার</h3><p>দেশি ও বিদেশি ক্লায়েন্টের ব্র্যান্ডিং ও সোশ্যাল মিডিয়া ডিজাইন।</p></div><div><small>২০২২ – ২০২৪</small><h3>সিনিয়র ডিজাইনার, নমুনা এজেন্সি</h3><p>১২টি ব্র্যান্ডের ভিজ্যুয়াল পরিচয় তৈরি।</p></div><div><small>২০২০ – ২০২২</small><h3>জুনিয়র ডিজাইনার</h3><p>প্রিন্ট ও ডিজিটাল ডিজাইনে হাতেখড়ি।</p></div></div></div></div></section>
+<section id="contact"><div class="wrap two"><div class="card" style="padding:24px"><h3 style="font-size:24px">কাজের জন্য বলুন</h3><p style="color:var(--mute)">কী করাতে চান লিখুন, নিচে মেসেজ তৈরি হবে।</p><div class="f"><label for="cn">আপনার নাম</label><input id="cn" placeholder="যেমন: রাকিব"></div><div class="f"><label for="cs">কাজের ধরন</label><select id="cs"><option>লোগো ও ব্র্যান্ডিং</option><option>সোশ্যাল মিডিয়া ডিজাইন</option><option>প্যাকেজিং</option><option>ওয়েব ডিজাইন</option></select></div><div class="f"><label for="cm">সংক্ষেপে লিখুন</label><textarea id="cm" rows="3" placeholder="প্রজেক্টের বিবরণ"></textarea></div></div>
+<div class="card" style="padding:24px"><h3 style="font-size:24px">মেসেজ প্রিভিউ</h3><div class="msg" id="pm" style="margin-top:12px"></div><div class="row"><button class="btn" id="send">পাঠান</button></div><p style="margin-top:12px;font-size:14px;color:var(--mute)">আসল সাইটে ক্লায়েন্টের মেসেজ সরাসরি আপনার WhatsApp ও ইমেইলে আসে।</p></div></div></section>
+<section class="close"><div class="wrap"><h2>আপনার নিজের নামে এমন একটি <em>পোর্টফোলিও</em> চান?</h2><ul><li>আপনার নামের ডোমেইন, যেমন apnarnam.com</li><li>কাজ ও কেস স্টাডি সাজানোর সুবিধা</li><li>ডার্ক ও লাইট দুই মোড</li><li>ক্লায়েন্ট সরাসরি যোগাযোগ করতে পারে</li><li>গুগলে নামে খুঁজলে পাওয়া যায় (SEO)</li><li>ফ্রিল্যান্সার, ডাক্তার, আইনজীবী, কনসালট্যান্ট সবার জন্য</li></ul><button class="pill" data-cta>WhatsApp-এ মূল্য জানুন</button><small>HereWeGrow Development · এটি একটি ডেমো, সব কাজ ও তথ্য নমুনা</small></div></section>
+</main><footer class="s">© নমুনা ডেমো · HereWeGrow Development</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div><div class="toast" id="toast" role="status"></div><script>/* generated illustrations: seeded, vector, no external images */
+const ART=(()=>{
+const rng=s=>{let a=(s|0)+0x6D2B79F5;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const mix=(h,w,a)=>{const p=x=>parseInt(x,16),r=[1,3,5].map(i=>p(h.slice(i,i+2))),q=[1,3,5].map(i=>p(w.slice(i,i+2)));return'#'+r.map((v,i)=>Math.round(v*(1-a)+q[i]*a).toString(16).padStart(2,'0')).join('')};
+const SK=['#F1C9A5','#E0B08A','#C98F65','#9A6A47','#6F4A33'],HR=['#1A1A1F','#2E2019','#4A3326','#14141C'],SH=['#1F4FD8','#0E7C66','#B4472B','#6B3FA0','#C98A1B','#0B1535'];
+let uid=0;
+function avatar(seed,bg){const r=rng(hash(seed)),sk=SK[Math.floor(r()*SK.length)],hr=HR[Math.floor(r()*HR.length)],sh=SH[Math.floor(r()*SH.length)],st=Math.floor(r()*4),id='av'+(uid++);bg=bg||mix(sh,'#ffffff',.78);
+ const hair=[`<path d="M30 46c0-16 9-24 20-24s20 8 20 24c-4-9-10-13-20-13s-16 4-20 13z" fill="${hr}"/>`,
+  `<path d="M28 50c-2-20 8-28 22-28s24 8 22 28c-2-10-6-17-22-17S30 40 28 50z" fill="${hr}"/><circle cx="50" cy="20" r="8" fill="${hr}"/>`,
+  `<path d="M26 62c-4-26 6-40 24-40s28 14 24 40c-3-12-6-24-24-24S29 50 26 62z" fill="${hr}"/>`,
+  `<path d="M30 44c0-14 9-20 20-20s20 6 20 20z" fill="${hr}"/><rect x="28" y="40" width="44" height="6" rx="3" fill="${sh}"/>`][st];
+ return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/><path d="M12 100c2-20 16-28 38-28s36 8 38 28z" fill="${sh}"/><path d="M42 66h16v12c-4 4-12 4-16 0z" fill="${mix(sk,'#000000',.12)}"/>${st===2?hair:''}<ellipse cx="50" cy="48" rx="19" ry="21" fill="${sk}"/>${st!==2?hair:''}<circle cx="43" cy="49" r="1.8" fill="#1A1A1F"/><circle cx="57" cy="49" r="1.8" fill="#1A1A1F"/><path d="M44 58q6 5 12 0" stroke="#7A3B2E" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
+function kid(x,y,s,c1,sk,hr){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="0" width="12" height="18" rx="5" fill="${c1}"/><rect x="-5" y="18" width="4" height="9" rx="2" fill="#2B2F45"/><rect x="1" y="18" width="4" height="9" rx="2" fill="#2B2F45"/><circle cx="0" cy="-6" r="6" fill="${sk}"/><path d="M-6 -7a6 6 0 0 1 12 0c-3-3-9-3-12 0z" fill="${hr}"/><rect x="-9" y="4" width="5" height="8" rx="1.5" fill="#F5B73B"/></g>`}
+function tree(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="0" width="6" height="22" rx="2" fill="#6B4A32"/><circle cx="0" cy="-6" r="16" fill="${c}"/><circle cx="-10" cy="4" r="11" fill="${mix(c,'#000000',.1)}"/><circle cx="10" cy="3" r="11" fill="${mix(c,'#ffffff',.1)}"/></g>`}
+function scene(kind,acc,seed){acc=acc||'#1F4FD8';const r=rng(hash((seed||'')+kind)),sky1=mix(acc,'#ffffff',.82),sky2=mix(acc,'#ffffff',.55),g1=mix('#2F8F5B',acc,.08),g2=mix('#5CB27D',acc,.05),id='sc'+(uid++);
+ let body='';
+ if(kind==='school'){body=`<circle cx="320" cy="58" r="26" fill="#FFE29A"/><circle cx="320" cy="58" r="40" fill="#FFE29A" opacity=".25"/>
+  <path d="M0 170c60-30 120-30 190-8s140 18 210-12v90H0z" fill="${mix(g1,'#ffffff',.35)}"/>
+  <g><rect x="120" y="92" width="170" height="86" fill="#F4E8D3"/><path d="M108 94l97-44 97 44z" fill="${acc}"/><rect x="190" y="130" width="30" height="48" rx="4" fill="${mix(acc,'#000000',.3)}"/>
+  ${[0,1,2].map(i=>`<rect x="${134+i*0}" y="${104+i*0}" width="0" height="0"/>`).join('')}
+  ${[136,156,236,258].map(x=>`<rect x="${x}" y="108" width="16" height="20" rx="2" fill="#BFD5F2"/><rect x="${x}" y="140" width="16" height="20" rx="2" fill="#BFD5F2"/>`).join('')}
+  <rect x="204" y="28" width="3" height="26" fill="#6B4A32"/><path d="M207 28h26l-6 7 6 7h-26z" fill="#D9392B"/></g>
+  <path d="M0 176c80-10 160-8 400 0v64H0z" fill="${g2}"/><path d="M160 178c20 14 40 26 40 62h-40c0-28-16-44-40-62z" fill="#E9DDC3"/>
+  ${tree(60,150,1,'#3D9A63')}${tree(350,146,1.1,'#2F8F5B')}${kid(228,196,1.3,'#D9392B',SK[2],HR[0])}${kid(262,200,1.2,acc,SK[1],HR[1])}${kid(300,198,1.25,'#F5B73B',SK[3],HR[0])}`}
+ else if(kind==='city'||kind==='office'){const bs=[];let x=10;for(let i=0;i<9;i++){const w=30+Math.floor(r()*26),h=70+Math.floor(r()*110);bs.push(`<rect x="${x}" y="${230-h}" width="${w}" height="${h}" fill="${mix(acc,'#0B1535',.35+r()*.35)}"/>`+Array.from({length:Math.floor(h/18)},(_,j)=>`<rect x="${x+6}" y="${238-h+j*18}" width="${Math.max(6,w-12)}" height="7" rx="1" fill="${r()>.45?'#FFE29A':mix(acc,'#ffffff',.5)}" opacity=".85"/>`).join(''));x+=w+4}
+  body=`<circle cx="330" cy="50" r="22" fill="#FFE29A" opacity=".9"/>${bs.join('')}<rect y="228" width="400" height="12" fill="${mix(acc,'#0B1535',.6)}"/>`}
+ else{body=`<circle cx="200" cy="120" r="46" fill="#FFE29A" opacity=".9"/><path d="M0 150c70-40 130-10 200-30s130-30 200 10v110H0z" fill="${mix(g1,acc,.2)}"/><path d="M0 190c90-30 150 0 220-14s120-20 180 4v60H0z" fill="${g2}"/>${tree(70,172,1,'#3D9A63')}${tree(330,170,1.2,'#2F8F5B')}`}
+ return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky2}"/><stop offset="1" stop-color="${sky1}"/></linearGradient></defs><rect width="400" height="240" fill="url(#${id})"/>${body}</svg>`}
+function abstract(seed,pal){const r=rng(hash(seed)),P=pal||['#1F4FD8','#F5B73B','#0B1535','#E85D75','#2FB6A0'],id='ab'+(uid++);const sh=[];
+ for(let i=0;i<7;i++){const c=P[Math.floor(r()*P.length)],x=r()*400,y=r()*300,s=40+r()*130,o=.55+r()*.4,t=Math.floor(r()*4);
+  sh.push(t===0?`<circle cx="${x}" cy="${y}" r="${s/2}" fill="${c}" opacity="${o}"/>`:t===1?`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s*.6}" rx="${s*.08}" fill="${c}" opacity="${o}" transform="rotate(${Math.floor(r()*90-45)} ${x} ${y})"/>`:t===2?`<path d="M${x-s/2} ${y+s/3}A${s/2} ${s/2} 0 0 1 ${x+s/2} ${y+s/3}z" fill="${c}" opacity="${o}"/>`:`<path d="M${x} ${y-s/2}L${x+s/2} ${y+s/2}L${x-s/2} ${y+s/2}z" fill="${c}" opacity="${o}"/>`)}
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(P[0],'#ffffff',.2)}"/><stop offset="1" stop-color="${mix(P[2],'#ffffff',.1)}"/></linearGradient></defs><rect width="400" height="300" fill="url(#${id})"/>${sh.join('')}</svg>`}
+return{avatar,scene,abstract,mix,rng,hash}})();
+const WA_NUMBER="8801981505761"; // WhatsApp নম্বর (দেশকোডসহ, যেমন 8801XXXXXXXXX) বসালে CTA বাটন সরাসরি WhatsApp খুলবে
+const bn=n=>Number(n).toLocaleString('bn-BD');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function modal(h){$('#sheet').innerHTML=h;$('#modal').classList.add('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))$('#modal').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+function setAccent(c){const r=document.documentElement.style;r.setProperty('--accent',c);r.setProperty('--accent-soft',c+'1A')}
+$$('.sw button').forEach(b=>b.addEventListener('click',()=>{$$('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));setAccent(b.dataset.c);if(window.onAccent)onAccent(b.dataset.c)}));
+function ctaOpen(what,name){const m=`আসসালামু আলাইকুম, আমি "${name}" এর জন্য ${what} করাতে চাই। ডেমো দেখে যোগাযোগ করছি। মূল্য ও সময় জানাবেন।`;
+ modal(`<h3>এটি আপনার জন্য বানাই</h3><p>নিচের মেসেজটি WhatsApp-এ পাঠান। আপনার নাম আগেই বসানো আছে।</p><div class="msg" id="ctaMsg"></div><div class="row">${WA_NUMBER?`<a class="btn" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}">WhatsApp-এ পাঠান</a>`:`<button class="btn" id="copyMsg">মেসেজ কপি করুন</button>`}<button class="btn line" data-close>বন্ধ করুন</button></div>${WA_NUMBER?'':'<p style="margin-top:10px;font-size:14px">কপি করে আমাদের WhatsApp-এ পাঠান। নম্বর শীঘ্রই এখানে যুক্ত হবে।</p>'}`);
+ $('#ctaMsg').textContent=m;const c=$('#copyMsg');if(c)c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(m);toast('কপি হয়েছে')}catch(_){toast('নির্বাচন করে কপি করুন')}})}
+let nm="আপনার নাম",rl="গ্রাফিক ডিজাইনার",pf='সব';
+const acc=()=>getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#1F4FD8';
+const pal=()=>[acc(),'#F5B73B','#0B1535','#E85D75','#2FB6A0'];
+function ph(){
+ const a=acc(),bg1=ART.mix(a,'#050E2D',.72),bg2=ART.mix(a,'#050E2D',.35),glow=ART.mix(a,'#ffffff',.45),init=esc((nm||'আ').trim()[0]||'আ');
+ $('#ph').innerHTML=`<svg viewBox="0 0 320 380" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  <defs>
+   <linearGradient id="pfbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient>
+   <radialGradient id="pfglow" cx="50%" cy="38%" r="52%"><stop offset="0" stop-color="${glow}" stop-opacity=".42"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient>
+   <linearGradient id="pfsuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A264A"/><stop offset="1" stop-color="#091129"/></linearGradient>
+  </defs>
+  <rect width="320" height="380" fill="url(#pfbg)"/>
+  <rect width="320" height="380" fill="url(#pfglow)"/>
+  <!-- subtle architectural grid & editorial ring -->
+  <circle cx="160" cy="156" r="108" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>
+  <circle cx="160" cy="156" r="138" fill="none" stroke="#fff" stroke-opacity=".08" stroke-dasharray="4 8" stroke-width="1.2"/>
+  <!-- executive stylized bust (no cartoonish smiley) -->
+  <path d="M44 380 C52 292, 98 258, 160 258 C222 258, 268 292, 276 380 Z" fill="url(#pfsuit)"/>
+  <!-- crisp shirt & blazer lapels -->
+  <path d="M132 258 L160 318 L188 258 Z" fill="#F4F6FC"/>
+  <path d="M155 280 L165 280 L163 324 L160 330 L157 324 Z" fill="${a}"/>
+  <path d="M120 262 L148 332 L132 260 Z" fill="#273768" opacity=".85"/>
+  <path d="M200 262 L172 332 L188 260 Z" fill="#273768" opacity=".85"/>
+  <!-- neck & head contour with studio lighting -->
+  <rect x="142" y="216" width="36" height="46" rx="14" fill="#D1A17C"/>
+  <ellipse cx="160" cy="166" rx="52" ry="60" fill="#E3B591"/>
+  <!-- refined hair contour -->
+  <path d="M107 162 C105 114, 130 96, 162 96 C194 96, 216 116, 213 162 C207 136, 192 122, 160 122 C132 122, 114 134, 107 162 Z" fill="#131826"/>
+  <path d="M126 106 C142 96, 178 96, 196 110" fill="none" stroke="${glow}" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+  <!-- subtle minimalist facial lines (editorial portrait style) -->
+  <path d="M134 156 Q143 152 151 156" fill="none" stroke="#4A3528" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M169 156 Q177 152 186 156" fill="none" stroke="#4A3528" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="143" cy="166" r="3" fill="#1E2433"/><circle cx="177" cy="166" r="3" fill="#1E2433"/>
+  <path d="M160 166 L158 182 L164 184" fill="none" stroke="#B6835E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 197 Q160 204 172 197" fill="none" stroke="#8C4E3C" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- dynamic monogram pill -->
+  <rect x="20" y="20" width="44" height="44" rx="12" fill="#ffffff1f" stroke="#ffffff38"/>
+  <text x="42" y="49" text-anchor="middle" font-family="'Noto Serif Bengali',serif" font-size="22" font-weight="700" fill="#fff">${init}</text>
+ </svg>`;
+}
+function sync(){$$('.nm').forEach(x=>x.textContent=nm);$$('.rl').forEach(x=>x.textContent=rl);$('#mk').textContent=nm.trim()[0]||'আ';document.title=nm+' · পোর্টফোলিও';ph();pm()}
+$('#nameIn').addEventListener('input',e=>{nm=e.target.value.trim()||'আপনার নাম';sync()});$('#roleIn').addEventListener('input',e=>{rl=e.target.value.trim()||'পেশাজীবী';sync()});
+window.onAccent=()=>{ph();pj()};
+$('#thm').addEventListener('click',e=>{const d=document.body.classList.toggle('dark');e.target.setAttribute('aria-pressed',d);e.target.textContent=d?'লাইট মোড':'ডার্ক মোড'});
+document.addEventListener('click',e=>{if(e.target.closest('[data-cta]'))ctaOpen('এমন একটি পোর্টফোলিও ওয়েবসাইট',nm)});
+$('#cv').addEventListener('click',()=>toast('ডেমো: আসল সাইটে সিভি PDF ডাউনলোড হবে'));
+const PJ=[['ব্র্যান্ড পরিচয়: কফি হাউস','ব্র্যান্ডিং','একটি নতুন ক্যাফের নাম, লোগো ও প্যাকেজিং ডিজাইন।','নতুন ক্যাফের কোনো ভিজ্যুয়াল পরিচয় ছিল না।','উষ্ণ রং ও হাতে আঁকা লোগো দিয়ে সম্পূর্ণ ব্র্যান্ড কিট।','খোলার প্রথম মাসে সোশ্যাল মিডিয়ায় ফলোয়ার দ্বিগুণ (নমুনা)।'],['এনজিও বার্ষিক রিপোর্ট','প্রিন্ট','২৪ পৃষ্ঠার রিপোর্টের লেআউট ও ইনফোগ্রাফিক।','তথ্যবহুল রিপোর্ট পড়তে ক্লান্তিকর ছিল।','পরিষ্কার গ্রিড ও ডেটা ভিজ্যুয়ালাইজেশন।','দাতাদের কাছে রিপোর্ট বেশি পঠিত হয়েছে (নমুনা)।'],['ঈদ ক্যাম্পেইন পোস্টার','সোশ্যাল','একটি ফ্যাশন ব্র্যান্ডের ৮টি পোস্টের সিরিজ।','অফারের ছবিগুলো আলাদা আলাদা মনে হচ্ছিল।','একই রং ও টাইপে মিলিত সিরিজ ডিজাইন।','ক্যাম্পেইনে এনগেজমেন্ট বেড়েছে (নমুনা)।'],['মোবাইল অ্যাপের UI','ওয়েব ও অ্যাপ','বুকিং অ্যাপের ১২টি স্ক্রিনের ডিজাইন।','ব্যবহারকারীরা বুকিং শেষ করতে পারছিল না।','ধাপ কমিয়ে পরিষ্কার ফ্লো।','বুকিং সম্পন্নের হার বেড়েছে (নমুনা)।'],['পণ্যের প্যাকেজিং: মধু','প্যাকেজিং','প্রাকৃতিক মধুর লেবেল ও বক্স ডিজাইন।','শেলফে অন্য মধুর ভিড়ে আলাদা করে চেনা যাচ্ছিল না।','মৌচাকের প্যাটার্নে স্বতন্ত্র লেবেল।','খুচরা বিক্রয়ে ভালো সাড়া (নমুনা)।'],['কোম্পানির ওয়েব ল্যান্ডিং','ওয়েব ও অ্যাপ','সেবা বিক্রির একটি ল্যান্ডিং পেজের ডিজাইন।','ভিজিটর পেজে এসে চলে যাচ্ছিল।','এক বার্তা, এক বাটনের পরিষ্কার পেজ।','ইনকোয়ারি বেড়েছে (নমুনা)।']];
+function pj(){const cs=['সব',...new Set(PJ.map(p=>p[1]))];$('#pf').innerHTML=cs.map(c=>`<button aria-pressed="${c===pf}" data-c="${c}">${c}</button>`).join('');
+ $('#pg').innerHTML=PJ.map((p,i)=>({p,i})).filter(x=>pf==='সব'||x.p[1]===pf).map(({p,i})=>`<button class="card pj" data-i="${i}"><div class="im">${ART.abstract(p[0],pal())}</div><div class="b"><small>${p[1]}</small><h3>${p[0]}</h3></div></button>`).join('');
+ $$('#pf button').forEach(b=>b.addEventListener('click',()=>{pf=b.dataset.c;pj()}));
+ $$('.pj').forEach(b=>b.addEventListener('click',()=>{const p=PJ[+b.dataset.i];modal(`<div class="cov">${ART.abstract(p[0],pal())}</div><small style="color:var(--accent);font-weight:600">${p[1]} · নমুনা কেস স্টাডি</small><h3>${p[0]}</h3><p>${p[2]}</p><div class="cs"><div><b>সমস্যা</b><p>${p[3]}</p></div><div><b>সমাধান</b><p>${p[4]}</p></div><div><b>ফলাফল</b><p>${p[5]}</p></div></div><div class="tg"><span>Figma</span><span>Illustrator</span><span>Photoshop</span></div><div class="row"><button class="btn" data-close>বন্ধ করুন</button><button class="btn line" data-cta>এমন কাজের জন্য বলুন</button></div>`)}))}
+pj();
+const SK=[['ব্র্যান্ডিং',92],['UI ডিজাইন',85],['ইলাস্ট্রেশন',78],['মোশন গ্রাফিক্স',64],['ফটোগ্রাফি এডিট',70]];
+$('#sk').innerHTML=SK.map(s=>`<div><span>${s[0]}</span><div class="bar"><i style="width:${s[1]}%"></i></div><span>${bn(s[1])}%</span></div>`).join('');
+function pm(){const n=$('#cn').value.trim();$('#pm').textContent=`আসসালামু আলাইকুম ${nm},\nআমি ${n||'(আপনার নাম)'}।\nআমি "${$('#cs').value}" নিয়ে কাজ করাতে চাই।\n${$('#cm').value.trim()||'(বিবরণ লিখুন)'}\nআপনার পোর্টফোলিও দেখে যোগাযোগ করছি।`}
+['#cn','#cs','#cm'].forEach(s=>$(s).addEventListener('input',pm));
+$('#send').addEventListener('click',()=>modal(`<h3>মেসেজ পাঠানো হয়েছে</h3><p>এটি ডেমো, কিছু পাঠানো হয়নি। আসল সাইটে এই মেসেজ সরাসরি আপনার WhatsApp ও ইমেইলে আসে।</p><div class="row"><button class="btn" data-close>ঠিক আছে</button><button class="btn line" data-cta>আমার পোর্টফোলিও চাই</button></div>`));
+sync();
+</script></body></html>

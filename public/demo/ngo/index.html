@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>এনজিও ওয়েবসাইট ডেমো</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="অনলাইন দান (bKash/Nagad), প্রকল্প, স্বচ্ছতার রিপোর্ট ও নিজস্ব সংস্থার নাম বসানোর লাইভ ডেমো।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HereWeGrow Development">
+<meta property="og:title" content="এনজিও ওয়েবসাইট লাইভ ডেমো | HereWeGrow Development">
+<meta property="og:description" content="অনলাইন দান (bKash/Nagad), প্রকল্প, স্বচ্ছতার রিপোর্ট ও নিজস্ব সংস্থার নাম বসানোর লাইভ ডেমো।">
+<meta property="og:url" content="https://herewegrow.pro/demo/ngo/">
+<meta property="og:image" content="https://herewegrow.pro/demo/assets/thumbs/ngo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Direction: donor-trust NGO site. Navy ink on warm paper, one swappable brand accent, serif Bengali display, hairline rules. Layout: ribbon, header, hero with live donate card, projects, transparency, stories, CTA. */
+:root{
+  --navy:#050E2D; --accent:#1F4FD8; --accent-soft:#EAF0FD; --ink:#0B1535; --mute:#5E6683;
+  --paper:#F7F5F0; --card:#FFFFFF; --line:#DDD9CE; --good:#157A3F; --warn:#A8650A;
+  --display:'Noto Serif Bengali','FreeSerif',serif; --body:'Hind Siliguri','DejaVu Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;color-scheme:light}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);text-wrap:balance;line-height:1.3}
+
+/* demo ribbon */
+.ribbon{background:var(--navy);color:#fff;font-size:15px}
+.ribbon .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:10px;padding-bottom:10px}
+.ribbon b{font-weight:600}
+.tag{background:#F5B73B;color:var(--navy);font-weight:600;font-size:13px;padding:2px 10px;border-radius:999px}
+.ribbon label{display:flex;align-items:center;gap:8px;opacity:.95}
+.ribbon input[type=text]{background:#12214F;border:1px solid #31427E;border-radius:8px;color:#fff;padding:5px 10px;width:210px;font-size:15px}
+.sw{display:flex;gap:6px;align-items:center}
+.sw button{width:22px;height:22px;border-radius:50%;border:2px solid #fff3;cursor:pointer}
+.sw button[aria-pressed=true]{border-color:#fff}
+.ribbon .grow{flex:1}
+.cta-btn{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:7px 18px;font-weight:600;cursor:pointer;font-size:15px}
+.cta-btn:hover{background:#F5B73B}
+
+/* try strip */
+.try{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:15px}
+.try .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:8px;padding-bottom:8px;color:var(--mute)}
+.try a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 12px;text-decoration:none;color:var(--navy);font-weight:500}
+.try a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* header */
+header.site{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;color:var(--navy);text-decoration:none}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:16px}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:16px}
+nav a:hover{color:var(--accent)}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(.92)}
+.btn.line{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+@media(max-width:760px){nav{display:none}header.site .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:44px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:.06em;font-size:14px}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:10px 0 14px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p.lead{color:var(--mute);font-size:19px;max-width:520px}
+.facts{display:flex;gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.fact{flex:1;padding:14px 16px 0 0}
+.fact+.fact{padding-left:16px;border-left:1px solid var(--line)}
+.fact b{display:block;font-family:var(--display);font-size:30px;color:var(--accent);line-height:1.2}
+.fact span{font-size:14px;color:var(--mute)}
+.card{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px #0B15351a,0 24px 48px -28px #050E2D66}
+.donate{padding:22px}
+.donate h2{font-size:22px;margin-bottom:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#F0EEE7;border-radius:999px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:transparent;padding:8px;border-radius:999px;cursor:pointer;font-weight:500;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px #0003;font-weight:600}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amts button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;cursor:pointer;font-weight:600;font-size:16px}
+.amts button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.field{margin-top:12px}
+.field label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.impact{margin-top:12px;background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--navy);min-height:48px}
+.pays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pays button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 2px;cursor:pointer;font-weight:600;font-size:14px}
+.pays button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.donate .btn{width:100%;margin-top:14px;padding:13px;font-size:18px}
+.safe{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+
+/* sections */
+section{padding:48px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
+.sec-h h2{font-size:clamp(26px,3.4vw,36px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 16px;cursor:pointer;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.proj{display:flex;flex-direction:column;overflow:hidden}
+.proj .im{height:150px;position:relative;overflow:hidden}
+.proj .im svg{width:100%;height:100%;display:block}.heroart{border-radius:20px;overflow:hidden;margin-top:22px;aspect-ratio:16/7;box-shadow:0 20px 40px -24px #050E2D88}.heroart svg{width:100%;height:100%;display:block}.av{width:26px;height:26px;border-radius:50%;overflow:hidden;flex:none;display:inline-block;vertical-align:middle;margin-right:8px}.av svg{width:100%;height:100%;display:block}.story .who{display:flex;gap:10px;align-items:center;margin-top:14px}.story .who .av{width:40px;height:40px;margin:0}.story .who small{margin:0}
+.proj .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:13px;font-weight:600;color:var(--accent)}
+.proj h3{font-size:20px}
+.proj p{font-size:15px;color:var(--mute)}
+.bar{height:8px;background:#ECE9E0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.nums{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.nums b{color:var(--navy)}
+.proj .btn{margin-top:auto;text-align:center;padding:9px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.split{height:44px;display:flex;border-radius:12px;overflow:hidden;margin:14px 0 10px}
+.split i{display:grid;place-items:center;color:#fff;font-style:normal;font-weight:600;font-size:15px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.rep{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rep small{color:var(--mute);display:block;font-size:14px}
+.rep button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.feed{padding:18px 20px}
+.feed ul{list-style:none;margin-top:8px}
+.feed li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;animation:in .5s}
+.feed li b{color:var(--accent)}
+.feed .live{font-size:13px;color:var(--good);font-weight:600}
+.feed .live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:6px}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.feed li{animation:none}html{scroll-behavior:auto}}
+.story{padding:22px}
+.story q{font-family:var(--display);font-size:19px;line-height:1.6;display:block;quotes:none}
+.story small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+
+/* closing */
+.close{background:var(--navy);color:#fff;padding:56px 0}
+.close h2{color:#fff;font-size:clamp(28px,4vw,42px);max-width:640px}
+.close h2 em{color:#8FB0FF;font-style:italic}
+.close ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px;margin:24px 0 28px;max-width:860px}
+.close li{padding-left:26px;position:relative;color:#D5DCF2}
+.close li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:3px solid #8FB0FF;border-bottom:3px solid #8FB0FF;transform:rotate(-45deg)}
+.close .cta-btn{font-size:18px;padding:12px 28px}
+.close small{display:block;margin-top:14px;color:#9AA7D1;font-size:14px}
+footer{padding:18px 0;font-size:14px;color:var(--mute);text-align:center}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;background:#050E2D99;display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.sheet{background:#fff;border-radius:20px;max-width:480px;width:100%;padding:26px;max-height:90vh;overflow:auto}
+.sheet h3{font-size:24px;margin-bottom:8px}
+.sheet p{color:var(--mute);margin-bottom:10px}
+.sheet .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.receipt{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0}
+.receipt div{display:flex;justify-content:space-between;padding:3px 0}
+.msg{background:#F0EEE7;border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;display:none;z-index:60}
+.toast.on{display:block}
+
+.back-demo{color:#D5DCF2;text-decoration:none;font-weight:500;font-size:13px;padding:2px 9px;border:1px solid #31427E;border-radius:999px;white-space:nowrap;transition:border-color .15s,color .15s}.back-demo:hover{color:#fff;border-color:#8FB0FF}.ribbon .wrap{gap:8px 10px!important}.ribbon input[type=text]{width:155px!important;max-width:155px}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><div class="wrap">
+  <a class="back-demo" href="../">← সব ডেমো</a>
+  <span class="tag">লাইভ ডেমো</span>
+  <span>নমুনা তথ্য, আসল দান নেওয়া হয় না</span>
+  <label>আপনার সংস্থার নাম <input type="text" id="orgIn" value="আলো ফাউন্ডেশন" aria-label="আপনার সংস্থার নাম" maxlength="40"></label>
+  <span class="sw" role="group" aria-label="ব্র্যান্ডের রং">
+    <button style="background:#1F4FD8" data-c="#1F4FD8" aria-pressed="true" aria-label="নীল"></button>
+    <button style="background:#0E7C66" data-c="#0E7C66" aria-pressed="false" aria-label="সবুজ"></button>
+    <button style="background:#B4472B" data-c="#B4472B" aria-pressed="false" aria-label="মেরুন"></button>
+    <button style="background:#6B3FA0" data-c="#6B3FA0" aria-pressed="false" aria-label="বেগুনি"></button>
+  </span>
+  <span class="grow"></span>
+  <button class="cta-btn" data-open-cta>এমন সাইট চাই</button>
+</div></div>
+
+<div class="try"><div class="wrap">
+  <span>এই ডেমোতে চেষ্টা করুন:</span>
+  <a href="#donate">১. একটি দান করে দেখুন</a>
+  <a href="#projects">২. প্রকল্প ফিল্টার করুন</a>
+  <a href="#" id="tryName">৩. নিজের সংস্থার নাম বসান</a>
+  <a href="#close">৪. ফোনে খুলে দেখুন</a>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="#"><span class="mark" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></span><span class="orgName">আলো ফাউন্ডেশন</span></a>
+  <nav><a href="#projects">প্রকল্প</a><a href="#transparency">স্বচ্ছতা</a><a href="#stories">গল্প</a><a href="#close">যোগাযোগ</a></nav>
+  <a class="btn" href="#donate">দান করুন</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">শিশু শিক্ষা কর্মসূচি</div>
+    <h1>প্রতিটি শিশুর হাতে একটি <em>বই</em></h1>
+    <p class="lead"><span class="orgName">আলো ফাউন্ডেশন</span> প্রান্তিক এলাকার শিশুদের জন্য বই, খাতা ও পড়ার পরিবেশ নিশ্চিত করে। আপনার দান কোথায় যাচ্ছে, প্রতিটি টাকার হিসাব এখানেই দেখুন।</p>
+    <div class="heroart" id="heroArt"></div>
+    <div class="facts">
+      <div class="fact"><b>১২০</b><span>শিশু পড়ছে</span></div>
+      <div class="fact"><b>৮</b><span>চলমান প্রকল্প</span></div>
+      <div class="fact"><b>৩</b><span>প্রকাশিত রিপোর্ট</span></div>
+    </div>
+  </div>
+  <div class="card donate" id="donate">
+    <h2>আজই দান করুন</h2>
+    <div class="seg" role="group" aria-label="দানের ধরন">
+      <button data-f="once" aria-pressed="true">একবার</button>
+      <button data-f="month" aria-pressed="false">প্রতি মাসে</button>
+    </div>
+    <div class="amts" id="amts"></div>
+    <div class="field"><label for="cust">অন্য পরিমাণ (টাকা)</label><input id="cust" type="number" inputmode="numeric" min="50" placeholder="যেমন ৭৫০"></div>
+    <div class="impact" id="impact" aria-live="polite"></div>
+    <div class="pays" id="pays" role="group" aria-label="পেমেন্ট মাধ্যম">
+      <button data-p="bKash" aria-pressed="true">bKash</button>
+      <button data-p="Nagad" aria-pressed="false">Nagad</button>
+      <button data-p="কার্ড" aria-pressed="false">কার্ড</button>
+      <button data-p="ব্যাংক" aria-pressed="false">ব্যাংক</button>
+    </div>
+    <div class="field"><label for="dname">আপনার নাম (ঐচ্ছিক)</label><input id="dname" type="text" placeholder="নাম লিখুন বা বেনামে দিন"></div>
+    <button class="btn" id="giveBtn">দান করুন</button>
+    <div class="safe">ডেমো: কোনো টাকা কাটা হবে না</div>
+  </div>
+</div></section>
+
+<section class="alt" id="projects"><div class="wrap">
+  <div class="sec-h"><h2>চলমান প্রকল্প</h2><div class="chips" id="pfilter" role="group" aria-label="প্রকল্প ফিল্টার"></div></div>
+  <div class="grid" id="pgrid"></div>
+</div></section>
+
+<section id="transparency"><div class="wrap two">
+  <div>
+    <h2 style="font-size:clamp(26px,3.4vw,36px)">প্রতিটি টাকার হিসাব</h2>
+    <p style="color:var(--mute);margin-top:6px">গত অর্থবছরের নমুনা ব্যয় বিভাজন</p>
+    <div class="split" role="img" aria-label="প্রকল্পে ৮৫%, প্রশাসনে ৯%, তহবিল সংগ্রহে ৬%">
+      <i style="width:85%;background:var(--accent)">৮৫%</i><i style="width:9%;background:var(--navy)">৯%</i><i style="width:6%;background:#8A91AA">৬%</i>
+    </div>
+    <div class="legend"><span style="--c:var(--accent)">সরাসরি প্রকল্পে</span><span style="--c:var(--navy)">প্রশাসন</span><span style="--c:#8A91AA">তহবিল সংগ্রহ</span></div>
+    <div style="margin-top:22px">
+      <div class="rep"><div>বার্ষিক রিপোর্ট ২০২৬<small>নমুনা, ২৪ পৃষ্ঠা</small></div><button data-demo="রিপোর্ট ডাউনলোড">PDF</button></div>
+      <div class="rep"><div>অডিট সারাংশ ২০২৫<small>নমুনা, ১২ পৃষ্ঠা</small></div><button data-demo="অডিট সারাংশ ডাউনলোড">PDF</button></div>
+      <div class="rep"><div>প্রকল্প সমাপ্তি রিপোর্ট<small>নমুনা, ১৮ পৃষ্ঠা</small></div><button data-demo="প্রকল্প রিপোর্ট ডাউনলোড">PDF</button></div>
+    </div>
+  </div>
+  <div class="card feed">
+    <h3 style="font-size:22px">সাম্প্রতিক দান</h3>
+    <div class="live">নমুনা লাইভ ফিড</div>
+    <ul id="feed"></ul>
+  </div>
+</div></section>
+
+<section class="alt" id="stories"><div class="wrap">
+  <div class="sec-h"><h2>যাদের জীবন বদলাচ্ছে</h2></div>
+  <div class="grid">
+    <div class="card story"><q>আগে বই কেনার টাকা থাকত না। এখন রোজ স্কুলে যাই, শিক্ষক হতে চাই।</q><div class="who"><span class="av" data-av="নমুনা গল্প · সপ্তম শ্রেণির শিক্ষার্থী"></span><small>নমুনা গল্প · সপ্তম শ্রেণির শিক্ষার্থী</small></div></div>
+    <div class="card story"><q>আমার দুই মেয়ে এখন নিয়মিত পড়ছে। খাতা-কলমের চিন্তা আর করতে হয় না।</q><div class="who"><span class="av" data-av="নমুনা গল্প · অভিভাবক"></span><small>নমুনা গল্প · অভিভাবক</small></div></div>
+    <div class="card story"><q>প্রতি মাসে রিপোর্ট পাই। দেখি আমার দান ঠিক কোথায় গেল, তাই ভরসা পাই।</q><div class="who"><span class="av" data-av="নমুনা গল্প · নিয়মিত দাতা"></span><small>নমুনা গল্প · নিয়মিত দাতা</small></div></div>
+  </div>
+</div></section>
+
+<section class="close" id="close"><div class="wrap">
+  <h2>আপনার সংস্থার জন্য এমন একটি <em>ওয়েবসাইট</em> চান?</h2>
+  <ul>
+    <li>বাংলায় তৈরি, ফোনে দ্রুত খোলে</li>
+    <li>bKash, Nagad ও কার্ডে দান নেওয়ার ব্যবস্থা</li>
+    <li>প্রকল্প, রিপোর্ট ও গ্যালারি নিজে হালনাগাদ করার সুবিধা</li>
+    <li>গুগলে খুঁজে পাওয়ার জন্য SEO প্রস্তুতি</li>
+    <li>আপনার লোগো, রং ও নামে সাজানো</li>
+    <li>ডোমেইন ও হোস্টিং সেটআপে সহায়তা</li>
+  </ul>
+  <button class="cta-btn" data-open-cta>WhatsApp-এ মূল্য জানুন</button>
+  <small>HereWeGrow Development · এটি একটি ডেমো, সব নাম ও সংখ্যা নমুনা</small>
+</div></section>
+</main>
+<footer>© নমুনা ডেমো · HereWeGrow Development</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* generated illustrations: seeded, vector, no external images */
+const ART=(()=>{
+const rng=s=>{let a=(s|0)+0x6D2B79F5;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const mix=(h,w,a)=>{const p=x=>parseInt(x,16),r=[1,3,5].map(i=>p(h.slice(i,i+2))),q=[1,3,5].map(i=>p(w.slice(i,i+2)));return'#'+r.map((v,i)=>Math.round(v*(1-a)+q[i]*a).toString(16).padStart(2,'0')).join('')};
+const SK=['#F1C9A5','#E0B08A','#C98F65','#9A6A47','#6F4A33'],HR=['#1A1A1F','#2E2019','#4A3326','#14141C'],SH=['#1F4FD8','#0E7C66','#B4472B','#6B3FA0','#C98A1B','#0B1535'];
+let uid=0;
+function avatar(seed,bg){const r=rng(hash(seed)),sk=SK[Math.floor(r()*SK.length)],hr=HR[Math.floor(r()*HR.length)],sh=SH[Math.floor(r()*SH.length)],st=Math.floor(r()*4),id='av'+(uid++);bg=bg||mix(sh,'#ffffff',.78);
+ const hair=[`<path d="M30 46c0-16 9-24 20-24s20 8 20 24c-4-9-10-13-20-13s-16 4-20 13z" fill="${hr}"/>`,
+  `<path d="M28 50c-2-20 8-28 22-28s24 8 22 28c-2-10-6-17-22-17S30 40 28 50z" fill="${hr}"/><circle cx="50" cy="20" r="8" fill="${hr}"/>`,
+  `<path d="M26 62c-4-26 6-40 24-40s28 14 24 40c-3-12-6-24-24-24S29 50 26 62z" fill="${hr}"/>`,
+  `<path d="M30 44c0-14 9-20 20-20s20 6 20 20z" fill="${hr}"/><rect x="28" y="40" width="44" height="6" rx="3" fill="${sh}"/>`][st];
+ return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/><path d="M12 100c2-20 16-28 38-28s36 8 38 28z" fill="${sh}"/><path d="M42 66h16v12c-4 4-12 4-16 0z" fill="${mix(sk,'#000000',.12)}"/>${st===2?hair:''}<ellipse cx="50" cy="48" rx="19" ry="21" fill="${sk}"/>${st!==2?hair:''}<circle cx="43" cy="49" r="1.8" fill="#1A1A1F"/><circle cx="57" cy="49" r="1.8" fill="#1A1A1F"/><path d="M44 58q6 5 12 0" stroke="#7A3B2E" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
+function kid(x,y,s,c1,sk,hr){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="0" width="12" height="18" rx="5" fill="${c1}"/><rect x="-5" y="18" width="4" height="9" rx="2" fill="#2B2F45"/><rect x="1" y="18" width="4" height="9" rx="2" fill="#2B2F45"/><circle cx="0" cy="-6" r="6" fill="${sk}"/><path d="M-6 -7a6 6 0 0 1 12 0c-3-3-9-3-12 0z" fill="${hr}"/><rect x="-9" y="4" width="5" height="8" rx="1.5" fill="#F5B73B"/></g>`}
+function tree(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="0" width="6" height="22" rx="2" fill="#6B4A32"/><circle cx="0" cy="-6" r="16" fill="${c}"/><circle cx="-10" cy="4" r="11" fill="${mix(c,'#000000',.1)}"/><circle cx="10" cy="3" r="11" fill="${mix(c,'#ffffff',.1)}"/></g>`}
+function scene(kind,acc,seed){acc=acc||'#1F4FD8';const r=rng(hash((seed||'')+kind)),sky1=mix(acc,'#ffffff',.82),sky2=mix(acc,'#ffffff',.55),g1=mix('#2F8F5B',acc,.08),g2=mix('#5CB27D',acc,.05),id='sc'+(uid++);
+ let body='';
+ if(kind==='school'){body=`<circle cx="320" cy="58" r="26" fill="#FFE29A"/><circle cx="320" cy="58" r="40" fill="#FFE29A" opacity=".25"/>
+  <path d="M0 170c60-30 120-30 190-8s140 18 210-12v90H0z" fill="${mix(g1,'#ffffff',.35)}"/>
+  <g><rect x="120" y="92" width="170" height="86" fill="#F4E8D3"/><path d="M108 94l97-44 97 44z" fill="${acc}"/><rect x="190" y="130" width="30" height="48" rx="4" fill="${mix(acc,'#000000',.3)}"/>
+  ${[0,1,2].map(i=>`<rect x="${134+i*0}" y="${104+i*0}" width="0" height="0"/>`).join('')}
+  ${[136,156,236,258].map(x=>`<rect x="${x}" y="108" width="16" height="20" rx="2" fill="#BFD5F2"/><rect x="${x}" y="140" width="16" height="20" rx="2" fill="#BFD5F2"/>`).join('')}
+  <rect x="204" y="28" width="3" height="26" fill="#6B4A32"/><path d="M207 28h26l-6 7 6 7h-26z" fill="#D9392B"/></g>
+  <path d="M0 176c80-10 160-8 400 0v64H0z" fill="${g2}"/><path d="M160 178c20 14 40 26 40 62h-40c0-28-16-44-40-62z" fill="#E9DDC3"/>
+  ${tree(60,150,1,'#3D9A63')}${tree(350,146,1.1,'#2F8F5B')}${kid(228,196,1.3,'#D9392B',SK[2],HR[0])}${kid(262,200,1.2,acc,SK[1],HR[1])}${kid(300,198,1.25,'#F5B73B',SK[3],HR[0])}`}
+ else if(kind==='city'||kind==='office'){const bs=[];let x=10;for(let i=0;i<9;i++){const w=30+Math.floor(r()*26),h=70+Math.floor(r()*110);bs.push(`<rect x="${x}" y="${230-h}" width="${w}" height="${h}" fill="${mix(acc,'#0B1535',.35+r()*.35)}"/>`+Array.from({length:Math.floor(h/18)},(_,j)=>`<rect x="${x+6}" y="${238-h+j*18}" width="${Math.max(6,w-12)}" height="7" rx="1" fill="${r()>.45?'#FFE29A':mix(acc,'#ffffff',.5)}" opacity=".85"/>`).join(''));x+=w+4}
+  body=`<circle cx="330" cy="50" r="22" fill="#FFE29A" opacity=".9"/>${bs.join('')}<rect y="228" width="400" height="12" fill="${mix(acc,'#0B1535',.6)}"/>`}
+ else{body=`<circle cx="200" cy="120" r="46" fill="#FFE29A" opacity=".9"/><path d="M0 150c70-40 130-10 200-30s130-30 200 10v110H0z" fill="${mix(g1,acc,.2)}"/><path d="M0 190c90-30 150 0 220-14s120-20 180 4v60H0z" fill="${g2}"/>${tree(70,172,1,'#3D9A63')}${tree(330,170,1.2,'#2F8F5B')}`}
+ return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky2}"/><stop offset="1" stop-color="${sky1}"/></linearGradient></defs><rect width="400" height="240" fill="url(#${id})"/>${body}</svg>`}
+function abstract(seed,pal){const r=rng(hash(seed)),P=pal||['#1F4FD8','#F5B73B','#0B1535','#E85D75','#2FB6A0'],id='ab'+(uid++);const sh=[];
+ for(let i=0;i<7;i++){const c=P[Math.floor(r()*P.length)],x=r()*400,y=r()*300,s=40+r()*130,o=.55+r()*.4,t=Math.floor(r()*4);
+  sh.push(t===0?`<circle cx="${x}" cy="${y}" r="${s/2}" fill="${c}" opacity="${o}"/>`:t===1?`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s*.6}" rx="${s*.08}" fill="${c}" opacity="${o}" transform="rotate(${Math.floor(r()*90-45)} ${x} ${y})"/>`:t===2?`<path d="M${x-s/2} ${y+s/3}A${s/2} ${s/2} 0 0 1 ${x+s/2} ${y+s/3}z" fill="${c}" opacity="${o}"/>`:`<path d="M${x} ${y-s/2}L${x+s/2} ${y+s/2}L${x-s/2} ${y+s/2}z" fill="${c}" opacity="${o}"/>`)}
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(P[0],'#ffffff',.2)}"/><stop offset="1" stop-color="${mix(P[2],'#ffffff',.1)}"/></linearGradient></defs><rect width="400" height="300" fill="url(#${id})"/>${sh.join('')}</svg>`}
+return{avatar,scene,abstract,mix,rng,hash}})();
+
+const WA_NUMBER="8801981505761"; // WhatsApp নম্বর (দেশকোডসহ, যেমন 8801XXXXXXXXX) এখানে বসালে বাটনটি সরাসরি WhatsApp খুলবে
+const bn = n => Number(n).toLocaleString('bn-BD');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let org = "আলো ফাউন্ডেশন", freq = "once", amt = 1000, pay = "bKash", filter = "সব", pick = "";
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function modal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('on');const c=$('#sheet [data-close]');if(c)c.focus()}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* brand personalisation */
+$('#orgIn').addEventListener('input',e=>{org=e.target.value.trim()||"আপনার সংস্থা";$$('.orgName').forEach(x=>x.textContent=org);document.title=org+" · ডেমো"});
+$$('.sw button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const c=b.dataset.c;document.documentElement.style.setProperty('--accent',c);
+  document.documentElement.style.setProperty('--accent-soft',c+'1A');setTimeout(()=>{heroArt();renderProj()},0);
+}));
+$('#tryName').addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});$('#orgIn').focus();$('#orgIn').select()});
+
+/* donate */
+const AMTS=[500,1000,2500,5000];
+function renderAmts(){
+  $('#amts').innerHTML=AMTS.map(a=>`<button data-a="${a}" aria-pressed="${a===amt&&!$('#cust').value}">৳${bn(a)}</button>`).join('');
+  $$('#amts button').forEach(b=>b.addEventListener('click',()=>{amt=+b.dataset.a;$('#cust').value='';renderAmts();renderImpact()}));
+}
+function curAmt(){const v=parseInt($('#cust').value,10);return v>0?v:amt}
+function renderImpact(){
+  const a=curAmt(),kids=Math.floor(a/500);
+  const unit=freq==='month'?'প্রতি মাসে':'এককালীন';
+  $('#impact').innerHTML= kids>=1
+    ? `${unit} <b>৳${bn(a)}</b> দিলে ${bn(kids)} জন শিশুর ${freq==='month'?'প্রতি মাসের':'এক মাসের'} বই ও খাতার খরচ চলবে।<br><small>নমুনা হিসাব: ৳৫০০ = ১ জন শিশু, ১ মাস</small>`
+    : `ছোট দানও কাজে লাগে: ৳${bn(a)} দিয়ে কয়েকটি খাতা ও কলম হয়।`;
+}
+$('#cust').addEventListener('input',()=>{renderAmts();renderImpact()});
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{freq=b.dataset.f;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderImpact()}));
+$$('#pays button').forEach(b=>b.addEventListener('click',()=>{pay=b.dataset.p;$$('#pays button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('#giveBtn').addEventListener('click',()=>{
+  const a=curAmt();if(a<50){toast('ন্যূনতম ৳৫০ দিন');return}
+  const nm=$('#dname').value.trim()||'শুভানুধ্যায়ী',id='DN'+Math.floor(100000+Math.random()*899999);
+  modal(`<h3>ধন্যবাদ, ${nm.replace(/</g,'&lt;')}</h3>
+  <p>এটি ডেমো, কোনো টাকা কাটা হয়নি। আসল সাইটে দান নিশ্চিত হলে দাতা এভাবে রসিদ পাবেন:</p>
+  <div class="receipt"><div><span>প্রাপক</span><b>${org.replace(/</g,'&lt;')}</b></div><div><span>পরিমাণ</span><b>৳${bn(a)}${freq==='month'?' / মাস':''}</b></div><div><span>মাধ্যম</span><b>${pay}</b></div><div><span>প্রকল্প</span><b>${pick||'সাধারণ তহবিল'}</b></div><div><span>রসিদ নং</span><b>${id}</b></div></div>
+  <p>আসল সাইটে আরও থাকে: ইমেইল বা SMS রসিদ, মাসিক দাতাদের জন্য স্মরণ করানো, আর আপনার ড্যাশবোর্ডে দানের তালিকা।</p>
+  <div class="row"><button class="btn" data-close>বুঝেছি</button><button class="btn line" data-open-cta>আমার সংস্থার জন্য চাই</button></div>`);
+  addFeed(nm==='শুভানুধ্যায়ী'?'আপনি':nm,a);
+});
+
+/* projects */
+const curAcc=()=>getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#1F4FD8';
+function ngoHeroSvg(acc){
+ const sky1=ART.mix(acc,'#ffffff',.88),sky2=ART.mix(acc,'#ffffff',.62),dark=ART.mix(acc,'#050E2D',.35),soft=ART.mix(acc,'#ffffff',.75);
+ return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  <defs><linearGradient id="ngosky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky2}"/><stop offset="1" stop-color="${sky1}"/></linearGradient></defs>
+  <rect width="400" height="240" fill="url(#ngosky)"/>
+  <circle cx="332" cy="54" r="24" fill="#FFE29A"/><circle cx="332" cy="54" r="40" fill="#FFE29A" opacity=".25"/>
+  <g fill="#fff" opacity=".75"><ellipse cx="86" cy="48" rx="28" ry="11"/><ellipse cx="106" cy="44" rx="20" ry="9"/><ellipse cx="242" cy="36" rx="24" ry="8"/></g>
+  <path d="M0 166c70-26 140-26 210-6s120 14 190-14v94H0z" fill="#A8D8B9"/>
+  <path d="M0 184c90-12 200-10 400 2v54H0z" fill="#5CB27D"/>
+  <!-- community trees -->
+  <g transform="translate(46 154)"><rect x="-3" y="0" width="6" height="26" rx="2" fill="#6B4A32"/><circle cx="0" cy="-10" r="18" fill="#3D9A63"/><circle cx="-12" cy="2" r="12" fill="#2F8F5B"/><circle cx="11" cy="2" r="11" fill="#4BA871"/></g>
+  <g transform="translate(362 152)"><rect x="-3" y="0" width="6" height="28" rx="2" fill="#6B4A32"/><circle cx="0" cy="-10" r="20" fill="#2F8F5B"/><circle cx="-12" cy="4" r="12" fill="#27794B"/></g>
+  <!-- open-air book distribution pavilion -->
+  <rect x="92" y="102" width="5" height="86" fill="#6B4A32"/><rect x="278" y="102" width="5" height="86" fill="#6B4A32"/>
+  <path d="M78 106 L188 68 L298 106 Z" fill="${acc}"/>
+  <path d="M98 106 L188 75 L278 106 Z" fill="${dark}" opacity=".22"/>
+  <rect x="86" y="104" width="204" height="10" rx="3" fill="#F5B73B"/>
+  <!-- heart-book emblem on canopy -->
+  <circle cx="188" cy="90" r="14" fill="#fff"/>
+  <path d="M188 97s-7-4.5-7-9a3.8 3.8 0 0 1 7-2.2 3.8 3.8 0 0 1 7 2.2c0 4.5-7 9-7 9z" fill="${acc}"/>
+  <!-- wooden book table + stacks of colorful books -->
+  <rect x="116" y="150" width="144" height="10" rx="3" fill="#8D5B36"/>
+  <rect x="124" y="160" width="6" height="28" fill="#6B4A32"/><rect x="246" y="160" width="6" height="28" fill="#6B4A32"/>
+  <rect x="126" y="141" width="28" height="9" rx="2" fill="${acc}"/><rect x="129" y="133" width="24" height="8" rx="2" fill="#F5B73B"/><rect x="127" y="126" width="26" height="7" rx="2" fill="#E85D75"/>
+  <rect x="166" y="142" width="28" height="8" rx="2" fill="#0E7C66"/><rect x="169" y="135" width="24" height="7" rx="2" fill="#fff" stroke="${acc}" stroke-width="1"/>
+  <!-- volunteer handing a book -->
+  <g transform="translate(216 124)">
+    <rect x="-10" y="14" width="20" height="32" rx="7" fill="${acc}"/>
+    <circle cx="0" cy="4" r="9.5" fill="#E0B08A"/>
+    <path d="M-9.5 3a9.5 9.5 0 0 1 19 0c-4-4-15-4-19 0z" fill="#1A1A1F"/>
+    <path d="M10 22 L28 30" stroke="${acc}" stroke-width="5" stroke-linecap="round"/>
+    <rect x="25" y="23" width="14" height="10" rx="2" fill="#F5B73B" transform="rotate(-10 32 28)"/>
+  </g>
+  <!-- happy children receiving/holding books -->
+  <g transform="translate(268 158)">
+    <rect x="-8" y="10" width="16" height="24" rx="6" fill="#E85D75"/><rect x="-6" y="34" width="5" height="13" rx="2" fill="#1E293B"/><rect x="1" y="34" width="5" height="13" rx="2" fill="#1E293B"/>
+    <circle cx="0" cy="1" r="8" fill="#C98F65"/><path d="M-8 0a8 8 0 0 1 16 0c-3-3-13-3-16 0z" fill="#1A1A1F"/>
+  </g>
+  <g transform="translate(306 164)">
+    <rect x="-8" y="10" width="16" height="24" rx="6" fill="#F5B73B"/><rect x="-6" y="34" width="5" height="13" rx="2" fill="#1E293B"/><rect x="1" y="34" width="5" height="13" rx="2" fill="#1E293B"/>
+    <circle cx="0" cy="1" r="8" fill="#E0B08A"/><path d="M-8 0a8 8 0 0 1 16 0c-3-3-13-3-16 0z" fill="#2E2019"/>
+    <rect x="-15" y="15" width="12" height="10" rx="2" fill="${acc}"/>
+  </g>
+  <g transform="translate(80 168)">
+    <rect x="-8" y="10" width="16" height="24" rx="6" fill="#0E7C66"/><rect x="-6" y="34" width="5" height="13" rx="2" fill="#1E293B"/><rect x="1" y="34" width="5" height="13" rx="2" fill="#1E293B"/>
+    <circle cx="0" cy="1" r="8" fill="#9A6A47"/><path d="M-8 0a8 8 0 0 1 16 0c-3-3-13-3-16 0z" fill="#14141C"/>
+    <rect x="6" y="15" width="12" height="10" rx="2" fill="#F5B73B"/>
+  </g>
+  <!-- subtle bottom ground shadow -->
+ </svg>`;}
+function heroArt(){$('#heroArt').innerHTML=ngoHeroSvg(curAcc())}
+const SVG={
+ book:'<path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-7" /><path d="M20 5v12h-6"/>',
+ heart:'<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
+ box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'
+};
+const BG={শিক্ষা:'#DCE5FB',স্বাস্থ্য:'#D5ECE3',ত্রাণ:'#F4E3C8'};
+const PROJ=[
+ {t:'গ্রামের স্কুলে বই ও খাতা',c:'শিক্ষা',i:'book',g:300000,r:218000,d:'৬০ জন শিশুর জন্য এক বছরের বই, খাতা ও ব্যাগ।'},
+ {t:'শিশুদের বৃত্তি তহবিল',c:'শিক্ষা',i:'cap',g:500000,r:312000,d:'মেধাবী ও দরিদ্র শিক্ষার্থীদের মাসিক বৃত্তি।'},
+ {t:'বিনামূল্যে স্বাস্থ্য ক্যাম্প',c:'স্বাস্থ্য',i:'heart',g:150000,r:96000,d:'প্রতি মাসে চিকিৎসক, ওষুধ ও পরীক্ষা বিনামূল্যে।'},
+ {t:'বিশুদ্ধ পানির নলকূপ',c:'স্বাস্থ্য',i:'drop',g:200000,r:84000,d:'৪টি গ্রামে নিরাপদ খাবার পানির ব্যবস্থা।'},
+ {t:'বন্যার্তদের খাদ্য সহায়তা',c:'ত্রাণ',i:'box',g:250000,r:241000,d:'২০০ পরিবারের জন্য শুকনো খাবার ও স্যানিটেশন সামগ্রী।'},
+ {t:'শীতবস্ত্র বিতরণ',c:'ত্রাণ',i:'home',g:120000,r:58000,d:'উত্তরাঞ্চলের শীতার্ত মানুষের জন্য কম্বল ও গরম কাপড়।'}
+];
+function renderFilter(){
+  const cats=['সব',...new Set(PROJ.map(p=>p.c))];
+  $('#pfilter').innerHTML=cats.map(c=>`<button aria-pressed="${c===filter}" data-c="${c}">${c}</button>`).join('');
+  $$('#pfilter button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.c;renderFilter();renderProj()}));
+}
+function renderProj(){
+  $('#pgrid').innerHTML=PROJ.filter(p=>filter==='সব'||p.c===filter).map((p,i)=>{
+    const pc=Math.round(p.r/p.g*100);
+    return `<article class="card proj"><div class="im">${ART.scene(p.c==='শিক্ষা'?'school':p.c==='ত্রাণ'?'city':'field',curAcc(),p.t)}</div>
+    <div class="body"><span class="cat">${p.c}</span><h3>${p.t}</h3><p>${p.d}</p>
+    <div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div>
+    <div class="nums"><span><b>৳${bn(p.r)}</b> সংগৃহীত</span><span>লক্ষ্য ৳${bn(p.g)} · ${bn(pc)}%</span></div>
+    <button class="btn" data-pj="${p.t}">এই প্রকল্পে দান করুন</button></div></article>`}).join('');
+  $$('[data-pj]').forEach(b=>b.addEventListener('click',()=>{pick=b.dataset.pj;toast('প্রকল্প বাছাই হয়েছে: '+pick);document.getElementById('donate').scrollIntoView({behavior:'smooth',block:'center'})}));
+}
+
+/* live donor feed (sample) */
+const NAMES=['রাকিব','সুমাইয়া','একজন শুভানুধ্যায়ী','তানভীর','নুসরাত','মিজান','অজ্ঞাত দাতা','ফারহানা','সাদিয়া','আরিফ'];
+const AM=[500,1000,300,2000,750,5000,1500,500,1000];
+const when=['এইমাত্র','২ মিনিট আগে','৫ মিনিট আগে','১২ মিনিট আগে'];
+function addFeed(n,a,now){
+  const ul=$('#feed'),li=document.createElement('li');
+  li.innerHTML=`<span><span class="av">${ART.avatar(n)}</span>${n.replace(/</g,'&lt;')} <b>৳${bn(a)}</b></span><span style="color:var(--mute);font-size:14px">${now===false?'':'এইমাত্র'}</span>`;
+  ul.prepend(li);while(ul.children.length>6)ul.lastChild.remove();
+}
+for(let i=3;i>=0;i--){const ul=$('#feed'),li=document.createElement('li');li.style.animation='none';li.innerHTML=`<span><span class="av">${ART.avatar(NAMES[i])}</span>${NAMES[i]} <b>৳${bn(AM[i])}</b></span><span style="color:var(--mute);font-size:14px">${when[3-i]}</span>`;ul.prepend(li)}
+let k=4;setInterval(()=>{addFeed(NAMES[k%NAMES.length],AM[k%AM.length]);k++},6500);
+
+/* closing CTA */
+function ctaMsg(){return `আসসালামু আলাইকুম, আমি "${org}" সংস্থার জন্য এমন একটি এনজিও ওয়েবসাইট করাতে চাই। ডেমো দেখে যোগাযোগ করছি। মূল্য ও সময় জানাবেন।`}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open-cta]');if(t){
+    const m=ctaMsg();
+    modal(`<h3>এই সাইট আপনার জন্য বানাই</h3>
+    <p>নিচের মেসেজটি WhatsApp-এ পাঠান। আপনার সংস্থার নাম আগেই বসানো আছে।</p>
+    <div class="msg" id="ctaMsg"></div>
+    <div class="row">${WA_NUMBER?`<a class="btn" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}">WhatsApp-এ পাঠান</a>`:`<button class="btn" id="copyMsg">মেসেজ কপি করুন</button>`}<button class="btn line" data-close>বন্ধ করুন</button></div>
+    ${WA_NUMBER?'':'<p style="margin-top:12px;font-size:14px">কপি করে আমাদের WhatsApp-এ পাঠান। নম্বর শীঘ্রই এখানে যুক্ত হবে।</p>'}`);
+    $('#ctaMsg').textContent=m;
+    const c=$('#copyMsg');if(c)c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(m);toast('কপি হয়েছে')}catch(_){toast('নির্বাচন করে কপি করুন')}});
+  }
+  const d=e.target.closest('[data-demo]');if(d)toast('ডেমো: আসল সাইটে '+d.dataset.demo+' হবে');
+});
+
+renderAmts();renderImpact();renderFilter();renderProj();heroArt();$$('[data-av]').forEach(e=>e.innerHTML=ART.avatar(e.dataset.av));
+</script>
+</body>
+</html>

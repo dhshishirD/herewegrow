@@ -177,6 +177,17 @@ export function renderMarkdown(md: string, opts: RenderOptions): string {
       continue;
     }
     if (/^# /.test(line)) { i++; continue; } // the page title comes from the front matter
+    const img = line.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (img) {
+      const [, alt, src] = img;
+      const safe = src.startsWith('https://') || (src.startsWith('/') && !src.startsWith('//'));
+      if (safe) {
+        const cap = alt.trim() ? `<figcaption>${esc(alt.trim())}</figcaption>` : '';
+        out.push(`<figure class="blog-fig"><img src="${esc(src)}" alt="${esc(alt.trim())}" loading="lazy" decoding="async" />${cap}</figure>`);
+      }
+      i++;
+      continue;
+    }
     const h = line.match(/^(#{2,3}) (.+)$/);
     if (h) { out.push(`<h${h[1].length}>${inline(h[2], opts)}</h${h[1].length}>`); i++; continue; }
     if (/^---+$/.test(line.trim())) { out.push('<hr />'); i++; continue; }
@@ -217,7 +228,7 @@ export function renderMarkdown(md: string, opts: RenderOptions): string {
     }
     if (/^\*\*[^*]+\*\*$/.test(line.trim())) { out.push(`<p class="q">${inline(line.trim(), opts)}</p>`); i++; continue; }
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{1,3} |>|---+$|\s*[-*] |\d+\. |\||:::)/.test(lines[i]) && !/^\*\*[^*]+\*\*$/.test(lines[i].trim())) para.push(lines[i++].trim());
+    while (i < lines.length && lines[i].trim() && !/^(#{1,3} |>|---+$|\s*[-*] |\d+\. |\||:::|!\[)/.test(lines[i]) && !/^\*\*[^*]+\*\*$/.test(lines[i].trim())) para.push(lines[i++].trim());
     if (!para.length) { para.push(line.trim()); i++; }
     out.push(`<p>${inline(para.join(' '), opts)}</p>`);
   }

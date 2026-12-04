@@ -56,12 +56,59 @@ export const EUROPASS_PREVIEW = {
   caption: 'Europass-style layout made in our builder. Sample data (invented).',
 } as const;
 
+export const EUROPASS_EXAMPLES = [
+  {
+    id: 'student-higher-study',
+    src: '/europass/example-1-student-higher-study.webp',
+    w: 640,
+    h: 905,
+    badge: 'Student & Higher Study',
+    title: 'Academic & Research Europass CV',
+    bestFor: 'MSc, PhD, Erasmus+ & European scholarship applicants (with IELTS & CEFR grid).',
+    formats: 'Free PDF & Builder',
+    alt: 'ইউরোপাস সিভি স্যাম্পল: Student and Higher Study Europass-style CV example with CEFR language grid',
+  },
+  {
+    id: 'skilled-technical',
+    src: '/europass/example-2-skilled-technical.webp',
+    w: 640,
+    h: 905,
+    badge: 'Skilled & Technical',
+    title: 'Engineering & Trade Europass CV',
+    bestFor: 'Technicians, electricians, welders & skilled trade applicants for Europe or Middle East.',
+    formats: 'Free PDF & Builder',
+    alt: 'ইউরোপাস সিভি ফরমেট: Skilled Technical and Engineering Europass-style CV example',
+  },
+  {
+    id: 'hospitality-service',
+    src: '/europass/example-3-hospitality-service.webp',
+    w: 640,
+    h: 905,
+    badge: 'Hospitality & Service',
+    title: 'Modern Sidebar Europass CV (Photo Optional)',
+    bestFor: 'Hotel front desk, retail, customer service & F&B roles with clean sidebar layout.',
+    formats: 'Free PDF & Builder',
+    alt: 'ইউরোপিয়ান সিভি: Modern two-column Hospitality and Service Europass-style CV example',
+  },
+  {
+    id: 'corporate-ats',
+    src: '/europass/example-4-corporate-ats.webp',
+    w: 640,
+    h: 905,
+    badge: 'Corporate & ATS',
+    title: 'Minimalist Text-Only Europass CV',
+    bestFor: 'Supply chain, finance, IT & management portals requiring clean ATS-readable text.',
+    formats: 'Free PDF & Word',
+    alt: 'Europass CV sample: ATS-friendly Corporate and Management Europass-style CV example',
+  },
+] as const;
+
 export interface PageSeo { title: string; description: string; h1: string }
 
 export const EUROPASS_SEO: Record<(typeof EUROPASS_PATHS)[number], PageSeo> = {
   [EUROPASS_PILLAR_PATH]: {
-    title: 'Europass CV (ইউরোপাস সিভি): Free Online Maker - HWG',
-    description: 'Make a free Europass-style CV online in Word and PDF. Bangla guide, CEFR language grid, samples. Unofficial HWG tool. Last updated Nov 2026.',
+    title: 'ইউরোপাস সিভি (Europass CV): Free Online Maker, PDF & Word | HWG',
+    description: 'ইউরোপাস সিভি (Europass CV) তৈরি করার নিয়ম ও ফ্রি অনলাইন মেকার। বাংলা গাইড, CEFR ভাষা লেভেল, ৪টি আধুনিক স্যাম্পল ও PDF/Word ডাউনলোড।',
     h1: 'Europass CV (ইউরোপাস সিভি): Free Europass-Style CV Maker',
   },
   [EUROPASS_HUB_PATH]: {

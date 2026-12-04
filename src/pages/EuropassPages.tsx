@@ -6,7 +6,7 @@ import { OwnPreview, TemplateImage } from '../components/seo/Previews';
 import { HelperQuiz, HowStrip } from '../components/seo/Quiz';
 import { StickyBar } from '../components/seo/StickyBar';
 import {
-  CHOICES_HEADING, EUROPASS_PREVIEW, EUROPASS_WHATSAPP_HREF, HOW_HEADING, HOW_LABELS, PILLAR_FOLDED, QUIZ, QUIZ_HEADING, QUIZ_INTRO, WORD_FOLDED, europassChoices, quizResult,
+  CHOICES_HEADING, EUROPASS_EXAMPLES, EUROPASS_PREVIEW, EUROPASS_WHATSAPP_HREF, HOW_HEADING, HOW_LABELS, PILLAR_FOLDED, QUIZ, QUIZ_HEADING, QUIZ_INTRO, WORD_FOLDED, europassChoices, quizResult,
   EUROPASS_AUTHOR, EUROPASS_BUILDER_HREF, EUROPASS_CHECKED, EUROPASS_HUB_PATH, EUROPASS_PILLAR_PATH, EUROPASS_PRICES, EUROPASS_PRIVACY,
   EUROPASS_SEO, EUROPASS_SOURCES, EUROPASS_UNOFFICIAL, EUROPASS_UPDATED, EUROPASS_WORD_PATH, HUB_CHOOSE, HUB_FAQ, HUB_INTRO,
   PILLAR_ANSWER, PILLAR_BLOCKS, PILLAR_EXTRA_LINKS, PILLAR_FAQ, PILLAR_INTRO, WORD_EXTRA_LINKS, WORD_ANSWER, WORD_BLOCKS, WORD_FAQ, europassHubTemplates, imageAlt,
@@ -61,6 +61,35 @@ export function EuropassPillarPage() {
           <OwnPreview p={EUROPASS_PREVIEW} eager />
         </div>
         <HowStrip b={how} heading={HOW_HEADING} labels={HOW_LABELS} />
+        <section id="europass-examples" className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 className="text-xl font-bold text-ink sm:text-2xl">Standard &amp; Modern Europass-Style CV Examples (ইউরোপাস সিভি ফরমেট ও স্যাম্পল)</h2>
+              <p className="mt-1 text-sm text-muted">Four clean, ready-to-use layouts (sample data, no EU logo). Pick the format that fits your goal and customize it free.</p>
+            </div>
+            <Link href={EUROPASS_HUB_PATH} className={A}>View all Word templates →</Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {EUROPASS_EXAMPLES.map((ex) => (
+              <article key={ex.id} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-sm">
+                <div className="border-b border-line bg-mist/40 p-2">
+                  <img src={ex.src} width={ex.w} height={ex.h} alt={ex.alt} loading="lazy" decoding="async" className="w-full h-auto rounded-lg border border-line/70" />
+                </div>
+                <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+                  <div className="space-y-1.5">
+                    <span className="inline-block rounded-full bg-leaf/10 px-2.5 py-0.5 text-xs font-semibold text-leaf-dark">{ex.badge}</span>
+                    <h3 className="text-base font-bold leading-snug text-ink">{ex.title}</h3>
+                    <p className="text-xs leading-relaxed text-muted">{ex.bestFor}</p>
+                  </div>
+                  <div className="flex items-center justify-between border-t border-line/70 pt-2.5 text-xs">
+                    <span className="font-medium text-muted">{ex.formats}</span>
+                    <Link href={EUROPASS_BUILDER_HREF} onClick={() => track('abroad_cta_click', { kind: 'europass', where: `example_${ex.id}` })} className="font-semibold text-leaf hover:underline">Build free →</Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
         <HelperQuiz id="do-i-need" heading={QUIZ_HEADING} intro={QUIZ_INTRO} questions={QUIZ} resolve={quizResult} />
         {PILLAR_BLOCKS.map((b) => <BlockView key={b.id} b={b} folded={PILLAR_FOLDED} skip="how" />)}
         <section className="max-w-3xl space-y-3">

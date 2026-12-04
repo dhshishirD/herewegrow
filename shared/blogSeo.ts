@@ -2,7 +2,7 @@
 // Pure functions: the Worker passes in the posts that are live right now.
 
 import type { Post } from './blogParse';
-import { renderMarkdown } from './blogParse';
+import { extractBlogImages, renderMarkdown } from './blogParse';
 import { freeCvCallout } from './freeCvPage';
 import { SITE, esc, type HeadPage } from './pageHtml';
 import { routeSeo } from './seo';
@@ -20,6 +20,8 @@ export interface PublicPost {
   modifiedAt: string;
   minutes: number;
   keywords: string[];
+  /** Images embedded in the post body (for structured data and image sitemap). */
+  images?: { src: string; alt: string }[];
   /** Markdown body; only in the single-post response. */
   body?: string;
 }
@@ -29,7 +31,10 @@ interface PostLike extends Pick<Post, 'slug' | 'title' | 'metaTitle' | 'metaDesc
   updatedAt: number;
 }
 
+const fullImageUrl = (src: string) => (src.startsWith('http') ? src : `${SITE}${src}`);
+
 export function toPublic(p: PostLike, withBody: boolean): PublicPost {
+  const images = extractBlogImages(p.body ?? '');
   const out: PublicPost = {
     slug: p.slug,
     title: p.title,
@@ -41,6 +46,7 @@ export function toPublic(p: PostLike, withBody: boolean): PublicPost {
     minutes: p.minutes,
     keywords: [p.primaryKeyword, ...p.secondaryKeywords].filter(Boolean),
   };
+  if (images.length) out.images = images;
   if (withBody) out.body = p.body;
   return out;
 }
@@ -63,10 +69,12 @@ export function blogListPage(posts: PublicPost[]): HeadPage {
 export function blogPostPage(post: PublicPost, liveSlugs: ReadonlySet<string>): HeadPage {
   const url = `${SITE}/blog/${post.slug}`;
   const box = freeCvCallout(post.slug);
+  const imageUrls = (post.images ?? []).map((i) => fullImageUrl(i.src));
   return {
     path: `/blog/${post.slug}`,
     title: post.metaTitle.includes('HereWeGrow') ? post.metaTitle : `${post.metaTitle} | HereWeGrow`,
     description: post.metaDescription,
+    ...(imageUrls[0] ? { image: imageUrls[0] } : {}),
     body: `<article lang="bn"><h1>${esc(post.title)}</h1>${renderMarkdown(post.body ?? '', { liveSlugs })}</article>${box ? `<aside><p><a href="${box.href}">${esc(box.text)}</a></p></aside>` : ''}`,
     jsonLd: [
       {
@@ -77,7 +85,7 @@ export function blogPostPage(post: PublicPost, liveSlugs: ReadonlySet<string>): 
         datePublished: post.publishedAt,
         dateModified: post.modifiedAt,
         mainEntityOfPage: url,
-        image: `${SITE}/og.jpg`,
+        image: imageUrls.length ? imageUrls : `${SITE}/og.jpg`,
         keywords: post.keywords.join(', '),
         author: { '@type': 'Person', name: 'Daloyar Hassan Shishir', url: `${SITE}/about` },
         publisher: { '@id': `${SITE}/#org` },
@@ -87,12 +95,17 @@ export function blogPostPage(post: PublicPost, liveSlugs: ReadonlySet<string>): 
   };
 }
 
-/** /sitemap-blog.xml: the blog page and every live post. */
+/** /sitemap-blog.xml: the blog page and every live post, including embedded images for Google Image Search. */
 export function blogSitemapXml(posts: PublicPost[]): string {
   const last = posts.reduce((m, p) => (p.modifiedAt > m ? p.modifiedAt : m), '');
   const urls = [
     ...(posts.length ? [`  <url><loc>${SITE}/blog</loc><lastmod>${last.slice(0, 10)}</lastmod><priority>0.8</priority></url>`] : []),
-    ...posts.map((p) => `  <url><loc>${SITE}/blog/${p.slug}</loc><lastmod>${p.modifiedAt.slice(0, 10)}</lastmod><priority>0.8</priority></url>`),
+    ...posts.map((p) => {
+      const imgs = (p.images ?? [])
+        .map((i) => `<image:image><image:loc>${esc(fullImageUrl(i.src))}</image:loc>${i.alt ? `<image:caption>${esc(i.alt)}</image:caption>` : ''}</image:image>`)
+        .join('');
+      return `  <url><loc>${SITE}/blog/${p.slug}</loc><lastmod>${p.modifiedAt.slice(0, 10)}</lastmod><priority>0.8</priority>${imgs}</url>`;
+    }),
   ].join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}${urls ? '\n' : ''}</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}${urls ? '\n' : ''}</urlset>\n`;
 }

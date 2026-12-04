@@ -158,6 +158,23 @@ function vizBlock(kind: 'bar' | 'stats', body: string[], opts: RenderOptions): s
 
 const cells = (line: string) => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 
+const safeImageSrc = (src: string) => src.startsWith('https://') || (src.startsWith('/') && !src.startsWith('//'));
+
+/** Extracts safe standalone images from a markdown post body for SEO structured data and image sitemaps. */
+export function extractBlogImages(md: string): { src: string; alt: string }[] {
+  const seen = new Set<string>();
+  const out: { src: string; alt: string }[] = [];
+  for (const raw of md.replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
+    const m = raw.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (!m) continue;
+    const [, alt, src] = m;
+    if (!safeImageSrc(src) || seen.has(src)) continue;
+    seen.add(src);
+    out.push({ src, alt: alt.trim() });
+  }
+  return out;
+}
+
 /** Turns the post body into HTML. Everything is escaped first, so only the tags below can appear. */
 export function renderMarkdown(md: string, opts: RenderOptions): string {
   const lines = md.replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '').split('\n');
@@ -180,8 +197,7 @@ export function renderMarkdown(md: string, opts: RenderOptions): string {
     const img = line.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
     if (img) {
       const [, alt, src] = img;
-      const safe = src.startsWith('https://') || (src.startsWith('/') && !src.startsWith('//'));
-      if (safe) {
+      if (safeImageSrc(src)) {
         const cap = alt.trim() ? `<figcaption>${esc(alt.trim())}</figcaption>` : '';
         out.push(`<figure class="blog-fig"><img src="${esc(src)}" alt="${esc(alt.trim())}" loading="lazy" decoding="async" />${cap}</figure>`);
       }

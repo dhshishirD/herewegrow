@@ -5,7 +5,7 @@ import { createManualGrant } from './manualAccess';
 import { PLANS } from '../shared/plans';
 import { fakeD1, fakeKV } from './testkit';
 
-const NOW = Date.UTC(2026, 10, 13, 6);
+const NOW = Date.now();
 const plan = PLANS[0];
 
 const setup = async () => {

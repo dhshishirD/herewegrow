@@ -71,9 +71,10 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
       if (page) return page;
     }
 
-    // Partner links and workspace: the app decides what to show, so serve the app shell with 200
+    // Partner links and workspace: /partner serves its prerendered SEO page, while /partner/* and /p/* serve the app shell.
     if ((request.method === 'GET' || request.method === 'HEAD') && isAppShellPath(pathname)) {
-      return env.ASSETS.fetch(new Request(new URL('/', request.url).toString(), { method: request.method, headers: request.headers }));
+      const target = pathname === '/partner' || pathname === '/partner/' ? '/partner/' : '/';
+      return env.ASSETS.fetch(new Request(new URL(target, request.url).toString(), { method: request.method, headers: request.headers }));
     }
 
     return env.ASSETS.fetch(request);

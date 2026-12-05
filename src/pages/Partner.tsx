@@ -51,7 +51,45 @@ const PLAN_TEXT: Record<string, { tag?: B; note: B; lines: B[] }> = {
   },
 };
 
+const WHO_CAN_EARN: { tag: B; title: B; body: B }[] = [
+  {
+    tag: { en: 'Students', bn: 'শিক্ষার্থী' },
+    title: { en: 'Online income for students in Bangladesh', bn: 'শিক্ষার্থীদের জন্য ঘরে বসে অনলাইনে ইনকাম' },
+    body: {
+      en: 'Earn money from home in Bangladesh using just your smartphone or laptop. Take orders from classmates, seniors, and job seekers without any heavy setup.',
+      bn: 'ফোন বা ল্যাপটপ দিয়েই ঘরে বসে কাজ করুন। সহপাঠী, সিনিয়র ও চাকরিপ্রার্থীদের জন্য প্রফেশনাল সিভি ও কভার লেটার বানিয়ে আয় করুন।',
+    },
+  },
+  {
+    tag: { en: 'Freelancers & Typists', bn: 'ফ্রিল্যান্সার ও টাইপিস্ট' },
+    title: { en: 'Earn money online by typing & CV writing', bn: 'বাংলা-ইংরেজি টাইপিং ও সিভি রাইটিং থেকে আয়' },
+    body: {
+      en: 'Turn typing and writing skills into a steady online income source in Bangladesh. Ready profession starters and our English phrase bank cut writing time to minutes.',
+      bn: 'টাইপিং ও লেখার দক্ষতাকে কাজে লাগিয়ে বাস্তবসম্মত আয়ের উৎস গড়ুন। তৈরি নমুনা ও ইংরেজি ফ্রেজ ব্যাংক থাকায় কাজ শেষ হয় কয়েক মিনিটে।',
+    },
+  },
+  {
+    tag: { en: 'Computer & Print Shops', bn: 'কম্পিউটার ও প্রিন্ট দোকান' },
+    title: { en: 'Upgrade from old Word bio-data', bn: 'পুরোনো ওয়ার্ড বায়োডাটার বদলে প্রিমিয়াম সিভি' },
+    body: {
+      en: 'Offer 26+ modern, ATS-friendly, and Europass-style PDF & Word CVs instead of outdated templates—and charge professional rates per client.',
+      bn: 'দোকানে আসা চাকরিপ্রার্থীদের সাধারণ বায়োডাটার বদলে আধুনিক, ATS-বান্ধব ও ইউরোপাস ধাঁচের PDF/Word সিভি দিয়ে বেশি আয় করুন।',
+    },
+  },
+  {
+    tag: { en: 'Career Pages & Mentors', bn: 'ক্যারিয়ার পেজ ও মেন্টর' },
+    title: { en: 'Monetize your job-seeker audience', bn: 'চাকরি-প্রস্তুতি অডিয়েন্স থেকে আয়' },
+    body: {
+      en: 'Share your personal intake link (herewegrow.pro/p/…) on Facebook or WhatsApp. Clients submit their info directly into your organized folder.',
+      bn: 'ফেসবুক বা হোয়াটসঅ্যাপে আপনার নিজের ইনটেক লিংক শেয়ার করুন। ক্লায়েন্ট তথ্য দিলে তা সরাসরি আপনার ফোল্ডারে তৈরি হয়ে আসে।',
+    },
+  },
+];
+
 const FAQ: { q: B; a: B }[] = [
+  { q: { en: 'Is HereWeGrow CV Partner a real online income site in Bangladesh?', bn: 'HereWeGrow CV Partner কি বাংলাদেশের আসল অনলাইনে ইনকাম প্ল্যাটফর্ম?' }, a: { en: 'Yes—it is a real skill-based online income tool, not an ad-clicking or survey app. You buy a Partner pass once, create high-demand CVs and cover letters for real job seekers, and keep 100% of what your clients pay you.', bn: 'হ্যাঁ—এটি বিজ্ঞাপন দেখা বা ক্লিকের অ্যাপ নয়, বরং দক্ষতাভিত্তিক বাস্তব অনলাইন আয়ের মাধ্যম। আপনি একবার পার্টনার পাস নিয়ে চাকরিপ্রার্থীদের জন্য সিভি ও কভার লেটার বানিয়ে দেবেন এবং ক্লায়েন্টের পেমেন্ট পুরোটাই আপনার থাকবে।' } },
+  { q: { en: 'Can students earn money from home with only a mobile phone?', bn: 'শিক্ষার্থীরা কি শুধু মোবাইল দিয়ে ঘরে বসে আয় করতে পারবেন?' }, a: { en: 'Yes. The Partner Builder, client intake links, phrase bank, and PDF/Word downloads all work in a mobile browser—no computer or app installation required.', bn: 'হ্যাঁ। পার্টনার বিল্ডার, ক্লায়েন্ট লিংক, ফ্রেজ ব্যাংক এবং PDF/Word ডাউনলোড—সবই মোবাইলের ব্রাউজারে চলে, আলাদা অ্যাপ বা কম্পিউটার বাধ্যতামূলক নয়।' } },
+  { q: { en: 'How do I find clients if I am just starting?', bn: 'নতুন শুরু করলে ক্লায়েন্ট কীভাবে পাব?' }, a: { en: 'Every Partner pass includes a Marketing Kit with ready Bangla Facebook/WhatsApp post scripts and reply templates, plus your own client intake link so people can order easily.', bn: 'প্রতিটি পার্টনার পাসের সাথে মার্কেটিং কিট (তৈরি বাংলা ফেসবুক/হোয়াটসঅ্যাপ পোস্ট ও রিপ্লাই স্ক্রিপ্ট) এবং আপনার নিজস্ব ইনটেক লিংক দেওয়া থাকে।' } },
   { q: { en: 'Will money be taken again automatically?', bn: 'টাকা কি আবার নিজে থেকে কেটে নেবে?' }, a: { en: 'No. You pay once. Nothing renews by itself. We remind you before the pass ends.', bn: 'না। একবার পেমেন্ট। নিজে থেকে কিছু নবায়ন হয় না। মেয়াদ শেষের আগে মনে করিয়ে দেব।' } },
   { q: { en: 'Do I get a free client place back if I delete a client?', bn: 'ক্লায়েন্ট মুছলে কি জায়গা ফিরে পাব?' }, a: { en: 'No. Places are counted when a folder is created. You can delete a client’s details any time for their privacy.', bn: 'না। ফোল্ডার তৈরির সময় জায়গা গোনা হয়। ক্লায়েন্টের গোপনীয়তার জন্য যেকোনো সময় তথ্য মুছতে পারবেন।' } },
   { q: { en: 'What if I buy again before the pass ends?', bn: 'মেয়াদ শেষের আগে আবার কিনলে?' }, a: { en: 'The new days are added after your current end date. No day is lost.', bn: 'নতুন দিনগুলো বর্তমান মেয়াদের পরে যোগ হবে। কোনো দিন নষ্ট হবে না।' } },
@@ -101,12 +139,17 @@ function Landing({ me, reload }: { me: PartnerMe | null; reload: () => Promise<v
   const [showTerms, setShowTerms] = useState(false);
   const [started, setStarted] = useState(false);
 
-  const title = t({ en: 'HWG CV Partner: a CV business on your phone', bn: 'HWG সিভি পার্টনার: ফোন থাকলেই CV-র ব্যবসা' });
+  const title = t({ en: 'Online Income BD: Earn Money Making CVs | HereWeGrow CV Partner', bn: 'অনলাইনে ইনকাম (Online Income BD): সিভি বানিয়ে আয় করুন | HereWeGrow' });
+  const h1 = t({ en: 'HWG CV Partner: Real Online Income Making CVs on Your Phone', bn: 'HWG সিভি পার্টনার: ফোন দিয়েই সিভি বানিয়ে অনলাইনে ইনকাম' });
   const intro = t({
-    en: 'Make professional CVs for your clients from your phone. Pay once, no auto-renewal. We do not promise income; you set your own prices.',
-    bn: 'ফোন দিয়েই ক্লায়েন্টদের জন্য প্রফেশনাল সিভি বানান। একবার পেমেন্ট, নিজে থেকে নবায়ন নেই। আয়ের প্রতিশ্রুতি দিই না; দাম আপনিই ঠিক করবেন।',
+    en: 'A real online income site in Bangladesh—not an ad-clicking app. Make professional CVs, Europass CVs, and cover letters from home, set your own prices, and keep 100% of your client payments.',
+    bn: 'বাংলাদেশে অনলাইনে ইনকাম করার বাস্তবসম্মত ও দক্ষতাভিত্তিক মাধ্যম—কোনো অ্যাড-ক্লিকিং অ্যাপ নয়। ঘরে বসেই প্রফেশনাল সিভি, ইউরোপাস সিভি ও কভার লেটার বানিয়ে আয় করুন; দাম আপনিই ঠিক করবেন।',
   });
-  useEffect(() => setPageMeta(title, intro, '/partner'), [title, intro]);
+  const metaDesc = t({
+    en: 'Real online income site in Bangladesh: earn money from home by making professional CVs, Europass CVs & cover letters. 26+ designs, client intake link, bKash/Nagad.',
+    bn: 'অনলাইনে ইনকাম করার বাস্তবসম্মত মাধ্যম (Real Online Income Site in Bangladesh)—সিভি, ইউরোপাস সিভি ও কভার লেটার বানিয়ে আয় করুন। ২৬+ ডিজাইন, ক্লায়েন্ট লিংক ও বিকাশ/নগদ পেমেন্ট।',
+  });
+  useEffect(() => setPageMeta(title, metaDesc, '/partner'), [title, metaDesc]);
   useEffect(() => track('partner_landing_view'), []);
   useEffect(() => {
     if (!name && me?.name) setName(me.name);
@@ -190,7 +233,7 @@ function Landing({ me, reload }: { me: PartnerMe | null; reload: () => Promise<v
 
   return (
     <>
-      <PageHead crumbs={[{ href: '/partner', label: { en: 'CV Partner', bn: 'সিভি পার্টনার' } }]} title={title} intro={intro} />
+      <PageHead crumbs={[{ href: '/partner', label: { en: 'CV Partner', bn: 'সিভি পার্টনার' } }]} title={h1} intro={intro} />
       <section className="wrap max-w-5xl py-10">
         {setup && (
           <p role="status" className="mb-8 rounded-xl bg-leaf-soft px-5 py-4 font-semibold text-leaf-dark">
@@ -205,7 +248,65 @@ function Landing({ me, reload }: { me: PartnerMe | null; reload: () => Promise<v
           </p>
         )}
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="mb-10 rounded-2xl border border-leaf/25 bg-leaf-soft/60 p-5 sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-leaf-dark">
+                {t({ en: 'Real Online Income Source in Bangladesh', bn: 'দক্ষতাভিত্তিক অনলাইনে ইনকাম (বাস্তব সার্ভিস ব্যবসা)' })}
+              </p>
+              <h2 className="text-xl font-bold text-ink sm:text-2xl">
+                {t({ en: 'Skill-based income—not fake click or survey apps', bn: 'ভুয়া ক্লিক অ্যাপ নয়—সার্ভিস দিয়ে প্রকৃত আয়' })}
+              </h2>
+              <p className="max-w-2xl text-sm text-muted">
+                {t({
+                  en: 'Every day thousands of job seekers in Bangladesh need ATS CVs, Europass CVs, and cover letters. With one Partner pass, you deliver agency-grade files in minutes and keep 100% of what you charge.',
+                  bn: 'বাংলাদেশে প্রতিদিন হাজার হাজার চাকরিপ্রার্থীর ATS সিভি, ইউরোপাস সিভি ও কভার লেটার দরকার হয়। একটি পার্টনার পাস নিয়ে কয়েক মিনিটে প্রফেশনাল ফাইল বানিয়ে দিন আর ক্লায়েন্টের পেমেন্ট পুরোটাই নিজের রাখুন।',
+                })}
+              </p>
+            </div>
+            <a href="#plans" className="btn btn-primary shrink-0">{t({ en: 'See passes & start →', bn: 'পাস দেখুন ও শুরু করুন →' })}</a>
+          </div>
+        </div>
+
+        <h2 className="text-2xl font-bold">{t({ en: 'Who can earn with HereWeGrow CV Partner?', bn: 'কারা এখান থেকে অনলাইনে আয় করতে পারবেন?' })}</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {WHO_CAN_EARN.map((item) => (
+            <div key={item.tag.en} className="rounded-2xl bg-white p-5 ring-1 ring-line">
+              <span className="inline-block rounded-full bg-leaf/10 px-2.5 py-0.5 text-xs font-semibold text-leaf-dark">{t(item.tag)}</span>
+              <h3 className="mt-2 text-lg font-bold text-ink">{t(item.title)}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(item.body)}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 rounded-2xl bg-white p-5 ring-1 ring-line sm:p-6">
+          <h2 className="text-xl font-bold text-ink">{t({ en: 'Transparent example math (not an income guarantee)', bn: 'স্বচ্ছ আয়ের হিসাবের উদাহরণ (কোনো আয়ের গ্যারান্টি নয়)' })}</h2>
+          <p className="mt-1 text-sm text-muted">
+            {t({
+              en: 'You decide your own price per CV (typically ৳150–৳500+ in Bangladesh depending on Fresher, Experienced, or Europass CV). Here is how your pass cost breaks down:',
+              bn: 'প্রতিটি সিভির দাম আপনিই ঠিক করবেন (বাংলাদেশে সাধারণত ফ্রেশার, অভিজ্ঞ বা ইউরোপাস সিভি ভেদে ৳১৫০–৳৫০০+ নেওয়া হয়)। নিচে আপনার পাসের খরচের হিসাব দেখুন:',
+            })}
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl bg-mist/60 p-4">
+              <div className="text-xs font-semibold text-muted">{t({ en: 'Starter (30 days · ৳299)', bn: 'স্টার্টার (৩০ দিন · ৳২৯৯)' })}</div>
+              <div className="mt-1 text-lg font-bold text-ink">{t({ en: '~৳10 per client CV', bn: 'প্রতি সিভি ~৳১০ খরচ' })}</div>
+              <div className="mt-0.5 text-xs text-muted">{t({ en: 'Up to 30 client CVs included', bn: 'সর্বোচ্চ ৩০টি ক্লায়েন্ট সিভি' })}</div>
+            </div>
+            <div className="rounded-xl bg-mist/60 p-4">
+              <div className="text-xs font-semibold text-muted">{t({ en: 'Steady (90 days · ৳699)', bn: 'নিয়মিত (৯০ দিন · ৳৬৯৯)' })}</div>
+              <div className="mt-1 text-lg font-bold text-ink">{t({ en: '~৳7 per client CV', bn: 'প্রতি সিভি ~৳৭ খরচ' })}</div>
+              <div className="mt-0.5 text-xs text-muted">{t({ en: 'Up to 100 client CVs + white-label', bn: '১০০টি সিভি + HWG লাইন রিমুভ' })}</div>
+            </div>
+            <div className="rounded-xl bg-mist/60 p-4">
+              <div className="text-xs font-semibold text-muted">{t({ en: 'Year (365 days · ৳1,999)', bn: 'বার্ষিক (৩৬৫ দিন · ৳১,৯৯৯)' })}</div>
+              <div className="mt-1 text-lg font-bold text-ink">{t({ en: '~৳4 per client CV', bn: 'প্রতি সিভি ~৳৪ খরচ' })}</div>
+              <div className="mt-0.5 text-xs text-muted">{t({ en: 'Up to 500 CVs / 3 months + badge', bn: 'প্রতি ৩ মাসে ৫০০টি সিভি + ব্যাজ' })}</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
           <div>
             <h2 className="text-2xl font-bold">{t({ en: 'What you get', bn: 'কী পাচ্ছেন' })}</h2>
             <ul className="mt-4 space-y-3">

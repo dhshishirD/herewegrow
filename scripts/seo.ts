@@ -17,7 +17,7 @@ import { DESIGN_LIST, PRO_DESIGN_COUNT } from '../shared/designList';
 import { ABROAD_PAGES } from '../shared/abroadPages';
 import { europassPages } from '../shared/europassHtml';
 import { higherStudyPages } from '../shared/higherStudyHtml';
-import { PLANS } from '../shared/plans';
+import { PARTNER_PLANS, PLANS } from '../shared/plans';
 import { PROFILE_PAGES } from '../shared/profilePages';
 import { routeSeo } from '../shared/seo';
 import { APP_ONLY_PATHS } from '../shared/appPaths';
@@ -310,6 +310,32 @@ function pages(): Page[] {
         crumbs([['HereWeGrow', '/'], ['Pro', '/pro']]),
       ],
       priority: 0.8,
+    },
+    {
+      path: '/partner',
+      title: 'অনলাইনে ইনকাম (Online Income BD): সিভি বানিয়ে আয় করুন | HereWeGrow',
+      description: 'অনলাইনে ইনকাম করার বাস্তবসম্মত মাধ্যম (Real Online Income Site in Bangladesh)—সিভি, ইউরোপাস সিভি ও কভার লেটার বানিয়ে আয় করুন। ২৬+ ডিজাইন, ক্লায়েন্ট লিংক ও বিকাশ/নগদ পেমেন্ট।',
+      body: `<h1>HWG সিভি পার্টনার: ফোন দিয়েই সিভি বানিয়ে অনলাইনে ইনকাম</h1><p>বাংলাদেশে অনলাইনে ইনকাম করার বাস্তবসম্মত ও দক্ষতাভিত্তিক মাধ্যম—কোনো অ্যাড-ক্লিকিং অ্যাপ নয়। ঘরে বসেই প্রফেশনাল সিভি, ইউরোপাস সিভি ও কভার লেটার বানিয়ে আয় করুন; দাম আপনিই ঠিক করবেন।</p><h2>কারা এখান থেকে অনলাইনে আয় করতে পারবেন?</h2><ul><li><strong>শিক্ষার্থী (Online income for students in Bangladesh):</strong> ফোন বা ল্যাপটপ দিয়েই ঘরে বসে সহপাঠী ও চাকরিপ্রার্থীদের জন্য সিভি বানিয়ে আয় করুন।</li><li><strong>ফ্রিল্যান্সার ও টাইপিস্ট (Earn money online by typing):</strong> তৈরি নমুনা ও ইংরেজি ফ্রেজ ব্যাংক ব্যবহার করে কয়েক মিনিটে ক্লায়েন্টের সিভি তৈরি করুন।</li><li><strong>কম্পিউটার ও প্রিন্ট দোকান:</strong> ২৬+ আধুনিক, ATS-বান্ধব ও ইউরোপাস ধাঁচের PDF/Word সিভি দিন।</li><li><strong>ক্যারিয়ার পেজ ও মেন্টর:</strong> নিজস্ব ইনটেক লিংকের মাধ্যমে সহজে ক্লায়েন্টের তথ্য সংগ্রহ করুন।</li></ul><h2>পার্টনার পাস ও মূল্য</h2><ul>${PARTNER_PLANS.map((p) => `<li>${esc(p.name.bn)} (${esc(p.name.en)}): ৳${p.price} / ${p.days} দিন</li>`).join('')}</ul>`,
+      jsonLd: [
+        {
+          '@type': 'Product',
+          name: 'HereWeGrow CV Partner Pass',
+          description: 'Skill-based online income platform in Bangladesh: create and sell professional CVs, Europass CVs, and cover letters from your phone or computer.',
+          brand: { '@type': 'Brand', name: 'HereWeGrow' },
+          offers: PARTNER_PLANS.map((p) => ({ '@type': 'Offer', name: p.name.en, price: p.price, priceCurrency: 'BDT', url: `${SITE}/partner`, availability: 'https://schema.org/InStock' })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            { '@type': 'Question', name: 'Is HereWeGrow CV Partner a real online income site in Bangladesh?', acceptedAnswer: { '@type': 'Answer', text: 'Yes—it is a real skill-based online income tool, not an ad-clicking or survey app. You buy a Partner pass once, create CVs and cover letters for real job seekers, and keep 100% of what your clients pay you.' } },
+            { '@type': 'Question', name: 'Can students earn money from home with only a mobile phone?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The Partner Builder, client intake links, phrase bank, and PDF/Word downloads all work in a mobile browser.' } },
+            { '@type': 'Question', name: 'Will money be taken again automatically?', acceptedAnswer: { '@type': 'Answer', text: 'No. You pay once by bKash, Nagad or Rocket. Nothing renews by itself.' } },
+            { '@type': 'Question', name: 'Is my clients’ information safe?', acceptedAnswer: { '@type': 'Answer', text: 'Each partner sees only their own clients. We never ask for NID or passport numbers.' } },
+          ],
+        },
+        crumbs([['HereWeGrow', '/'], ['CV Partner', '/partner']]),
+      ],
+      priority: 0.9,
     },
     ...Object.values(PROFILE_PAGES).map((pp): Page => {
       const prod = PRODUCTS.find((p) => p.id === pp.productId)!;

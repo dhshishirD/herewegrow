@@ -2,9 +2,10 @@
 // Visitor text goes to /api/contact only; nothing here can affect the rest of the site.
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { CONTACT_DETAILS } from '../../shared/trustPages';
 import { useLang } from '../lib/lang';
 import { setPageMeta } from '../lib/seo';
-import { usePath } from '../lib/router';
+import { Link, usePath } from '../lib/router';
 import { track, tracker } from '../lib/track';
 import { whatsappLink } from '../lib/whatsapp';
 
@@ -139,12 +140,51 @@ export function ContactWidget() {
 
 export function ContactPage() {
   const { t } = useLang();
-  useEffect(() => setPageMeta('Contact us', 'Leave your number and a short message. We will get back to you.', '/contact'), []);
+  useEffect(() => setPageMeta('Contact us', CONTACT_DETAILS.intro.en, '/contact'), []);
   return (
-    <div className="wrap max-w-lg py-14">
+    <div className="wrap max-w-4xl py-14">
       <h1 className="text-4xl font-bold">{t({ en: 'Contact us', bn: 'যোগাযোগ' })}</h1>
-      <p className="mt-3 text-muted">{t({ en: 'Leave your number and a short message. We will get back to you.', bn: 'আপনার নম্বর ও একটি ছোট বার্তা দিন। আমরা যোগাযোগ করব।' })}</p>
-      <div className="relative mt-6"><ContactForm /></div>
+      <p className="mt-3 max-w-2xl text-muted">{t(CONTACT_DETAILS.intro)}</p>
+      <div className="mt-10 grid gap-10 md:grid-cols-[1fr_1fr]">
+        <div className="relative rounded-2xl bg-white p-6 ring-1 ring-line">
+          <ContactForm />
+        </div>
+        <div className="space-y-6">
+          <h2 className="text-2xl font-bold">{t(CONTACT_DETAILS.heading)}</h2>
+          <div className="space-y-3">
+            {CONTACT_DETAILS.cards.map((c) => (
+              <div key={c.label.en} className="rounded-xl bg-white p-4 ring-1 ring-line">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t(c.label)}</p>
+                <p className="mt-1 font-semibold text-ink">{t(c.value)}</p>
+                <p className="mt-1 text-sm text-muted">{t(c.note)}</p>
+              </div>
+            ))}
+          </div>
+          <div>
+            <h3 className="font-semibold text-ink">{t(CONTACT_DETAILS.checklistHeading)}</h3>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted">
+              {CONTACT_DETAILS.checklist.map((item) => <li key={item.en}>{t(item)}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <section className="mt-14 border-t border-line pt-10">
+        <h2 className="text-2xl font-bold">{t(CONTACT_DETAILS.faqHeading)}</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {CONTACT_DETAILS.faq.map((f) => (
+            <div key={f.q.en} className="rounded-xl bg-white p-5 ring-1 ring-line">
+              <h3 className="font-semibold text-ink">{t(f.q)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{t(f.a)}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap gap-5 text-sm">
+          <Link href="/services" className="text-leaf hover:underline">{t({ en: 'CV Services', bn: 'সিভি সার্ভিস' })}</Link>
+          <Link href="/about" className="text-leaf hover:underline">{t({ en: 'About HereWeGrow', bn: 'আমাদের সম্পর্কে' })}</Link>
+          <Link href="/privacy" className="text-leaf hover:underline">{t({ en: 'Privacy Policy', bn: 'গোপনীয়তা নীতি' })}</Link>
+          <Link href="/terms" className="text-leaf hover:underline">{t({ en: 'Terms & Refunds', bn: 'শর্তাবলি ও রিফান্ড' })}</Link>
+        </div>
+      </section>
     </div>
   );
 }

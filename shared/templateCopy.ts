@@ -361,8 +361,10 @@ export function templateGuide(t: Template, all: readonly Template[] = TEMPLATES)
       },
     ][pick('faq2')],
     copy.who,
+    EXTRA_BY_KEY[hub] ?? EXTRA_BY_KEY[t.sector] ?? EXTRA_BY_KEY.other,
   ];
 
+  const extra = EXTRA_BY_KEY[hub] ?? EXTRA_BY_KEY[t.sector] ?? EXTRA_BY_KEY.other;
   const more: GuideLink[] = [];
   const liveCat = liveCategoryFor(hub);
   if (liveCat) more.push({ href: categoryPath(liveCat.slug), text: liveCat.h1 });
@@ -377,7 +379,7 @@ export function templateGuide(t: Template, all: readonly Template[] = TEMPLATES)
   return {
     summary,
     forWhomHeading: 'এই ফরম্যাট কার জন্য',
-    forWhom: `${copy.forWhom[pick('who')]} ${kwLine} ${styleNote} ${pageNote} ${photoNote} ${copy.tips[pick('tip')]}`.replace(/\s+/g, ' '),
+    forWhom: `${copy.forWhom[pick('who')]} ${kwLine} ${styleNote} ${pageNote} ${photoNote} ${copy.tips[pick('tip')]} ${extra.sections} ${extra.keywords}`.replace(/\s+/g, ' '),
     contentsHeading: 'ফরম্যাটের ভেতরে কী আছে',
     contents,
     editHeading: 'Word-এ কীভাবে এডিট করবেন',
@@ -388,3 +390,84 @@ export function templateGuide(t: Template, all: readonly Template[] = TEMPLATES)
     more,
   };
 }
+
+const EXTRA_BY_KEY: Record<string, { sections: string; keywords: string; q: string; a: string }> = {
+  fresher: {
+    sections: 'ফ্রেশার সিভিতে সাধারণত Career Objective, Education (SSC/HSC/Honours ও CGPA), Academic Projects বা Internship, Skills এবং Extracurricular Activities ক্রমে সাজালে নিয়োগকারী সহজে পড়তে পারেন।',
+    keywords: 'বিজ্ঞপ্তির সঙ্গে মিল রেখে MS Office, Communication, Teamwork, Time Management বা আপনার বিভাগের টুলগুলোর নাম সৎভাবে যোগ করুন।',
+    q: 'ফ্রেশার সিভিতে কি রেফারেন্স বা পিতা-মাতার নাম লিখতে হবে?',
+    a: 'প্রাইভেট বা কর্পোরেট চাকরিতে সাধারণত পিতা-মাতার নাম দরকার হয় না; রেফারেন্সের জায়গায় শিক্ষক বা ইন্টার্নশিপ সুপারভাইজারের নাম (অনুমতি নিয়ে) বা "Available on request" রাখতে পারেন।',
+  },
+  banking: {
+    sections: 'ব্যাংক ও ফাইন্যান্স সিভিতে Career Summary, Core Banking/Finance Skills, Experience বা Internship, Education (ফলাফলসহ) এবং Certifications অংশ স্পষ্টভাবে আলাদা রাখুন।',
+    keywords: 'পদ অনুযায়ী Credit Analysis, Financial Reporting, VAT & Tax, Reconciliation, Excel (Pivot/VLOOKUP), KYC/AML এবং Customer Service-এর মতো কী-ওয়ার্ড থাকলে তা উল্লেখ করুন।',
+    q: 'ব্যাংকের সিভিতে কি সব একাডেমিক রেজাল্ট দিতে হয়?',
+    a: 'হ্যাঁ, বাংলাদেশের ব্যাংক ও আর্থিক প্রতিষ্ঠানে SSC, HSC, Honours ও Masters-এর পাসিং ইয়ার, প্রতিষ্ঠান ও GPA/CGPA স্পষ্টভাবে দেওয়া ভালো।',
+  },
+  corporate: {
+    sections: 'কর্পোরেট ও অ্যাডমিন সিভিতে Professional Summary, Key Achievements, Work Experience (সাম্প্রতিক পদ আগে), Core Skills এবং Education ক্রমটি সবচেয়ে কার্যকর।',
+    keywords: 'Office Administration, HR Coordination, Vendor Management, Reporting, MS Excel, PowerPoint ও Stakeholder Communication-এর মতো দক্ষতা কাজের উদাহরণসহ লিখুন।',
+    q: 'কর্পোরেট সিভিতে কয় পৃষ্ঠা রাখা সবচেয়ে ভালো?',
+    a: '০–৩ বছরের অভিজ্ঞতায় ১ পৃষ্ঠা এবং ৪+ বছরের অভিজ্ঞতায় ২ পৃষ্ঠা রাখা আদর্শ; অপ্রয়োজনীয় পুরোনো তথ্য বাদ দিয়ে মূল অর্জনগুলো রাখুন।',
+  },
+  teaching: {
+    sections: 'শিক্ষকতার সিভিতে Teaching Summary, Academic Qualifications (বিষয় ও ফলাফলসহ), Teaching Experience (কোন শ্রেণি ও বিষয় পড়িয়েছেন) এবং Training/Certifications অংশ আগে রাখুন।',
+    keywords: 'Curriculum Planning, Classroom Management, Lesson Preparation, Student Assessment, B.Ed/NTRCA বা বিষয়ভিত্তিক দক্ষতা স্পষ্টভাবে লিখুন।',
+    q: 'টিউশনি বা কোচিংয়ের অভিজ্ঞতা কি শিক্ষকতার সিভিতে লেখা যায়?',
+    a: 'হ্যাঁ, নতুন শিক্ষকদের জন্য প্রাইভেট বা কোচিংয়ে পড়ানোর অভিজ্ঞতা (কোন বিষয়, কোন শ্রেণি ও কত সময়) সংক্ষেপে লেখা অবশ্যই কাজে আসে।',
+  },
+  engineering: {
+    sections: 'ইঞ্জিনিয়ারিং ও আইটি সিভিতে Technical Summary, Core Tools & Technologies, Key Projects (আপনার ভূমিকা ও ফলাফলসহ), Experience এবং Education ক্রমে সাজালে ভালো হয়।',
+    keywords: 'আপনার শাখা অনুযায়ী AutoCAD, ETABS, SolidWorks, MATLAB, Python, JavaScript, React, SQL বা Networking টুলগুলোর সঠিক নাম লিখুন।',
+    q: 'ইঞ্জিনিয়ারিং সিভিতে কি প্রজেক্ট লিংক বা GitHub দেওয়া উচিত?',
+    a: 'হ্যাঁ, সফটওয়্যার রোলের জন্য GitHub/লাইভ ডেমো এবং সিভিল বা মেকানিক্যাল রোলের জন্য মূল প্রজেক্ট ও সাইট ভিজিটের বিবরণ সিভিকে অনেক শক্তিশালী করে।',
+  },
+  sales: {
+    sections: 'সেলস ও মার্কেটিং সিভিতে Career Summary, Measurable Results (টার্গেট, বিক্রি, ক্লায়েন্ট সংখ্যা), Experience, Core Skills এবং Education ক্রমে সাজান।',
+    keywords: 'B2B/B2C Sales, Lead Generation, Client Retention, Digital Marketing, Meta Ads, Content Strategy ও Negotiation-এর মতো শব্দ কাজের ফলাফলসহ রাখুন।',
+    q: 'সেলস বা মার্কেটিং সিভিতে সংখ্যা না থাকলে কীভাবে লিখব?',
+    a: 'প্রতিদিন কতজন ক্লায়েন্ট সামলেছেন, কোন অঞ্চলে কাজ করেছেন বা কোন ক্যাম্পেইন চালিয়েছেন—এসব বাস্তব তথ্য সংক্ষেপে লিখুন, বানানো শতাংশ দেবেন না।',
+  },
+  medical: {
+    sections: 'মেডিকেল ও নার্সিং সিভিতে Professional Summary, Registration/Licence (BMDC বা BNMC), Clinical Experience (বিভাগ/ওয়ার্ড ও সময়কাল) এবং Education/Training অংশ পরিষ্কার রাখুন।',
+    keywords: 'Patient Care, Ward Management, Emergency Support, Vital Signs Monitoring, Medication Administration ও Clinical Documentation-এর মতো দক্ষতা উল্লেখ করুন।',
+    q: 'ইন্টার্নশিপ বা ক্লিনিক্যাল রোটেশন কি অভিজ্ঞতা হিসেবে লেখা যাবে?',
+    a: 'অবশ্যই—কোন হাসপাতালে, কোন বিভাগে (যেমন Medicine, Surgery, ICU, OPD) কত মাস কাজ করেছেন তা স্পষ্টভাবে লিখুন।',
+  },
+  other: {
+    sections: 'যেকোনো পেশার সিভিতে Contact Details, Short Summary, Relevant Experience, Key Skills এবং Education—এই ৫টি অংশ পরিষ্কার ক্রমে রাখা সবচেয়ে নিরাপদ।',
+    keywords: 'চাকরির বিজ্ঞপ্তিতে থাকা মূল দক্ষতা ও টুলগুলোর মধ্যে যেগুলো আপনি সত্যিই জানেন, সেগুলো হুবহু সামারি ও স্কিল অংশে রাখুন।',
+    q: 'এই Word সিভি কি মোবাইলেও এডিট করা যায়?',
+    a: 'হ্যাঁ, Microsoft Word মোবাইল অ্যাপ বা Google Docs দিয়ে ফোন থেকেই লেখা বদলে PDF হিসেবে সেভ করতে পারবেন।',
+  },
+  'marriage-biodata': {
+    sections: 'বিয়ের বায়োডাটায় সাধারণত Personal Information, Education, Profession, Family Background, About Yourself এবং Guardian Contact—এই অংশগুলো ভদ্রভাবে সাজানো থাকে।',
+    keywords: 'উচ্চতা, জন্মসাল, শিক্ষা, পেশা, পিতা-মাতা ও ভাই-বোনের তথ্য এবং অভিভাবকের যোগাযোগ নম্বর স্পষ্ট রাখুন; NID বা পাসপোর্ট নম্বর দেবেন না।',
+    q: 'বিয়ের বায়োডাটা কত পৃষ্ঠার হওয়া ভালো?',
+    a: 'সাধারণত ১ থেকে ২ পৃষ্ঠার মধ্যে সীমাবদ্ধ রাখাই সবচেয়ে ভালো, যাতে পরিবার ও অভিভাবকরা এক নজরে সব তথ্য পড়তে পারেন।',
+  },
+  'job-biodata': {
+    sections: 'চাকরির বায়োডাটায় Personal Details, Academic Qualifications (টেবিল বা তালিকায়), Work Experience, Skills এবং Declaration অংশ পরিষ্কারভাবে সাজানো থাকে।',
+    keywords: 'বিজ্ঞপ্তিতে পিতা-মাতার নাম, স্থায়ী/বর্তমান ঠিকানা বা জন্মতারিখ চাইলে সেগুলো নির্ভুলভাবে বসান।',
+    q: 'চাকরির বায়োডাটা ও সিভির মধ্যে পার্থক্য কী?',
+    a: 'বায়োডাটায় ব্যক্তিগত ও পারিবারিক তথ্যের পাশাপাশি শিক্ষা টেবিল আকারে থাকে, আর কর্পোরেট সিভিতে দক্ষতা ও কাজের অভিজ্ঞতাকে বেশি গুরুত্ব দেওয়া হয়।',
+  },
+  gulf: {
+    sections: 'গালফ চাকরির সিভিতে Top Photo ও Personal Details (Nationality, DOB, Marital Status), Work Experience (দেশ ও সময়কালসহ), Trade/Driving Licences এবং Languages অংশ রাখা হয়।',
+    keywords: 'Arabic/English/Hindi ভাষার দক্ষতা, GCC অভিজ্ঞতা, ট্রেড সার্টিফিকেট এবং চাকরির বিজ্ঞাপন অনুযায়ী প্রাসঙ্গিক দক্ষতা স্পষ্ট করুন।',
+    q: 'গালফ সিভিতে কি পাসপোর্ট নম্বর লিখতে হবে?',
+    a: 'নিয়োগকর্তা বা বৈধ রিক্রুটিং এজেন্সি নির্দিষ্টভাবে না চাইলে সিভিতে পাসপোর্ট নম্বর না লেখাই নিরাপদ; শর্টলিস্ট হলে কপি শেয়ার করুন।',
+  },
+  'graphic-designer': {
+    sections: 'গ্রাফিক ডিজাইনার সিভিতে Portfolio Link, Design Tools (Photoshop, Illustrator, Figma), Work/Freelance Experience এবং Selected Projects অংশ সবার উপরে রাখুন।',
+    keywords: 'Brand Identity, Social Media Design, Print Layout, UI/UX, Typography এবং Client Delivery-এর মতো দক্ষতা উল্লেখ করুন।',
+    q: 'ডিজাইনার সিভিতে কি পোর্টফোলিও লিংক থাকা জরুরি?',
+    a: 'হ্যাঁ, Behance, Dribbble বা Google Drive-এ আপনার সেরা কাজের লিংক যোগাযোগ অংশে দিলে নিয়োগকর্তা দ্রুত আপনার কাজের মান দেখতে পারেন।',
+  },
+  europass: {
+    sections: 'ইউরোপাস-ধাঁচের সিভিতে Personal Information, Work Experience, Education & Training, Mother Tongue ও Other Languages (CEFR লেভেল) এবং Digital Skills অংশ সাজানো থাকে।',
+    keywords: 'বিদেশে চাকরি বা স্কলারশিপের জন্য IELTS/ভাষা স্কোর, থিসিস/রিসার্চ, পাবলিকেশন ও ভলান্টিয়ার অভিজ্ঞতা স্পষ্টভাবে যোগ করুন।',
+    q: 'ইউরোপাস-ধাঁচের সিভিতে কি ছবি দেওয়া বাধ্যতামূলক?',
+    a: 'না, আবেদন করা দেশ বা বিশ্ববিদ্যালয়ের নির্দেশনা অনুযায়ী ছবি রাখতেও পারেন অথবা Word ফাইল থেকে সহজেই ছবির ঘরটি মুছে ফেলতে পারেন।',
+  },
+};

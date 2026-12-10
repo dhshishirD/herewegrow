@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { SUPPORT_WHATSAPP_DISPLAY } from '../../shared/catalog';
+import { ABOUT_PROCESS } from '../../shared/trustPages';
 import { PageHead } from '../components/PageHead';
 import { EXPERT } from '../content/expert';
 import { num, useLang } from '../lib/lang';
@@ -56,6 +57,20 @@ export function AboutPage() {
             <a href={whatsappLink('Hello, I would like to talk about my CV.')} target="_blank" rel="noreferrer" onClick={() => track('cta_whatsapp_click', { where: 'about' })} className="btn btn-quiet bg-white">
               WhatsApp {num(SUPPORT_WHATSAPP_DISPLAY, lang)}
             </a>
+          </div>
+          <h3 className="mt-14 font-display text-2xl">{t(ABOUT_PROCESS.heading)}</h3>
+          <div className="mt-4 grid gap-4">
+            {ABOUT_PROCESS.items.map((item) => (
+              <div key={item.title.en} className="rounded-xl bg-white p-5 ring-1 ring-line">
+                <h4 className="font-semibold text-ink">{t(item.title)}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(item.body)}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {ABOUT_PROCESS.links.map((l) => (
+              <Link key={l.href} href={l.href} className="text-leaf underline-offset-4 hover:underline">{t(l.label)}</Link>
+            ))}
           </div>
         </div>
       </section>

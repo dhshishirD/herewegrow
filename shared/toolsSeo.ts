@@ -132,18 +132,23 @@ export const JOB_MATCH_GUIDE: ToolGuideData = {
     { en: 'Which of them appear in your CV, and which do not', bn: 'এর মধ্যে কোনগুলো আপনার সিভিতে আছে, কোনগুলো নেই' },
     { en: 'Years of experience and degree level the ad asks for', bn: 'বিজ্ঞাপনে চাওয়া অভিজ্ঞতার বছর ও ডিগ্রির স্তর' },
     { en: 'A match score out of 100, weighted by how the ad lists each word', bn: 'বিজ্ঞাপনে শব্দটি কীভাবে এসেছে তার ওজনসহ ১০০-এর মধ্যে ম্যাচ স্কোর' },
+    { en: 'Must-have requirements (marked with a star) vs nice-to-have skills', bn: 'বাধ্যতামূলক শর্ত (★ চিহ্নিত) বনাম অতিরিক্ত বা সহায়ক দক্ষতা' },
+    { en: 'Actionable wording suggestions so you can place true skills in Summary and Experience', bn: 'সামারি ও অভিজ্ঞতায় সত্যিকারের দক্ষতাগুলো সঠিকভাবে বসানোর দিকনির্দেশ' },
   ],
   tipsHeading: { en: 'Use it honestly', bn: 'সততার সাথে ব্যবহার করুন' },
   tips: [
     { en: 'Add a missing word only if you really have that skill. Interviewers ask about what is on the CV.', bn: 'বাদ পড়া শব্দ তখনই যোগ করুন যখন সেই দক্ষতা সত্যিই আছে। ইন্টারভিউতে সিভির বিষয়েই প্রশ্ন হয়।' },
     { en: 'Keep one main CV and make a short edited copy for each job.', bn: 'একটি মূল সিভি রাখুন এবং প্রতিটি চাকরির জন্য ছোট এডিট করা কপি বানান।' },
     { en: 'Similar words with different endings may be counted separately, so read the list, not just the score.', bn: 'একই শব্দের ভিন্ন রূপ আলাদা গণ্য হতে পারে, তাই শুধু স্কোর নয়, তালিকাও পড়ুন।' },
+    { en: 'Place key skills inside bullet points with real results rather than stuffing a long list at the bottom.', bn: 'নিচে লম্বা তালিকা না বসিয়ে অভিজ্ঞতার বুলেট পয়েন্টের ভেতরে ফলাফলসহ মূল দক্ষতাগুলো লিখুন।' },
+    { en: 'For BDJobs or corporate ATS portals, aim for 65%–80% honest keyword coverage rather than chasing 100%.', bn: 'বিডিজবস বা কর্পোরেট ATS পোর্টালে ১০০% তাড়া না করে ৬৫%–৮০% সৎ কী-ওয়ার্ড মিল রাখাই যথেষ্ট।' },
   ],
   faq: [
     { q: { en: 'How do I match my CV to a job description?', bn: 'চাকরির বিজ্ঞাপনের সাথে সিভি কীভাবে মেলাব?' }, a: { en: 'Paste the ad and your CV here, then add the skills and tools you truly have that your CV does not yet show.', bn: 'এখানে বিজ্ঞাপন ও সিভি পেস্ট করুন, তারপর আপনার যে দক্ষতা ও টুল সিভিতে এখনও দেখানো নেই অথচ সত্যিই আছে, সেগুলো যোগ করুন।' } },
     { q: { en: 'Does it work with Bangla job ads?', bn: 'বাংলা বিজ্ঞাপনে কি কাজ করে?' }, a: { en: 'Yes, it reads skills written in Bangla or English in the ad.', bn: 'হ্যাঁ, বিজ্ঞাপনে বাংলা বা ইংরেজিতে লেখা দক্ষতা পড়তে পারে।' } },
     { q: { en: 'Is my CV sent anywhere?', bn: 'আমার সিভি কি কোথাও যায়?' }, a: { en: 'No. The matching runs in your browser and nothing is sent to a server.', bn: 'না। মেলানোর কাজ আপনার ব্রাউজারেই হয়, সার্ভারে কিছু যায় না।' } },
     { q: { en: 'Will a high match score get me the job?', bn: 'বেশি ম্যাচ স্কোর মানেই কি চাকরি?' }, a: { en: 'No. It shows how well your wording covers the ad. Employers also look at experience, results and the interview.', bn: 'না। এটি দেখায় আপনার লেখা বিজ্ঞাপনের কতটা কভার করছে। নিয়োগকর্তা অভিজ্ঞতা, ফলাফল ও ইন্টারভিউও দেখেন।' } },
+    { q: { en: 'What is a good CV match score before applying?', bn: 'আবেদনের আগে ভালো ম্যাচ স্কোর কত হওয়া উচিত?' }, a: { en: 'If you meet the degree and experience requirements and reach 65% or higher honestly, your CV is usually well aligned with the circular.', bn: 'ডিগ্রি ও অভিজ্ঞতার শর্ত পূরণ করে সৎভাবে ৬৫% বা তার বেশি স্কোর হলে সাধারণত আপনার সিভি বিজ্ঞপ্তির সাথে ভালোভাবে মানানসই।' } },
   ],
   related: [
     { href: '/blog/cv-lekhar-niyom', label: { en: 'Guide: how to write a CV', bn: 'গাইড: সিভি লেখার নিয়ম' } },

@@ -103,3 +103,17 @@ export const BIODATA_FAQ: { q: string; a: string }[] = [
 ];
 
 export const BIODATA_HUB_BN = ['বিয়ের বায়োডাটা ফরম্যাট বাছাই করুন, রং ঠিক করুন, আপনার তথ্য লিখে PDF নামান।', 'ফোনেই ৫ মিনিটে হয়ে যায়, সাইন-আপ লাগে না।'];
+
+export const BIODATA_SECTIONS_GUIDE: { heading: string; detail: string }[] = [
+  { heading: 'Personal Information', detail: 'Full name, date of birth or age, height, complexion, blood group, marital status, religion and mother tongue.' },
+  { heading: 'Education & Career', detail: 'Highest degree, institution and passing year, current job title, employer or business details, and work city.' },
+  { heading: 'Family Background', detail: 'Father and mother details (occupation), siblings with marital/work status, and present plus permanent district address.' },
+  { heading: 'About & Partner Expectations', detail: 'A short, honest paragraph about your personality and lifestyle, followed by preferred age, education, profession and location.' },
+  { heading: 'Guardian Contact & Photo', detail: 'Parent or guardian phone number (and optional email) plus an optional clear portrait photo—never include NID or passport numbers.' },
+];
+
+export const BIODATA_MAKER_STEPS: { title: string; body: string }[] = [
+  { title: 'Pick a layout and accent colour', body: 'Choose from 10 A4 designs—Classic Serif and Minimal Clean are free to start, with 10 colour options.' },
+  { title: 'Fill in or import your details', body: 'Enter your personal, education, family and partner preference sections, or upload an existing Word/PDF biodata to pre-fill the form.' },
+  { title: 'Preview and download', body: 'Check page breaks live on your phone or computer and download a clean PDF (or Word + WhatsApp PNGs with Clean pack / Pro).' },
+];

@@ -21,7 +21,7 @@ import { PARTNER_PLANS, PLANS } from '../shared/plans';
 import { PROFILE_PAGES } from '../shared/profilePages';
 import { routeSeo } from '../shared/seo';
 import { APP_ONLY_PATHS } from '../shared/appPaths';
-import { BIODATA_FAQ, BIODATA_HUB, BIODATA_HUB_BN, BIODATA_HUB_PATH, BIODATA_MAKER, BIODATA_MAKER_PATH, BIODATA_STYLES, BIODATA_UPDATED, biodataPreview, biodataStylePath } from '../shared/biodataStyles';
+import { BIODATA_FAQ, BIODATA_HUB, BIODATA_HUB_BN, BIODATA_HUB_PATH, BIODATA_MAKER, BIODATA_MAKER_PATH, BIODATA_MAKER_STEPS, BIODATA_SECTIONS_GUIDE, BIODATA_STYLES, BIODATA_UPDATED, biodataPreview, biodataStylePath } from '../shared/biodataStyles';
 import { SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, TEMPLATES_LASTMOD, shownPages, type Template } from '../shared/templates';
 import { templateGuide } from '../shared/templateCopy';
 import { categoryPages } from '../shared/categoryHtml';
@@ -35,6 +35,8 @@ import { hubBody, hubFaqLd, toolGuideBody, toolGuideLd } from '../shared/toolsSe
 import { homeBody, homeFaqLd, homeServicesLd } from '../shared/homeHtml';
 import { LETTER_LINKS, LETTER_LINKS_HEADING } from '../shared/letterLinks';
 import { canonicalPathFor, isListed, isRetired, isVariant, redirectsFile, shouldIndex } from '../shared/templateTiers';
+import { EXPERT } from '../src/content/expert';
+import { ABOUT_PROCESS, CONTACT_DETAILS, POLICY_UPDATED, PRIVACY_SECTIONS, TERMS_SECTIONS, type PolicySection } from '../shared/trustPages';
 
 /** Retired templates have no page (the Worker answers 301). Tiers and variants: see shared/templateTiers.ts. */
 const LISTED_TEMPLATES = TEMPLATES.filter((t) => isListed(t.id));
@@ -135,24 +137,46 @@ function pages(): Page[] {
         })),
       ],
     },
-    {
-      path: '/services',
-      ...seo('/services'),
-      body: `<h1>সিভি রাইটিং ও রিভিউ</h1><ul>${services.map((s) => `<li>${esc(s.name.bn)} (${esc(s.name.en)}): ৳${s.price}. ${esc(s.summary.bn)}</li>`).join('')}</ul>`,
-      jsonLd: [
-        ...services.map((s) => ({
-          '@type': 'Service',
-          name: s.name.en,
-          alternateName: s.name.bn,
-          description: s.summary.en,
-          provider: { '@id': `${SITE}/#org` },
-          areaServed: 'BD',
-          offers: { '@type': 'Offer', price: s.price, priceCurrency: 'BDT', url: `${SITE}/services` },
-        })),
-        crumbs([['HereWeGrow', '/'], ['CV writing', '/services']]),
-      ],
-      priority: 0.9,
-    },
+    ...((): Page[] => {
+      const serviceFaqs = [
+        { q: 'অর্ডার করার পর সিভি কীভাবে পাঠাব?', a: 'পেমেন্ট নিশ্চিত হলে অর্ডার নম্বরসহ আপনার পুরোনো সিভি (PDF, Word বা ছবি) হোয়াটসঅ্যাপে পাঠিয়ে দিন। পুরোনো সিভি না থাকলে একটি সহজ ফর্ম পূরণ করলেই হবে।' },
+        { q: 'কত দিনের মধ্যে সিভি ডেলিভারি পাব?', a: 'সাধারণত সিভি রাইটিং ও লিংকডইন সার্ভিস ২৪–৪৮ ঘণ্টার মধ্যে ডেলিভারি দেওয়া হয়। প্রতিটি সার্ভিসের নির্দিষ্ট সময় ও সংশোধন সংখ্যা পেজে উল্লেখ আছে।' },
+        { q: 'সার্ভিসের সাথে কি Word ও PDF দুটিই পাব?', a: 'হ্যাঁ, সব কাস্টম সিভি সার্ভিসে প্রিন্ট-রেডি PDF ও এডিটেবল Word (.docx) ফাইল দেওয়া হয়, সাথে নির্দিষ্ট সংখ্যক রিভিশন।' },
+        { q: 'কাজ শুরু না হলে কি রিফান্ড পাব?', a: 'হ্যাঁ, কাজ শুরু হওয়ার আগে বাতিল করলে বা নির্ধারিত সময়ে ডেলিভারি দিতে না পারলে ৩ কর্মদিবসের মধ্যে পুরো টাকা রিফান্ড করা হয়।' },
+      ];
+      return [{
+        path: '/services',
+        ...seo('/services'),
+        body: [
+          `<h1>সিভি রাইটিং, লিংকডইন ও ক্যারিয়ার সার্ভিস</h1>`,
+          `<p>বাংলাদেশের চাকরিপ্রার্থী, ফ্রেশার, অভিজ্ঞ পেশাজীবী ও বিদেশগামী শিক্ষার্থীদের জন্য পেশাদার সিভি রাইটিং, এডিট ও প্রোফাইল অপটিমাইজেশন সার্ভিস।</p>`,
+          `<h2>আমাদের সব সার্ভিস ও মূল্য</h2>`,
+          `<ul>${services.map((s) => `<li><h3>${esc(s.name.bn)} (${esc(s.name.en)}) — ৳${s.price}</h3><p>${esc(s.summary.bn)} ${esc(s.summary.en)}</p><p><strong>ডেলিভারি:</strong> ${esc(s.delivery.bn)}</p><ul>${s.includes.map((inc) => `<li>${esc(inc.bn)} (${esc(inc.en)})</li>`).join('')}</ul></li>`).join('')}</ul>`,
+          `<h2>কীভাবে অর্ডার করবেন</h2>`,
+          `<ol><li>আপনার প্রয়োজন অনুযায়ী সার্ভিস বেছে নিয়ে বিকাশ, নগদ বা রকেটে পেমেন্ট করুন।</li><li>অর্ডার আইডিসহ আপনার পুরোনো সিভি বা তথ্য হোয়াটসঅ্যাপে পাঠান।</li><li>নির্ধারিত সময়ের মধ্যে PDF ও Word ফাইল বুঝে নিন এবং প্রয়োজনে সংশোধন করিয়ে নিন।</li></ol>`,
+          `<h2>সার্ভিস নিয়ে সাধারণ প্রশ্ন</h2>`,
+          ...serviceFaqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`),
+          `<p>${link('/linkedin-profile-optimization', 'লিংকডইন অপটিমাইজেশন')} · ${link('/bdjobs-profile-optimization', 'বিডিজবস প্রোফাইল সেটআপ')} · ${link('/templates', 'সিভি টেমপ্লেট')} · ${link('/tools/cv-checker', 'ফ্রি সিভি চেকার')} · ${link('/about', 'আমাদের সম্পর্কে')} · ${link('/terms', 'রিফান্ড নীতি')}</p>`,
+        ].join(''),
+        jsonLd: [
+          ...services.map((s) => ({
+            '@type': 'Service',
+            name: s.name.en,
+            alternateName: s.name.bn,
+            description: s.summary.en,
+            provider: { '@id': `${SITE}/#org` },
+            areaServed: 'BD',
+            offers: { '@type': 'Offer', price: s.price, priceCurrency: 'BDT', url: `${SITE}/services` },
+          })),
+          {
+            '@type': 'FAQPage',
+            mainEntity: serviceFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          },
+          crumbs([['HereWeGrow', '/'], ['CV writing', '/services']]),
+        ],
+        priority: 0.9,
+      }];
+    })(),
     {
       path: '/templates',
       ...seo('/templates'),
@@ -319,87 +343,163 @@ function pages(): Page[] {
       path: '/about',
       ...seo('/about'),
       image: `${SITE}/team/shishir.webp`,
-      body: '<h1>HereWeGrow সম্পর্কে</h1><p>দেলোয়ার হাসান শিশির, প্রতিষ্ঠাতা ও লিড সিভি কনসালট্যান্ট, Career Solutions।</p>',
+      body: [
+        `<h1>HereWeGrow সম্পর্কে (${esc(EXPERT.name.en)})</h1>`,
+        `<p>${esc(EXPERT.short.bn)}</p>`,
+        `<p>${esc(EXPERT.short.en)}</p>`,
+        `<ul>${EXPERT.facts.map((f) => `<li><strong>${esc(f.value.bn)}</strong> — ${esc(f.label.bn)} (${esc(f.value.en)} ${esc(f.label.en)})</li>`).join('')}</ul>`,
+        `<h2>কেন শুরু করেছি</h2>`,
+        ...EXPERT.story.map((p) => `<p>${esc(p.bn)}</p><p>${esc(p.en)}</p>`),
+        `<h2>যেসব কাজে সাহায্য করি</h2><ul>${EXPERT.covers.map((c) => `<li>${esc(c.bn)} (${esc(c.en)})</li>`).join('')}</ul>`,
+        `<h2>${esc(ABOUT_PROCESS.heading.bn)}</h2>`,
+        `<ul>${ABOUT_PROCESS.items.map((item) => `<li><strong>${esc(item.title.bn)} (${esc(item.title.en)}):</strong> ${esc(item.body.bn)} ${esc(item.body.en)}</li>`).join('')}</ul>`,
+        `<ul>${ABOUT_PROCESS.links.map((l) => `<li>${link(l.href, `${l.label.bn} (${l.label.en})`)}</li>`).join('')}</ul>`,
+      ].join(''),
       jsonLd: [
         {
-          '@type': 'Person',
-          name: 'Daloyar Hassan Shishir',
-          alternateName: 'দেলোয়ার হাসান শিশির',
-          jobTitle: 'Founder and lead CV consultant',
-          worksFor: { '@id': `${SITE}/#org` },
-          image: `${SITE}/team/shishir.webp`,
-          alumniOf: { '@type': 'CollegeOrUniversity', name: 'Shahjalal University of Science and Technology' },
+          '@type': 'AboutPage',
+          name: 'About HereWeGrow and Career Solutions',
+          url: `${SITE}/about`,
+          mainEntity: {
+            '@type': 'Person',
+            name: EXPERT.name.en,
+            alternateName: EXPERT.name.bn,
+            jobTitle: 'Founder and lead CV consultant',
+            worksFor: { '@id': `${SITE}/#org` },
+            image: `${SITE}/team/shishir.webp`,
+            alumniOf: { '@type': 'CollegeOrUniversity', name: 'Shahjalal University of Science and Technology' },
+            knowsAbout: ['CV Writing', 'Resume Optimization', 'ATS Formatting', 'LinkedIn Profile Optimization', 'BDJobs', 'Europass CV'],
+          },
         },
         crumbs([['HereWeGrow', '/'], ['About', '/about']]),
       ],
-      priority: 0.6,
+      priority: 0.7,
     },
     {
       path: '/contact',
       ...seo('/contact'),
-      body: '<h1>যোগাযোগ</h1><p>আপনার নম্বর ও একটি ছোট বার্তা দিন। আমরা যোগাযোগ করব।</p><p>Leave your number and a short message. We will get back to you.</p>',
+      body: [
+        `<h1>যোগাযোগ (Contact HereWeGrow)</h1>`,
+        `<p>${esc(CONTACT_DETAILS.intro.bn)}</p>`,
+        `<p>${esc(CONTACT_DETAILS.intro.en)}</p>`,
+        `<h2>${esc(CONTACT_DETAILS.heading.bn)}</h2>`,
+        `<ul>${CONTACT_DETAILS.cards.map((c) => `<li><strong>${esc(c.label.bn)} (${esc(c.label.en)}):</strong> ${esc(c.value.bn)} — ${esc(c.note.bn)} ${esc(c.note.en)}</li>`).join('')}</ul>`,
+        `<h2>${esc(CONTACT_DETAILS.checklistHeading.bn)}</h2>`,
+        `<ul>${CONTACT_DETAILS.checklist.map((item) => `<li>${esc(item.bn)} (${esc(item.en)})</li>`).join('')}</ul>`,
+        `<h2>${esc(CONTACT_DETAILS.faqHeading.bn)}</h2>`,
+        ...CONTACT_DETAILS.faq.map((f) => `<h3>${esc(f.q.bn)} (${esc(f.q.en)})</h3><p>${esc(f.a.bn)}</p><p>${esc(f.a.en)}</p>`),
+        `<p>${link('/services', 'সিভি সার্ভিস')} · ${link('/about', 'আমাদের সম্পর্কে')} · ${link('/privacy', 'গোপনীয়তা নীতি')} · ${link('/terms', 'শর্তাবলি ও রিফান্ড')}</p>`,
+      ].join(''),
       jsonLd: [
         { '@type': 'ContactPage', name: 'Contact HereWeGrow', url: `${SITE}/contact`, about: { '@id': `${SITE}/#org` } },
+        {
+          '@type': 'FAQPage',
+          mainEntity: CONTACT_DETAILS.faq.map((f) => ({ '@type': 'Question', name: f.q.en, acceptedAnswer: { '@type': 'Answer', text: f.a.en } })),
+        },
         crumbs([['HereWeGrow', '/'], ['Contact', '/contact']]),
       ],
-      priority: 0.5,
+      priority: 0.6,
     },
-    {
-      path: '/pro',
-      ...seo('/pro'),
-      body: `<h1>HereWeGrow Pro</h1><p>মার্কছাড়া PDF ও Word, ${bn(PRO_DESIGN_COUNT)}টি প্রিমিয়াম সিভি ডিজাইন, অনলাইনে সিভি সেভ ও টেমপ্লেটে ছাড়।</p><ul>${PLANS.map((p) => `<li>${esc(p.name.bn)} (${esc(p.name.en)}): ৳${p.price}</li>`).join('')}</ul>`,
-      jsonLd: [
-        {
-          '@type': 'Product',
-          name: 'HereWeGrow Pro',
-          description: 'CV builder pass: watermark-free PDF and Word downloads, premium designs, saved CVs and template discounts.',
-          brand: { '@type': 'Brand', name: 'HereWeGrow' },
-          offers: PLANS.map((p) => ({ '@type': 'Offer', name: p.name.en, price: p.price, priceCurrency: 'BDT', url: `${SITE}/pro`, availability: 'https://schema.org/InStock' })),
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: [
-            { '@type': 'Question', name: 'Will money be taken again automatically?', acceptedAnswer: { '@type': 'Answer', text: 'No. You pay once by bKash, Nagad or Rocket. Nothing renews by itself.' } },
-            { '@type': 'Question', name: 'What if I buy Pro again while it is active?', acceptedAnswer: { '@type': 'Answer', text: 'The new days are added after your current end date. You never lose days.' } },
-            { '@type': 'Question', name: 'What happens to my CVs when Pro ends?', acceptedAnswer: { '@type': 'Answer', text: 'They stay saved. You can still open and edit them; clean downloads return when you renew.' } },
-          ],
-        },
-        crumbs([['HereWeGrow', '/'], ['Pro', '/pro']]),
-      ],
-      priority: 0.8,
-    },
-    {
-      path: '/partner',
-      title: 'অনলাইনে ইনকাম (Online Income BD): সিভি বানিয়ে আয় করুন | HereWeGrow',
-      description: 'অনলাইনে ইনকাম করার বাস্তবসম্মত মাধ্যম (Real Online Income Site in Bangladesh)—সিভি, ইউরোপাস সিভি ও কভার লেটার বানিয়ে আয় করুন। ২৬+ ডিজাইন, ক্লায়েন্ট লিংক ও বিকাশ/নগদ পেমেন্ট।',
-      body: `<h1>HWG সিভি পার্টনার: ফোন দিয়েই সিভি বানিয়ে অনলাইনে ইনকাম</h1><p>বাংলাদেশে অনলাইনে ইনকাম করার বাস্তবসম্মত ও দক্ষতাভিত্তিক মাধ্যম—কোনো অ্যাড-ক্লিকিং অ্যাপ নয়। ঘরে বসেই প্রফেশনাল সিভি, ইউরোপাস সিভি ও কভার লেটার বানিয়ে আয় করুন; দাম আপনিই ঠিক করবেন।</p><h2>কারা এখান থেকে অনলাইনে আয় করতে পারবেন?</h2><ul><li><strong>শিক্ষার্থী (Online income for students in Bangladesh):</strong> ফোন বা ল্যাপটপ দিয়েই ঘরে বসে সহপাঠী ও চাকরিপ্রার্থীদের জন্য সিভি বানিয়ে আয় করুন।</li><li><strong>ফ্রিল্যান্সার ও টাইপিস্ট (Earn money online by typing):</strong> তৈরি নমুনা ও ইংরেজি ফ্রেজ ব্যাংক ব্যবহার করে কয়েক মিনিটে ক্লায়েন্টের সিভি তৈরি করুন।</li><li><strong>কম্পিউটার ও প্রিন্ট দোকান:</strong> ২৬+ আধুনিক, ATS-বান্ধব ও ইউরোপাস ধাঁচের PDF/Word সিভি দিন।</li><li><strong>ক্যারিয়ার পেজ ও মেন্টর:</strong> নিজস্ব ইনটেক লিংকের মাধ্যমে সহজে ক্লায়েন্টের তথ্য সংগ্রহ করুন।</li></ul><h2>পার্টনার পাস ও মূল্য</h2><ul>${PARTNER_PLANS.map((p) => `<li>${esc(p.name.bn)} (${esc(p.name.en)}): ৳${p.price} / ${p.days} দিন</li>`).join('')}</ul>`,
-      jsonLd: [
-        {
-          '@type': 'Product',
-          name: 'HereWeGrow CV Partner Pass',
-          description: 'Skill-based online income platform in Bangladesh: create and sell professional CVs, Europass CVs, and cover letters from your phone or computer.',
-          brand: { '@type': 'Brand', name: 'HereWeGrow' },
-          offers: PARTNER_PLANS.map((p) => ({ '@type': 'Offer', name: p.name.en, price: p.price, priceCurrency: 'BDT', url: `${SITE}/partner`, availability: 'https://schema.org/InStock' })),
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: [
-            { '@type': 'Question', name: 'Is HereWeGrow CV Partner a real online income site in Bangladesh?', acceptedAnswer: { '@type': 'Answer', text: 'Yes—it is a real skill-based online income tool, not an ad-clicking or survey app. You buy a Partner pass once, create CVs and cover letters for real job seekers, and keep 100% of what your clients pay you.' } },
-            { '@type': 'Question', name: 'Can students earn money from home with only a mobile phone?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The Partner Builder, client intake links, phrase bank, and PDF/Word downloads all work in a mobile browser.' } },
-            { '@type': 'Question', name: 'Will money be taken again automatically?', acceptedAnswer: { '@type': 'Answer', text: 'No. You pay once by bKash, Nagad or Rocket. Nothing renews by itself.' } },
-            { '@type': 'Question', name: 'Is my clients’ information safe?', acceptedAnswer: { '@type': 'Answer', text: 'Each partner sees only their own clients. We never ask for NID or passport numbers.' } },
-          ],
-        },
-        crumbs([['HereWeGrow', '/'], ['CV Partner', '/partner']]),
-      ],
-      priority: 0.9,
-    },
+    ...((): Page[] => {
+      const proFaqs = [
+        { q: 'Will money be taken again automatically?', qBn: 'মেয়াদ শেষে কি স্বয়ংক্রিয়ভাবে টাকা কাটবে?', a: 'No. You pay once by bKash, Nagad or Rocket. Nothing renews by itself.', aBn: 'না। বিকাশ, নগদ বা রকেটে একবার পেমেন্ট করলেই শেষ—স্বয়ংক্রিয়ভাবে কোনো টাকা কাটে না বা রিনিউ হয় না।' },
+        { q: 'What if I buy Pro again while it is active?', qBn: 'প্রো চালু থাকা অবস্থায় আবার কিনলে কী হবে?', a: 'The new days are added after your current end date. You never lose days.', aBn: 'নতুন দিনগুলো আপনার বর্তমান মেয়াদের সাথে যোগ হবে, কোনো দিন নষ্ট হবে না।' },
+        { q: 'What happens to my CVs when Pro ends?', qBn: 'প্রো মেয়াদ শেষ হলে আমার সেভ করা সিভিগুলোর কী হবে?', a: 'They stay saved. You can still open and edit them; clean downloads return when you renew.', aBn: 'আপনার সব সিভি সেভ করা থাকবে। আপনি খুলতে ও এডিট করতে পারবেন; রিনিউ করলে আবার মার্কছাড়া ডাউনলোড চালু হবে।' },
+      ];
+      return [{
+        path: '/pro',
+        ...seo('/pro'),
+        body: [
+          `<h1>HereWeGrow Pro: মার্কছাড়া সিভি ও প্রিমিয়াম ডিজাইন</h1>`,
+          `<p>মার্কছাড়া PDF ও Word ডাউনলোড, ${bn(PRO_DESIGN_COUNT)}টি প্রিমিয়াম সিভি ডিজাইন, ২০টি পর্যন্ত অনলাইন সিভি সেভ, AI সহায়তা এবং ওয়ার্ড টেমপ্লেটে ৫০%–১০০% ছাড়—সব এক পাসে।</p>`,
+          `<p>HereWeGrow Pro unlocks watermark-free PDF and Word downloads, all ${PRO_DESIGN_COUNT} CV designs, up to 20 saved CVs, daily AI writing assistance, and 50%–100% off Word CV templates.</p>`,
+          `<h2>প্রো পাসের প্ল্যান ও মূল্য</h2>`,
+          `<ul>${PLANS.map((p) => `<li><strong>${esc(p.name.bn)} (${esc(p.name.en)}) — ৳${p.price} (${bn(p.days)} দিন):</strong> ওয়ার্ড টেমপ্লেটে ${bn(p.templateOff)}% ছাড়${p.freeTemplatesPerMonth ? ` + মাসে ${bn(p.freeTemplatesPerMonth)}টি ফ্রি টেমপ্লেট` : ''}।</li>`).join('')}</ul>`,
+          `<h2>প্রো পাস নিলে যা যা পাবেন</h2>`,
+          `<ul><li><strong>মার্কছাড়া PDF ও Word:</strong> বায়োডাটা ও সিভি বিল্ডারে কোনো ওয়াটারমার্ক বা ফুটার লাইন ছাড়া ক্লিন ডাউনলোড।</li><li><strong>সব প্রিমিয়াম ডিজাইন:</strong> ফ্রেশার, কর্পোরেট, ব্যাংক, গালফ ও ইউরোপাস-স্টাইল ডিজাইনসহ ${bn(PRO_DESIGN_COUNT)}টি লেআউট।</li><li><strong>২০টি সেভ করা সিভি:</strong> আলাদা আলাদা চাকরির জন্য আলাদা সিভি সেভ করে যেকোনো সময় এডিট করুন।</li><li><strong>অটো-রিনিউ নেই:</strong> বিকাশ, নগদ বা রকেটে একবার পেমেন্ট; প্রয়োজন হলে নিজে রিনিউ করবেন।</li></ul>`,
+          `<h2>সাধারণ প্রশ্ন ও উত্তর</h2>`,
+          ...proFaqs.map((f) => `<h3>${esc(f.qBn)} (${esc(f.q)})</h3><p>${esc(f.aBn)}</p><p>${esc(f.a)}</p>`),
+          `<p>${link('/builder', 'ফ্রি সিভি বিল্ডার খুলুন')} · ${link('/templates', 'ওয়ার্ড সিভি টেমপ্লেট')} · ${link('/partner', 'সিভি পার্টনার পাস')} · ${link('/services', 'সিভি রাইটিং সার্ভিস')}</p>`,
+        ].join(''),
+        jsonLd: [
+          {
+            '@type': 'Product',
+            name: 'HereWeGrow Pro',
+            description: 'CV builder pass: watermark-free PDF and Word downloads, premium designs, saved CVs and template discounts.',
+            brand: { '@type': 'Brand', name: 'HereWeGrow' },
+            offers: PLANS.map((p) => ({ '@type': 'Offer', name: p.name.en, price: p.price, priceCurrency: 'BDT', url: `${SITE}/pro`, availability: 'https://schema.org/InStock' })),
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: proFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          },
+          crumbs([['HereWeGrow', '/'], ['Pro', '/pro']]),
+        ],
+        priority: 0.8,
+      }];
+    })(),
+    ...((): Page[] => {
+      const partnerFaqs = [
+        { q: 'Is HereWeGrow CV Partner a real online income site in Bangladesh?', qBn: 'এটি কি বাংলাদেশে সত্যিকারের অনলাইনে ইনকাম করার মাধ্যম?', a: 'Yes—it is a real skill-based online income tool, not an ad-clicking or survey app. You buy a Partner pass once, create CVs and cover letters for real job seekers, and keep 100% of what your clients pay you.', aBn: 'হ্যাঁ—এটি কোনো অ্যাড-ক্লিকিং বা সার্ভে অ্যাপ নয়, বাস্তব দক্ষতাভিত্তিক কাজের টুল। একবার পার্টনার পাস নিয়ে চাকরিপ্রার্থীদের সিভি ও কভার লেটার বানিয়ে আয় করুন—ক্লায়েন্টের পুরো ফি আপনারই থাকবে।' },
+        { q: 'Can students earn money from home with only a mobile phone?', qBn: 'শিক্ষার্থীরা কি শুধু মোবাইল ফোন দিয়ে ঘরে বসে আয় করতে পারবেন?', a: 'Yes. The Partner Builder, client intake links, phrase bank, and PDF/Word downloads all work in a mobile browser.', aBn: 'হ্যাঁ। পার্টনার বিল্ডার, ক্লায়েন্ট ইনটেক লিংক, ফ্রেজ ব্যাংক এবং PDF/Word ডাউনলোড—সবকিছু মোবাইল ব্রাউজারেই চলে।' },
+        { q: 'Will money be taken again automatically?', qBn: 'মেয়াদ শেষে কি স্বয়ংক্রিয়ভাবে টাকা কাটবে?', a: 'No. You pay once by bKash, Nagad or Rocket. Nothing renews by itself.', aBn: 'না। বিকাশ, নগদ বা রকেটে একবার পেমেন্ট করলেই শেষ—কোনো অটো-রিনিউ নেই।' },
+        { q: 'Is my clients’ information safe?', qBn: 'ক্লায়েন্টদের তথ্য কি নিরাপদ?', a: 'Each partner sees only their own clients. We never ask for NID or passport numbers.', aBn: 'প্রতিটি পার্টনার শুধু নিজের ক্লায়েন্টের ফোল্ডার দেখতে পান। আমরা কখনো NID বা পাসপোর্ট নম্বর নিই না।' },
+      ];
+      return [{
+        path: '/partner',
+        title: 'অনলাইনে ইনকাম (Online Income BD): সিভি বানিয়ে আয় করুন | HereWeGrow',
+        description: 'অনলাইনে ইনকাম করার বাস্তবসম্মত মাধ্যম (Real Online Income Site in Bangladesh)—সিভি, ইউরোপাস সিভি ও কভার লেটার বানিয়ে আয় করুন। ২৬+ ডিজাইন, ক্লায়েন্ট লিংক ও বিকাশ/নগদ পেমেন্ট।',
+        body: [
+          `<h1>HWG সিভি পার্টনার: ফোন দিয়েই সিভি বানিয়ে অনলাইনে ইনকাম</h1>`,
+          `<p>বাংলাদেশে অনলাইনে ইনকাম করার বাস্তবসম্মত ও দক্ষতাভিত্তিক মাধ্যম—কোনো অ্যাড-ক্লিকিং অ্যাপ নয়। ঘরে বসেই প্রফেশনাল সিভি, ইউরোপাস সিভি ও কভার লেটার বানিয়ে আয় করুন; দাম আপনিই ঠিক করবেন এবং ক্লায়েন্টের পুরো টাকা আপনারই থাকবে।</p>`,
+          `<h2>কারা এখান থেকে অনলাইনে আয় করতে পারবেন?</h2>`,
+          `<ul><li><strong>শিক্ষার্থী (Online income for students in Bangladesh):</strong> ফোন বা ল্যাপটপ দিয়েই ঘরে বসে সহপাঠী ও চাকরিপ্রার্থীদের জন্য সিভি বানিয়ে আয় করুন।</li><li><strong>ফ্রিল্যান্সার ও টাইপিস্ট (Earn money online by typing):</strong> তৈরি নমুনা ও ইংরেজি ফ্রেজ ব্যাংক ব্যবহার করে কয়েক মিনিটে ক্লায়েন্টের সিভি তৈরি করুন।</li><li><strong>কম্পিউটার ও প্রিন্ট দোকান:</strong> ২৬+ আধুনিক, ATS-বান্ধব ও ইউরোপাস ধাঁচের PDF/Word সিভি দিন।</li><li><strong>ক্যারিয়ার পেজ ও মেন্টর:</strong> নিজস্ব ইনটেক লিংকের মাধ্যমে সহজে ক্লায়েন্টের তথ্য সংগ্রহ করুন।</li></ul>`,
+          `<h2>কীভাবে কাজ শুরু করবেন (৪ ধাপ)</h2>`,
+          `<ol><li>বিকাশ, নগদ বা রকেটে আপনার প্রয়োজন অনুযায়ী একটি পার্টনার পাস নিন।</li><li>Partner Workspace থেকে আপনার ব্যক্তিগত ইনটেক লিংক তৈরি করে ক্লায়েন্টকে পাঠান।</li><li>ক্লায়েন্টের তথ্য অটো-ফিল হলে ২৬+ ডিজাইন ও ইংরেজি ফ্রেজ ব্যাংক দিয়ে সিভি সাজান।</li><li>মার্কছাড়া PDF ও Word ডাউনলোড করে ক্লায়েন্টকে দিন এবং আপনার নির্ধারিত ফি নিন।</li></ol>`,
+          `<h2>পার্টনার পাস ও মূল্য</h2>`,
+          `<ul>${PARTNER_PLANS.map((p) => `<li><strong>${esc(p.name.bn)} (${esc(p.name.en)}) — ৳${p.price} / ${bn(p.days)} দিন:</strong> সর্বোচ্চ ${bn(p.partner?.clientCap ?? 30)}টি ক্লায়েন্ট ফোল্ডার, সব ওয়ার্ড টেমপ্লেট ফ্রি${p.partner?.brandingRemovable ? ', নিজের ব্র্যান্ডিংয়ে ডাউনলোড' : ''}।</li>`).join('')}</ul>`,
+          `<h2>পার্টনার প্রোগ্রাম নিয়ে সাধারণ প্রশ্ন</h2>`,
+          ...partnerFaqs.map((f) => `<h3>${esc(f.qBn)} (${esc(f.q)})</h3><p>${esc(f.aBn)}</p><p>${esc(f.a)}</p>`),
+          `<p>${link('/builder', 'সিভি বিল্ডার দেখুন')} · ${link('/pro', 'প্রো পাস')} · ${link('/privacy', 'ক্লায়েন্ট তথ্য সুরক্ষা')} · ${link('/contact', 'যোগাযোগ')}</p>`,
+        ].join(''),
+        jsonLd: [
+          {
+            '@type': 'Product',
+            name: 'HereWeGrow CV Partner Pass',
+            description: 'Skill-based online income platform in Bangladesh: create and sell professional CVs, Europass CVs, and cover letters from your phone or computer.',
+            brand: { '@type': 'Brand', name: 'HereWeGrow' },
+            offers: PARTNER_PLANS.map((p) => ({ '@type': 'Offer', name: p.name.en, price: p.price, priceCurrency: 'BDT', url: `${SITE}/partner`, availability: 'https://schema.org/InStock' })),
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: partnerFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          },
+          crumbs([['HereWeGrow', '/'], ['CV Partner', '/partner']]),
+        ],
+        priority: 0.9,
+      }];
+    })(),
     ...Object.values(PROFILE_PAGES).map((pp): Page => {
       const prod = PRODUCTS.find((p) => p.id === pp.productId)!;
       return {
         path: pp.path,
         ...seo(pp.path),
-        body: `<h1>${esc(pp.title.bn)}</h1><p>${esc(pp.lead.bn)}</p><p>${esc(pp.lead.en)}</p><ul>${prod.includes.map((i) => `<li>${esc(i.bn)} (${esc(i.en)})</li>`).join('')}</ul><p>৳${prod.price}</p><ul>${pp.faq.map((f) => `<li><strong>${esc(f.q.bn)}</strong> ${esc(f.a.bn)}</li>`).join('')}</ul>`,
+        body: [
+          `<h1>${esc(pp.title.bn)}</h1>`,
+          `<p>${esc(pp.lead.bn)}</p>`,
+          `<p>${esc(pp.lead.en)}</p>`,
+          `<h2>কেন প্রোফাইল পিছিয়ে থাকে</h2>`,
+          `<ul>${pp.pains.map((p) => `<li><strong>${esc(p.title.bn)} (${esc(p.title.en)}):</strong> ${esc(p.body.bn)} ${esc(p.body.en)}</li>`).join('')}</ul>`,
+          `<h2>আগে ও পরে (Before & After)</h2>`,
+          `<ul>${pp.changes.map((c) => `<li><strong>${esc(c.area.bn)}:</strong> আগে—"${esc(c.before)}" → পরে—"${esc(c.after)}"</li>`).join('')}</ul>`,
+          `<h2>সার্ভিসে যা যা থাকছে (৳${prod.price})</h2>`,
+          `<ul>${prod.includes.map((i) => `<li>${esc(i.bn)} (${esc(i.en)})</li>`).join('')}</ul>`,
+          `<h2>কীভাবে কাজ হয়</h2>`,
+          `<ol>${pp.steps.map((s) => `<li><strong>${esc(s.title.bn)}:</strong> ${esc(s.body.bn)} (${esc(s.body.en)})</li>`).join('')}</ol>`,
+          `<h2>প্রশ্ন ও উত্তর</h2>`,
+          ...pp.faq.map((f) => `<h3>${esc(f.q.bn)} (${esc(f.q.en)})</h3><p>${esc(f.a.bn)}</p><p>${esc(f.a.en)}</p>`),
+          `<p>${link('/services', 'সব সিভি সার্ভিস')} · ${link('/builder', 'ফ্রি সিভি বিল্ডার')} · ${link('/tools/cv-checker', 'ফ্রি সিভি চেকার')} · ${link('/contact', 'যোগাযোগ')}</p>`,
+        ].join(''),
         jsonLd: [
           {
             '@type': 'Service',
@@ -446,15 +546,59 @@ function pages(): Page[] {
       ],
       priority: 0.9,
     })),
-    { path: '/privacy', title: 'Privacy | HereWeGrow', description: 'How HereWeGrow handles your information.', body: '<h1>Privacy</h1>', priority: 0.3 },
-    { path: '/terms', title: 'Terms | HereWeGrow', description: 'Terms for HereWeGrow services and templates.', body: '<h1>Terms</h1>', priority: 0.3 },
+    ...((): Page[] => {
+      const policyBody = (h1: string, sections: PolicySection[]) => [
+        `<article><h1>${esc(h1)}</h1>`,
+        `<p>${esc(POLICY_UPDATED.bn)} (${esc(POLICY_UPDATED.en)})</p>`,
+        ...sections.map((s) => `<section><h2>${esc(s.h.bn)} (${esc(s.h.en)})</h2>${s.p.map((p) => `<p>${esc(p.bn)}</p><p>${esc(p.en)}</p>`).join('')}</section>`),
+        `<p>${link('/about', 'About HereWeGrow')} · ${link('/contact', 'Contact')} · ${link('/services', 'CV Services')}</p></article>`,
+      ].join('');
+      return [
+        {
+          path: '/privacy',
+          title: 'Privacy Policy | গোপনীয়তা নীতি | HereWeGrow',
+          description: 'How HereWeGrow handles your CV, personal data, free browser tools, analytics, cookies, and advertising.',
+          body: policyBody('গোপনীয়তা নীতি (Privacy Policy)', PRIVACY_SECTIONS),
+          jsonLd: [
+            { '@type': 'WebPage', name: 'Privacy Policy | HereWeGrow', url: `${SITE}/privacy`, publisher: { '@id': `${SITE}/#org` } },
+            crumbs([['HereWeGrow', '/'], ['Privacy Policy', '/privacy']]),
+          ],
+          priority: 0.4,
+        },
+        {
+          path: '/terms',
+          title: 'Terms and Refunds | শর্তাবলি ও রিফান্ড | HereWeGrow',
+          description: 'Terms of service, digital template license, free tools disclaimer, and refund policy for HereWeGrow.',
+          body: policyBody('শর্তাবলি ও রিফান্ড (Terms and Refunds)', TERMS_SECTIONS),
+          jsonLd: [
+            { '@type': 'WebPage', name: 'Terms and Refunds | HereWeGrow', url: `${SITE}/terms`, publisher: { '@id': `${SITE}/#org` } },
+            crumbs([['HereWeGrow', '/'], ['Terms and Refunds', '/terms']]),
+          ],
+          priority: 0.4,
+        },
+      ];
+    })(),
   ];
 
   list.push({
     path: '/guides',
     ...seo('/guides'),
-    body: `<h1>ক্যারিয়ার গাইড</h1><ul>${GUIDES.map((g) => `<li>${link(`/guides/${g.slug}`, g.title.bn)}: ${esc(g.summary)}</li>`).join('')}</ul><h2>${esc(LETTER_LINKS_HEADING)}</h2><ul>${LETTER_LINKS.map((l) => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>`,
-    jsonLd: [crumbs([['HereWeGrow', '/'], ['Career guides', '/guides']])],
+    body: [
+      `<h1>বাংলাদেশ ক্যারিয়ার গাইড: সিভি, টেলিটক ও চাকরির আবেদন</h1>`,
+      `<p>বাংলাদেশের ফ্রেশার, ব্যাংক, সরকারি, কর্পোরেট ও বিদেশে চাকরির প্রার্থীদের জন্য ব্যবহারিক গাইড। প্রতিটি গাইডে বাস্তব উদাহরণ, ফরম্যাট নিয়ম ও সাধারণ ভুল এড়ানোর কৌশল দেওয়া আছে।</p>`,
+      `<p>Practical career guides for Bangladeshi job seekers covering CV formatting, ATS optimization, Teletalk photo/signature dimensions, bank job CVs, and formal application or resignation letters.</p>`,
+      `<h2>সব ক্যারিয়ার গাইড</h2>`,
+      `<ul>${GUIDES.map((g) => `<li><h3>${link(`/guides/${g.slug}`, g.title.bn)}</h3><p>${esc(g.summary)}</p></li>`).join('')}</ul>`,
+      `<h2>${esc(LETTER_LINKS_HEADING)}</h2>`,
+      `<ul>${LETTER_LINKS.map((l) => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>`,
+      `<h2>জনপ্রিয় ফ্রি টুলস ও পিলার গাইড</h2>`,
+      `<ul><li>${link('/cv-format-bd', 'সিভি ফরম্যাট বাংলাদেশ (বিস্তারিত গাইড)')}</li><li>${link('/europass-cv', 'ইউরোপাস সিভি ফরম্যাট ও উদাহরণ')}</li><li>${link('/builder', 'ফ্রি অনলাইন সিভি বিল্ডার')}</li><li>${link('/tools/cv-checker', 'ফ্রি ATS সিভি চেকার')}</li><li>${link('/tools/photo-signature-resizer', 'টেলিটক ছবি ও স্বাক্ষর রিসাইজার')}</li></ul>`,
+    ].join(''),
+    jsonLd: [
+      { '@type': 'CollectionPage', name: 'Bangladesh Career Guides', url: `${SITE}/guides`, publisher: { '@id': `${SITE}/#org` } },
+      { '@type': 'ItemList', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title.en, url: `${SITE}/guides/${g.slug}` })) },
+      crumbs([['HereWeGrow', '/'], ['Career guides', '/guides']]),
+    ],
     priority: 0.8,
   });
   const blockHtml = (b: Block) =>
@@ -496,9 +640,23 @@ function pages(): Page[] {
     path: BIODATA_MAKER_PATH,
     title: BIODATA_MAKER.title,
     description: BIODATA_MAKER.description,
-    body: `<h1>${esc(BIODATA_MAKER.h1)}</h1><p>${esc(BIODATA_MAKER.description)}</p><p>${link(BIODATA_HUB_PATH, 'Biodata format for marriage: 10 designs')}</p>`,
+    body: [
+      `<h1>${esc(BIODATA_MAKER.h1)}</h1>`,
+      `<p>${esc(BIODATA_MAKER.description)}</p>`,
+      `<p>${esc(BIODATA_HUB_BN[0])} ${esc(BIODATA_HUB_BN[1])}</p>`,
+      `<h2>How to make your marriage biodata online in 3 steps</h2>`,
+      `<ol>${BIODATA_MAKER_STEPS.map((s) => `<li><strong>${esc(s.title)}:</strong> ${esc(s.body)}</li>`).join('')}</ol>`,
+      `<h2>What sections to include in a Bangladeshi marriage biodata</h2>`,
+      `<ul>${BIODATA_SECTIONS_GUIDE.map((s) => `<li><strong>${esc(s.heading)}:</strong> ${esc(s.detail)}</li>`).join('')}</ul>`,
+      `<h2>10 marriage biodata designs available in the maker</h2>`,
+      `<ul>${BIODATA_STYLES.map((x) => `<li>${link(biodataStylePath(x.slug), `${x.name} (${x.group})`)} — ${esc(x.note)} Best for ${esc(x.bestFor)}</li>`).join('')}</ul>`,
+      `<h2>Frequently asked questions</h2>`,
+      ...BIODATA_FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`),
+      `<p>${link(BIODATA_HUB_PATH, 'Compare all 10 marriage biodata formats')} · ${link('/blog/muslim-marriage-biodata', 'Muslim marriage biodata guide (Bangla)')} · ${link('/blog/marriage-biodata-example', 'Marriage biodata examples')}</p>`,
+    ].join(''),
     jsonLd: [
       { '@type': 'WebApplication', name: 'Marriage Biodata Maker', url: `${SITE}${BIODATA_MAKER_PATH}`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' }, publisher: { '@id': `${SITE}/#org` } },
+      { '@type': 'FAQPage', mainEntity: BIODATA_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
       crumbs([['HereWeGrow', '/'], ['Marriage biodata maker', BIODATA_MAKER_PATH]]),
     ],
     priority: 0.8,
@@ -520,14 +678,38 @@ function pages(): Page[] {
     images: BIODATA_STYLES.map((x) => bioPreview(x.slug)),
   });
   for (const x of BIODATA_STYLES) {
+    const others = BIODATA_STYLES.filter((o) => o.slug !== x.slug).slice(0, 4);
+    const tierNote = x.free
+      ? `${x.name} is free to start in 3 colours as a PDF download (with a small herewegrow.pro footer), or unlock all 10 colours, Word (.docx) and WhatsApp PNG exports with the Clean pack (৳49) or any Pro pass.`
+      : `${x.name} is included in the Clean pack (৳49 one-time) and any HereWeGrow Pro pass, giving you all 10 colours, up to 3 A4 pages, clean PDF without watermark, editable Word (.docx), and WhatsApp-ready PNG pages.`;
+    const styleFaqs = [
+      { q: `Who is the ${x.name} marriage biodata format best for?`, a: `${x.name} (${x.group} style) is best for ${x.bestFor} ${x.note}` },
+      ...BIODATA_FAQ.slice(0, 4),
+    ];
     list.push({
       path: biodataStylePath(x.slug),
       title: x.seo.title,
       description: x.seo.description,
       image: bioPreview(x.slug),
-      body: `<h1>${esc(x.seo.h1)}</h1><p>${esc(x.blurb)}</p><p>Best for ${esc(x.bestFor)}</p><p>${link(BIODATA_MAKER_PATH, 'Use this design in the biodata maker')} · ${link(BIODATA_HUB_PATH, 'All 10 marriage biodata formats')}</p>`,
+      body: [
+        `<h1>${esc(x.seo.h1)}</h1>`,
+        `<p>${esc(x.blurb)}</p>`,
+        `<p><strong>Style group:</strong> ${esc(x.group)} · <strong>Best for:</strong> ${esc(x.bestFor)}</p>`,
+        `<h2>Design highlights & export options</h2>`,
+        `<p>${esc(tierNote)} Your biodata details are filled in your browser and never stored on our servers.</p>`,
+        `<h2>Sections included in the ${esc(x.name)} layout</h2>`,
+        `<ul>${BIODATA_SECTIONS_GUIDE.map((s) => `<li><strong>${esc(s.heading)}:</strong> ${esc(s.detail)}</li>`).join('')}</ul>`,
+        `<h2>How to customize ${esc(x.name)} online</h2>`,
+        `<ol>${BIODATA_MAKER_STEPS.map((s) => `<li><strong>${esc(s.title)}:</strong> ${esc(s.body)}</li>`).join('')}</ol>`,
+        `<h2>Questions about ${esc(x.name)} biodata</h2>`,
+        ...styleFaqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`),
+        `<h2>Other marriage biodata designs</h2>`,
+        `<ul>${others.map((o) => `<li>${link(biodataStylePath(o.slug), `${o.name} marriage biodata`)} — ${esc(o.note)}</li>`).join('')}</ul>`,
+        `<p>${link(`${BIODATA_MAKER_PATH}?style=${x.slug}`, `Use ${x.name} in the biodata maker`)} · ${link(BIODATA_HUB_PATH, 'All 10 marriage biodata formats')} · ${link('/blog/muslim-marriage-biodata', 'Marriage biodata writing guide')}</p>`,
+      ].join(''),
       jsonLd: [
         { '@type': 'WebPage', name: x.seo.h1, url: `${SITE}${biodataStylePath(x.slug)}`, description: x.seo.description, dateModified: BIODATA_UPDATED, primaryImageOfPage: { '@type': 'ImageObject', url: bioPreview(x.slug), width: 600, height: 849 } },
+        { '@type': 'FAQPage', mainEntity: styleFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
         crumbs([['HereWeGrow', '/'], ['Templates', '/templates'], ['Marriage biodata', BIODATA_HUB_PATH], [x.name, biodataStylePath(x.slug)]]),
       ],
       priority: 0.7,

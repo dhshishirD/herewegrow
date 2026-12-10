@@ -5,6 +5,7 @@ import type { D1Like, KVLike } from './cf';
 import { renderRolePage } from './careerPage';
 import { escapeHtml } from './markdown';
 import type { RolePack } from './rolePack';
+import { relatedTemplates } from '../shared/careerTemplates';
 
 export interface CareersEnv {
   DB?: D1Like;
@@ -47,16 +48,21 @@ export async function serveCareerPage(env: Pick<CareersEnv, 'KV'>, pathname: str
   });
 }
 
-/** /sitemap-careers.xml: published roles only. */
+/** /sitemap-careers.xml: published roles only, with related CV template images for Google Image Search. */
 export async function careersSitemap(env: Pick<CareersEnv, 'DB'>): Promise<Response> {
   const rows = env.DB
-    ? ((await env.DB.prepare("SELECT slug, updated_at FROM roles WHERE status = 'published' ORDER BY slug").all<{ slug: string; updated_at: number }>()).results ?? [])
+    ? ((await env.DB.prepare("SELECT slug, title_en, field, updated_at FROM roles WHERE status = 'published' ORDER BY slug").all<{ slug: string; title_en: string; field: string | null; updated_at: number }>()).results ?? [])
     : [];
   const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
-  const entries = rows.map((r) => ({ loc: `${SITE}/careers/${r.slug}`, lastmod: day(r.updated_at) }));
+  const entries = rows.map((r) => {
+    const imgs = relatedTemplates(r.title_en, r.field ?? '')
+      .map((t) => `<image:image><image:loc>${SITE}/templates/${escapeHtml(t.id)}/thumb.webp</image:loc><image:title>${escapeHtml(t.title.en)} — ${escapeHtml(r.title_en)} CV Template</image:title><image:caption>${escapeHtml(t.title.bn)} (${escapeHtml(t.title.en)})</image:caption></image:image>`)
+      .join('');
+    return { loc: `${SITE}/careers/${r.slug}`, lastmod: day(r.updated_at), imgs };
+  });
   // The /careers index is listed once there is at least one published role (it is noindex while empty).
-  if (rows.length) entries.unshift({ loc: `${SITE}/careers`, lastmod: day(Math.max(...rows.map((r) => r.updated_at))) });
-  const urls = entries.map((e) => `  <url><loc>${escapeHtml(e.loc)}</loc><lastmod>${e.lastmod}</lastmod></url>`).join('\n');
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}${urls ? '\n' : ''}</urlset>\n`;
+  if (rows.length) entries.unshift({ loc: `${SITE}/careers`, lastmod: day(Math.max(...rows.map((r) => r.updated_at))), imgs: '' });
+  const urls = entries.map((e) => `  <url><loc>${escapeHtml(e.loc)}</loc><lastmod>${e.lastmod}</lastmod>${e.imgs}</url>`).join('\n');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}${urls ? '\n' : ''}</urlset>\n`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
 }

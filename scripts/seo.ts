@@ -7,7 +7,7 @@ import { BUILDER_FAQ, BUILDER_STEPS, BUILDER_UPDATED, designsByGroup, templateFo
 import { PHOTO_AUTHOR, PHOTO_FAQ, PHOTO_FIGURES_NOTE, PHOTO_FORMATS, PHOTO_INTRO, PHOTO_PRIVACY, PHOTO_SECTIONS, PHOTO_SOURCES, PHOTO_RELATED, PHOTO_REJECTIONS, PHOTO_STEPS, PHOTO_UPDATED_LABEL } from '../shared/photoResizerContent';
 import { CVPHOTO_ANSWER, CVPHOTO_AUTHOR, CVPHOTO_COLOURS, CVPHOTO_COLOURS_HEADING, CVPHOTO_DOWNLOAD_NOTE, CVPHOTO_FAQ, CVPHOTO_H1, CVPHOTO_INTRO, CVPHOTO_LIMITS, CVPHOTO_MISTAKES, CVPHOTO_NOT, CVPHOTO_NOT_HEADING, CVPHOTO_PASSPORTSTYLE, CVPHOTO_PATH, CVPHOTO_PRIVACY, CVPHOTO_RELATED, CVPHOTO_SOURCES, CVPHOTO_STEPS, CVPHOTO_TAKE, CVPHOTO_TAKE_HEADING, CVPHOTO_TAKE_INTRO, CVPHOTO_UPDATED_LABEL } from '../shared/cvPhotoContent';
 import { PASSPORT_AUTHOR, PASSPORT_FAQ, PASSPORT_INTRO, PASSPORT_MISTAKES, PASSPORT_PATH, PASSPORT_RELATED, PASSPORT_SIZE_NOTE, PASSPORT_SIZE_TABLE, PASSPORT_SOURCES, PASSPORT_STEPS, PASSPORT_TAKE, PASSPORT_UPDATED_LABEL } from '../shared/passportPhotoContent';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { Plugin } from 'vite';
 import { esc, renderPage } from '../shared/pageHtml';
@@ -45,6 +45,12 @@ const SITE = 'https://herewegrow.pro';
 const bn = (n: number | string) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
 const seo = (path: string) => routeSeo(path)!;
 
+interface SitemapImage {
+  loc: string;
+  title?: string;
+  caption?: string;
+}
+
 interface Page {
   path: string;
   title: string;
@@ -54,7 +60,7 @@ interface Page {
   body: string;
   jsonLd?: unknown[];
   priority: number;
-  images?: string[];
+  images?: (string | SitemapImage)[];
   lastmod?: string;
   /** Keep out of search results and the sitemap. */
   noindex?: boolean;
@@ -79,12 +85,24 @@ const crumbs = (items: [string, string][]) => ({
 
 const link = (path: string, text: string) => `<a href="${path}">${esc(text)}</a>`;
 
+const hasAtsPreview = (id: string) => existsSync(join(process.cwd(), 'public', 'templates', id, 'ats-preview.webp'));
+
 /** Plain-HTML body of a template page: real Bangla content built only from template data (shared/templateCopy.ts). */
 function templateBody(t: Template): string {
   const g = templateGuide(t);
+  const pages = Array.from({ length: shownPages(t) }, (_, i) => {
+    const n = i + 1;
+    const alt = `${t.title.bn} (${t.title.en}) — Page ${n} CV template preview`;
+    return `<figure><img src="/templates/${esc(t.id)}/page-${n}.webp" alt="${esc(alt)}" width="420" height="594" loading="${n === 1 ? 'eager' : 'lazy'}" /><figcaption>${esc(alt)}</figcaption></figure>`;
+  });
+  if (hasAtsPreview(t.id)) {
+    const alt = `${t.title.bn} (${t.title.en}) — ATS-friendly preview`;
+    pages.push(`<figure><img src="/templates/${esc(t.id)}/ats-preview.webp" alt="${esc(alt)}" width="420" height="594" loading="lazy" /><figcaption>${esc(alt)}</figcaption></figure>`);
+  }
   return [
     `<h1>${esc(t.title.bn)}</h1>`,
     `<p>${esc(g.summary)}</p>`,
+    pages.join(''),
     `<h2>${esc(g.forWhomHeading)}</h2><p>${esc(g.forWhom)}</p>`,
     `<h2>${esc(g.contentsHeading)}</h2><ul>${g.contents.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`,
     `<h2>${esc(g.editHeading)}</h2><ol>${g.steps.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>`,
@@ -108,6 +126,14 @@ function pages(): Page[] {
       body: homeBody(),
       jsonLd: [ORG, { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'HereWeGrow', url: `${SITE}/`, inLanguage: ['bn', 'en'], publisher: { '@id': `${SITE}/#org` } }, homeFaqLd(), homeServicesLd()],
       priority: 1,
+      images: [
+        { loc: `${SITE}/team/shishir.webp`, title: 'Daloyar Hassan Shishir — Founder, HereWeGrow', caption: 'HereWeGrow CV writing and career services founder' },
+        ...LISTED_TEMPLATES.slice(0, 4).map((t) => ({
+          loc: `${SITE}/templates/${t.id}/thumb.webp`,
+          title: `${t.title.en} — Word CV Template`,
+          caption: `${t.title.bn} (${t.title.en})`,
+        })),
+      ],
     },
     {
       path: '/services',
@@ -131,7 +157,7 @@ function pages(): Page[] {
       path: '/templates',
       ...seo('/templates'),
       image: `${SITE}/templates/${LISTED_TEMPLATES[0].id}/thumb.webp`,
-      body: `<h1>Word-এ এডিট করার মতো সিভি টেমপ্লেট</h1><ul>${INDEXABLE_LISTED.map((t) => `<li>${link(`/templates/${t.id}`, `${t.title.bn} (${t.title.en})`)}</li>`).join('')}</ul><p>${link('/free-cv-template', 'ফ্রি CV template ডাউনলোড (Word, PDF, Image)')} · ${link('/cv-format-bd', 'সিভি ফরম্যাট: লেখার নিয়ম ও টিপস')}</p><h2>প্যাক</h2><ul>${packs.map((p) => `<li>${esc(p.name.bn)}: ৳${p.price}</li>`).join('')}</ul>`,
+      body: `<h1>Word-এ এডিট করার মতো সিভি টেমপ্লেট</h1><ul>${INDEXABLE_LISTED.map((t) => `<li><a href="/templates/${esc(t.id)}"><img src="/templates/${esc(t.id)}/thumb.webp" alt="${esc(t.title.bn)} (${esc(t.title.en)})" width="420" height="594" loading="lazy" /><span>${esc(t.title.bn)} (${esc(t.title.en)})</span></a></li>`).join('')}</ul><p>${link('/free-cv-template', 'ফ্রি CV template ডাউনলোড (Word, PDF, Image)')} · ${link('/cv-format-bd', 'সিভি ফরম্যাট: লেখার নিয়ম ও টিপস')}</p><h2>প্যাক</h2><ul>${packs.map((p) => `<li>${esc(p.name.bn)}: ৳${p.price}</li>`).join('')}</ul>`,
       jsonLd: [
         {
           '@type': 'ItemList',
@@ -142,7 +168,11 @@ function pages(): Page[] {
       ],
       priority: 0.95,
       lastmod: TEMPLATES_LASTMOD,
-      images: LISTED_TEMPLATES.map((t) => `${SITE}/templates/${t.id}/thumb.webp`),
+      images: LISTED_TEMPLATES.map((t) => ({
+        loc: `${SITE}/templates/${t.id}/thumb.webp`,
+        title: `${t.title.en} — Word CV Template`,
+        caption: `${t.title.bn} (${t.title.en}) — Editable Word CV template for Bangladesh jobs`,
+      })),
     },
     {
       path: '/tools',
@@ -505,7 +535,19 @@ function pages(): Page[] {
     const sector = SECTORS.find((s) => s.id === t.sector)!;
     const style = t.style === 'ats' ? { en: 'ATS-friendly', bn: 'ATS-ফ্রেন্ডলি' } : { en: 'designed', bn: 'ডিজাইনড' };
     const url = `${SITE}/templates/${t.id}`;
-    const images = Array.from({ length: shownPages(t) }, (_, i) => `${url}/page-${i + 1}.webp`);
+    const pageImages = Array.from({ length: shownPages(t) }, (_, i) => ({
+      loc: `${url}/page-${i + 1}.webp`,
+      title: `${t.title.en} — Page ${i + 1}`,
+      caption: `${t.title.bn} (${t.title.en}) — Editable ${style.en} CV template page ${i + 1}`,
+    }));
+    if (hasAtsPreview(t.id)) {
+      pageImages.push({
+        loc: `${url}/ats-preview.webp`,
+        title: `${t.title.en} — ATS Preview`,
+        caption: `${t.title.bn} (${t.title.en}) — ATS-friendly companion preview`,
+      });
+    }
+    const imageUrls = pageImages.map((img) => img.loc);
     list.push({
       path: `/templates/${t.id}`,
       ...seo(`/templates/${t.id}`),
@@ -517,7 +559,7 @@ function pages(): Page[] {
           name: t.title.en,
           alternateName: t.title.bn,
           sku: t.id,
-          image: images,
+          image: imageUrls,
           description: `Editable ${t.pages}-page ${style.en} CV template in Microsoft Word for ${sector.name.en.toLowerCase()} jobs in Bangladesh.`,
           brand: { '@type': 'Brand', name: 'HereWeGrow' },
           category: 'CV template',
@@ -541,11 +583,19 @@ function pages(): Page[] {
             },
           },
         },
+        {
+          '@type': 'ImageObject',
+          contentUrl: `${url}/page-1.webp`,
+          url,
+          name: `${t.title.en} — Word CV Template Preview`,
+          caption: `${t.title.bn} (${t.title.en}) — ${t.pages}-page ${style.en} CV template for ${sector.name.en.toLowerCase()} jobs in Bangladesh`,
+          representativeOfPage: true,
+        },
         crumbs([['HereWeGrow', '/'], ['CV templates', '/templates'], [t.title.en, `/templates/${t.id}`]]),
       ],
       priority: 0.8,
       lastmod: t.added && t.added > TEMPLATES_LASTMOD ? t.added : TEMPLATES_LASTMOD,
-      images,
+      images: pageImages,
       noindex: !shouldIndex(t) || (isVariant(t.id) && !!t.lib),
       canonical: isVariant(t.id) ? canonicalPathFor(t.id) : undefined,
     });
@@ -557,7 +607,12 @@ function sitemap(list: Page[]): string {
   const urls = list
     .filter((p) => !p.noindex && (!p.canonical || p.canonical === p.path))
     .map((p) => {
-      const imgs = (p.images ?? []).map((i) => `<image:image><image:loc>${i}</image:loc></image:image>`).join('');
+      const imgs = (p.images ?? [])
+        .map((item) => {
+          const img = typeof item === 'string' ? { loc: item } : item;
+          return `<image:image><image:loc>${esc(img.loc)}</image:loc>${img.title ? `<image:title>${esc(img.title)}</image:title>` : ''}${img.caption ? `<image:caption>${esc(img.caption)}</image:caption>` : ''}</image:image>`;
+        })
+        .join('');
       return `  <url><loc>${SITE}${p.path}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ''}<priority>${p.priority.toFixed(1)}</priority>${imgs}</url>`;
     })
     .join('\n');

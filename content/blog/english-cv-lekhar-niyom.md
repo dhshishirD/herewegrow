@@ -17,6 +17,8 @@ cta: Builder
 
 *লেখক: দেলোয়ার হাসান শিশির, Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। · সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬*
 
+![ইংরেজি সিভি লেখার নিয়ম: Tense, Tone ও ভাষা](/blog-assets/english-cv/english-cv-writing-rules-tense-tone-bangla.webp)
+
 ## ৭টি নিয়ম
 
 1. **সর্বনাম বাদ:** "I managed the team" নয়, লিখুন "Managed a team of 5".

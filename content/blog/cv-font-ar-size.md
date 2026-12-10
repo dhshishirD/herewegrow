@@ -17,6 +17,8 @@ Use a clean, common font at 10–12 pt for body text, with headings about 12–1
 
 *By Delowar Hassan Shishir, founder of Career Solutions and builder of HereWeGrow. · Last updated: December 2026*
 
+![Best fonts and sizes for a CV: what to use and what to avoid](/blog-assets/cv-fonts/best-cv-fonts-and-sizes-guide.webp)
+
 ## Recommended sizes
 
 | Part of the CV | Typical size |

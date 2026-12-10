@@ -27,6 +27,8 @@ cta: Free CV download
 
 ![Driver CV format in English for corporate and company driver job sample](/images/cv-samples/driver-cv-format-english-corporate-sample.webp)
 
+![ড্রাইভিং চাকরির সিভি লেখার নিয়ম (বাংলা ও ইংরেজি)](/blog-assets/driver-cv/driver-cv-format-bangla-english-sample.webp)
+
 ## সিভিতে যে অংশগুলো রাখবেন
 
 1. **নাম ও যোগাযোগ:** পুরো নাম, সচল মোবাইল নম্বর, এলাকা। ইমেইল থাকলে দিন।

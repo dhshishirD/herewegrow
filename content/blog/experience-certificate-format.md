@@ -32,6 +32,8 @@ Experience certificate (অভিজ্ঞতার সনদ) হলো কো�
 
 কোথায় ঠিক কোন নথি লাগবে, সেটা প্রতিষ্ঠান বা দূতাবাসের নিজস্ব তালিকায় থাকে। তাই আবেদনের নির্দেশনা আগে দেখে নিন।
 
+![Experience Certificate Format (Word) নমুনা ও নিয়ম](/blog-assets/exp-cert/experience-certificate-format-word-sample.webp)
+
 ## Experience certificate-এ কী কী থাকবে (টেবিল)
 
 | ক্রম | অংশ | কী লিখবেন | কেন দরকার |

@@ -29,6 +29,8 @@ cta: Templates
 
 বাস্তবে বাংলাদেশে CV ও Resume প্রায়ই একই অর্থে ব্যবহৃত হয়। কিন্তু বিয়ের বায়োডাটার ধরন আলাদা: এটি চাকরির CV থেকে ভিন্ন তথ্য নেয়। জানতে দেখুন [Marriage Biodata Example](/blog/marriage-biodata-example) এবং [মুসলিম বিয়ের বায়োডাটা ফরমেট](/blog/muslim-marriage-biodata)।
 
+![Curriculum Vitae (CV) Format: পূর্ণ কাঠামো ও ফরম্যাটিং নিয়ম](/blog-assets/cv-format-guide/curriculum-vitae-format-bangladesh-guide.webp)
+
 ## CV-র সাধারণ সেকশন ও ক্রম (টেবিল)
 
 | ক্রম | সেকশন | কী লিখবেন | ফ্রেশার | অভিজ্ঞ |

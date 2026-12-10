@@ -22,6 +22,8 @@ cta: Abroad CV / Europass template
 
 সব আবেদনে Europass দরকার নেই। অনেক বিশ্ববিদ্যালয় ও স্কলারশিপ প্রোগ্রাম নিজেদের ছক বা যেকোনো পরিষ্কার সিভি গ্রহণ করে; কিছু প্রোগ্রাম নির্দিষ্টভাবে Europass চায়। তাই প্রথমে আবেদনের নির্দেশিকা দেখুন। ফরম্যাট চাওয়া থাকলে সেটাই মানুন। না চাইলে ইউরোপীয় ধাঁচের সিভি লিখতে চাইলে [European CV format ও Europass: পার্থক্য](/blog/european-cv-format) পড়ে নিন।
 
+![অনলাইনে Europass CV বানানোর ধাপে ধাপে নিয়ম](/blog-assets/europass-online/create-europass-cv-online-steps-bangla.webp)
+
 ## অফিসিয়াল সাইটে Create Europass CV: সাধারণ ধাপ
 
 অফিসিয়াল ধারা মোটামুটি এমন: আগে প্রোফাইল, তারপর সেই প্রোফাইল থেকে সিভি।

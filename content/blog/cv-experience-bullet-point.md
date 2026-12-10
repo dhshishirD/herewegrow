@@ -17,6 +17,8 @@ cta: Builder
 
 *লেখক: দেলোয়ার হাসান শিশির, Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। · সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬*
 
+![অভিজ্ঞতা বুলেট পয়েন্টে লেখা: কাজ বনাম ফলাফল](/blog-assets/cv-bullets/cv-experience-bullet-points-action-result.webp)
+
 ## দুটি সহজ সূত্র
 
 - **অ্যাকশন + কাজ + ফল:** "Organised weekly stock checks, which cut missing items by about a third."

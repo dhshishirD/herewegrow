@@ -31,6 +31,8 @@ cta: CV service
 
 এই ছকটি সাধারণ ধারণা; প্রতিটি সংস্থা ও পদের চাহিদা আলাদা। সার্কুলারের "Job Description" পড়ে নিজের CV-র জোর ঠিক করুন।
 
+![NGO চাকরির সিভি ফরম্যাট (BRAC, UN ও ডেভেলপমেন্ট সেক্টর)](/blog-assets/ngo-cv/ngo-job-cv-format-bangladesh-brac-un.webp)
+
 ## সেকশনের ক্রম (টেবিল)
 
 | ক্রম | সেকশন | কী লিখবেন |

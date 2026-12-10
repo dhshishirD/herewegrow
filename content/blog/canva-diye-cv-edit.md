@@ -17,6 +17,8 @@ cta: templates
 
 *লেখক: দেলোয়ার হাসান শিশির, Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। দ্রষ্টব্য: আমি HereWeGrow বানিয়েছি, তাই Canva ও আমাদের তুলনায় সৎ থাকার চেষ্টা করেছি। · সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬*
 
+![Canva-তে সিভি এডিট করার সঠিক নিয়ম ও ATS সতর্কতা](/blog-assets/canva-cv/canva-cv-edit-ats-warning-bangla.webp)
+
 ## ধাপে ধাপে
 
 1. Canva-তে "Resume" বা "CV" লিখে টেমপ্লেট খুঁজুন

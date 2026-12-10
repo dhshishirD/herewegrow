@@ -28,6 +28,8 @@ Word-এর মেনুর নাম আপনার সংস্করণ (Wor
 
 আমাদের [CV টেমপ্লেট](/templates/category/word-cv) থেকে Word-ভিত্তিক লেআউট বেছে নিতে পারেন, আর কোনো ঝামেলা ছাড়া সরাসরি বানাতে [CV Builder](/builder) আছে।
 
+![MS Word-এ সিভি বানানোর নিয়ম ও বাংলা ফন্ট সমস্যার সমাধান](/blog-assets/word-cv-guide/make-cv-in-ms-word-bangla-font-fix.webp)
+
 ## ধাপে ধাপে: Word-এ CV বানান
 
 **ধাপ ১: নতুন ডকুমেন্ট খুলুন।** Word চালু করে File > New। "Resume" বা "CV" লিখে সার্চ করলে টেমপ্লেট আসে। ফাঁকা পাতা চাইলে "Blank document"।

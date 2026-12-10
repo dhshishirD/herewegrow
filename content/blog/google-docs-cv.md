@@ -28,6 +28,8 @@ cta: Templates
 
 সীমাবদ্ধতাও আছে: ডিজাইনের স্বাধীনতা Word বা বিশেষ টুলের চেয়ে কম, আর জটিল লেআউট কখনো ডাউনলোডে বদলাতে পারে। তাই সরল, এক-কলামের CV এখানে সবচেয়ে ভালো কাজ করে।
 
+![Google Docs-এ CV বানানোর নিয়ম ও ফ্রি টেমপ্লেট](/blog-assets/google-docs-cv/google-docs-cv-making-guide-bangla.webp)
+
 ## ধাপে ধাপে: Google Docs-এ CV বানান
 
 **ধাপ ১: Docs খুলুন।** ব্রাউজারে docs.google.com যান বা ফোনে Google Docs অ্যাপ খুলুন। আপনার Google অ্যাকাউন্টে সাইন ইন থাকতে হবে।

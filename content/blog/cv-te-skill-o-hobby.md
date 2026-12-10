@@ -17,6 +17,8 @@ cta: Builder
 
 *লেখক: দেলোয়ার হাসান শিশির, Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। · সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬*
 
+![সিভিতে কোন Skill ও Hobby লিখবেন](/blog-assets/cv-skills/cv-skills-and-hobbies-examples-bangla.webp)
+
 ## স্কিলের দুই ধরন
 
 | ধরন | উদাহরণ |

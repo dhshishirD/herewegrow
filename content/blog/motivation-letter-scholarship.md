@@ -29,6 +29,8 @@ Motivation letter (প্রেরণাপত্র) হলো আবেদন�
 
 বাংলাদেশি শিক্ষার্থীরা অনেক সময় চিঠি শুরু করেন "আমি একটি দরিদ্র পরিবারের সন্তান" দিয়ে। পরিস্থিতি সত্যি ও প্রাসঙ্গিক হলে লিখতে পারেন, তবে সহানুভূতি-নির্ভর না হয়ে যোগ্যতা, উদ্দেশ্য ও পরিকল্পনা কেন্দ্রে রাখুন।
 
+![স্কলারশিপের Motivation Letter: ৪ ধাপের কাঠামো](/blog-assets/motivation-letter/scholarship-motivation-letter-structure-bangla.webp)
+
 ## Motivation Letter, SOP ও Cover Letter: পার্থক্য
 
 | নথি | কাজ | সাধারণ দৈর্ঘ্য |

@@ -30,6 +30,8 @@ cta: Abroad CV
 
 ## European CV আর Europass: মূল পার্থক্য (টেবিল)
 
+![Europass CV Format: ইউরোপে চাকরি ও উচ্চশিক্ষার জন্য সিভির মূল অংশ ও CEFR ভাষা স্কেল](/blog-assets/europass/europass-cv-format-structure-bangla.webp)
+
 | বিষয় | সাধারণ European CV | Europass CV |
 |---|---|---|
 | কী এটি | শৈলী/রীতি | EU-এর পরিচিত অনলাইন টুল ও ছক |

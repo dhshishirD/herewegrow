@@ -189,6 +189,7 @@ function pages(): Page[] {
     {
       path: '/builder',
       ...seo('/builder'),
+      image: `${SITE}/blog-assets/mobile-cv/builder-step1-form.webp`,
       body: `<h1>ফ্রি সিভি বিল্ডার</h1><p>সহজ ফর্ম পূরণ করে ${bn(DESIGN_LIST.length)}টি ডিজাইনে সিভি বানান ও PDF ডাউনলোড করুন। Free online CV maker for Bangladesh.</p><h2>অনলাইনে ফ্রি সিভি বানানোর নিয়ম</h2><ol>${BUILDER_STEPS.map((x) => `<li><strong>${esc(x.title.bn)}</strong> ${esc(x.body.bn)}</li>`).join('')}</ol><h2>আপনার চাকরির ধরন অনুযায়ী সিভি ডিজাইন</h2>${designsByGroup().map((g) => `<h3>${esc(g.name.bn)}</h3><ul>${g.items.map((d) => { const tpl = templateForDesign(d.id); return `<li>${esc(d.name.bn)}: ${esc(d.note.bn)}${tpl ? ` · ${link(`/templates/${tpl}`, 'Word ভার্সন')}` : ''}</li>`; }).join('')}</ul>`).join('')}<p>${link('/templates', 'সিভি টেমপ্লেট')} · ${link('/cv-for-gulf-jobs', 'গালফ সিভি ফরম্যাট')} · ${link('/tools/cv-checker', 'ফ্রি সিভি চেকার')} · ${link('/pro', 'Pro')}</p><h2>সিভি বিল্ডার নিয়ে প্রশ্ন</h2><ul>${BUILDER_FAQ.map((f) => `<li><strong>${esc(f.q.bn)}</strong> ${esc(f.a.bn)}</li>`).join('')}</ul><p>সর্বশেষ হালনাগাদ ${BUILDER_UPDATED}</p>`,
       jsonLd: [
         {
@@ -210,28 +211,39 @@ function pages(): Page[] {
         crumbs([['HereWeGrow', '/'], ['Free tools', '/tools'], ['CV builder', '/builder']]),
       ],
       priority: 0.9,
+      images: [
+        { loc: `${SITE}/blog-assets/mobile-cv/builder-step1-form.webp`, title: 'HereWeGrow CV Builder — Step 1 Form', caption: 'মোবাইল ও কম্পিউটারে ফ্রি সিভি বিল্ডার ফর্ম পূরণ' },
+        { loc: `${SITE}/blog-assets/mobile-cv/builder-step2-design.webp`, title: 'HereWeGrow CV Builder — Step 2 Design', caption: '২৬টি ডিজাইন থেকে সিভি টেমপ্লেট নির্বাচন' },
+        { loc: `${SITE}/blog-assets/mobile-cv/builder-step3-download.webp`, title: 'HereWeGrow CV Builder — Step 3 Download', caption: 'ফ্রি PDF ও Word সিভি ডাউনলোড' },
+      ],
     },
     {
       path: '/tools/cv-checker',
       ...seo('/tools/cv-checker'),
-      body: toolGuideBody('ফ্রি সিভি চেকার', 'PDF সিভি আপলোড করে ১০০-এর মধ্যে স্কোর ও সংশোধনের তালিকা পান। ফাইল আপনার ব্রাউজারেই থাকে।', CV_CHECKER_GUIDE),
+      image: `${SITE}/blog-assets/ats-cv/ats-friendly-cv-format-bangladesh.webp`,
+      body: `${toolGuideBody('ফ্রি সিভি চেকার', 'PDF সিভি আপলোড করে ১০০-এর মধ্যে স্কোর ও সংশোধনের তালিকা পান। ফাইল আপনার ব্রাউজারেই থাকে।', CV_CHECKER_GUIDE)}<figure><img src="/blog-assets/ats-cv/ats-friendly-cv-format-bangladesh.webp" alt="ATS-Friendly CV vs Fancy Design CV: কোন সিভি ফরম্যাট সহজে পাস করে" width="1200" height="675" loading="lazy" /><figcaption>ATS-Friendly CV vs Fancy Design CV — Bangladesh</figcaption></figure>`,
       jsonLd: [
         { '@type': 'WebApplication', name: 'HereWeGrow CV checker', dateModified: TOOLS_GUIDE_UPDATED, url: `${SITE}/tools/cv-checker`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
+        { '@type': 'ImageObject', contentUrl: `${SITE}/blog-assets/ats-cv/ats-friendly-cv-format-bangladesh.webp`, url: `${SITE}/tools/cv-checker`, name: 'ATS-Friendly CV vs Fancy Design CV', caption: 'ATS-Friendly CV format guide for Bangladesh job portals' },
         toolGuideLd(CV_CHECKER_GUIDE),
         crumbs([['HereWeGrow', '/'], ['Free tools', '/tools'], ['CV checker', '/tools/cv-checker']]),
       ],
       priority: 0.9,
+      images: [{ loc: `${SITE}/blog-assets/ats-cv/ats-friendly-cv-format-bangladesh.webp`, title: 'ATS-Friendly CV vs Fancy Design CV', caption: 'অনলাইন জব পোর্টাল ও কর্পোরেট নিয়োগে ATS-ফ্রেন্ডলি সিভি ফরম্যাট' }],
     },
     {
       path: '/tools/photo-signature-resizer',
       ...seo('/tools/photo-signature-resizer'),
-      body: `<h1>ছবি ও স্বাক্ষর রিসাইজার</h1><p>${esc(PHOTO_INTRO.bn)}</p><h2>ছবি ও স্বাক্ষর রিসাইজ করার নিয়ম</h2><ol>${PHOTO_STEPS.map((x) => `<li><strong>${esc(x.title.bn)}</strong> ${esc(x.body.bn)}</li>`).join('')}</ol>${PHOTO_SECTIONS.map((x) => `<section id="${x.id}"><h2>${esc(x.h2.bn)}</h2>${x.p.map((q) => `<p>${esc(q.bn)}</p>`).join('')}${x.more ? `<p>${link(x.more.href, x.more.label.bn)}</p>` : ''}</section>`).join('')}<h2>কোন ফরম্যাট চলবে</h2><ul>${PHOTO_FORMATS.map((x) => `<li>${esc(x.bn)}</li>`).join('')}</ul><h2>আমার ছবি কি নিরাপদ?</h2><p>${esc(PHOTO_PRIVACY.bn)}</p><h2>ছবি বা স্বাক্ষর কেন বাতিল হয়?</h2><ul>${PHOTO_REJECTIONS.map((x) => `<li>${esc(x.bn)}</li>`).join('')}</ul><h2>ছবি ও স্বাক্ষর নিয়ে প্রশ্ন</h2><ul>${PHOTO_FAQ.map((f) => `<li><strong>${esc(f.q.bn)}</strong> ${esc(f.a.bn)}</li>`).join('')}</ul><h2>সূত্র</h2><ul>${PHOTO_SOURCES.map((x) => `<li><a href="${x.url}" rel="noopener">${esc(x.label.bn)}</a>: ${esc(x.note.bn)}</li>`).join('')}<li>${esc(PHOTO_FIGURES_NOTE.bn)}</li></ul><h2>আবেদনের পরের ধাপ</h2><ul>${PHOTO_RELATED.map((l) => `<li>${link(l.href, l.label.bn)}</li>`).join('')}</ul><p>লেখক: ${link(PHOTO_AUTHOR.url, PHOTO_AUTHOR.name)}, Career Solutions। সর্বশেষ হালনাগাদ ${PHOTO_UPDATED_LABEL.bn}।</p>`,
+      image: `${SITE}/blog-assets/photo-size/teletalk-bd-govt-job-photo-signature-size-300x300-300x80.webp`,
+      body: `<h1>ছবি ও স্বাক্ষর রিসাইজার</h1><p>${esc(PHOTO_INTRO.bn)}</p><figure><img src="/blog-assets/photo-size/teletalk-bd-govt-job-photo-signature-size-300x300-300x80.webp" alt="সরকারি চাকরি ও টেলিটক ছবি ৩০০×৩০০ পিক্সেল ও স্বাক্ষর ৩০০×৮০ পিক্সেলের মাপ" width="1200" height="675" loading="eager" /><figcaption>সরকারি চাকরি ও টেলিটক ছবি (300×300 px) ও স্বাক্ষর (300×80 px) এর মাপ</figcaption></figure><h2>ছবি ও স্বাক্ষর রিসাইজ করার নিয়ম</h2><ol>${PHOTO_STEPS.map((x) => `<li><strong>${esc(x.title.bn)}</strong> ${esc(x.body.bn)}</li>`).join('')}</ol>${PHOTO_SECTIONS.map((x) => `<section id="${x.id}"><h2>${esc(x.h2.bn)}</h2>${x.p.map((q) => `<p>${esc(q.bn)}</p>`).join('')}${x.more ? `<p>${link(x.more.href, x.more.label.bn)}</p>` : ''}</section>`).join('')}<h2>কোন ফরম্যাট চলবে</h2><ul>${PHOTO_FORMATS.map((x) => `<li>${esc(x.bn)}</li>`).join('')}</ul><h2>আমার ছবি কি নিরাপদ?</h2><p>${esc(PHOTO_PRIVACY.bn)}</p><h2>ছবি বা স্বাক্ষর কেন বাতিল হয়?</h2><ul>${PHOTO_REJECTIONS.map((x) => `<li>${esc(x.bn)}</li>`).join('')}</ul><h2>ছবি ও স্বাক্ষর নিয়ে প্রশ্ন</h2><ul>${PHOTO_FAQ.map((f) => `<li><strong>${esc(f.q.bn)}</strong> ${esc(f.a.bn)}</li>`).join('')}</ul><h2>সূত্র</h2><ul>${PHOTO_SOURCES.map((x) => `<li><a href="${x.url}" rel="noopener">${esc(x.label.bn)}</a>: ${esc(x.note.bn)}</li>`).join('')}<li>${esc(PHOTO_FIGURES_NOTE.bn)}</li></ul><h2>আবেদনের পরের ধাপ</h2><ul>${PHOTO_RELATED.map((l) => `<li>${link(l.href, l.label.bn)}</li>`).join('')}</ul><p>লেখক: ${link(PHOTO_AUTHOR.url, PHOTO_AUTHOR.name)}, Career Solutions। সর্বশেষ হালনাগাদ ${PHOTO_UPDATED_LABEL.bn}।</p>`,
       jsonLd: [
         { '@type': 'WebApplication', name: 'Photo and signature resizer', url: `${SITE}/tools/photo-signature-resizer`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
+        { '@type': 'ImageObject', contentUrl: `${SITE}/blog-assets/photo-size/teletalk-bd-govt-job-photo-signature-size-300x300-300x80.webp`, url: `${SITE}/tools/photo-signature-resizer`, name: 'Teletalk Photo and Signature Size Spec (300x300 & 300x80)', caption: 'সরকারি চাকরি ও টেলিটক ছবি ও স্বাক্ষরের মাপ' },
         { '@type': 'FAQPage', mainEntity: PHOTO_FAQ.map((f) => ({ '@type': 'Question', name: f.q.en, acceptedAnswer: { '@type': 'Answer', text: f.a.en } })) },
         crumbs([['HereWeGrow', '/'], ['Free tools', '/tools'], ['Photo and signature resizer', '/tools/photo-signature-resizer']]),
       ],
       priority: 0.9,
+      images: [{ loc: `${SITE}/blog-assets/photo-size/teletalk-bd-govt-job-photo-signature-size-300x300-300x80.webp`, title: 'Teletalk Photo & Signature Size 300x300 & 300x80', caption: 'সরকারি চাকরি ও টেলিটক ছবি (300×300 px) ও স্বাক্ষর (300×80 px) এর মাপ' }],
     },
     {
       path: PASSPORT_PATH,
@@ -258,13 +270,16 @@ function pages(): Page[] {
     {
       path: '/tools/application-letter',
       ...seo('/tools/application-letter'),
-      body: `${toolGuideBody('আবেদনপত্র জেনারেটর', 'সরকারি ও বেসরকারি চাকরির আবেদনপত্র, বাংলা ও ইংরেজিতে।', LETTER_TOOL_GUIDE)}<h2>আবেদনপত্রের নমুনা (প্রিভিউ ও Word ডাউনলোড)</h2><p>সব নাম ও তথ্য কাল্পনিক।</p>${LETTER_SAMPLES.map((x) => `<h3>${esc(x.label.bn)}</h3><p>${esc(x.note.bn)}</p><pre>${esc(x.text)}</pre>`).join('')}<h2>${esc(LETTER_LINKS_HEADING)}</h2><ul>${LETTER_LINKS.map((l) => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>`,
+      image: `${SITE}/blog-assets/chakrir-dorkhasto/bangla-chakrir-dorkhasto-format-sample.webp`,
+      body: `${toolGuideBody('আবেদনপত্র জেনারেটর', 'সরকারি ও বেসরকারি চাকরির আবেদনপত্র, বাংলা ও ইংরেজিতে।', LETTER_TOOL_GUIDE)}<figure><img src="/blog-assets/chakrir-dorkhasto/bangla-chakrir-dorkhasto-format-sample.webp" alt="বাংলায় চাকরির দরখাস্ত লেখার সঠিক নিয়ম ও আবেদনপত্রের কাঠামো" width="1200" height="675" loading="lazy" /><figcaption>বাংলায় চাকরির দরখাস্ত লেখার সঠিক নিয়ম</figcaption></figure><h2>আবেদনপত্রের নমুনা (প্রিভিউ ও Word ডাউনলোড)</h2><p>সব নাম ও তথ্য কাল্পনিক।</p>${LETTER_SAMPLES.map((x) => `<h3>${esc(x.label.bn)}</h3><p>${esc(x.note.bn)}</p><pre>${esc(x.text)}</pre>`).join('')}<h2>${esc(LETTER_LINKS_HEADING)}</h2><ul>${LETTER_LINKS.map((l) => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>`,
       jsonLd: [
         { '@type': 'WebApplication', name: 'HereWeGrow application letter generator', dateModified: TOOLS_GUIDE_UPDATED, url: `${SITE}/tools/application-letter`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: ['bn', 'en'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' } },
+        { '@type': 'ImageObject', contentUrl: `${SITE}/blog-assets/chakrir-dorkhasto/bangla-chakrir-dorkhasto-format-sample.webp`, url: `${SITE}/tools/application-letter`, name: 'Bangla Job Application Letter Format', caption: 'বাংলায় চাকরির দরখাস্ত লেখার সঠিক নিয়ম' },
         toolGuideLd(LETTER_TOOL_GUIDE),
         crumbs([['HereWeGrow', '/'], ['Free tools', '/tools'], ['Application letter generator', '/tools/application-letter']]),
       ],
       priority: 0.9,
+      images: [{ loc: `${SITE}/blog-assets/chakrir-dorkhasto/bangla-chakrir-dorkhasto-format-sample.webp`, title: 'Bangla Job Application Letter Format', caption: 'বাংলায় চাকরির দরখাস্ত লেখার সঠিক নিয়ম' }],
     },
     {
       path: '/tools/job-match',

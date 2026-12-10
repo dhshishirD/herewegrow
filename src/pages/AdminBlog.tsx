@@ -59,12 +59,12 @@ export function AdminBlogPage() {
     if (user?.isAdmin) void load();
   }, [user, load]);
 
-  const act = async (path: string, done: (d: { added?: string[]; skipped?: string[] }) => string) => {
+  const act = async (path: string, done: (d: { added?: string[]; skipped?: string[]; updated?: string[]; unchanged?: number }) => string) => {
     setBusy(true);
     setNotice(null);
     try {
       const res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      const d = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; added?: string[]; skipped?: string[] };
+      const d = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; added?: string[]; skipped?: string[]; updated?: string[]; unchanged?: number };
       setNotice(d.ok ? done(d) : `ব্যর্থ (${d.error ?? res.status}).`);
       if (d.ok) await load();
     } finally {
@@ -112,6 +112,10 @@ export function AdminBlogPage() {
               <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void act('/api/admin/blog/seed', (d) => `ইমপোর্ট হয়েছে: ${d.added?.length ?? 0}টি, বাদ: ${d.skipped?.length ?? 0}টি।`)}>পোস্ট ইমপোর্ট করুন</button>
             </Card>
           )}
+
+          <Card title="ছবি সিঙ্ক করুন" note="সাইটের পোস্ট-ফাইলের ছবি ডেটাবেসের পোস্টে যোগ হবে। শুধু ছবির লাইন যোগ হয়, বাকি লেখা বদলায় না। আগের লেখা ইতিহাসে (revision) সেভ থাকে।">
+            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void act('/api/admin/blog/sync-images', (d) => `ছবি যোগ হয়েছে: ${d.updated?.length ?? 0}টি পোস্টে, অপরিবর্তিত: ${d.unchanged ?? 0}টি, বাদ: ${d.skipped?.length ?? 0}টি।`)}>ছবি সিঙ্ক করুন</button>
+          </Card>
 
           <div className="grid gap-4 sm:grid-cols-5">
             <Card><p className="text-xs text-muted">লাইভ</p><p className="text-3xl font-bold">{summary.live}</p></Card>

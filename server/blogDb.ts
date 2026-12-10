@@ -4,6 +4,7 @@
 // admin can create the tables with one click (a test keeps the two identical).
 
 import { readMinutes, type Post } from '../shared/blogParse';
+import { addMissingImages } from '../shared/blogImages';
 import { draftMarkers, toIndexEntry, type BlogIndexEntry, type BlogStatus } from '../shared/blogAdmin';
 import type { D1Like } from './cf';
 
@@ -117,6 +118,38 @@ export const toEntry = (p: StoredPost): BlogIndexEntry => toIndexEntry(p, p.stat
 
 export async function audit(db: D1Like, actor: string | null, postId: string | null, action: string, detail: string | null, now: number): Promise<void> {
   await db.prepare('INSERT INTO blog_audit (at, actor, post_id, action, detail) VALUES (?, ?, ?, ?, ?)').bind(now, actor, postId, action, detail).run();
+}
+
+/**
+ * Adds image lines that a post file has and the stored post lacks (nothing else is changed). The previous text is
+ * saved as a revision first, so each change can be undone from the post's history.
+ */
+export async function syncImages(db: D1Like, posts: Post[], now: number, actor: string | null): Promise<{ updated: string[]; unchanged: number; skipped: string[] }> {
+  const updated: string[] = [];
+  const skipped: string[] = [];
+  let unchanged = 0;
+  for (const p of posts) {
+    const before = await getAny(db, p.id);
+    if (!before) continue;
+    const r = addMissingImages(before.body, p.body);
+    if (r.skipped.length) skipped.push(...r.skipped.map((s) => `${p.id}:${s}`));
+    if (!r.added.length) {
+      unchanged++;
+      continue;
+    }
+    const res = await db.prepare('UPDATE blog_posts SET body_md = ?, updated_at = ? WHERE id = ? AND updated_at = ?').bind(r.body, Math.max(now, before.updatedAt + 1), p.id, before.updatedAt).run();
+    if ((res.meta?.changes ?? 0) === 0) {
+      skipped.push(`${p.id}:changed-meanwhile`);
+      continue;
+    }
+    await db
+      .prepare('INSERT INTO blog_revisions (post_id, saved_at, actor, note, snapshot) VALUES (?, ?, ?, ?, ?)')
+      .bind(p.id, now, actor, 'sync-images', JSON.stringify({ title: before.title, slug: before.slug, metaTitle: before.metaTitle, metaDescription: before.metaDescription, primaryKeyword: before.primaryKeyword, secondaryKeywords: before.secondaryKeywords, author: before.author, cta: before.cta, body: before.body, status: before.status, publishAt: before.publishAt }))
+      .run();
+    await audit(db, actor, p.id, 'sync-images', `added ${r.added.length} image(s)`, now);
+    updated.push(p.id);
+  }
+  return { updated, unchanged, skipped };
 }
 
 /**

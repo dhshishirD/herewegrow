@@ -10,12 +10,14 @@ const seedFile = [1, 2].map((n) =>
 );
 
 const setup = async (withTables: boolean) => {
+  let files = seedFile;
+  const setFiles = (f: typeof seedFile) => { files = f; };
   const db = fakeD1();
   if (!withTables) for (const t of ['blog_audit', 'blog_revisions', 'blog_posts']) await db.prepare(`DROP TABLE ${t}`).run();
   const asked: string[] = [];
   const env: BlogAdminEnv = {
     DB: db, KV: fakeKV(), SESSION_SECRET: 's',
-    ASSETS: { fetch: async (r) => { asked.push(new URL(r.url).pathname); return new Response(JSON.stringify(seedFile)); } },
+    ASSETS: { fetch: async (r) => { asked.push(new URL(r.url).pathname); return new Response(JSON.stringify(files)); } },
   };
   const admin = await userForPhone(db, '01712345678', 'bn', NOW);
   await db.prepare('UPDATE users SET is_admin = 1 WHERE id = ?').bind(admin.id).run();
@@ -26,7 +28,7 @@ const setup = async (withTables: boolean) => {
     if (origin) headers.Origin = origin;
     return handleAdminBlog(new Request(`https://herewegrow.pro${path}`, { method, headers }), env, path, NOW);
   };
-  return { admin, member, call, asked };
+  return { admin, member, call, asked, db, setFiles };
 };
 
 describe('/api/admin/blog', () => {
@@ -60,5 +62,25 @@ describe('/api/admin/blog', () => {
     expect(((await (await call(admin, '/api/admin/blog/seed', 'POST')).json()) as { added: string[] }).added).toEqual([]);
     expect((await call(admin, '/api/admin/blog/seed', 'POST', 'https://evil.example')).status).toBe(403);
     expect((await call(admin, '/api/admin/blog/setup', 'POST', null)).status).toBe(403);
+  });
+
+  it('sync-images adds only the new image line to a stored post, saves a revision, and a second run changes nothing', async () => {
+    const IMG = '![ছবি](/blog-assets/t/x.webp)';
+    const { admin, member, call, db, setFiles } = await setup(true);
+    await call(admin, '/api/admin/blog/seed', 'POST'); // the database now holds the old text
+    const edited = 'EDITED-IN-ADMIN';
+    await db.prepare('UPDATE blog_posts SET body_md = body_md || ? WHERE id = ?').bind(`\n\n${edited}`, 'P001').run();
+    setFiles(seedFile.map((p) => ({ ...p, body: `${IMG}\n\n${p.body}` }))); // a deploy brought files with an image
+    expect((await call(member, '/api/admin/blog/sync-images', 'POST')).status).toBe(403);
+    const first = (await (await call(admin, '/api/admin/blog/sync-images', 'POST')).json()) as { ok: boolean; updated: string[]; unchanged: number };
+    expect(first.updated).toEqual(['P001', 'P002']);
+    const row = await db.prepare('SELECT body_md FROM blog_posts WHERE id = ?').bind('P001').first<{ body_md: string }>();
+    expect(row!.body_md).toContain(IMG);
+    expect(row!.body_md).toContain(edited);
+    const rev = await db.prepare("SELECT snapshot FROM blog_revisions WHERE post_id = 'P001' AND note = 'sync-images'").first<{ snapshot: string }>();
+    expect(JSON.parse(rev!.snapshot).body).not.toContain(IMG);
+    const second = (await (await call(admin, '/api/admin/blog/sync-images', 'POST')).json()) as { updated: string[]; unchanged: number };
+    expect(second.updated).toEqual([]);
+    expect(second.unchanged).toBe(2);
   });
 });

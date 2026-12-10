@@ -3,13 +3,14 @@
 //   POST /api/admin/blog/setup  create the blog tables (safe to repeat)
 //   GET/POST /api/admin/blog/posts/<id>[/<action>]  edit, schedule, reschedule, publish, unpublish (server/blogEdit.ts)
 //   GET  /api/admin/blog/performance?range=7d|30d|all  per-post views, reads, CTA clicks, orders, verdicts and hints (server/blogPerformance.ts)
+//   POST /api/admin/blog/sync-images  add image lines from the post files to posts already in the database (changes nothing else; saves a revision)
 //   POST /api/admin/blog/seed   import the starting posts shipped with the site (never changes existing posts)
 // The starting posts are the private seed file the build wrote next to the site (admin-blog-seed.json);
 // it is read through the asset binding, which the public cannot reach (the Worker answers 404 for that path).
 
 import type { Post } from '../shared/blogParse';
 import { summarize } from '../shared/blogAdmin';
-import { audit, blogTablesExist, listAll, seedPosts, setupBlogTables, toEntry } from './blogDb';
+import { audit, blogTablesExist, listAll, seedPosts, setupBlogTables, syncImages, toEntry } from './blogDb';
 import { blogPerformance, type PerfRange } from './blogPerformance';
 import { handlePostRoute } from './blogEdit';
 import { requireAdmin } from './admin';
@@ -57,6 +58,13 @@ export async function handleAdminBlog(request: Request, env: BlogAdminEnv, pathn
       const seed = await readSeed(request, env);
       if (!seed) return json({ ok: false, error: 'seed' }, 502);
       return json({ ok: true, ...(await seedPosts(db, seed, now, actor)) });
+    }
+    if (pathname === '/api/admin/blog/sync-images') {
+      if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
+      if (!(await blogTablesExist(db))) return json({ ok: false, error: 'setup' }, 409);
+      const seed = await readSeed(request, env);
+      if (!seed) return json({ ok: false, error: 'seed' }, 502);
+      return json({ ok: true, ...(await syncImages(db, seed, now, actor)) });
     }
     if (pathname === '/api/admin/blog/performance') {
       if (request.method !== 'GET') return json({ ok: false, error: 'method' }, 405);

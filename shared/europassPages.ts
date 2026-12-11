@@ -88,7 +88,7 @@ export const EUROPASS_EXAMPLES = [
     title: 'Modern Sidebar Europass CV (Photo Optional)',
     bestFor: 'Hotel front desk, retail, customer service & F&B roles with clean sidebar layout.',
     formats: 'Free PDF & Builder',
-    alt: 'ইউরোপিয়ান সিভি: Modern two-column Hospitality and Service Europass-style CV example',
+    alt: 'ইউরোপাস সিভি: Modern two-column Hospitality and Service Europass-style CV example',
   },
   {
     id: 'corporate-ats',
@@ -99,7 +99,7 @@ export const EUROPASS_EXAMPLES = [
     title: 'Minimalist Text-Only Europass CV',
     bestFor: 'Supply chain, finance, IT & management portals requiring clean ATS-readable text.',
     formats: 'Free PDF & Word',
-    alt: 'Europass CV sample: ATS-friendly Corporate and Management Europass-style CV example',
+    alt: 'ইউরোপাস সিভি: ATS-friendly Corporate and Management Europass-style CV example',
   },
 ] as const;
 

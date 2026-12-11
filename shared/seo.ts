@@ -92,8 +92,8 @@ const STATIC: Record<string, RouteSeo> = {
     description: 'চাকরির বিজ্ঞাপন ও সিভি পেস্ট করে দেখুন কোন দক্ষতা ও কীওয়ার্ড বাদ পড়েছে। ফ্রি, ব্রাউজারেই চলে। Match your CV to a job description for free.',
   },
   '/tools/photo-signature-resizer': {
-    title: 'ছবি ও স্বাক্ষর রিসাইজার: ৩০০×৩০০, ৩০০×৮০ | Photo resizer | HereWeGrow',
-    description: 'টেলিটক ও সরকারি চাকরির ফর্মের ছবি ৩০০×৩০০ ও স্বাক্ষর ৩০০×৮০, পাসপোর্ট ও স্ট্যাম্প সাইজ, KB কমানো। ফ্রি, ব্রাউজারেই চলে। Free photo and signature resizer.',
+    title: 'Teletalk Photo Resizer & Signature (300×300, 300×80) | HWG',
+    description: 'টেলিটক ও সরকারি চাকরির ফর্মের ছবি ৩০০×৩০০ (১০০ KB) ও স্বাক্ষর ৩০০×৮০ (৬০ KB), পাসপোর্ট ও স্ট্যাম্প সাইজ। ফ্রি, ব্রাউজারেই চলে।',
   },
   '/tools/professional-cv-photo': {
     title: 'সিভির জন্য ছবি: সাদা ব্যাকগ্রাউন্ড | CV photo maker | HereWeGrow',

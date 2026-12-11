@@ -292,7 +292,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-12-12',
     minutes: 6,
     seo: {
-      title: 'ATS-ফ্রেন্ডলি সিভি কী ও লেখার নিয়ম (বাংলা গাইড) | HereWeGrow',
+      title: 'ATS Friendly CV Format (2026) – বাংলা গাইড ও ফ্রি টেমপ্লেট',
       description: 'ATS-ফ্রেন্ডলি সিভি কীভাবে বানাবেন: এক-কলাম ফরম্যাট, কী-ওয়ার্ড মেলানো, কোন ডিজাইনে ATS আটকে যায় এবং ফ্রি ATS স্কোর চেকার।',
     },
     cta: { href: '/tools/cv-checker', label: { bn: 'ফ্রিতে আপনার সিভির ATS স্কোর দেখুন', en: 'Check your CV’s ATS score for free' } },

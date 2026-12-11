@@ -719,10 +719,7 @@ function pages(): Page[] {
     const tierNote = x.free
       ? `${x.name} is free to start in 3 colours as a PDF download (with a small herewegrow.pro footer), or unlock all 10 colours, Word (.docx) and WhatsApp PNG exports with the Clean pack (৳49) or any Pro pass.`
       : `${x.name} is included in the Clean pack (৳49 one-time) and any HereWeGrow Pro pass, giving you all 10 colours, up to 3 A4 pages, clean PDF without watermark, editable Word (.docx), and WhatsApp-ready PNG pages.`;
-    const styleFaqs = [
-      { q: `Who is the ${x.name} marriage biodata format best for?`, a: `${x.name} (${x.group} style) is best for ${x.bestFor} ${x.note}` },
-      ...BIODATA_FAQ.slice(0, 4),
-    ];
+    const styleFaqs = x.faqs;
     list.push({
       path: biodataStylePath(x.slug),
       title: x.seo.title,
@@ -732,12 +729,16 @@ function pages(): Page[] {
         `<h1>${esc(x.seo.h1)}</h1>`,
         `<p>${esc(x.blurb)}</p>`,
         `<p><strong>Style group:</strong> ${esc(x.group)} · <strong>Best for:</strong> ${esc(x.bestFor)}</p>`,
-        `<h2>Design highlights & export options</h2>`,
-        `<p>${esc(tierNote)} Your biodata details are filled in your browser and never stored on our servers.</p>`,
-        `<h2>Sections included in the ${esc(x.name)} layout</h2>`,
-        `<ul>${BIODATA_SECTIONS_GUIDE.map((s) => `<li><strong>${esc(s.heading)}:</strong> ${esc(s.detail)}</li>`).join('')}</ul>`,
-        `<h2>How to customize ${esc(x.name)} online</h2>`,
-        `<ol>${BIODATA_MAKER_STEPS.map((s) => `<li><strong>${esc(s.title)}:</strong> ${esc(s.body)}</li>`).join('')}</ol>`,
+        `<h2>Who ${esc(x.name)} is made for</h2>`,
+        `<p>${esc(x.audienceAndTone)}</p>`,
+        `<h2>Photo &amp; no-photo guidance</h2>`,
+        `<p>${esc(x.photoGuidance)}</p>`,
+        `<h2>Layout &amp; Bangla/English tips</h2>`,
+        `<p>${esc(x.layoutTips)}</p>`,
+        `<h2>How sections are arranged in ${esc(x.name)}</h2>`,
+        `<ul>${x.sectionNotes.map((s) => `<li><strong>${esc(s.heading)}:</strong> ${esc(s.detail)}</li>`).join('')}</ul>`,
+        `<h2>Export &amp; pricing</h2>`,
+        `<p>${esc(tierNote)} Customize live in the ${link(`${BIODATA_MAKER_PATH}?style=${x.slug}`, 'marriage biodata maker')}—your details stay on your device and are never stored on our servers.</p>`,
         `<h2>Questions about ${esc(x.name)} biodata</h2>`,
         ...styleFaqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`),
         `<h2>Other marriage biodata designs</h2>`,

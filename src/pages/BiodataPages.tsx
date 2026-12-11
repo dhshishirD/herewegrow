@@ -107,9 +107,19 @@ export function BiodataStylePage({ slug }: { slug: string }) {
         <div className="space-y-5">
           <p className="max-w-2xl text-lg">{s.blurb}</p>
           <p><strong>Best for:</strong> {s.bestFor}</p>
+          <p>{s.audienceAndTone}</p>
+          <p><strong>Photo &amp; layout:</strong> {s.photoGuidance} {s.layoutTips}</p>
+          <div>
+            <h2 className="text-xl">How sections are arranged</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5">{s.sectionNotes.map((n) => (<li key={n.heading}><strong>{n.heading}:</strong> {n.detail}</li>))}</ul>
+          </div>
           <p><strong>{s.free ? 'Free design.' : 'Clean pack design.'}</strong> {s.free ? 'Download a PDF free in Navy, Emerald or Charcoal.' : 'Preview it free; downloading needs the Clean pack (৳49) or any Pro pass. Any of the 10 colours.'} The sample shows made-up details, not a real person.</p>
           <p><Link href={`${BIODATA_MAKER_PATH}?style=${s.slug}`} className="btn btn-primary">Use this design</Link></p>
           <p>See all 10 designs in <Link href={BIODATA_HUB_PATH} className="font-semibold text-leaf hover:underline">biodata formats for marriage</Link>, or open the <Link href={BIODATA_MAKER_PATH} className="font-semibold text-leaf hover:underline">biodata maker</Link>. Prefer a Word file? See the <Link href="/templates" className="font-semibold text-leaf hover:underline">Word marriage templates</Link>.</p>
+          <div>
+            <h2 className="text-xl">Questions about {s.name}</h2>
+            <div className="mt-2 space-y-3">{s.faqs.map((f) => (<div key={f.q}><h3 className="font-semibold">{f.q}</h3><p className="text-sm text-muted">{f.a}</p></div>))}</div>
+          </div>
           <div>
             <h2 className="text-xl">Two more designs</h2>
             <ul className="mt-2 list-disc pl-5">{siblings.map((x) => (<li key={x.id}><Link href={biodataStylePath(x.slug)} className="text-leaf hover:underline">{x.name} marriage biodata</Link></li>))}</ul>

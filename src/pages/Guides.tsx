@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { GUIDES, findGuide, type Block } from '../../shared/guides';
+import { GUIDES, GUIDES_HUB_CHOOSE, findGuide, type Block } from '../../shared/guides';
 import { PageHead } from '../components/PageHead';
 import { EXPERT } from '../content/expert';
 import { num, useLang } from '../lib/lang';
@@ -30,6 +30,10 @@ export function GuidesPage() {
     <>
       <PageHead crumbs={[GUIDES_CRUMB]} title={title} intro={intro} />
       <section className="wrap py-14">
+        <div className="mb-10 max-w-3xl rounded-2xl bg-mist p-6 ring-1 ring-line">
+          <h2 className="text-xl font-semibold">{t(GUIDES_HUB_CHOOSE.heading)}</h2>
+          <p className="mt-2 text-muted">{t(GUIDES_HUB_CHOOSE.body)}</p>
+        </div>
         <ul className="grid gap-6 md:grid-cols-2">
           {GUIDES.map((g) => (
             <li key={g.slug}>

@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import type { Plugin } from 'vite';
 import { esc, renderPage } from '../shared/pageHtml';
 import { PRODUCTS } from '../shared/catalog';
-import { GUIDES, type Block } from '../shared/guides';
+import { GUIDES, GUIDES_HUB_CHOOSE, type Block } from '../shared/guides';
 import { DESIGN_LIST, PRO_DESIGN_COUNT } from '../shared/designList';
 import { ABROAD_PAGES } from '../shared/abroadPages';
 import { europassPages } from '../shared/europassHtml';
@@ -624,6 +624,9 @@ function pages(): Page[] {
       `<h1>বাংলাদেশ ক্যারিয়ার গাইড: সিভি, টেলিটক ও চাকরির আবেদন</h1>`,
       `<p>বাংলাদেশের ফ্রেশার, ব্যাংক, সরকারি, কর্পোরেট ও বিদেশে চাকরির প্রার্থীদের জন্য ব্যবহারিক গাইড। প্রতিটি গাইডে বাস্তব উদাহরণ, ফরম্যাট নিয়ম ও সাধারণ ভুল এড়ানোর কৌশল দেওয়া আছে।</p>`,
       `<p>Practical career guides for Bangladeshi job seekers covering CV formatting, ATS optimization, Teletalk photo/signature dimensions, bank job CVs, and formal application or resignation letters.</p>`,
+      `<h2>${esc(GUIDES_HUB_CHOOSE.heading.bn)}</h2>`,
+      `<p>${esc(GUIDES_HUB_CHOOSE.body.bn)}</p>`,
+      `<p>${esc(GUIDES_HUB_CHOOSE.body.en)}</p>`,
       `<h2>সব ক্যারিয়ার গাইড</h2>`,
       `<ul>${GUIDES.map((g) => `<li><h3>${link(`/guides/${g.slug}`, g.title.bn)}</h3><p>${esc(g.summary)}</p></li>`).join('')}</ul>`,
       `<h2>${esc(LETTER_LINKS_HEADING)}</h2>`,

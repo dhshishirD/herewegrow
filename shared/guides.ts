@@ -374,4 +374,15 @@ export const GUIDES: Guide[] = [
   },
 ];
 
+export const GUIDES_HUB_CHOOSE = {
+  heading: {
+    bn: 'কোন গাইডটি আপনার জন্য? (লক্ষ্য অনুযায়ী বেছে নিন)',
+    en: 'Which guide should you read first?',
+  },
+  body: {
+    bn: 'আপনি যদি সদ্য স্নাতক হন বা প্রথম চাকরির আবেদন করেন, ফ্রেশার সিভি ও ATS-বান্ধব সিভি গাইড দিয়ে শুরু করুন—এখানে ১ পৃষ্ঠায় প্রজেক্ট, ইন্টার্নশিপ ও কী-ওয়ার্ড সাজানোর নিয়ম পাবেন। সরকারি বা বেসরকারি ব্যাংকে আবেদনের জন্য ব্যাংক জব সিভি গাইডটি দেখুন, যেখানে একাডেমিক রেজাল্ট, কম্পিউটার দক্ষতা ও রেফারেন্সের সঠিক ক্রম দেওয়া আছে। আর বিসিএস, পিএসসি বা টেলিটকের মাধ্যমে সরকারি চাকরির ফর্ম পূরণের আগে টেলিটক ছবি ও স্বাক্ষর গাইডে ৩০০×৩০০ ও ৩০০×৮০ পিক্সেলের নিয়ম দেখে নিন। ইউরোপে চাকরি, স্কলারশিপ বা উচ্চশিক্ষার জন্য আবেদন করলে ইউরোপাস সিভি ও স্কলারশিপ সিভি গাইড অনুসরণ করুন।',
+    en: 'Start with our fresher and ATS-friendly CV guides if you are applying for your first corporate or online-portal job—they show how to fit projects, internships, and keywords onto one clean page. Applying to Bangladeshi private or state banks? Open the bank job CV format guide for the expected order of academic results, IT skills, and references. Before submitting any Teletalk, BCS, or government form, check the 300×300 photo and 300×80 signature guide. If you are targeting European jobs, scholarships, or higher study abroad, follow our Europass and academic CV guides instead.',
+  },
+};
+
 export const findGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);

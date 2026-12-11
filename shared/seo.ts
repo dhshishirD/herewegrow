@@ -8,6 +8,7 @@ import { DESIGN_LIST, FREE_DESIGN_COUNT } from './designList';
 import { europassSeo } from './europassPages';
 import { findGuide } from './guides';
 import { higherStudySeo } from './higherStudyPages';
+import { JOB_CIRCULARS_PATH, JOB_CIRCULARS_SEO } from './jobCircularsPage';
 import { SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, findTemplate } from './templates';
 import { isVariant, shouldIndex } from './templateTiers';
 
@@ -153,6 +154,7 @@ export function routeSeo(path: string): RouteSeo | undefined {
   if (ep) return { title: ep.title, description: ep.description };
   const hs = higherStudySeo(path);
   if (hs) return { title: hs.title, description: hs.description };
+  if (path === JOB_CIRCULARS_PATH) return { title: JOB_CIRCULARS_SEO.title, description: JOB_CIRCULARS_SEO.description };
   const gm = path.match(/^\/guides\/([a-z0-9-]+)$/);
   const guide = gm ? findGuide(gm[1]) : undefined;
   if (guide) return guide.seo ?? { title: `${guide.title.bn} | HereWeGrow`, description: guide.summary };

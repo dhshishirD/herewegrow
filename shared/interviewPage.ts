@@ -1,7 +1,12 @@
-// Copy and structured data for /interview-questions-bangladesh (Interview Questions & Answers Hub).
+// Combined question bank (42 questions) + Bangladesh interview formats, checklist, mistakes & FAQ.
 // Shared by src/pages/InterviewPage.tsx, shared/interviewHtml.ts, and shared/seo.ts.
 
-import { type Block, type Faq } from './seoPage';
+import { Q_GENERAL } from './interviewQ1';
+import { Q_WORKPLACE } from './interviewQ2';
+import { Q_BANK, Q_GOVT, Q_NGO } from './interviewQ3';
+import { Q_SECTOR } from './interviewQ4';
+import type { Bi, InterviewQ } from './interviewTypes';
+import type { Faq } from './seoPage';
 
 export const INTERVIEW_PATH = '/interview-questions-bangladesh';
 export const INTERVIEW_UPDATED = '2026-12-12';
@@ -10,139 +15,113 @@ export const INTERVIEW_AUTHOR = { name: 'Daloyar Hassan Shishir', url: 'https://
 export const INTERVIEW_SEO = {
   title: 'Interview Questions & Answers BD (2026) – Bangla & English',
   description:
-    'বাংলাদেশে চাকরির ইন্টারভিউ প্রশ্ন ও উত্তর (২০২৬): "নিজের সম্পর্কে বলুন", ব্যাংক ও কর্পোরেট HR প্রশ্ন, বিসিএস ভাইভা টিপস ও কপি-পেস্ট নমুনা।',
+    '৪২টি বাংলাদেশি চাকরির ইন্টারভিউ প্রশ্ন ও উত্তর (২০২৬): সার্চ, ব্যাংক/বিসিএস/এনজিও/আইটি ফিল্টার, মক ইন্টারভিউ টাইমার, STAR বিল্ডার ও প্রিন্ট শিট।',
   h1: 'Interview Questions & Answers Bangladesh (2026): চাকরির ইন্টারভিউ প্রশ্ন ও উত্তর',
 };
 
 export const INTERVIEW_ANSWER =
   'বাংলাদেশে ব্যাংক, কর্পোরেট, এনজিও বা সরকারি ভাইভায় প্রথম ও সবচেয়ে গুরুত্বপূর্ণ প্রশ্ন হলো "Tell me about yourself" (নিজের সম্পর্কে বলুন)। আপনার উত্তর ১–২ মিনিটের মধ্যে ৩ ধাপে দিন: (১) বর্তমান পরিচয় ও শিক্ষা, (২) প্রাসঙ্গিক অভিজ্ঞতা বা প্রজেক্ট, এবং (৩) এই পদে আপনি কেন উপযুক্ত।';
 
-export interface InterviewQA {
+export const ALL_QUESTIONS: InterviewQ[] = [...Q_GENERAL, ...Q_WORKPLACE, ...Q_BANK, ...Q_GOVT, ...Q_NGO, ...Q_SECTOR];
+
+export interface BdFormat {
   id: string;
-  category: 'intro' | 'corporate' | 'govt' | 'ngo';
-  categoryLabel: string;
-  question: string;
-  questionBn: string;
-  howToAnswer: string;
-  sampleEn: string;
-  sampleBn: string;
+  title: Bi;
+  stages: Bi;
+  focus: Bi;
+  note: Bi;
 }
 
-export const INTERVIEW_QAS: InterviewQA[] = [
+export const BD_INTERVIEW_FORMATS: BdFormat[] = [
   {
-    id: 'tell-me-about-yourself',
-    category: 'intro',
-    categoryLabel: 'ফ্রেশার ও নিজের পরিচয়',
-    question: 'Tell me about yourself / Introduce yourself',
-    questionBn: 'নিজের সম্পর্কে বলুন',
-    howToAnswer: 'সিভি মুখস্থ না বলে বর্তমান শিক্ষা/কাজ + ১টি বাস্তব দক্ষতা বা অর্জন + এই পদে আবেদনের কারণ বলুন।',
-    sampleEn:
-      'I recently completed my BBA in Accounting from [University]. During my 3-month internship at [Company], I handled daily voucher entry and bank reconciliation in Tally and Excel. I am excited to apply these skills as a Junior Accountant on your team.',
-    sampleBn:
-      'আমি সম্প্রতি [বিশ্ববিদ্যালয়] থেকে [বিষয়]-এ স্নাতক সম্পন্ন করেছি। ইন্টার্নশিপ/আগের কাজে আমি [নির্দিষ্ট কাজ বা প্রজেক্ট] করেছি। আপনার প্রতিষ্ঠানের [পদের নাম] পদে আমার এই দক্ষতা কাজে লাগাতে চাই।',
+    id: 'bank',
+    title: { en: 'Bank (Govt & Private MTO)', bn: 'ব্যাংক (সরকারি ও প্রাইভেট MTO)' },
+    stages: { en: 'MCQ + Written → Panel Viva (10–20 min)', bn: 'MCQ + লিখিত পরীক্ষা → প্যানেল ভাইভা (১০–২০ মিনিট)' },
+    focus: { en: 'Banking basics (KYC, CRR/SLR, LC), current economy, calm customer handling, English fluency.', bn: 'ব্যাংকিং বেসিক (KYC, CRR/SLR, LC), সাম্প্রতিক অর্থনীতি, গ্রাহকসেবা ও ইংরেজি যোগাযোগ।' },
+    note: { en: 'Typical pattern; always verify exact stages in the bank circular.', bn: 'সাধারণ ধারা; প্রতিটি ব্যাংকের বিজ্ঞপ্তিতে সঠিক ধাপ যাচাই করুন।' },
   },
   {
-    id: 'why-should-we-hire-you',
-    category: 'corporate',
-    categoryLabel: 'ব্যাংক ও কর্পোরেট',
-    question: 'Why should we hire you?',
-    questionBn: 'আমরা আপনাকে কেন নেব?',
-    howToAnswer: 'বিজ্ঞপ্তির ২টি মূল চাহিদার সাথে আপনার প্রমাণিত দক্ষতা মিলিয়ে দেখান।',
-    sampleEn:
-      'Your job circular emphasizes Excel reporting and client follow-up. In my previous role, I maintained weekly sales trackers for 40+ clients without missing a deadline, so I can contribute from week one.',
-    sampleBn:
-      'বিজ্ঞপ্তিতে আপনারা Excel রিপোর্টিং ও ক্লায়েন্ট ফলো-আপের কথা বলেছেন। আমি আগের প্রতিষ্ঠানে নিয়মিত রিপোর্ট ও ক্লায়েন্ট যোগাযোগ সামলেছি, তাই শুরু থেকেই টিমে অবদান রাখতে পারব।',
+    id: 'bcs',
+    title: { en: 'BCS & Govt Viva', bn: 'বিসিএস ও সরকারি চাকরি ভাইভা' },
+    stages: { en: 'Prelim → Written → 200-mark Viva Board', bn: 'প্রিলি → লিখিত → ২০০ নম্বরের ভাইভা বোর্ড' },
+    focus: { en: 'Cadre choices, home district & Liberation War, Constitution, academic subject, balanced opinion.', bn: 'ক্যাডার পছন্দক্রম, নিজ জেলা ও মুক্তিযুদ্ধ, সংবিধান, পঠিত বিষয় ও ভারসাম্যপূর্ণ মতামত।' },
+    note: { en: 'Typical BPSC pattern; follow your admit card and circular instructions.', bn: 'সাধারণ বিপিএসসি ধারা; অ্যাডমিট কার্ড ও বিজ্ঞপ্তির নির্দেশ অনুসরণ করুন।' },
   },
   {
-    id: 'strengths-weaknesses',
-    category: 'intro',
-    categoryLabel: 'ফ্রেশার ও নিজের পরিচয়',
-    question: 'What are your strengths and weaknesses?',
-    questionBn: 'আপনার সবল দিক ও দুর্বল দিক কী?',
-    howToAnswer: 'দুর্বল দিক হিসেবে এমন কিছু বলুন যা আপনি ইতোমধ্যে উন্নত করছেন (কাজের মৌলিক দক্ষতা নয়)।',
-    sampleEn:
-      'My strength is staying organized under tight deadlines using checklists. Earlier I used to spend too much time double-checking minor formatting, so I now set strict time blocks to balance speed and accuracy.',
-    sampleBn:
-      'আমার সবল দিক হলো ডেডলাইন মেনে গুছিয়ে কাজ করা। আগে ছোটখাটো ফরম্যাটিংয়ে বেশি সময় দিতাম, তবে এখন টাইম-বক্সিং করে গতি ও নিখুঁত কাজের ভারসাম্য রাখি।',
+    id: 'ngo',
+    title: { en: 'NGO & Development Sector', bn: 'এনজিও ও ডেভেলপমেন্ট সেক্টর' },
+    stages: { en: 'Written/Case Test → Competency Interview', bn: 'লিখিত/কেস টেস্ট → কম্পিটেন্সি ইন্টারভিউ' },
+    focus: { en: 'Field readiness, data accuracy, donor reporting, safeguarding & community work (STAR examples).', bn: 'ফিল্ড ভিজিট প্রস্তুতি, তথ্যের নির্ভুলতা, ডোনার রিপোর্টিং ও কমিউনিটি কাজ (STAR উদাহরণ)।' },
+    note: { en: 'Typical for BRAC, ASA & INGOs; check each circular.', bn: 'ব্র্যাক, আশা ও আন্তর্জাতিক এনজিওর সাধারণ ধারা; বিজ্ঞপ্তি দেখুন।' },
   },
   {
-    id: 'salary-expectation',
-    category: 'corporate',
-    categoryLabel: 'ব্যাংক ও কর্পোরেট',
-    question: 'What is your salary expectation?',
-    questionBn: 'আপনার বেতনের প্রত্যাশা কত?',
-    howToAnswer: 'আগে থেকে বাজারদর জেনে একটি যুক্তিসঙ্গত রেঞ্জ দিন এবং আলোচনা-সাপেক্ষ রাখুন।',
-    sampleEn:
-      'Based on the role responsibilities and market range for this level in Dhaka, I expect between BDT [X] and [Y], though I am open to discussing your company structure.',
-    sampleBn:
-      'এই পদের দায়িত্ব ও বর্তমান বাজারদর অনুযায়ী আমার প্রত্যাশা [X] থেকে [Y] হাজার টাকা, তবে প্রতিষ্ঠানের বেতন কাঠামো অনুযায়ী আলোচনায় আমি আগ্রহী।',
+    id: 'mnc',
+    title: { en: 'Corporate, MNC & IT', bn: 'কর্পোরেট, MNC ও আইটি' },
+    stages: { en: 'HR Screening → Technical / Case → Final Manager Round', bn: 'HR স্ক্রিনিং → টেকনিক্যাল/কেস → ফাইনাল ম্যানেজার রাউন্ড' },
+    focus: { en: 'Problem solving, Excel/stack skills, STAR behavioural examples, culture fit & salary alignment.', bn: 'সমস্যা সমাধান, Excel/টেক দক্ষতা, STAR আচরণগত উদাহরণ ও টিম ফিট।' },
+    note: { en: 'Often includes a practical Excel or coding task.', bn: 'প্রায়ই ব্যবহারিক এক্সেল বা কোডিং টাস্ক থাকে।' },
   },
   {
-    id: 'why-bank-or-company',
-    category: 'corporate',
-    categoryLabel: 'ব্যাংক ও কর্পোরেট',
-    question: 'Why do you want to join our bank / company?',
-    questionBn: 'আপনি কেন আমাদের ব্যাংক বা কোম্পানিতে কাজ করতে চান?',
-    howToAnswer: 'প্রতিষ্ঠানের আসল কোনো সেবা, শাখা নেটওয়ার্ক বা গ্রোথের কথা উল্লেখ করুন।',
-    sampleEn:
-      'I follow your strong digital banking growth and SME focus in Bangladesh. Joining your trainee officer programme offers structured learning and long-term career progression.',
-    sampleBn:
-      'বাংলাদেশে আপনাদের ডিজিটাল সার্ভিস ও কর্মপরিবেশের সুনাম রয়েছে। এখানে কাজ করলে আমি যেমন শেখার সুযোগ পাব, তেমনি দীর্ঘমেয়াদি ক্যারিয়ার গড়তে পারব।',
-  },
-  {
-    id: 'bcs-govt-viva',
-    category: 'govt',
-    categoryLabel: 'সরকারি ও বিসিএস ভাইভা',
-    question: 'Why do you want to join government service / this cadre?',
-    questionBn: 'সরকারি চাকরি বা এই ক্যাডারে কেন আসতে চান?',
-    howToAnswer: 'বাস্তবসম্মত ও বিনয়ী উত্তর দিন—জনসেবা, স্থায়িত্ব এবং আপনার পড়াশোনার সাথে মিল দেখান।',
-    sampleEn:
-      'Public administration allows me to apply my academic training directly to field-level service delivery and policy implementation across Bangladesh.',
-    sampleBn:
-      'সরকারি চাকরির মাধ্যমে সরাসরি মাঠপর্যায়ে মানুষের সেবা ও নীতিনির্ধারণে অংশ নেওয়ার সুযোগ রয়েছে, যা আমার পড়াশোনা ও আগ্রহের সাথে সামঞ্জস্যপূর্ণ।',
-  },
-  {
-    id: 'ngo-field-readiness',
-    category: 'ngo',
-    categoryLabel: 'এনজিও (NGO)',
-    question: 'Are you comfortable with field visits and remote postings?',
-    questionBn: 'আপনি কি ফিল্ড ভিজিট বা ঢাকার বাইরে কাজ করতে প্রস্তুত?',
-    howToAnswer: 'এনজিও ইন্টারভিউতে সরাসরি "হ্যাঁ" বলুন এবং আগের কোনো ভলান্টিয়ারিং বা ভ্রমণের অভিজ্ঞতা যোগ করুন।',
-    sampleEn:
-      'Yes, I am fully comfortable with regular field visits and district postings. During university, I volunteered in community outreach programmes outside Dhaka.',
-    sampleBn:
-      'জি, আমি নিয়মিত ফিল্ড ভিজিট ও জেলার বাইরে কাজ করতে সম্পূর্ণ প্রস্তুত। ছাত্রজীবনেও আমি স্বেচ্ছাসেবী কার্যক্রমে মাঠপর্যায়ে কাজ করেছি।',
+    id: 'online',
+    title: { en: 'Online / Video Interview', bn: 'অনলাইন / ভিডিও ইন্টারভিউ (Zoom/Meet)' },
+    stages: { en: '20–40 min live video call (sometimes recorded intro)', bn: '২০–৪০ মিনিটের লাইভ ভিডিও কল' },
+    focus: { en: 'Clear audio, eye-level camera, quiet lighting, backup mobile hotspot, concise answers.', bn: 'পরিষ্কার অডিও, ক্যামেরার দিকে তাকানো, শান্ত পরিবেশ ও ব্যাকআপ হটস্পট।' },
+    note: { en: 'Test mic & link 10 minutes early.', bn: '১০ মিনিট আগে মাইক ও লিংক টেস্ট করুন।' },
   },
 ];
 
-export const INTERVIEW_BLOCKS: Block[] = [
-  {
-    id: 'checklist',
-    h2: 'ইন্টারভিউয়ের আগে আবশ্যক প্রস্তুতি ও কাগজপত্র',
-    p: [
-      'বাংলাদেশে ইন-পার্সন বা অনলাইন ইন্টারভিউয়ের আগে নিচের কাগজ ও প্রস্তুতি নিশ্চিত করুন:',
-    ],
-    ul: [
-      'আপডেটেড সিভির ২টি প্রিন্ট কপি (সব তথ্য ও তারিখ নিজের মুখস্থ রাখুন)।',
-      'পাসপোর্ট সাইজ ছবি (২–৪ কপি), জাতীয় পরিচয়পত্র (NID) ও সব মূল সনদের ফটোকপি।',
-      'কোম্পানি ও পদের নাম সম্পর্কে ৫ মিনিটের রিসার্চ (তাদের মূল পণ্য/সেবা কী)।',
-      'অনলাইন ইন্টারভিউ হলে শান্ত ঘর, স্থিতিশীল ইন্টারনেট ও ক্যামেরা/মাইক্রোফোন টেস্ট।',
-    ],
-  },
+export interface ChecklistItem {
+  id: string;
+  group: 'docs' | 'before' | 'day';
+  text: Bi;
+}
+
+export const PREP_CHECKLIST: ChecklistItem[] = [
+  { id: 'cv-copies', group: 'docs', text: { en: '2 clean printed copies of your updated CV (know every date on it)', bn: 'আপডেটেড সিভির ২টি পরিষ্কার প্রিন্ট কপি (সব তারিখ মুখস্থ রাখুন)' } },
+  { id: 'photos-nid', group: 'docs', text: { en: 'Passport-size photos (2–4 copies), NID & original certificates + photocopies', bn: 'পাসপোর্ট ছবি (২–৪ কপি), NID ও মূল সনদ + ফটোকপি' } },
+  { id: 'admit-circular', group: 'docs', text: { en: 'Admit card / interview call email & saved copy of the job circular', bn: 'অ্যাডমিট কার্ড / ইন্টারভিউ কল ইমেইল ও জব সার্কুলারের কপি' } },
+  { id: 'research-10m', group: 'before', text: { en: '10-minute research: company products/services, recent news & role duties', bn: '১০ মিনিটের রিসার্চ: প্রতিষ্ঠানের পণ্য/সেবা ও পদের দায়িত্ব' } },
+  { id: 'practice-intro', group: 'before', text: { en: 'Practise your 90-second "Tell me about yourself" and 2 STAR stories aloud', bn: '৯০ সেকেন্ডের নিজের পরিচয় ও ২টি STAR গল্প জোরে বলে অনুশীলন' } },
+  { id: 'dress-iron', group: 'before', text: { en: 'Formal outfit prepared & ironed (neutral shirt/blouse, clean shoes)', bn: 'ফরমাল পোশাক ও জুতা আগে থেকেই প্রস্তুত ও ইস্ত্রি করা' } },
+  { id: 'arrive-early', group: 'day', text: { en: 'Arrive 15 minutes early (or test Zoom/Meet mic & hotspot 10 min before)', bn: '১৫ মিনিট আগে পৌঁছানো (অনলাইন হলে ১০ মিনিট আগে মাইক ও হটস্পট টেস্ট)' } },
+  { id: 'questions-ready', group: 'day', text: { en: 'Prepare 2 smart questions to ask the interviewer at the end', bn: 'শেষে ইন্টারভিউয়ারকে জিজ্ঞেস করার জন্য ২টি ভালো প্রশ্ন ঠিক রাখা' } },
 ];
+
+export const MISTAKES_TABLE = {
+  head: ['সাধারণ ভুল (Avoid)', 'সঠিক উপায় (Do this instead)'],
+  rows: [
+    ['সিভি লাইন ধরে মুখস্থ বলা', '৯০ সেকেন্ডে বর্তমান → অতীত → ভবিষ্যৎ বলুন'],
+    ['"আমার কোনো দুর্বলতা নেই" বা "আমি বেশি পরিশ্রম করি"', 'অ-জরুরি একটি বাস্তব দুর্বলতা ও উন্নতির ধাপ বলুন'],
+    ['আগের বস বা কোম্পানির সমালোচনা করা', 'ইতিবাচকভাবে শেখা ও নতুন দায়িত্বের আগ্রহের কথা বলুন'],
+    ['রিসার্চ ছাড়া "এটি খুব নামকরা প্রতিষ্ঠান" বলা', 'তাদের নির্দিষ্ট একটি পণ্য, প্রজেক্ট বা সেবার নাম বলুন'],
+    ['শেষে "কোনো প্রশ্ন নেই" বলা বা শুধু বেতন-ছুটি জিজ্ঞেস করা', 'প্রথম ৬ মাসের সাফল্য বা টিম কাঠামো নিয়ে প্রশ্ন করুন'],
+  ],
+};
 
 export const INTERVIEW_FAQ: Faq[] = [
   {
     q: 'ইন্টারভিউতে "Tell me about yourself" ইংরেজিতে বলব নাকি বাংলায়?',
-    a: 'প্রশ্নকর্তা যে ভাষায় প্রশ্ন করবেন, সেই ভাষাতেই উত্তর দিন। প্রাইভেট ব্যাংক, কর্পোরেট ও এনজিও-তে সাধারণত ইংরেজিতে প্রশ্ন করা হয়; সরকারি বা কিছু দেশীয় প্রতিষ্ঠানে বাংলায় হয়।',
+    a: 'প্রশ্নকর্তা যে ভাষায় প্রশ্ন করবেন, সেই ভাষাতেই উত্তর দিন। প্রাইভেট ব্যাংক, কর্পোরেট, আইটি ও এনজিও-তে সাধারণত ইংরেজিতে প্রশ্ন করা হয়; সরকারি ও বিসিএস ভাইভায় বাংলা বা ইংরেজি উভয়ই হতে পারে।',
   },
   {
-    q: 'ফ্রেশারদের ইন্টারভিউতে অভিজ্ঞতা না থাকলে কী বলব?',
-    a: 'অভিজ্ঞতা না থাকলে আপনার ইন্টার্নশিপ, বিশ্ববিদ্যালয়ের থিসিস/প্রজেক্ট, ক্লাব বা ভলান্টিয়ারিং এবং সফটওয়্যার দক্ষতার (Excel, Tally, Canva ইত্যাদি) উদাহরণ দিন।',
+    q: 'ফ্রেশারদের ইন্টারভিউতে কাজের অভিজ্ঞতা না থাকলে কী বলব?',
+    a: 'অভিজ্ঞতা না থাকলে আপনার ইন্টার্নশিপ, বিশ্ববিদ্যালয়ের থিসিস/ফাইনাল প্রজেক্ট, ক্লাব বা ভলান্টিয়ারিং এবং বাস্তব সফটওয়্যার দক্ষতার (Excel, Tally, GitHub ইত্যাদি) উদাহরণ দিন।',
+  },
+  {
+    q: 'STAR পদ্ধতি (STAR Method) কী?',
+    a: 'আচরণগত প্রশ্নের (Behavioural Questions) উত্তর দেওয়ার আন্তর্জাতিক কাঠামো: Situation (পরিস্থিতি), Task (আপনার দায়িত্ব), Action (আপনি কী করেছেন), Result (কী ফলাফল এসেছে)।',
   },
   {
     q: 'ইন্টারভিউয়ে কী ধরনের পোশাক পরা উচিত?',
-    a: 'কর্পোরেট ও ব্যাংকের জন্য ফরমাল শার্ট-প্যান্ট (চাইলে ব্লেজার/টাই) অথবা পরিপাটি সালোয়ার-কামিজ/ফরমাল শাড়ি। উজ্জ্বল জাঁকজমকপূর্ণ রঙ এড়িয়ে হালকা ও মার্জিত রঙ বেছে নিন।',
+    a: 'কর্পোরেট ও ব্যাংকের জন্য ফরমাল শার্ট-প্যান্ট (প্রয়োজনে ব্লেজার/টাই) অথবা পরিপাটি সালোয়ার-কামিজ/ফরমাল শাড়ি। উজ্জ্বল রঙ এড়িয়ে হালকা ও মার্জিত রঙ বেছে নিন।',
+  },
+  {
+    q: 'বেতন কত আশা করেন জিজ্ঞেস করলে কী বলব?',
+    a: 'আগে থেকে বাজারদর জেনে যুক্তিসঙ্গত একটি রেঞ্জ (যেমন ২৫,০০০–৩০,০০০ টাকা) বলুন এবং প্রতিষ্ঠানের বেতন কাঠামো অনুযায়ী আলোচনায় আগ্রহী বলে জানান।',
+  },
+  {
+    q: 'এই পেজের মক ইন্টারভিউ ও বিল্ডার কি ফ্রি এবং নিরাপদ?',
+    a: 'হ্যাঁ, সম্পূর্ণ ফ্রি এবং কোনো লগইন লাগে না। আপনার লেখা উত্তর, সেভ করা প্রশ্ন ও চেকলিস্ট কেবল আপনার ব্রাউজারেই (localStorage) থাকে—সার্ভারে পাঠানো হয় না।',
   },
 ];
 
@@ -154,4 +133,5 @@ export const INTERVIEW_LINKS: { href: string; text: string }[] = [
   { href: '/job-circular-bangladesh', text: 'বাংলাদেশ জব সার্কুলার পোর্টাল ২০২৬' },
   { href: '/top-companies-salary-bangladesh', text: 'টপ কোম্পানি ও ব্যাংকের ফ্রেশার বেতন ২০২৬' },
   { href: '/careers/bcs-cadre-overview', text: 'বিসিএস ক্যাডার গাইড ও ভাইভা প্রস্তুতি' },
+  { href: '/careers/bank-officer', text: 'ব্যাংক অফিসার ক্যারিয়ার ও বেতন ২০২৬' },
 ];

@@ -117,6 +117,25 @@ function templateBody(t: Template): string {
 export const seoPagePaths = () => pages().map((p) => p.path);
 export const seoPageBodies = () => pages().map((p) => ({ path: p.path, body: p.body }));
 
+const DIGITAL_OFFER_EXTRAS = {
+  seller: { '@id': `${SITE}/#org` },
+  hasMerchantReturnPolicy: {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'BD',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+  },
+  shippingDetails: {
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'BDT' },
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD' },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+      transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+    },
+  },
+} as const;
+
 function pages(): Page[] {
   const services = PRODUCTS.filter((p) => p.kind === 'service');
   const packs = PRODUCTS.filter((p) => p.kind === 'pack');
@@ -181,7 +200,7 @@ function pages(): Page[] {
       path: '/templates',
       ...seo('/templates'),
       image: `${SITE}/templates/${LISTED_TEMPLATES[0].id}/thumb.webp`,
-      body: `<h1>Word-এ এডিট করার মতো সিভি টেমপ্লেট</h1><ul>${INDEXABLE_LISTED.map((t) => `<li><a href="/templates/${esc(t.id)}"><img src="/templates/${esc(t.id)}/thumb.webp" alt="${esc(t.title.bn)} (${esc(t.title.en)})" width="420" height="594" loading="lazy" /><span>${esc(t.title.bn)} (${esc(t.title.en)})</span></a></li>`).join('')}</ul><p>${link('/free-cv-template', 'ফ্রি CV template ডাউনলোড (Word, PDF, Image)')} · ${link('/cv-format-bd', 'সিভি ফরম্যাট: লেখার নিয়ম ও টিপস')}</p><h2>প্যাক</h2><ul>${packs.map((p) => `<li>${esc(p.name.bn)}: ৳${p.price}</li>`).join('')}</ul>`,
+      body: `<h1>Word-এ এডিট করার মতো সিভি টেমপ্লেট</h1><ul>${INDEXABLE_LISTED.map((t) => `<li><a href="/templates/${esc(t.id)}"><img src="/templates/${esc(t.id)}/thumb.webp" alt="${esc(t.title.bn)} (${esc(t.title.en)})" width="420" height="594" loading="lazy" /><span>${esc(t.title.bn)} (${esc(t.title.en)})</span></a></li>`).join('')}</ul><p>${link('/free-cv-template', 'ফ্রি CV template ডাউনলোড (Word, PDF, Image)')} · ${link('/cv-format-bd', 'সিভি ফরম্যাট: লেখার নিয়ম ও টিপস')} · ${link('/templates/category/europass-cv', 'ইউরোপাস-স্টাইল সিভি টেমপ্লেট')} · ${link('/europass-cv-template-word', 'ইউরোপাস সিভি Word টেমপ্লেট')}</p><h2>বিয়ের বায়োডাটা টেমপ্লেট</h2><p>${link(BIODATA_MAKER_PATH, 'অনলাইন বিয়ের বায়োডাটা মেকার')} · ${link(BIODATA_HUB_PATH, 'সব বায়োডাটা ফরম্যাট')}</p><ul>${BIODATA_STYLES.map((x) => `<li>${link(biodataStylePath(x.slug), `${x.name} marriage biodata`)}</li>`).join('')}</ul><h2>প্যাক</h2><ul>${packs.map((p) => `<li>${esc(p.name.bn)}: ৳${p.price}</li>`).join('')}</ul>`,
       jsonLd: [
         {
           '@type': 'ItemList',
@@ -425,9 +444,18 @@ function pages(): Page[] {
           {
             '@type': 'Product',
             name: 'HereWeGrow Pro',
+            image: `${SITE}/og.jpg`,
             description: 'CV builder pass: watermark-free PDF and Word downloads, premium designs, saved CVs and template discounts.',
             brand: { '@type': 'Brand', name: 'HereWeGrow' },
-            offers: PLANS.map((p) => ({ '@type': 'Offer', name: p.name.en, price: p.price, priceCurrency: 'BDT', url: `${SITE}/pro`, availability: 'https://schema.org/InStock' })),
+            offers: PLANS.map((p) => ({
+              '@type': 'Offer',
+              name: p.name.en,
+              price: p.price,
+              priceCurrency: 'BDT',
+              url: `${SITE}/pro`,
+              availability: 'https://schema.org/InStock',
+              ...DIGITAL_OFFER_EXTRAS,
+            })),
           },
           {
             '@type': 'FAQPage',
@@ -466,9 +494,18 @@ function pages(): Page[] {
           {
             '@type': 'Product',
             name: 'HereWeGrow CV Partner Pass',
+            image: `${SITE}/og.jpg`,
             description: 'Skill-based online income platform in Bangladesh: create and sell professional CVs, Europass CVs, and cover letters from your phone or computer.',
             brand: { '@type': 'Brand', name: 'HereWeGrow' },
-            offers: PARTNER_PLANS.map((p) => ({ '@type': 'Offer', name: p.name.en, price: p.price, priceCurrency: 'BDT', url: `${SITE}/partner`, availability: 'https://schema.org/InStock' })),
+            offers: PARTNER_PLANS.map((p) => ({
+              '@type': 'Offer',
+              name: p.name.en,
+              price: p.price,
+              priceCurrency: 'BDT',
+              url: `${SITE}/partner`,
+              availability: 'https://schema.org/InStock',
+              ...DIGITAL_OFFER_EXTRAS,
+            })),
           },
           {
             '@type': 'FAQPage',
@@ -778,18 +815,7 @@ function pages(): Page[] {
             price: SINGLE_TEMPLATE_PRICE,
             priceCurrency: 'BDT',
             availability: 'https://schema.org/InStock',
-            seller: { '@id': `${SITE}/#org` },
-            hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'BD', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' },
-            shippingDetails: {
-              '@type': 'OfferShippingDetails',
-              shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'BDT' },
-              shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD' },
-              deliveryTime: {
-                '@type': 'ShippingDeliveryTime',
-                handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
-                transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
-              },
-            },
+            ...DIGITAL_OFFER_EXTRAS,
           },
         },
         {

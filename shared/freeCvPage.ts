@@ -167,16 +167,32 @@ const BLOG_ANCHORS: Record<string, string> = {
   'it-fresher-cv': 'it-fresher-cv-template',
   'fresher-cv-niyom': 'fresher-cv',
   'career-objective-for-freshers': 'fresher-cv',
-  'motivation-letter-scholarship': 'higher-study-cv-format',
   'driver-cv-lekhar-niyom': 'driver-cv-format',
   'ats-friendly-cv': 'simple-cv',
   'mobile-e-cv-banano': 'simple-cv',
   'google-docs-cv': 'simple-cv',
 };
-const BLOG_WITHOUT_BOX = ['marriage-biodata-example', 'muslim-marriage-biodata', 'biodata-format', 'photo-signature-size'];
+
+/** Contextual callout overrides for blog posts that match a dedicated landing page better than /free-cv-template. */
+const BLOG_CALLOUT_OVERRIDES: Record<string, { href: string; text: string }> = {
+  'marriage-biodata-example': { href: '/biodata', text: 'বিয়ের বায়োডাটা মেকার: ১০টি ডিজাইন থেকে অনলাইনে বায়োডাটা বানান' },
+  'muslim-marriage-biodata': { href: '/biodata', text: 'বিয়ের বায়োডাটা মেকার: ১০টি ডিজাইন থেকে অনলাইনে বায়োডাটা বানান' },
+  'biodata-format': { href: '/biodata', text: 'বিয়ের বায়োডাটা মেকার: ১০টি ডিজাইন থেকে অনলাইনে বায়োডাটা বানান' },
+  'cv-vs-resume-vs-biodata': { href: '/biodata', text: 'বিয়ের বায়োডাটা মেকার: ১০টি ডিজাইন থেকে অনলাইনে বায়োডাটা বানান' },
+  'european-cv-format': { href: '/europass-cv-template-word', text: 'ইউরোপাস-স্টাইল সিভি ফরম্যাট ও এডিটেবল Word টেমপ্লেট দেখুন' },
+  'create-europass-cv-online': { href: '/europass-cv-template-word', text: 'ইউরোপাস-স্টাইল সিভি ফরম্যাট ও এডিটেবল Word টেমপ্লেট দেখুন' },
+  'motivation-letter-scholarship': { href: '/scholarship-cv', text: 'স্কলারশিপ সিভি ফরম্যাট, নমুনা ও ফ্রি বিল্ডার দেখুন' },
+  'curriculum-vitae-format': { href: '/academic-cv', text: 'একাডেমিক সিভি ফরম্যাট, নমুনা ও ফ্রি বিল্ডার দেখুন' },
+  'word-cv-vs-online-cv-builder': { href: '/pro', text: 'HereWeGrow Pro: মার্কছাড়া PDF ও Word ডাউনলোড এবং প্রিমিয়াম ডিজাইন' },
+  'free-cv-maker-bachar-niyom': { href: '/pro', text: 'HereWeGrow Pro: মার্কছাড়া PDF ও Word ডাউনলোড এবং প্রিমিয়াম ডিজাইন' },
+  'no-call-after-apply': { href: '/services', text: 'ইন্টারভিউ ডাক পাচ্ছেন না? বিশেষজ্ঞকে দিয়ে সিভি রিভিউ বা রাইটিং করান' },
+};
+
+const BLOG_WITHOUT_BOX = ['photo-signature-size'];
 
 export function freeCvCallout(slug: string): { href: string; text: string } | null {
   if (BLOG_WITHOUT_BOX.includes(slug)) return null;
+  if (BLOG_CALLOUT_OVERRIDES[slug]) return BLOG_CALLOUT_OVERRIDES[slug];
   const anchor = BLOG_ANCHORS[slug];
   return { href: anchor ? `${FREE_CV_PATH}#${anchor}` : FREE_CV_PATH, text: `ফ্রি CV template ডাউনলোড করুন: ${N}টি ফরম্যাট, Word, PDF ও Image` };
 }

@@ -19,4 +19,10 @@ describe('one public address', () => {
     expect((await worker.fetch(new Request('http://localhost:8787/templates'), env)).status).toBe(200);
     expect((await worker.fetch(new Request('https://www.herewegrow.pro/api/x', { method: 'POST', body: '{}' }), env)).status).not.toBe(301);
   });
+
+  it('returns 410 Gone for legacy off-topic SMM URLs', async () => {
+    for (const p of ['/services/tiktok-viral', '/services/smm-panel', '/services/instagram-growth', '/services/twitter-followers', '/services/twitter-growth']) {
+      expect((await worker.fetch(new Request(`https://herewegrow.pro${p}`), env)).status).toBe(410);
+    }
+  });
 });

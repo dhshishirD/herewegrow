@@ -58,6 +58,17 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
     // The starting-posts and role-pack files are for the admin API only; the public gets a 404.
     if (pathname === '/admin-blog-seed.json' || pathname === '/admin-careers-seed.json') return new Response('Not found', { status: 404 });
 
+    // Legacy off-topic SMM pages: return 410 Gone so search engines de-index them quickly.
+    if (
+      pathname === '/services/tiktok-viral' ||
+      pathname === '/services/smm-panel' ||
+      pathname === '/services/instagram-growth' ||
+      pathname === '/services/twitter-followers' ||
+      pathname === '/services/twitter-growth'
+    ) {
+      return new Response('Gone', { status: 410 });
+    }
+
     // Career Hub: saved role pages and their sitemap; anything else under /careers/ falls through to the app.
     if (request.method === 'GET' || request.method === 'HEAD') {
       // A retired template page moves for good: 301 to its category (or the template list). The Word file and old orders are untouched.

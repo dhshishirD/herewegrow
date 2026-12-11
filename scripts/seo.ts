@@ -29,6 +29,7 @@ import { cvFormatPage } from '../shared/cvFormatHtml';
 import { freeCvPage } from '../shared/freeCvHtml';
 import { salaryPage } from '../shared/salaryHtml';
 import { jobCircularsPage } from '../shared/jobCircularsHtml';
+import { interviewPage } from '../shared/interviewHtml';
 import { letterPages } from '../shared/letterHtml';
 import { CV_CHECKER_GUIDE, HUB_TOOLS, TOOLS_GUIDE_UPDATED, JOB_MATCH_GUIDE, LETTER_TOOL_GUIDE, SCAM_SHIELD_GUIDE } from '../shared/toolsSeo';
 import { LETTER_SAMPLES } from '../src/lib/letterSamples';
@@ -791,6 +792,9 @@ function pages(): Page[] {
 
   // /job-circular-bangladesh: Bangladesh Govt, Bank, NGO & Overseas job circulars hub
   list.push(jobCircularsPage());
+
+  // /interview-questions-bangladesh: Bangladesh job interview Q&As hub
+  list.push(interviewPage());
 
   // Bangla letter pages: cover letter, application letter, resignation letter (copy in shared/letterPages.ts)
   list.push(...letterPages());

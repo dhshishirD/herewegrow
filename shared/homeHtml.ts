@@ -32,6 +32,7 @@ const SECTIONS: [string, string][] = [
   ['/cv-for-gulf-jobs', 'গাল্ফ চাকরির সিভি'],
   ['/top-companies-salary-bangladesh', 'টপ কোম্পানির ফ্রেশার বেতন'],
   ['/job-circular-bangladesh', 'সরকারি ও ব্যাংক জব সার্কুলার'],
+  ['/interview-questions-bangladesh', 'ইন্টারভিউ প্রশ্ন ও উত্তর'],
   ['/about', 'আমাদের সম্পর্কে'],
   ['/contact', 'যোগাযোগ'],
 ];

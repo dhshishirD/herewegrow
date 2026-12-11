@@ -53,6 +53,7 @@ const ProCvPhotoLazy = lazy(() => import('./pages/ProCvPhoto').then((m) => ({ de
 const ProCvPhotoRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><ProCvPhotoLazy /></Suspense>;
 const SalaryLazy = lazy(() => import('./pages/SalaryPage').then((m) => ({ default: m.SalaryPage })));
 const JobCircularsLazy = lazy(() => import('./pages/JobCircularsPage').then((m) => ({ default: m.JobCircularsPage })));
+const InterviewLazy = lazy(() => import('./pages/InterviewPage').then((m) => ({ default: m.InterviewPage })));
 const CvFormatLazy = lazy(() => import('./pages/CvFormatPage').then((m) => ({ default: m.CvFormatPage })));
 const FreeCvLazy = lazy(() => import('./pages/FreeCvPage').then((m) => ({ default: m.FreeCvPage })));
 const LetterLazy = lazy(() => import('./pages/LetterPage').then((m) => ({ default: m.LetterPage })));
@@ -71,6 +72,7 @@ const ScholarshipCvRoute = () => <Suspense fallback={<div className="wrap py-24 
 const HigherStudyRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><HigherStudyHub /></Suspense>;
 const SalaryRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><SalaryLazy /></Suspense>;
 const JobCircularsRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><JobCircularsLazy /></Suspense>;
+const InterviewRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><InterviewLazy /></Suspense>;
 const FreeCvRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><FreeCvLazy /></Suspense>;
 const CvFormatRoute = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><CvFormatLazy /></Suspense>;
 const letterRoute = (path: string) => () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><LetterLazy path={path} /></Suspense>;
@@ -123,6 +125,7 @@ const ROUTES: Record<string, () => JSX.Element> = {
   '/free-cv-template': FreeCvRoute,
   '/top-companies-salary-bangladesh': SalaryRoute,
   '/job-circular-bangladesh': JobCircularsRoute,
+  '/interview-questions-bangladesh': InterviewRoute,
   '/cover-letter': letterRoute('/cover-letter'),
   '/application-letter-bangla': letterRoute('/application-letter-bangla'),
   '/resignation-letter-bangla': letterRoute('/resignation-letter-bangla'),

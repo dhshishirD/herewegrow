@@ -107,7 +107,7 @@ export interface PageSeo { title: string; description: string; h1: string }
 
 export const EUROPASS_SEO: Record<(typeof EUROPASS_PATHS)[number], PageSeo> = {
   [EUROPASS_PILLAR_PATH]: {
-    title: 'ইউরোপাস সিভি (Europass CV): Free Online Maker, PDF & Word | HWG',
+    title: 'Europass CV Format & Free Maker (2026) – Word & PDF Download',
     description: 'ইউরোপাস সিভি (Europass CV) তৈরি করার নিয়ম ও ফ্রি অনলাইন মেকার। বাংলা গাইড, CEFR ভাষা লেভেল, ৪টি আধুনিক স্যাম্পল ও PDF/Word ডাউনলোড।',
     h1: 'Europass CV (ইউরোপাস সিভি): Free Europass-Style CV Maker',
   },

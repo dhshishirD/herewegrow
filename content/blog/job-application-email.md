@@ -6,7 +6,7 @@ publishDate: 2026-11-13
 author: দেলোয়ার হাসান শিশির
 primaryKeyword: job application email
 secondaryKeywords: [ইমেইলে চাকরির আবেদন, job application email subject, application email sample, চাকরির আবেদনের ইমেইল, সিভি পাঠানোর ইমেইল, email এ সিভি পাঠানোর নিয়ম, ইমেইলে সিভি পাঠানোর নিয়ম, job application email bangladesh]
-metaTitle: "Job Application Email Format (2026) – Copy-Paste Sample & Subject"
+metaTitle: "Job Application Email Format (2026) – 10 Copy-Paste Samples (BD)"
 metaDescription: "ইমেইলে চাকরির আবেদন করার নিয়ম ও কপি-পেস্ট নমুনা: সাবজেক্ট লাইন, ৪–৫ লাইনের বডি ও PDF ফাইলের নাম (বাংলা ও ইংরেজি ফরম্যাট)।"
 cta: Builder
 ---

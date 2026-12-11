@@ -46,13 +46,13 @@ export function JobCircularsPage() {
       />
       <div className="wrap space-y-10 py-8 text-base sm:space-y-12 sm:py-10">
         <div className="flex flex-wrap gap-3">
-          <Link href="/builder" className="btn-primary">
+          <Link href="/builder" className="btn btn-primary">
             ফ্রি সিভি তৈরি করুন
           </Link>
-          <Link href="/tools/photo-signature-resizer" className="btn-secondary">
+          <Link href="/tools/photo-signature-resizer" className="btn btn-quiet">
             টেলিটক ছবি ও স্বাক্ষর রিসাইজার
           </Link>
-          <Link href="/tools/scam-shield" className="btn-secondary">
+          <Link href="/tools/scam-shield" className="btn btn-quiet">
             ভুয়া সার্কুলার যাচাই (Scam Shield)
           </Link>
         </div>
@@ -66,7 +66,7 @@ export function JobCircularsPage() {
                 type="button"
                 onClick={() => setFilter(f.id)}
                 className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
-                  filter === f.id ? 'border-accent bg-accent text-white' : 'border-line bg-white text-ink hover:border-ink/40'
+                  filter === f.id ? 'border-leaf bg-leaf text-white' : 'border-line bg-white text-ink hover:border-ink/40'
                 }`}
               >
                 {f.label}

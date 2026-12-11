@@ -53,13 +53,13 @@ export function InterviewPage() {
       />
       <div className="wrap space-y-10 py-8 text-base sm:space-y-12 sm:py-10">
         <div className="flex flex-wrap gap-3">
-          <Link href="/builder" className="btn-primary">
+          <Link href="/builder" className="btn btn-primary">
             ইন্টারভিউ-রেডি সিভি বানান (ফ্রি)
           </Link>
-          <Link href="/tools/cv-checker" className="btn-secondary">
+          <Link href="/tools/cv-checker" className="btn btn-quiet">
             ফ্রি CV চেকার
           </Link>
-          <Link href="/blog/tell-me-about-yourself" className="btn-secondary">
+          <Link href="/blog/tell-me-about-yourself" className="btn btn-quiet">
             “নিজের সম্পর্কে বলুন” গাইড
           </Link>
         </div>
@@ -73,7 +73,7 @@ export function InterviewPage() {
                 type="button"
                 onClick={() => setFilter(f.id)}
                 className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
-                  filter === f.id ? 'border-accent bg-accent text-white' : 'border-line bg-white text-ink hover:border-ink/40'
+                  filter === f.id ? 'border-leaf bg-leaf text-white' : 'border-line bg-white text-ink hover:border-ink/40'
                 }`}
               >
                 {f.label}
@@ -103,7 +103,7 @@ export function InterviewPage() {
                       <button
                         type="button"
                         onClick={() => copyText(`${q.id}-en`, q.sampleEn)}
-                        className="text-xs font-semibold text-accent hover:underline"
+                        className="text-xs font-semibold text-leaf hover:underline"
                       >
                         {copiedKey === `${q.id}-en` ? 'Copied!' : 'Copy'}
                       </button>
@@ -117,7 +117,7 @@ export function InterviewPage() {
                       <button
                         type="button"
                         onClick={() => copyText(`${q.id}-bn`, q.sampleBn)}
-                        className="text-xs font-semibold text-accent hover:underline"
+                        className="text-xs font-semibold text-leaf hover:underline"
                       >
                         {copiedKey === `${q.id}-bn` ? 'কপি হয়েছে!' : 'কপি করুন'}
                       </button>

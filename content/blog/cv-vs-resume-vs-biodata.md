@@ -6,7 +6,7 @@ publishDate: 2026-11-26
 author: দেলোয়ার হাসান শিশির
 primaryKeyword: cv vs resume vs biodata
 secondaryKeywords: [cv vs resume vs biodata bangladesh, cv resume biodata পার্থক্য, সিভি রিজিউমে বায়োডাটার পার্থক্য, difference between cv and resume, biodata vs cv, biodata format for job, বিয়ের সিভি]
-metaTitle: "CV vs Resume vs Biodata: পার্থক্য কী, কোনটা কখন (বাংলাদেশ ২০২৬)"
+metaTitle: "CV vs Resume vs Biodata (২০২৬): পার্থক্য কী ও কোনটা কখন দেবেন?"
 metaDescription: "CV, resume ও biodata-র পার্থক্য এক টেবিলে: দৈর্ঘ্য, তথ্য, কোনটা চাকরিতে আর কোনটা বিয়েতে। বাংলাদেশের জন্য কোনটা কখন, নমুনাসহ।"
 cta: Builder
 ---

@@ -6,7 +6,7 @@ publishDate: 2026-12-15
 author: দেলোয়ার হাসান শিশির
 primaryKeyword: career goals in cv
 secondaryKeywords: [career goals for resume, career aim for resume, career goals and objectives for resume, goal in resume examples, resume goals sample]
-metaTitle: "Career Goal ও Career Aim: CV-র জন্য ১৫টি উদাহরণ"
+metaTitle: "Career Goal ও Career Aim (২০২৬): CV-র জন্য ১৫টি কপি-পেস্ট উদাহরণ"
 metaDescription: "Career goals in CV কীভাবে লিখবেন? Career goal, career aim ও objective-এর পার্থক্য, স্বল্প ও দীর্ঘমেয়াদি লক্ষ্যের ১৫টি কাল্পনিক উদাহরণসহ গাইড।"
 cta: Builder
 ---

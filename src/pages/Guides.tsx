@@ -90,7 +90,7 @@ export function GuidePage({ slug }: { slug: string }) {
   const { t, lang } = useLang();
   const g = findGuide(slug);
   useEffect(() => {
-    if (g) setPageMeta(g.title.bn, g.summary, `/guides/${g.slug}`);
+    if (g) setPageMeta(g.seo?.title ?? g.title.bn, g.seo?.description ?? g.summary, `/guides/${g.slug}`);
   }, [g]);
   if (!g) return <NotFound />;
   const more = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
@@ -119,6 +119,18 @@ export function GuidePage({ slug }: { slug: string }) {
         )}
         <p className="text-xl text-muted">{g.summary}</p>
         {g.body.map((b, i) => <BlockView key={i} b={b} />)}
+
+        {g.faqs && g.faqs.length > 0 && (
+          <section className="mt-12 space-y-4">
+            <h2 className="font-display text-2xl">{t({ en: 'Frequently asked questions', bn: 'সাধারণ প্রশ্ন ও উত্তর' })}</h2>
+            {g.faqs.map((f) => (
+              <div key={f.q} className="rounded-xl bg-mist p-5 ring-1 ring-line">
+                <h3 className="font-semibold text-ink">{f.q}</h3>
+                <p className="mt-1.5 text-base text-muted">{f.a}</p>
+              </div>
+            ))}
+          </section>
+        )}
 
         <div className="mt-14 flex flex-col items-start gap-4 rounded-2xl bg-leaf-dark px-7 py-7 text-white sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-xl">{t({ en: 'Ready for the next step?', bn: 'পরের ধাপের জন্য প্রস্তুত?' })}</p>

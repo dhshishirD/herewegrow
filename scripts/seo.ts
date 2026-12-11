@@ -649,10 +649,27 @@ function pages(): Page[] {
     : `<p>${esc(b.tip)}</p>`;
   for (const g of GUIDES) {
     const url = `${SITE}/guides/${g.slug}`;
+    let secIdx = 0;
+    const h2Ids: { id: string; text: string }[] = [];
+    const guideBlockHtml = (b: Block) => {
+      if ('h2' in b) {
+        const id = `sec-${++secIdx}`;
+        h2Ids.push({ id, text: b.h2 });
+        return `<h2 id="${id}">${esc(b.h2)}</h2>`;
+      }
+      return blockHtml(b);
+    };
+    const bodyBlocks = g.body.map(guideBlockHtml).join('');
+    const toc = h2Ids.length >= 4
+      ? `<nav aria-label="সূচিপত্র"><p><strong>সূচিপত্র</strong></p><ul>${h2Ids.map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ul></nav>`
+      : '';
+    const faqsHtml = g.faqs?.length
+      ? `<h2>সাধারণ প্রশ্ন ও উত্তর</h2>${g.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}`
+      : '';
     list.push({
       path: `/guides/${g.slug}`,
       ...seo(`/guides/${g.slug}`),
-      body: `<article lang="bn"><h1>${esc(g.title.bn)}</h1><p>${esc(g.summary)}</p>${g.body.map(blockHtml).join('')}<p>${link(g.cta.href, g.cta.label.bn)}</p>${g.related?.length ? `<h2>আরও পড়ুন</h2><ul>${g.related.map((r) => `<li>${link(r.href, r.label.bn)}</li>`).join('')}</ul>` : ''}</article>`,
+      body: `<article lang="bn"><h1>${esc(g.title.bn)}</h1><p><strong>লেখক:</strong> ${link('/about', 'দেলোয়ার হাসান শিশির')} · <strong>সর্বশেষ আপডেট:</strong> ${esc(g.updated ?? g.date)}</p><p>${esc(g.summary)}</p>${toc}${bodyBlocks}${faqsHtml}<p>${link(g.cta.href, g.cta.label.bn)}</p>${g.related?.length ? `<h2>আরও পড়ুন</h2><ul>${g.related.map((r) => `<li>${link(r.href, r.label.bn)}</li>`).join('')}</ul>` : ''}</article>`,
       jsonLd: [
         {
           '@type': 'Article',
@@ -667,6 +684,9 @@ function pages(): Page[] {
           author: { '@type': 'Person', name: 'Daloyar Hassan Shishir', url: `${SITE}/about` },
           publisher: { '@id': `${SITE}/#org` },
         },
+        ...(g.faqs?.length
+          ? [{ '@type': 'FAQPage', mainEntity: g.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]
+          : []),
         crumbs([['HereWeGrow', '/'], ['Career guides', '/guides'], [g.title.en, `/guides/${g.slug}`]]),
       ],
       priority: 0.8,

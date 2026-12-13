@@ -187,6 +187,7 @@ export function AdminCircularsPage() {
         ok?: boolean;
         fetchedChars?: number;
         aiUsed?: boolean;
+        aiError?: string;
         draft?: {
           employer: string;
           title_en: string;
@@ -236,7 +237,7 @@ export function AdminCircularsPage() {
           documents: d.documents.join(', '),
           status: 'active',
         }));
-        setMsg(`AI filled (${data.fetchedChars ?? 0} chars read${data.aiUsed ? ', Workers AI' : ', fallback'}). Review & Save!`);
+        setMsg(`AI filled (${data.fetchedChars ?? 0} chars read${data.aiUsed ? ', Workers AI' : `, fallback${data.aiError ? `: ${data.aiError}` : ''}`}). Review & Save!`);
       } else {
         setMsg('AI draft failed.');
       }

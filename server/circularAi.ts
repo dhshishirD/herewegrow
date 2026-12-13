@@ -55,28 +55,32 @@ export function htmlToPlainText(html: string): string {
 }
 
 async function fetchCircularText(url: string): Promise<{ text: string; fetched: boolean }> {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 9000);
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; HereWeGrowJobBot/1.0; +https://herewegrow.pro)',
-        Accept: 'text/html,application/xhtml+xml,text/plain',
-      },
-    });
-    clearTimeout(timer);
-    if (!res.ok) return { text: '', fetched: false };
-    const ct = res.headers.get('content-type') ?? '';
-    if (ct.includes('pdf') || !ct.includes('text') && !ct.includes('html') && !ct.includes('xml')) {
-      return { text: '', fetched: false };
+  const candidates = url.startsWith('http://') ? [url.replace(/^http:\/\//i, 'https://'), url] : [url];
+  for (const target of candidates) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 9000);
+      const res = await fetch(target, {
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; HereWeGrowJobBot/1.0; +https://herewegrow.pro)',
+          Accept: 'text/html,application/xhtml+xml,text/plain',
+        },
+      });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const ct = res.headers.get('content-type') ?? '';
+      if (ct.includes('pdf') || (!ct.includes('text') && !ct.includes('html') && !ct.includes('xml'))) {
+        return { text: '', fetched: false };
+      }
+      const html = await res.text();
+      const plain = htmlToPlainText(html).slice(0, 6500);
+      if (plain.length > 80) return { text: plain, fetched: true };
+    } catch {
+      // try next candidate
     }
-    const html = await res.text();
-    const plain = htmlToPlainText(html).slice(0, 6500);
-    return { text: plain, fetched: plain.length > 80 };
-  } catch {
-    return { text: '', fetched: false };
   }
+  return { text: '', fetched: false };
 }
 
 function extractJsonObject(raw: string): Record<string, unknown> | null {
@@ -111,7 +115,7 @@ const JOB_HINT_RE = /\b(job|jobs|career|careers|recruit|recruitment|vacancy|vaca
 export async function generateCircularDraft(
   ai: AiBinding | undefined,
   input: CircularDraftInput,
-): Promise<{ draft: CircularDraftResult; fetchedChars: number; aiUsed: boolean }> {
+): Promise<{ draft: CircularDraftResult; fetchedChars: number; aiUsed: boolean; aiError?: string }> {
   if (NON_JOB_RE.test(input.link_title) && !JOB_HINT_RE.test(input.link_title)) {
     return {
       draft: {
@@ -205,7 +209,8 @@ Circular URL: ${input.link_url}
 Extracted Page Text (${fetched.fetched ? 'fetched live' : 'page text unavailable, infer carefully from title/employer without inventing dates/salaries'}):
 ${fetched.text || '(No text extracted — use only employer, sector, and link title; leave deadline as "" and salary/vacancies as "Not stated in circular".)'}`;
 
-  const models = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct'];
+  const models = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct-fast', '@cf/meta/llama-3.1-8b-instruct'];
+  let lastErr = '';
   for (const model of models) {
     try {
       const res = (await ai.run(model, {
@@ -215,10 +220,26 @@ ${fetched.text || '(No text extracted — use only employer, sector, and link ti
         ],
         max_tokens: 1800,
         temperature: 0.2,
-      })) as { response?: string } | string;
-      const rawText = typeof res === 'string' ? res : typeof res?.response === 'string' ? res.response : '';
-      const parsed = extractJsonObject(rawText);
-      if (!parsed) continue;
+      })) as { response?: unknown; choices?: { message?: { content?: string } }[] } | string;
+
+      let parsed: Record<string, unknown> | null = null;
+      if (typeof res === 'string') {
+        parsed = extractJsonObject(res);
+      } else if (res && typeof res.response === 'object' && res.response !== null && !Array.isArray(res.response)) {
+        parsed = res.response as Record<string, unknown>;
+      } else {
+        const rawText =
+          typeof res?.response === 'string'
+            ? res.response
+            : typeof res?.choices?.[0]?.message?.content === 'string'
+              ? res.choices[0].message.content
+              : '';
+        parsed = extractJsonObject(rawText);
+      }
+      if (!parsed) {
+        lastErr = `${model}: unparseable JSON`;
+        continue;
+      }
 
       const rawDeadline = str(parsed.deadline, '');
       const validDeadline = /^\d{4}-\d{2}-\d{2}$/.test(rawDeadline) ? rawDeadline : '';
@@ -253,10 +274,10 @@ ${fetched.text || '(No text extracted — use only employer, sector, and link ti
         fetchedChars: fetched.text.length,
         aiUsed: true,
       };
-    } catch {
-      // try fallback model
+    } catch (err) {
+      lastErr = `${model}: ${err instanceof Error ? err.message : String(err)}`;
     }
   }
 
-  return { draft: fallbackDraft, fetchedChars: fetched.text.length, aiUsed: false };
+  return { draft: fallbackDraft, fetchedChars: fetched.text.length, aiUsed: false, aiError: lastErr };
 }

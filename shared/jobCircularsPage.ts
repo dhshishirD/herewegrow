@@ -132,7 +132,111 @@ export const JOB_CIRCULARS_LINKS: { href: string; text: string }[] = [
   { href: '/builder', text: 'ফ্রি অনলাইন সিভি বিল্ডার' },
   { href: '/templates', text: 'সব সিভি টেমপ্লেট (ব্যাংক, এনজিও, ফ্রেশার)' },
   { href: '/europass-cv', text: 'ইউরোপাস সিভি ফরম্যাট ও ফ্রি মেকার' },
+  { href: '/interview-questions-bangladesh', text: 'ইন্টারভিউ প্রশ্ন ও উত্তর ২০২৬' },
   { href: '/careers/bcs-cadre-overview', text: 'বিসিএস ক্যাডার গাইড ও বেতন ২০২৬' },
   { href: '/careers/bank-officer', text: 'ব্যাংক অফিসার ক্যারিয়ার ও বেতন ২০২৬' },
   { href: '/blog/job-application-email', text: 'ইমেইলে চাকরির আবেদন ও কপি-পেস্ট নমুনা' },
+];
+
+export interface AgeResult {
+  years: number;
+  months: number;
+  days: number;
+}
+
+/** Exact calendar age on a circular cut-off date (for Govt/BCS age-limit checks). Returns null if invalid or DOB > cut-off. */
+export function calculateAgeOnDate(dobIso: string, cutoffIso: string): AgeResult | null {
+  const m1 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dobIso.trim());
+  const m2 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(cutoffIso.trim());
+  if (!m1 || !m2) return null;
+  const dob = new Date(Date.UTC(+m1[1], +m1[2] - 1, +m1[3]));
+  const cut = new Date(Date.UTC(+m2[1], +m2[2] - 1, +m2[3]));
+  if (Number.isNaN(dob.getTime()) || Number.isNaN(cut.getTime()) || dob > cut) return null;
+
+  let years = cut.getUTCFullYear() - dob.getUTCFullYear();
+  let months = cut.getUTCMonth() - dob.getUTCMonth();
+  let days = cut.getUTCDate() - dob.getUTCDate();
+
+  if (days < 0) {
+    const prevMonthLastDay = new Date(Date.UTC(cut.getUTCFullYear(), cut.getUTCMonth(), 0)).getUTCDate();
+    days += prevMonthLastDay;
+    months -= 1;
+  }
+  if (months < 0) {
+    months += 12;
+    years -= 1;
+  }
+  return { years, months, days };
+}
+
+/** Quick client-side red-flag scan for suspicious circular messages before opening /tools/scam-shield. */
+export function quickScamScan(raw: string): string[] {
+  const text = raw.toLowerCase();
+  if (!text.trim()) return [];
+  const flags: string[] = [];
+  if (/bkash|nagad|rocket|বিকাশ|নগদ|রকেট|registration fee|রেজিস্ট্রেশন ফি|জামানত/.test(text)) {
+    flags.push('বিকাশ/নগদ বা অগ্রিম ফি চাওয়া হয়েছে — আসল নিয়োগদাতা আগে টাকা চায় না।');
+  }
+  if (/no interview|ইন্টারভিউ ছাড়া|ইন্টারভিউ ছাড়া|guaranteed job|১০০% চাকরি|চাকরির নিশ্চয়তা|সরাসরি নিয়োগ/.test(text)) {
+    flags.push('পরীক্ষা বা ইন্টারভিউ ছাড়া নিশ্চিত চাকরি/ভিসার দাবি একটি বড় প্রতারণার লক্ষণ।');
+  }
+  if (/@gmail\.com|@yahoo\.com|@hotmail\.com/.test(text)) {
+    flags.push('ফ্রি ব্যক্তিগত ইমেইল (@gmail/@yahoo) ব্যবহার করা হয়েছে — অফিসিয়াল ডোমেইন যাচাই করুন।');
+  }
+  return flags;
+}
+
+export interface SectorKit {
+  id: OfficialPortal['id'];
+  title: string;
+  steps: string[];
+  primaryLink: { href: string; label: string };
+  secondaryLink: { href: string; label: string };
+}
+
+export const SECTOR_KITS: SectorKit[] = [
+  {
+    id: 'govt',
+    title: 'সরকারি ও Teletalk আবেদন কিট',
+    steps: [
+      '৩০০×৩০০ পিক্সেল ছবি (≤১০০ KB) ও ৩০০×৮০ পিক্সেল স্বাক্ষর (≤৬০ KB) তৈরি করুন।',
+      'আবেদনের কাট-অফ তারিখে আপনার বয়স সীমা ঠিক আছে কি না ক্যালকুলেটরে যাচাই করুন।',
+      'User ID পাওয়ার ৭২ ঘণ্টার মধ্যে Teletalk প্রিপেইড SMS-এ ফি পরিশোধ করে Applicant’s Copy সংরক্ষণ করুন।',
+    ],
+    primaryLink: { href: '/tools/photo-signature-resizer', label: 'ছবি ও স্বাক্ষর রিসাইজ করুন' },
+    secondaryLink: { href: '/blog/photo-signature-size', label: 'টেলিটক ছবির নিয়ম পড়ুন' },
+  },
+  {
+    id: 'bank',
+    title: 'ব্যাংক জব আবেদন কিট (Govt & Private MTO)',
+    steps: [
+      'সরকারি ব্যাংকের জন্য বাংলাদেশ ব্যাংক eRecruitment পোর্টালে CV ID আপডেট রাখুন।',
+      'প্রাইভেট ব্যাংক ও MTO পদের জন্য ১–২ পৃষ্ঠার ATS-ফ্রেন্ডলি ব্যাংকিং সিভি তৈরি করুন।',
+      'ইমেইল বা পোর্টালে আবেদনের আগে ব্যাংকিং ভাইভা ও KYC/CRR/SLR প্রশ্ন দেখে নিন।',
+    ],
+    primaryLink: { href: '/guides/bank-job-cv-format', label: 'ব্যাংক সিভি গাইড' },
+    secondaryLink: { href: '/careers/bank-officer', label: 'ব্যাংক অফিসার বেতন ও গাইড' },
+  },
+  {
+    id: 'ngo',
+    title: 'এনজিও ও ডেভেলপমেন্ট আবেদন কিট (BRAC / INGO)',
+    steps: [
+      'বিজ্ঞপ্তির মূল দায়িত্ব ও ডোনার/ফিল্ড শর্তগুলোর সাথে আপনার সিভির বুলেট পয়েন্ট মেলান।',
+      'ফ্রেশার বা অভিজ্ঞ এনজিও সিভি ফরম্যাট ও ফ্রি CV চেকার দিয়ে ATS স্কোর যাচাই করুন।',
+      'ইমেইলে আবেদন করলে সাবজেক্ট লাইনে পদের নাম ও রেফারেন্স কোড সঠিকভাবে লিখুন।',
+    ],
+    primaryLink: { href: '/blog/ngo-job-cv', label: 'এনজিও সিভি লেখার নিয়ম' },
+    secondaryLink: { href: '/tools/cv-checker', label: 'ফ্রি CV চেকার' },
+  },
+  {
+    id: 'overseas',
+    title: 'বিদেশ ও BOESL বৈধ আবেদন কিট',
+    steps: [
+      'অভিবাসন ও বিদেশে চাকরির বিজ্ঞপ্তি সবসময় boesl.gov.bd বা BMET লাইসেন্স দিয়ে যাচাই করুন।',
+      'ইউরোপের জন্য Europass-ধাঁচের সিভি এবং গাল্ফ/মধ্যপ্রাচ্যের জন্য গাল্ফ সিভি ব্যবহার করুন।',
+      'ভিসা বা কাজের জন্য অগ্রিম টাকা চাইলে Scam Shield দিয়ে সতর্কতা যাচাই করুন।',
+    ],
+    primaryLink: { href: '/europass-cv', label: 'ইউরোপাস সিভি বানান' },
+    secondaryLink: { href: '/cv-for-gulf-jobs', label: 'গাল্ফ চাকরির সিভি' },
+  },
 ];

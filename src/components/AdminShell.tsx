@@ -10,6 +10,7 @@ const SECTIONS = [
   { href: '/admin/manual', label: 'Manual access' },
   { href: '/admin/partners', label: 'Partners' },
   { href: '/admin/careers', label: 'Career Hub' },
+  { href: '/admin/circulars', label: 'Circulars & Radar' },
   { href: '/admin/templates', label: 'Templates' },
   { href: '/admin/promos', label: 'Promo codes' },
   { href: '/admin/blog', label: 'Blog' },

@@ -1,0 +1,25 @@
+name: Job Radar (11 Sectors)
+
+on:
+  schedule:
+    # Twice daily: 04:00 UTC (10:00 AM BD) and 09:00 UTC (3:00 PM BD)
+    - cron: '0 4,9 * * *'
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Scan 88 verified employer portals
+        env:
+          RADAR_SECRET: ${{ secrets.RADAR_SECRET }}
+        run: |
+          if [ -n "$RADAR_SECRET" ]; then
+            node scripts/jobRadar.mjs --post
+          else
+            node scripts/jobRadar.mjs
+          fi

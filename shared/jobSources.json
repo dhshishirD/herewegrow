@@ -1,0 +1,530 @@
+[
+  {
+    "sector": "govt",
+    "name": "Teletalk AllJobs Portal",
+    "url": "https://alljobs.teletalk.com.bd",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "govt",
+    "name": "Ministry of Public Administration (MOPA)",
+    "url": "https://mopa.gov.bd/site/view/notices",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "govt",
+    "name": "Bangladesh Railway",
+    "url": "https://railway.gov.bd/site/view/notices",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "govt",
+    "name": "Bangladesh Power Development Board (BPDB)",
+    "url": "https://www.bpdb.gov.bd/site/view/notices",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "govt",
+    "name": "DPDC",
+    "url": "https://dpdc.org.bd/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bcs",
+    "name": "BPSC Teletalk Application",
+    "url": "https://bpsc.teletalk.com.bd",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "bcs",
+    "name": "NTRCA (Teacher Registration)",
+    "url": "https://ntrca.gov.bd/site/view/notices",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "bcs",
+    "name": "Bangladesh Judicial Service Commission (BJSC)",
+    "url": "https://www.bjsc.gov.bd",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bcs",
+    "name": "Anti-Corruption Commission (ACC / Dudok)",
+    "url": "https://acc.org.bd/site/view/notices",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bcs",
+    "name": "Bangladesh Securities & Exchange Commission (BSEC)",
+    "url": "https://sec.gov.bd",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "bcs",
+    "name": "BTRC (Telecom Regulatory)",
+    "url": "https://btrc.gov.bd/site/view/notices",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "bcs",
+    "name": "BEPZA",
+    "url": "https://bepza.gov.bd/job-circulars",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bank-govt",
+    "name": "Bangladesh Bank eRecruitment (BSC)",
+    "url": "https://erecruitment.bb.org.bd/onlineapp/joblist.php",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "bank-govt",
+    "name": "Bangladesh Bank Career Portal",
+    "url": "https://www.bb.org.bd/en/index.php/about/career",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "bank-govt",
+    "name": "Sonali Bank PLC",
+    "url": "https://www.sonalibank.com.bd",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bank-govt",
+    "name": "Janata Bank PLC",
+    "url": "https://www.jb.com.bd",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bank-govt",
+    "name": "Agrani Bank PLC",
+    "url": "https://www.agranibank.org",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bank-govt",
+    "name": "Rupali Bank PLC",
+    "url": "https://www.rupalibank.org",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bank-govt",
+    "name": "Probashi Kallyan Bank",
+    "url": "https://pkb.gov.bd",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "bank-private",
+    "name": "BRAC Bank PLC",
+    "url": "https://www.bracbank.com/en/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "bank-private",
+    "name": "Dutch-Bangla Bank PLC (DBBL)",
+    "url": "https://app.dutchbanglabank.com/Online_Job/",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "bank-private",
+    "name": "City Bank PLC",
+    "url": "https://www.thecitybank.com/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "bank-private",
+    "name": "Eastern Bank PLC (EBL)",
+    "url": "https://www.ebl.com.bd/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "bank-private",
+    "name": "Prime Bank PLC",
+    "url": "https://www.primebank.com.bd/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "bank-private",
+    "name": "Mutual Trust Bank PLC (MTB)",
+    "url": "https://www.mutualtrustbank.com/career/",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bank-private",
+    "name": "Bank Asia PLC",
+    "url": "https://www.bankasia-bd.com/about/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bank-private",
+    "name": "IDLC Finance PLC",
+    "url": "https://www.idlc.com/careers",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "bank-private",
+    "name": "IPDC Finance PLC",
+    "url": "https://www.ipdcbd.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "ngo",
+    "name": "BRAC",
+    "url": "https://careers.brac.net",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "ngo",
+    "name": "icddr,b",
+    "url": "https://career.icddrb.org",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "ngo",
+    "name": "TMSS",
+    "url": "https://tmss-bd.org/career/",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "ngo",
+    "name": "CARE Bangladesh",
+    "url": "https://career.carebangladesh.org/",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "ngo",
+    "name": "UNICEF Bangladesh",
+    "url": "https://jobs.unicef.org/en-us/listing/",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "ngo",
+    "name": "Plan International Bangladesh",
+    "url": "https://jobs.plan-international.org",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "ngo",
+    "name": "ActionAid Bangladesh",
+    "url": "https://jobs.actionaidbd.org",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "pharma",
+    "name": "Square Pharmaceuticals PLC",
+    "url": "http://career.squarepharma.com.bd/",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "pharma",
+    "name": "Incepta Pharmaceuticals Ltd.",
+    "url": "https://www.inceptapharma.com/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "pharma",
+    "name": "Beximco Pharmaceuticals Ltd.",
+    "url": "https://www.beximcopharma.com/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "pharma",
+    "name": "Renata PLC",
+    "url": "https://renata-ltd.com/career/",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "pharma",
+    "name": "Healthcare Pharmaceuticals Ltd. (HPL)",
+    "url": "https://www.hplbd.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "pharma",
+    "name": "Aristopharma Ltd.",
+    "url": "https://www.aristopharma.com/page/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "pharma",
+    "name": "Acme Laboratories Ltd.",
+    "url": "https://www.acmeglobal.com/career/",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "pharma",
+    "name": "Eskayef Pharmaceuticals (SK+F)",
+    "url": "https://www.skfbd.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "pharma",
+    "name": "Opsonin Pharma Ltd.",
+    "url": "https://www.opsonin-pharma.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "pharma",
+    "name": "Drug International Ltd.",
+    "url": "https://www.drug-international.com",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "pharma",
+    "name": "Radiant Pharmaceuticals Ltd.",
+    "url": "https://www.radiantpharmabd.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "healthcare",
+    "name": "DGHS (Directorate General of Health Services)",
+    "url": "https://dghs.gov.bd/site/view/notices",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "healthcare",
+    "name": "Evercare Hospital Dhaka",
+    "url": "https://www.evercarebd.com/dhaka/career/",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "healthcare",
+    "name": "Square Hospitals Ltd.",
+    "url": "https://www.squarehospital.com/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "healthcare",
+    "name": "Labaid Group / Hospital",
+    "url": "https://labaidgroup.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "healthcare",
+    "name": "Popular Diagnostic & Hospital",
+    "url": "https://www.populardiagnostic.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "healthcare",
+    "name": "Ibn Sina Trust",
+    "url": "https://career.ibnsinatrust.com",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "healthcare",
+    "name": "Asgar Ali Hospital",
+    "url": "https://www.asgaralihospital.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "healthcare",
+    "name": "BRB Hospitals Ltd.",
+    "url": "https://www.brbhospital.com/career",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "healthcare",
+    "name": "Praava Health",
+    "url": "https://www.praavahealth.com/careers",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "rmg",
+    "name": "DBL Group",
+    "url": "https://www.dbl-group.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "rmg",
+    "name": "Ha-Meem Group",
+    "url": "https://jobs.hameemgroup.com",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "rmg",
+    "name": "Beximco Textiles & Apparel",
+    "url": "https://www.beximco.com",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "rmg",
+    "name": "Fakir Apparels Ltd.",
+    "url": "https://www.fakirapparels.com",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "rmg",
+    "name": "Epyllion Group",
+    "url": "https://www.epylliongroup.com/career.php",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "rmg",
+    "name": "Pacific Jeans Group",
+    "url": "https://www.pacificjeans.com/career",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "rmg",
+    "name": "Viyellatex Group",
+    "url": "https://www.viyellatexgroup.com/career",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "rmg",
+    "name": "Snowtex Group",
+    "url": "https://www.jobs.snowtexinfo.com",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "rmg",
+    "name": "Aarong (BRAC Social Enterprise)",
+    "url": "https://www.aarong.com/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "rmg",
+    "name": "Apex Footwear Ltd.",
+    "url": "https://www.apexfootwearltd.com",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "rmg",
+    "name": "BGMEA (Industry & Job Portal)",
+    "url": "https://www.bgmea.com.bd",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "defense",
+    "name": "Bangladesh Army",
+    "url": "https://joinbangladesharmy.army.mil.bd",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "defense",
+    "name": "Bangladesh Navy",
+    "url": "https://joinnavy.navy.mil.bd",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "defense",
+    "name": "Bangladesh Air Force",
+    "url": "https://joinairforce.baf.mil.bd",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "defense",
+    "name": "Bangladesh Police",
+    "url": "https://www.police.gov.bd/en/recruitment",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "defense",
+    "name": "Bangladesh Ansar & VDP",
+    "url": "https://ansarvdp.gov.bd/site/view/notices",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "defense",
+    "name": "Fire Service & Civil Defence",
+    "url": "https://fireservice.gov.bd/site/view/notices",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "defense",
+    "name": "US-Bangla Airlines",
+    "url": "https://usbair.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "defense",
+    "name": "Civil Aviation Authority (CAAB)",
+    "url": "https://caab.gov.bd",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "overseas",
+    "name": "BOESL (Govt Overseas Recruitment)",
+    "url": "https://boesl.gov.bd/site/view/notices",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "overseas",
+    "name": "Ministry of Expatriates' Welfare",
+    "url": "https://probashi.gov.bd/site/view/notices",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "overseas",
+    "name": "Ami Probashi Portal",
+    "url": "https://www.amiprobashi.com",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "overseas",
+    "name": "BAIRA (Licensed Agencies Registry)",
+    "url": "https://www.baira.org.bd",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "overseas",
+    "name": "Europass Official Portal (EU Reference)",
+    "url": "https://europass.europa.eu/en",
+    "freq": "Weekly"
+  },
+  {
+    "sector": "overseas",
+    "name": "EPS Korea (BOESL Korea Desk)",
+    "url": "https://boesl.gov.bd",
+    "freq": "Daily (10 AM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Grameenphone Ltd.",
+    "url": "https://www.grameenphone.com/about/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Banglalink",
+    "url": "https://fa-esth-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Nagad",
+    "url": "https://nagad.com.bd/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Pathao",
+    "url": "https://careers.pathao.com/",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Akij Group / Akij Venture",
+    "url": "https://www.akij.net/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Bashundhara Group",
+    "url": "https://apply.bashundhara.com",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "PRAN-RFL Group",
+    "url": "https://www.pranrflgroup.com/career",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Meghna Group of Industries (MGI)",
+    "url": "https://www.mgi.org/career",
+    "freq": "2x/Week"
+  }
+]

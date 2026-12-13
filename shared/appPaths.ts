@@ -4,7 +4,7 @@
 
 export const APP_ONLY_PATHS = [
   '/order', '/account', '/payment/success', '/payment/cancel',
-  '/admin', '/admin/careers', '/admin/promos', '/admin/templates', '/admin/blog', '/admin/customers', '/admin/manual', '/admin/partners',
+  '/admin', '/admin/careers', '/admin/circulars', '/admin/promos', '/admin/templates', '/admin/blog', '/admin/customers', '/admin/manual', '/admin/partners',
 ];
 
 /** Addresses with a code or sub-path that cannot be listed: the Worker answers these with the app shell. */

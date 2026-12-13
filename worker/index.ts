@@ -11,6 +11,8 @@ import { serveCareersIndex } from '../server/careerIndex';
 import { handlePromo } from '../server/promoHandlers';
 import { handleAuth } from '../server/authHandlers';
 import { handleContact } from '../server/contact';
+import { jobsSitemap, serveCircularPage, serveJobsIndex } from '../server/circulars';
+import { handleCircularsAdmin } from '../server/circularsAdmin';
 import { handleJobAlertSubscribe, handleJobAlertUnsubscribe } from '../server/jobAlerts';
 import { handleSalaryReport } from '../server/salaryReports';
 import { handleTrack } from '../server/analyticsHandlers';
@@ -36,6 +38,7 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
     const { pathname } = new URL(request.url);
 
     if (pathname.startsWith('/api/')) {
+      if (pathname === '/api/admin/circulars' || pathname.startsWith('/api/admin/circulars/')) return handleCircularsAdmin(request, env, pathname);
       if (pathname === '/api/admin/blog' || pathname.startsWith('/api/admin/blog/')) return handleAdminBlog(request, env, pathname);
       if (pathname.startsWith('/api/admin/')) return handleAdmin(request, env, pathname);
       if (pathname === '/api/template-overrides' && request.method === 'GET') return handleTemplateOverrides(env);
@@ -79,6 +82,12 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
       if (moved) return Response.redirect(new URL(moved, request.url).toString(), 301);
       if (pathname === '/sitemap-careers.xml') return careersSitemap(env);
       if (pathname === '/sitemap-blog.xml') return blogSitemap(env);
+      if (pathname === '/sitemap-jobs.xml') return jobsSitemap(env);
+      if (pathname === '/jobs' || pathname === '/jobs/') return serveJobsIndex(env);
+      if (pathname.startsWith('/jobs/')) {
+        const jobPage = await serveCircularPage(env, pathname);
+        if (jobPage) return jobPage;
+      }
       if (pathname === '/blog' || pathname.startsWith('/blog/')) return serveBlog(request, env, pathname);
       if (pathname === '/careers' || pathname === '/careers/') return serveCareersIndex(env);
       const page = await serveCareerPage(env, pathname);

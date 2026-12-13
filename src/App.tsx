@@ -82,6 +82,8 @@ const PartnerRoute = lazy(() => import('./pages/Partner').then((m) => ({ default
 const PartnerIntake = lazy(() => import('./pages/PartnerIntake').then((m) => ({ default: m.PartnerIntake })));
 const AdminPartnersLazy = lazy(() => import('./pages/AdminPartners').then((m) => ({ default: m.AdminPartnersPage })));
 const AdminPartnersPage = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><AdminPartnersLazy /></Suspense>;
+const AdminCircularsLazy = lazy(() => import('./pages/AdminCirculars').then((m) => ({ default: m.AdminCircularsPage })));
+const AdminCircularsPage = () => <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}><AdminCircularsLazy /></Suspense>;
 const Landing = lazy(() => import('./pages/ProfileLanding'));
 const LinkedInPage = () => <Suspense fallback={<div className="lux-band min-h-[70vh]" />}><Landing kind="linkedin" /></Suspense>;
 const Abroad = lazy(() => import('./pages/AbroadLanding'));
@@ -112,6 +114,7 @@ const ROUTES: Record<string, () => JSX.Element> = {
   '/pro': ProPage,
   '/admin': AdminDashboardPage,
   '/admin/careers': AdminCareersPage,
+  '/admin/circulars': AdminCircularsPage,
   '/admin/promos': AdminPromosPage,
   '/admin/templates': AdminTemplatesPage,
   '/admin/blog': AdminBlogPage,

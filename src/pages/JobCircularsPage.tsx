@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BlockView, FaqView, Foot, LINK } from '../components/seo/Blocks';
 import { StickyBar } from '../components/seo/StickyBar';
+import { JobAlertCard } from '../components/JobAlertCard';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
 import { track } from '../lib/track';
@@ -194,6 +195,9 @@ export function JobCircularsPage() {
             </Link>
           </div>
         </section>
+
+        {/* Job Alert Subscription */}
+        <JobAlertCard defaultSector="all" />
 
         {/* Sector Application Kits */}
         <section id="kits" className="space-y-4">

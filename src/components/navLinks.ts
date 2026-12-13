@@ -18,6 +18,8 @@ export const RESOURCE_LINKS: NavLink[] = [
   { href: '/guides', label: { en: 'Career guides', bn: 'ক্যারিয়ার গাইড' } },
   { href: '/blog', label: { en: 'Blog', bn: 'ব্লগ' } },
   { href: '/careers', label: { en: 'Career roles and salaries', bn: 'ক্যারিয়ার রোল ও বেতন' } },
+  { href: '/job-circular-bangladesh', label: { en: 'Job circulars BD', bn: 'জব সার্কুলার বাংলাদেশ' } },
+  { href: '/interview-questions-bangladesh', label: { en: 'Interview Q&A', bn: 'ইন্টারভিউ প্রশ্ন ও উত্তর' } },
   { href: '/about', label: { en: 'About us', bn: 'আমাদের কথা' } },
 ];
 

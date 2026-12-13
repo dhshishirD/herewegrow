@@ -100,8 +100,8 @@ const STATIC: Record<string, RouteSeo> = {
     description: 'সিভির জন্য পেশাদার ছবি বানান: ব্যাকগ্রাউন্ড সরিয়ে সাদা বা হালকা রং, ৪:৫ ও ১:১ ফ্রেম। ফ্রি, ব্রাউজারেই চলে, ছবি আপলোড হয় না। Professional photo for CV.',
   },
   '/tools/passport-size-photo-maker': {
-    title: 'পাসপোর্ট সাইজ ছবি মেকার | Passport size photo maker | HereWeGrow',
-    description: 'অনলাইনে পাসপোর্ট সাইজ ছবি (৩৫×৪৫ মিমি), স্ট্যাম্প সাইজ ও ২×২ ইঞ্চি বানান। ফ্রি, ব্রাউজারেই চলে, ছবি আপলোড হয় না। Free passport photo maker.',
+    title: 'পাসপোর্ট সাইজ ছবি তৈরি (35×45 mm) | Passport Photo Maker',
+    description: 'ফ্রিতে অনলাইনে পাসপোর্ট সাইজ ছবি তৈরি করুন (৩৫×৪৫ মিমি), স্ট্যাম্প সাইজ ও ২×২ ইঞ্চি। ব্রাউজারেই চলে, ছবি আপলোড হয় না।',
   },
 };
 

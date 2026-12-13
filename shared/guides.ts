@@ -133,6 +133,8 @@ export const GUIDES: Guide[] = [
       { href: '/guides/ats-friendly-cv', label: { bn: 'ATS-ফ্রেন্ডলি সিভি কী, আর কেন দরকার', en: 'ATS-friendly CV' } },
       { href: '/guides/fresher-cv-guide', label: { bn: 'ফ্রেশারের সিভি কীভাবে লিখবেন', en: 'Fresher CV guide' } },
       { href: '/top-companies-salary-bangladesh', label: { bn: 'টপ ব্যাংক ও কোম্পানির ফ্রেশার বেতন', en: 'Fresher salary at top companies' } },
+      { href: '/job-circular-bangladesh', label: { bn: 'ব্যাংক ও সরকারি জব সার্কুলার পোর্টাল', en: 'Bangladesh job circulars' } },
+      { href: '/interview-questions-bangladesh', label: { bn: 'ব্যাংক ও কর্পোরেট ইন্টারভিউ প্রশ্ন ও উত্তর', en: 'Interview Q&A' } },
       { href: '/tools/cv-checker', label: { bn: 'ফ্রি সিভি চেকার', en: 'CV checker' } },
     ],
     body: [
@@ -213,6 +215,8 @@ export const GUIDES: Guide[] = [
       { href: '/builder', label: { bn: 'ফ্রি সিভি বিল্ডার', en: 'Free CV builder' } },
       { href: '/guides/common-cv-mistakes', label: { bn: 'সিভির ১০টি সাধারণ ভুল', en: 'Common CV mistakes' } },
       { href: '/guides/bank-job-cv-format', label: { bn: 'ব্যাংক জবের সিভি ফরম্যাট', en: 'Bank job CV format' } },
+      { href: '/interview-questions-bangladesh', label: { bn: 'ফ্রেশার ইন্টারভিউ প্রশ্ন ও উত্তর (২০২৬)', en: 'Fresher interview Q&A' } },
+      { href: '/job-circular-bangladesh', label: { bn: 'বাংলাদেশ জব সার্কুলার পোর্টাল', en: 'Job circulars Bangladesh' } },
       { href: '/tools/cv-checker', label: { bn: 'ফ্রি সিভি চেকার', en: 'CV checker' } },
     ],
     body: [

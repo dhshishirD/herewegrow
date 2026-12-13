@@ -105,10 +105,41 @@ const strArr = (v: unknown, fallback: string[]) =>
         .slice(0, 10)
     : fallback;
 
+const NON_JOB_RE = /\b(election|ballot|voter|tender|rfq|eoi|privacy|terms|cookie|about us|contact us|login|sign in|annual report|audit|procurement notice)\b|নির্বাচন|খসড়া|খসড়া|মতামত|দরপত্র|টেন্ডার/i;
+const JOB_HINT_RE = /\b(job|jobs|career|careers|recruit|recruitment|vacancy|vacancies|hiring|apply|officer|engineer|manager|assistant|trainee|intern|nurse|doctor|pharmacist|instructor|teacher|circular)\b|নিয়োগ|নিয়োগ|চাকরি|সার্কুলার|পদ/i;
+
 export async function generateCircularDraft(
   ai: AiBinding | undefined,
   input: CircularDraftInput,
 ): Promise<{ draft: CircularDraftResult; fetchedChars: number; aiUsed: boolean }> {
+  if (NON_JOB_RE.test(input.link_title) && !JOB_HINT_RE.test(input.link_title)) {
+    return {
+      draft: {
+        is_job_circular: false,
+        employer: input.source_name,
+        title_en: input.link_title,
+        title_bn: input.link_title,
+        vacancies: '',
+        salary_text: '',
+        education: '',
+        experience: '',
+        age_cutoff: '',
+        deadline: '',
+        location: 'Bangladesh',
+        logo_url: '',
+        overview: '',
+        selection_process: '',
+        cv_tips: '',
+        how_to_apply: '',
+        skills: [],
+        documents: [],
+        faqs: [],
+      },
+      fetchedChars: 0,
+      aiUsed: false,
+    };
+  }
+
   const manualText = (input.raw_text ?? '').trim().slice(0, 6500);
   const fetched = manualText ? { text: manualText, fetched: true } : await fetchCircularText(input.link_url);
   const logoUrl = resolveEmployerLogo('', input.source_url || input.link_url);

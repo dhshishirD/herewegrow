@@ -294,6 +294,13 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
     return json({ ok: true });
   }
 
+  if (pathname === '/api/admin/circulars/delete' && request.method === 'POST') {
+    const body = (await request.json().catch(() => null)) as { id?: string } | null;
+    if (!body?.id) return json({ ok: false, error: 'invalid' }, 400);
+    await env.DB.prepare(`DELETE FROM circulars WHERE id = ?`).bind(body.id).run();
+    return json({ ok: true });
+  }
+
   if (pathname === '/api/admin/circulars/radar-ignore' && request.method === 'POST') {
     const body = (await request.json().catch(() => null)) as { id?: string } | null;
     if (!body?.id) return json({ ok: false, error: 'invalid' }, 400);

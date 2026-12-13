@@ -125,6 +125,15 @@ export function AdminCircularsPage() {
     void load();
   };
 
+  const deleteCircular = async (id: string) => {
+    await fetch('/api/admin/circulars/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    });
+    void load();
+  };
+
   const ignoreLead = async (id: string) => {
     await fetch('/api/admin/circulars/radar-ignore', {
       method: 'POST',
@@ -562,6 +571,11 @@ export function AdminCircularsPage() {
                     <button type="button" onClick={() => editCircular(c)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs">
                       Edit
                     </button>
+                    {c.status === 'draft' && (
+                      <button type="button" onClick={() => void setStatus(c.id, 'active')} className="btn btn-primary min-h-[34px] !px-3 !py-1 text-xs">
+                        Publish
+                      </button>
+                    )}
                     <button type="button" onClick={() => void notifySubscribers(c.sector, c.slug)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs">
                       Match Subscribers
                     </button>
@@ -574,6 +588,9 @@ export function AdminCircularsPage() {
                         Reopen
                       </button>
                     )}
+                    <button type="button" onClick={() => void deleteCircular(c.id)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs text-alert">
+                      Delete
+                    </button>
                   </div>
                 </div>
               ))}

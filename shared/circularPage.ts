@@ -28,13 +28,57 @@ export interface CircularRow {
   skills_json: string;
   documents_json: string;
   cv_preset: string;
+  logo_url?: string;
+  overview?: string;
+  selection_process?: string;
+  cv_tips?: string;
+  faqs_json?: string;
   status: 'active' | 'closed' | 'draft';
   created_at: number;
   updated_at: number;
   closed_at: number | null;
 }
 
-export type CircularSummary = Pick<CircularRow, 'slug' | 'title_bn' | 'title_en' | 'employer' | 'sector' | 'deadline' | 'vacancies' | 'status' | 'updated_at'>;
+export type CircularSummary = Pick<
+  CircularRow,
+  'slug' | 'title_bn' | 'title_en' | 'employer' | 'sector' | 'deadline' | 'vacancies' | 'status' | 'updated_at' | 'logo_url' | 'official_url'
+>;
+
+export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string): string {
+  const custom = (logoUrl ?? '').trim();
+  if (/^https?:\/\//i.test(custom)) return custom;
+  try {
+    if (officialUrl) {
+      const host = new URL(officialUrl).hostname.replace(/^www\./, '');
+      if (host) return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
+    }
+  } catch {
+    // ignore malformed URL
+  }
+  return '';
+}
+
+function logoBadgeHtml(employer: string, logoUrl?: string, officialUrl?: string, size: 'sm' | 'lg' = 'sm'): string {
+  const initials = employer
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? '')
+    .join('') || 'BD';
+  const resolved = resolveEmployerLogo(logoUrl, officialUrl);
+  const cls = size === 'lg' ? 'co-logo co-logo-lg' : 'co-logo';
+  const monoCls = size === 'lg' ? 'co-mono co-mono-lg' : 'co-mono';
+  if (!resolved) return `<span class="${monoCls}" aria-hidden="true">${esc(initials)}</span>`;
+  return `<img class="${cls}" src="${esc(resolved)}" alt="${esc(employer)} logo" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex'" /><span class="${monoCls}" style="display:none" aria-hidden="true">${esc(initials)}</span>`;
+}
+
+function renderParagraphs(text?: string): string {
+  const lines = (text ?? '')
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  return lines.map((l) => `<p>${esc(l)}</p>`).join('');
+}
 
 const ldJson = (data: unknown) =>
   JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
@@ -72,6 +116,12 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;ove
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0}
 .rel{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}.rel:hover{border-color:var(--blue)}
 .rel strong{display:block;font-size:.98rem}.rel span{font-size:.84rem;color:var(--muted)}
+.co-head{display:flex;align-items:center;gap:14px;margin:10px 0 6px}
+.co-row{display:flex;align-items:center;gap:10px}
+.co-logo{width:38px;height:38px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:4px;flex-shrink:0}
+.co-logo-lg{width:54px;height:54px;border-radius:12px;padding:6px}
+.co-mono{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:var(--navy);color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
+.co-mono-lg{width:54px;height:54px;border-radius:12px;font-size:1.05rem}
 footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);font-size:.875rem;max-width:820px;margin:0 auto}
 `;
 
@@ -86,7 +136,19 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
   const title = `${c.title_en} – ${c.employer} Job Circular | HereWeGrow`;
   const description = `${c.employer} job circular (${c.title_bn}): deadline ${c.deadline}, qualification ${c.education}. How to apply, required skills, CV format & documents.`;
 
+  const customFaqs: { q: string; a: string }[] = (() => {
+    try {
+      const parsed = JSON.parse(c.faqs_json || '[]');
+      return Array.isArray(parsed)
+        ? parsed.filter((f): f is { q: string; a: string } => Boolean(f && typeof f.q === 'string' && typeof f.a === 'string' && f.q.trim() && f.a.trim()))
+        : [];
+    } catch {
+      return [];
+    }
+  })();
+
   const faqs = [
+    ...customFaqs,
     {
       q: `${c.employer}-এ ${c.title_en} পদে আবেদনের শেষ তারিখ কবে?`,
       a: closed
@@ -131,16 +193,23 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
     },
   ];
 
+  const resolvedLogo = resolveEmployerLogo(c.logo_url, c.official_url);
+
   // Google requires JobPosting markup to be omitted on expired/closed circulars.
   if (!closed) {
     jsonLd.push({
       '@context': 'https://schema.org',
       '@type': 'JobPosting',
       title: c.title_en,
-      description: `${c.title_bn} at ${c.employer}. Education: ${c.education}. Experience: ${c.experience}.`,
+      description: `${c.overview ? `${c.overview} ` : ''}${c.title_bn} at ${c.employer}. Education: ${c.education}. Experience: ${c.experience}.`,
       datePosted: new Date(c.created_at).toISOString().slice(0, 10),
       validThrough: `${c.deadline}T23:59:59+06:00`,
-      hiringOrganization: { '@type': 'Organization', name: c.employer, sameAs: c.official_url },
+      hiringOrganization: {
+        '@type': 'Organization',
+        name: c.employer,
+        sameAs: c.official_url,
+        ...(resolvedLogo ? { logo: resolvedLogo } : {}),
+      },
       jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: c.location || 'Dhaka', addressCountry: 'BD' } },
     });
   }
@@ -170,6 +239,16 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
     ? `<h2>আবেদনের জন্য প্রয়োজনীয় কাগজপত্র (Documents Checklist)</h2><ul>${docs.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`
     : `<h2>আবেদনের জন্য প্রয়োজনীয় কাগজপত্র</h2><ul><li>আপডেটেড ATS-ফ্রেন্ডলি সিভি (PDF/Word)</li><li>পাসপোর্ট সাইজ ছবি ও স্বাক্ষর (অনলাইন ফর্মে ৩০০×৩০০ ও ৩০০×৮০ পিক্সেল)</li><li>জাতীয় পরিচয়পত্র (NID) ও শিক্ষাগত সনদের কপি</li></ul>`;
 
+  const overviewHtml = (c.overview ?? '').trim()
+    ? `<h2>চাকরির বিস্তারিত ও প্রতিষ্ঠানের পরিচিতি (Job Overview)</h2>${renderParagraphs(c.overview)}`
+    : '';
+  const selectionHtml = (c.selection_process ?? '').trim()
+    ? `<h2>নির্বাচন ও পরীক্ষা পদ্ধতি (Selection Process &amp; Exam Prep)</h2>${renderParagraphs(c.selection_process)}`
+    : '';
+  const cvTipsHtml = (c.cv_tips ?? '').trim()
+    ? `<h2>এই পদের জন্য সিভি ও ইন্টারভিউ টিপস (CV &amp; Interview Guide)</h2>${renderParagraphs(c.cv_tips)}`
+    : '';
+
   const applySteps = c.how_to_apply
     .split('\n')
     .map((l) => l.trim())
@@ -196,11 +275,12 @@ ${SHELL_HEAD}
 <main>
 <nav class="crumbs"><a href="/">Home</a> / <a href="/jobs">Jobs</a> / ${esc(c.employer)}</nav>
 <p style="margin-top:12px"><span class="badge ${closed ? 'badge-closed' : 'badge-open'}">${closed ? `Closed (${esc(c.deadline)})` : `Open · শেষ তারিখ: ${esc(c.deadline)}`}</span> <span class="crumbs"> · ${esc(sec.bn)}</span></p>
-<h1>${esc(c.title_bn)} — ${esc(c.employer)}</h1>
+<div class="co-head">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'lg')}<div><div class="crumbs">${esc(c.employer)} · ${esc(c.location)}</div><h1 style="margin:2px 0 0">${esc(c.title_bn)} — ${esc(c.employer)}</h1></div></div>
 <p>${esc(c.title_en)} at ${esc(c.employer)} (${esc(c.location)}). নিচে অফিসিয়াল সার্কুলারের বিস্তারিত, যোগ্যতা, আবেদন পদ্ধতি, সিভি গাইড ও প্রয়োজনীয় কাগজপত্র দেওয়া হলো।</p>
 ${closedBanner}
 ${applyCta}
 ${closed ? relatedHtml : ''}
+${overviewHtml}
 
 <h2>এক নজরে নিয়োগ বিজ্ঞপ্তি</h2>
 <table>
@@ -222,6 +302,8 @@ ${closed ? relatedHtml : ''}
 
 ${skillsHtml}
 ${docsHtml}
+${selectionHtml}
+${cvTipsHtml}
 
 <div class="card">
 <strong>এই পদের জন্য পেশাদার সিভি তৈরি করুন</strong>
@@ -250,7 +332,7 @@ export function renderJobsIndex(active: CircularSummary[], closed: CircularSumma
     ? `<div class="grid">${active
         .map(
           (c) =>
-            `<a class="rel" href="/jobs/${esc(c.slug)}"><span class="badge badge-open">Open · ${esc(c.deadline)}</span><strong style="margin-top:6px">${esc(c.title_bn)}</strong><span>${esc(c.employer)} · ${esc(sectorLabel(c.sector).bn)}</span></a>`,
+            `<a class="rel" href="/jobs/${esc(c.slug)}"><div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div><span class="badge badge-open">Open · ${esc(c.deadline)}</span><strong style="margin-top:4px">${esc(c.title_bn)}</strong><span>${esc(c.employer)} · ${esc(sectorLabel(c.sector).bn)}</span></div></div></a>`,
         )
         .join('')}</div>`
     : `<p class="card">নতুন ভেরিফায়েড সার্কুলার শীঘ্রই যুক্ত হচ্ছে। <a href="/job-circular-bangladesh#job-alerts">ফ্রি সেক্টর অ্যালার্ট চালু করুন</a> অথবা <a href="/job-circular-bangladesh">অফিসিয়াল পোর্টালগুলো দেখুন</a>।</p>`;
@@ -259,7 +341,7 @@ export function renderJobsIndex(active: CircularSummary[], closed: CircularSumma
     ? `<h2>সাম্প্রতিক শেষ হওয়া সার্কুলার (Archive &amp; CV Guides)</h2><div class="grid">${closed
         .map(
           (c) =>
-            `<a class="rel" href="/jobs/${esc(c.slug)}"><span class="badge badge-closed">Closed · ${esc(c.deadline)}</span><strong style="margin-top:6px">${esc(c.title_bn)}</strong><span>${esc(c.employer)}</span></a>`,
+            `<a class="rel" href="/jobs/${esc(c.slug)}"><div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div><span class="badge badge-closed">Closed · ${esc(c.deadline)}</span><strong style="margin-top:4px">${esc(c.title_bn)}</strong><span>${esc(c.employer)}</span></div></div></a>`,
         )
         .join('')}</div>`
     : '';

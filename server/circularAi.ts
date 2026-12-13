@@ -1,0 +1,231 @@
+// Automated official circular fetcher + Workers AI extractor & long-form bilingual SEO writer.
+// Never invents deadlines, salaries, or vacancies: missing facts default to "Not stated in circular" / "".
+
+import { resolveEmployerLogo } from '../shared/circularPage';
+
+export interface AiBinding {
+  run: (model: string, input: { messages: { role: string; content: string }[]; max_tokens?: number; temperature?: number }) => Promise<unknown>;
+}
+
+export interface CircularDraftInput {
+  link_url: string;
+  link_title: string;
+  source_name: string;
+  source_url?: string;
+  sector: string;
+  raw_text?: string;
+}
+
+export interface CircularDraftResult {
+  is_job_circular: boolean;
+  employer: string;
+  title_en: string;
+  title_bn: string;
+  vacancies: string;
+  salary_text: string;
+  education: string;
+  experience: string;
+  age_cutoff: string;
+  deadline: string;
+  location: string;
+  logo_url: string;
+  overview: string;
+  selection_process: string;
+  cv_tips: string;
+  how_to_apply: string;
+  skills: string[];
+  documents: string[];
+  faqs: { q: string; a: string }[];
+}
+
+export function htmlToPlainText(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<(br|p|div|li|tr|h[1-6])[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n\s*\n+/g, '\n')
+    .trim();
+}
+
+async function fetchCircularText(url: string): Promise<{ text: string; fetched: boolean }> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; HereWeGrowJobBot/1.0; +https://herewegrow.pro)',
+        Accept: 'text/html,application/xhtml+xml,text/plain',
+      },
+    });
+    clearTimeout(timer);
+    if (!res.ok) return { text: '', fetched: false };
+    const ct = res.headers.get('content-type') ?? '';
+    if (ct.includes('pdf') || !ct.includes('text') && !ct.includes('html') && !ct.includes('xml')) {
+      return { text: '', fetched: false };
+    }
+    const html = await res.text();
+    const plain = htmlToPlainText(html).slice(0, 6500);
+    return { text: plain, fetched: plain.length > 80 };
+  } catch {
+    return { text: '', fetched: false };
+  }
+}
+
+function extractJsonObject(raw: string): Record<string, unknown> | null {
+  const cleaned = raw
+    .trim()
+    .replace(/^```(?:json)?/i, '')
+    .replace(/```$/i, '')
+    .trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start === -1 || end <= start) return null;
+  try {
+    const parsed = JSON.parse(cleaned.slice(start, end + 1));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+const str = (v: unknown, fallback = '') => (typeof v === 'string' && v.trim() ? v.trim() : fallback);
+const strArr = (v: unknown, fallback: string[]) =>
+  Array.isArray(v)
+    ? v
+        .map((x) => (typeof x === 'string' ? x.trim() : ''))
+        .filter(Boolean)
+        .slice(0, 10)
+    : fallback;
+
+export async function generateCircularDraft(
+  ai: AiBinding | undefined,
+  input: CircularDraftInput,
+): Promise<{ draft: CircularDraftResult; fetchedChars: number; aiUsed: boolean }> {
+  const manualText = (input.raw_text ?? '').trim().slice(0, 6500);
+  const fetched = manualText ? { text: manualText, fetched: true } : await fetchCircularText(input.link_url);
+  const logoUrl = resolveEmployerLogo('', input.source_url || input.link_url);
+
+  const fallbackDraft: CircularDraftResult = {
+    is_job_circular: true,
+    employer: input.source_name,
+    title_en: input.link_title,
+    title_bn: `${input.source_name} নিয়োগ বিজ্ঞপ্তি — ${input.link_title}`,
+    vacancies: 'Not stated in circular',
+    salary_text: 'Not stated in circular',
+    education: 'See official circular',
+    experience: 'See official circular',
+    age_cutoff: 'Not stated in circular',
+    deadline: '',
+    location: 'Bangladesh',
+    logo_url: logoUrl,
+    overview: `${input.source_name} (${input.sector}) সম্প্রতি "${input.link_title}" সংক্রান্ত বিজ্ঞপ্তি প্রকাশ করেছে। আগ্রহী ও যোগ্য প্রার্থীদের অফিসিয়াল ওয়েবসাইট থেকে মূল বিজ্ঞপ্তি যাচাই করে নির্ধারিত সময়ের মধ্যে আবেদন করার পরামর্শ দেওয়া হচ্ছে।`,
+    selection_process: `প্রতিষ্ঠানের নীতিমালা অনুযায়ী লিখিত/MCQ পরীক্ষা অথবা সরাসরি সাক্ষাৎকারের (Viva) মাধ্যমে যোগ্য প্রার্থী নির্বাচন করা হতে পারে। সঠিক তারিখ ও সিলেবাসের জন্য অফিসিয়াল পোর্টাল নিয়মিত দেখুন।`,
+    cv_tips: `আবেদনের আগে আপনার সিভিতে পদের সাথে প্রাসঙ্গিক শিক্ষাগত যোগ্যতা, অভিজ্ঞতা এবং মূল দক্ষতাগুলো বুলেট পয়েন্টে পরিষ্কারভাবে সাজান। অনলাইন ফর্মের ক্ষেত্রে ৩০০×৩০০ পিক্সেল ছবি ও ৩০০×৮০ পিক্সেল স্বাক্ষর প্রস্তুত রাখুন।`,
+    how_to_apply: `1. অফিসিয়াল সার্কুলার লিংক (${input.link_url}) ভিজিট করুন।\n2. মূল বিজ্ঞপ্তির যোগ্যতা, বয়সসীমা ও প্রয়োজনীয় কাগজপত্র মিলিয়ে দেখুন।\n3. আপনার ATS-ফ্রেন্ডলি সিভি এবং ৩০০×৩০০ ছবি প্রস্তুত করে শেষ তারিখের আগেই আবেদন সম্পন্ন করুন।`,
+    skills: ['Communication', 'MS Office', 'Problem Solving', 'Role-specific knowledge'],
+    documents: ['Updated ATS CV (PDF)', '300×300 Photo & 300×80 Signature', 'NID Copy', 'Educational Certificates'],
+    faqs: [],
+  };
+
+  if (!ai) {
+    return { draft: fallbackDraft, fetchedChars: fetched.text.length, aiUsed: false };
+  }
+
+  const systemPrompt = `You are a senior Bangladeshi career editor and SEO specialist for HereWeGrow (herewegrow.pro).
+Your task is to analyze an official employer job link and extracted page text, verify if it is a genuine job circular/career notice, extract ONLY factual details stated in the text, and write rich, high-value, non-thin bilingual (Bangla + English) career guidance.
+STRICT RULES:
+1. NEVER invent deadlines, salaries, vacancies, or qualifications not present in the source text. If deadline is not explicitly stated in YYYY-MM-DD or clear date format, return "" for deadline. If salary/vacancies/age are not stated, return "Not stated in circular".
+2. Set "is_job_circular" to false ONLY if the page is clearly NOT a job/career/recruitment notice (e.g., privacy policy, generic contact page, login page, or unrelated blog).
+3. Write substantial, helpful, original editorial content for "overview" (2-3 paragraphs, ~180-250 words), "selection_process" (1-2 paragraphs, ~120-180 words), and "cv_tips" (1-2 paragraphs, ~120-180 words) tailored specifically to this employer and role in Bangladesh so the page is genuinely useful and never thin.
+4. Return ONLY valid JSON matching this exact schema, no markdown or commentary:
+{
+  "is_job_circular": true,
+  "employer": "string",
+  "title_en": "string",
+  "title_bn": "string",
+  "vacancies": "string",
+  "salary_text": "string",
+  "education": "string",
+  "experience": "string",
+  "age_cutoff": "string",
+  "deadline": "YYYY-MM-DD or empty string",
+  "location": "string",
+  "overview": "string (natural Bangla with key English job terms)",
+  "selection_process": "string (natural Bangla)",
+  "cv_tips": "string (natural Bangla)",
+  "how_to_apply": "string (3-5 numbered steps separated by \\n)",
+  "skills": ["string"],
+  "documents": ["string"],
+  "faqs": [{"q": "string (Bangla)", "a": "string (Bangla)"}]
+}`;
+
+  const userPrompt = `Source Employer: ${input.source_name}
+Sector: ${input.sector}
+Link Title: ${input.link_title}
+Circular URL: ${input.link_url}
+Extracted Page Text (${fetched.fetched ? 'fetched live' : 'page text unavailable, infer carefully from title/employer without inventing dates/salaries'}):
+${fetched.text || '(No text extracted — use only employer, sector, and link title; leave deadline as "" and salary/vacancies as "Not stated in circular".)'}`;
+
+  const models = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct'];
+  for (const model of models) {
+    try {
+      const res = (await ai.run(model, {
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt },
+        ],
+        max_tokens: 1800,
+        temperature: 0.2,
+      })) as { response?: string } | string;
+      const rawText = typeof res === 'string' ? res : typeof res?.response === 'string' ? res.response : '';
+      const parsed = extractJsonObject(rawText);
+      if (!parsed) continue;
+
+      const rawDeadline = str(parsed.deadline, '');
+      const validDeadline = /^\d{4}-\d{2}-\d{2}$/.test(rawDeadline) ? rawDeadline : '';
+      const faqs = Array.isArray(parsed.faqs)
+        ? parsed.faqs
+            .filter((f): f is { q: string; a: string } => Boolean(f && typeof f === 'object' && typeof (f as { q?: unknown }).q === 'string' && typeof (f as { a?: unknown }).a === 'string'))
+            .slice(0, 4)
+        : [];
+
+      return {
+        draft: {
+          is_job_circular: parsed.is_job_circular !== false,
+          employer: str(parsed.employer, fallbackDraft.employer),
+          title_en: str(parsed.title_en, fallbackDraft.title_en),
+          title_bn: str(parsed.title_bn, fallbackDraft.title_bn),
+          vacancies: str(parsed.vacancies, fallbackDraft.vacancies),
+          salary_text: str(parsed.salary_text, fallbackDraft.salary_text),
+          education: str(parsed.education, fallbackDraft.education),
+          experience: str(parsed.experience, fallbackDraft.experience),
+          age_cutoff: str(parsed.age_cutoff, fallbackDraft.age_cutoff),
+          deadline: validDeadline,
+          location: str(parsed.location, fallbackDraft.location),
+          logo_url: logoUrl,
+          overview: str(parsed.overview, fallbackDraft.overview),
+          selection_process: str(parsed.selection_process, fallbackDraft.selection_process),
+          cv_tips: str(parsed.cv_tips, fallbackDraft.cv_tips),
+          how_to_apply: str(parsed.how_to_apply, fallbackDraft.how_to_apply),
+          skills: strArr(parsed.skills, fallbackDraft.skills),
+          documents: strArr(parsed.documents, fallbackDraft.documents),
+          faqs,
+        },
+        fetchedChars: fetched.text.length,
+        aiUsed: true,
+      };
+    } catch {
+      // try fallback model
+    }
+  }
+
+  return { draft: fallbackDraft, fetchedChars: fetched.text.length, aiUsed: false };
+}

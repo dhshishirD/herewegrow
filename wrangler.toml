@@ -46,6 +46,10 @@ id = "1a43543598fd451383f8c14162938c7e"
 [triggers]
 crons = ["31 3 * * *"]
 
+# Workers AI for automated circular extraction & long-form bilingual SEO drafting
+[ai]
+binding = "AI"
+
 # Workers Logs (matches the dashboard setting, so deploys don't turn it off)
 [observability.logs]
 enabled = true

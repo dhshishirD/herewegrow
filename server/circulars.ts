@@ -14,7 +14,7 @@ export async function serveJobsIndex(env: { DB?: D1Like }): Promise<Response> {
   const rows =
     (
       await env.DB.prepare(
-        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at
+        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at, logo_url, official_url
          FROM circulars WHERE status != 'draft' ORDER BY deadline DESC LIMIT 100`,
       ).all<CircularSummary>()
     ).results ?? [];
@@ -37,7 +37,7 @@ export async function serveCircularPage(env: { DB?: D1Like }, pathname: string):
   const related =
     (
       await env.DB.prepare(
-        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at
+        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at, logo_url, official_url
          FROM circulars
          WHERE status = 'active' AND deadline >= ? AND slug != ? AND sector = ?
          ORDER BY deadline ASC LIMIT 6`,

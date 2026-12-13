@@ -36,6 +36,11 @@ const EMPTY_FORM = {
   location: 'Bangladesh',
   official_url: '',
   apply_url: '',
+  logo_url: '',
+  overview: '',
+  selection_process: '',
+  cv_tips: '',
+  faqs_json: '[]',
   how_to_apply: '1. Visit the official circular link below.\n2. Prepare your ATS CV and 300×300 photo.\n3. Submit before the deadline.',
   skills: 'MS Office, Communication, Role-specific skills',
   documents: 'Updated CV (PDF), 300×300 Photo & 300×80 Signature, NID, Certificates',
@@ -48,6 +53,10 @@ export function AdminCircularsPage() {
   const [leads, setLeads] = useState<RadarLead[]>([]);
   const [subCounts, setSubCounts] = useState<SubCount[]>([]);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [rawText, setRawText] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
+  const [batchProgress, setBatchProgress] = useState('');
+  const [publishIfDeadline, setPublishIfDeadline] = useState(true);
   const [msg, setMsg] = useState('');
   const [notifyInfo, setNotifyInfo] = useState<{ count: number; emails: string[]; jobUrl: string } | null>(null);
 
@@ -139,6 +148,170 @@ export function AdminCircularsPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const aiAutoFill = async (lead?: RadarLead) => {
+    const targetUrl = lead?.link_url ?? form.official_url;
+    const targetTitle = lead?.link_title ?? form.title_en;
+    const targetEmployer = lead?.source_name ?? form.employer;
+    const targetSector = lead ? (lead.sector === 'all' ? 'govt' : lead.sector) : form.sector;
+    if (!targetUrl) {
+      setMsg('Enter Official Circular URL or pick a lead first.');
+      return;
+    }
+    setAiBusy(true);
+    setMsg('AI is reading circular & writing SEO copy...');
+    if (lead) window.scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      const res = await fetch('/api/admin/circulars/ai-draft', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lead_id: lead?.id ?? form.lead_id,
+          link_url: targetUrl,
+          link_title: targetTitle || 'Job Circular',
+          source_name: targetEmployer || 'Employer',
+          source_url: lead?.source_url ?? targetUrl,
+          sector: targetSector,
+          raw_text: lead ? '' : rawText,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        fetchedChars?: number;
+        aiUsed?: boolean;
+        draft?: {
+          employer: string;
+          title_en: string;
+          title_bn: string;
+          vacancies: string;
+          salary_text: string;
+          education: string;
+          experience: string;
+          age_cutoff: string;
+          deadline: string;
+          location: string;
+          logo_url: string;
+          overview: string;
+          selection_process: string;
+          cv_tips: string;
+          how_to_apply: string;
+          skills: string[];
+          documents: string[];
+          faqs: { q: string; a: string }[];
+        };
+      } | null;
+      if (data?.ok && data.draft) {
+        const d = data.draft;
+        setForm((prev) => ({
+          ...prev,
+          lead_id: lead?.id ?? prev.lead_id,
+          employer: d.employer,
+          title_en: d.title_en,
+          title_bn: d.title_bn,
+          sector: targetSector,
+          vacancies: d.vacancies,
+          salary_text: d.salary_text,
+          education: d.education,
+          experience: d.experience,
+          age_cutoff: d.age_cutoff,
+          deadline: d.deadline,
+          location: d.location,
+          official_url: targetUrl,
+          apply_url: targetUrl,
+          logo_url: d.logo_url,
+          overview: d.overview,
+          selection_process: d.selection_process,
+          cv_tips: d.cv_tips,
+          faqs_json: JSON.stringify(d.faqs ?? []),
+          how_to_apply: d.how_to_apply,
+          skills: d.skills.join(', '),
+          documents: d.documents.join(', '),
+          status: d.deadline ? 'active' : 'draft',
+        }));
+        setMsg(`AI filled (${data.fetchedChars ?? 0} chars read${data.aiUsed ? ', Workers AI' : ', fallback'}). Review & Save!`);
+      } else {
+        setMsg('AI draft failed.');
+      }
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
+  const runBatch = async (limit: number) => {
+    const queue = leads.slice(0, limit).map((l) => l.id);
+    if (!queue.length) return;
+    setAiBusy(true);
+    let done = 0;
+    let totalPub = 0;
+    let totalDraft = 0;
+    let totalSkip = 0;
+    try {
+      for (let i = 0; i < queue.length; i += 5) {
+        const chunk = queue.slice(i, i + 5);
+        setBatchProgress(`Processing ${Math.min(i + chunk.length, queue.length)} / ${queue.length}...`);
+        const res = await fetch('/api/admin/circulars/ai-batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lead_ids: chunk, publish_if_deadline: publishIfDeadline }),
+        });
+        const data = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          published?: number;
+          drafted?: number;
+          skipped?: number;
+        } | null;
+        done += chunk.length;
+        if (data?.ok) {
+          totalPub += data.published ?? 0;
+          totalDraft += data.drafted ?? 0;
+          totalSkip += data.skipped ?? 0;
+        }
+        setBatchProgress(`Done ${done}/${queue.length} · Live: ${totalPub}, Drafts: ${totalDraft}, Skipped non-jobs: ${totalSkip}`);
+      }
+      await load();
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
+  const editCircular = (c: CircularRow) => {
+    const parseArr = (raw: string) => {
+      try {
+        const a = JSON.parse(raw);
+        return Array.isArray(a) ? a.join(', ') : '';
+      } catch {
+        return '';
+      }
+    };
+    setForm({
+      id: c.id,
+      lead_id: '',
+      slug: c.slug,
+      employer: c.employer,
+      title_en: c.title_en,
+      title_bn: c.title_bn,
+      sector: c.sector,
+      vacancies: c.vacancies,
+      salary_text: c.salary_text,
+      education: c.education,
+      experience: c.experience,
+      age_cutoff: c.age_cutoff,
+      deadline: c.deadline,
+      location: c.location,
+      official_url: c.official_url,
+      apply_url: c.apply_url,
+      logo_url: c.logo_url ?? '',
+      overview: c.overview ?? '',
+      selection_process: c.selection_process ?? '',
+      cv_tips: c.cv_tips ?? '',
+      faqs_json: c.faqs_json ?? '[]',
+      how_to_apply: c.how_to_apply,
+      skills: parseArr(c.skills_json),
+      documents: parseArr(c.documents_json),
+      status: c.status,
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const notifySubscribers = async (sector: string, slug: string) => {
     const res = await fetch('/api/admin/circulars/notify', {
       method: 'POST',
@@ -214,8 +387,8 @@ export function AdminCircularsPage() {
               </select>
             </div>
             <div>
-              <label className="label">Deadline (YYYY-MM-DD) *</label>
-              <input type="date" className="field" required value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} />
+              <label className="label">Deadline (YYYY-MM-DD) {form.status !== 'draft' ? '*' : '(optional for draft)'}</label>
+              <input type="date" className="field" required={form.status !== 'draft'} value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} />
             </div>
             <div>
               <label className="label">Status</label>
@@ -248,6 +421,44 @@ export function AdminCircularsPage() {
             <div>
               <label className="label">Custom Slug (optional)</label>
               <input className="field" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="auto-generated-if-empty" />
+            </div>
+            <div className="sm:col-span-2 lg:col-span-3">
+              <label className="label">Company Logo URL (auto-resolved from official site if blank)</label>
+              <div className="flex items-center gap-3">
+                {form.logo_url && <img src={form.logo_url} alt="" className="h-9 w-9 rounded-lg border border-line object-contain bg-white p-1" />}
+                <input type="url" className="field" value={form.logo_url} onChange={(e) => setForm({ ...form, logo_url: e.target.value })} placeholder="https://... (auto-filled from employer domain)" />
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-dashed border-leaf/40 bg-mist/60 p-3.5 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="label !mb-0">AI Auto-Fill (fetches Official URL automatically, or paste circular text if PDF/blocked)</label>
+              <button type="button" disabled={aiBusy} onClick={() => void aiAutoFill()} className="btn btn-primary min-h-[34px] !px-3 !py-1 text-xs">
+                {aiBusy ? 'Working...' : 'AI Auto-Fill from URL / Text'}
+              </button>
+            </div>
+            <textarea
+              rows={2}
+              className="field !min-h-[3.2rem] text-xs"
+              value={rawText}
+              onChange={(e) => setRawText(e.target.value)}
+              placeholder="Optional: paste copied circular text/PDF text here if the site blocks bots..."
+            />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label className="label">Job Overview (SEO Long-Form)</label>
+              <textarea rows={3} className="field !min-h-[5rem]" value={form.overview} onChange={(e) => setForm({ ...form, overview: e.target.value })} />
+            </div>
+            <div>
+              <label className="label">Selection Process &amp; Exam Prep</label>
+              <textarea rows={3} className="field !min-h-[5rem]" value={form.selection_process} onChange={(e) => setForm({ ...form, selection_process: e.target.value })} />
+            </div>
+            <div>
+              <label className="label">Role-Specific CV &amp; Interview Tips</label>
+              <textarea rows={3} className="field !min-h-[5rem]" value={form.cv_tips} onChange={(e) => setForm({ ...form, cv_tips: e.target.value })} />
             </div>
           </div>
 
@@ -287,8 +498,28 @@ export function AdminCircularsPage() {
 
         {/* Radar Leads */}
         {leads.length > 0 && (
-          <div className="rounded-2xl border border-line bg-white p-6 shadow-sm space-y-3">
-            <h2 className="text-xl font-bold">New Radar Leads ({leads.length})</h2>
+          <div className="rounded-2xl border border-line bg-white p-6 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-xl font-bold">New Radar Leads ({leads.length})</h2>
+                <label className="mt-1 inline-flex items-center gap-2 text-xs text-muted">
+                  <input type="checkbox" checked={publishIfDeadline} onChange={(e) => setPublishIfDeadline(e.target.checked)} />
+                  Auto-publish when verified future deadline is found (otherwise save as Draft)
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" disabled={aiBusy} onClick={() => void runBatch(10)} className="btn btn-primary min-h-[34px] !px-3 !py-1 text-xs">
+                  AI Draft Top 10
+                </button>
+                <button type="button" disabled={aiBusy} onClick={() => void runBatch(25)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs">
+                  AI Draft Top 25
+                </button>
+                <button type="button" disabled={aiBusy} onClick={() => void runBatch(leads.length)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs">
+                  AI Draft All ({leads.length})
+                </button>
+              </div>
+            </div>
+            {batchProgress && <p className="rounded-lg bg-gold-soft/40 px-3 py-2 text-xs font-semibold text-ink">{batchProgress}</p>}
             <div className="space-y-2">
               {leads.map((l) => (
                 <div key={l.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-3 text-sm">
@@ -299,7 +530,8 @@ export function AdminCircularsPage() {
                     </p>
                   </div>
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => fillFromLead(l)} className="btn btn-primary min-h-[34px] !px-3 !py-1 text-xs">Prepare Circular</button>
+                    <button type="button" disabled={aiBusy} onClick={() => void aiAutoFill(l)} className="btn btn-primary min-h-[34px] !px-3 !py-1 text-xs">AI Auto-Fill</button>
+                    <button type="button" onClick={() => fillFromLead(l)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs">Manual</button>
                     <button type="button" onClick={() => void ignoreLead(l.id)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs">Ignore</button>
                   </div>
                 </div>
@@ -327,6 +559,9 @@ export function AdminCircularsPage() {
                     <p className="text-xs text-muted">Deadline: {c.deadline} · Sector: {c.sector}</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
+                    <button type="button" onClick={() => editCircular(c)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs">
+                      Edit
+                    </button>
                     <button type="button" onClick={() => void notifySubscribers(c.sector, c.slug)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs">
                       Match Subscribers
                     </button>

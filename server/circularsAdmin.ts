@@ -1,14 +1,18 @@
 // Admin & automated radar handlers for /api/admin/circulars*.
 // Protected by requireAdmin (or Bearer RADAR_SECRET for /api/admin/circulars/radar-ingest).
 
-import type { CircularRow } from '../shared/circularPage';
+import { resolveEmployerLogo, type CircularRow } from '../shared/circularPage';
 import { VALID_ALERT_SECTORS } from '../shared/jobAlerts';
 import { requireAdmin } from './admin';
 import type { AuthEnv } from './auth';
+import type { D1Like } from './cf';
+import { generateCircularDraft, type AiBinding } from './circularAi';
+import { bdTodayIso } from './circulars';
 import { isAllowedOrigin, json } from './paymently';
 
 export interface RadarEnv extends AuthEnv {
   RADAR_SECRET?: string;
+  AI?: AiBinding;
 }
 
 const clean = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
@@ -19,6 +23,105 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 72);
+
+async function upsertCircular(db: D1Like, body: Record<string, unknown>): Promise<{ id: string; slug: string; status: 'active' | 'closed' | 'draft' } | null> {
+  const titleEn = clean(body.title_en);
+  const titleBn = clean(body.title_bn) || titleEn;
+  const employer = clean(body.employer);
+  const sector = VALID_ALERT_SECTORS.has(clean(body.sector)) ? clean(body.sector) : 'private';
+  const education = clean(body.education);
+  const rawDeadline = clean(body.deadline);
+  const hasValidDeadline = /^\d{4}-\d{2}-\d{2}$/.test(rawDeadline);
+  const status: 'active' | 'closed' | 'draft' = body.status === 'closed' ? 'closed' : body.status === 'draft' || !hasValidDeadline ? 'draft' : 'active';
+  const deadline = hasValidDeadline ? rawDeadline : '';
+  const officialUrl = clean(body.official_url);
+  const applyUrl = clean(body.apply_url) || officialUrl;
+  const howToApply = clean(body.how_to_apply);
+
+  if (!titleEn || !employer || !officialUrl) return null;
+  if (status === 'active' && !hasValidDeadline) return null;
+
+  const id = clean(body.id) || crypto.randomUUID();
+  const baseSlug = slugify(clean(body.slug) || `${employer}-${titleEn}-${(deadline || bdTodayIso()).slice(0, 7)}`);
+  const slug = baseSlug || `circular-${id.slice(0, 8)}`;
+  const skills = Array.isArray(body.skills) ? body.skills : clean(body.skills).split(',').map((s) => s.trim()).filter(Boolean);
+  const docs = Array.isArray(body.documents) ? body.documents : clean(body.documents).split(',').map((s) => s.trim()).filter(Boolean);
+  const faqs = Array.isArray(body.faqs) ? body.faqs : [];
+  const logoUrl = clean(body.logo_url) || resolveEmployerLogo('', officialUrl);
+  const now = Date.now();
+
+  await db
+    .prepare(
+      `INSERT INTO circulars (
+        id, slug, title_bn, title_en, employer, sector, vacancies, salary_text, education, experience,
+        age_cutoff, deadline, location, official_url, apply_url, how_to_apply, skills_json, documents_json,
+        cv_preset, logo_url, overview, selection_process, cv_tips, faqs_json, status, created_at, updated_at, closed_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET
+        slug = excluded.slug,
+        title_bn = excluded.title_bn,
+        title_en = excluded.title_en,
+        employer = excluded.employer,
+        sector = excluded.sector,
+        vacancies = excluded.vacancies,
+        salary_text = excluded.salary_text,
+        education = excluded.education,
+        experience = excluded.experience,
+        age_cutoff = excluded.age_cutoff,
+        deadline = excluded.deadline,
+        location = excluded.location,
+        official_url = excluded.official_url,
+        apply_url = excluded.apply_url,
+        how_to_apply = excluded.how_to_apply,
+        skills_json = excluded.skills_json,
+        documents_json = excluded.documents_json,
+        cv_preset = excluded.cv_preset,
+        logo_url = excluded.logo_url,
+        overview = excluded.overview,
+        selection_process = excluded.selection_process,
+        cv_tips = excluded.cv_tips,
+        faqs_json = excluded.faqs_json,
+        status = excluded.status,
+        updated_at = excluded.updated_at,
+        closed_at = CASE WHEN excluded.status = 'closed' THEN COALESCE(circulars.closed_at, excluded.updated_at) ELSE NULL END`,
+    )
+    .bind(
+      id,
+      slug,
+      titleBn,
+      titleEn,
+      employer,
+      sector,
+      clean(body.vacancies) || 'Not stated in circular',
+      clean(body.salary_text) || 'Not stated in circular',
+      education || 'See official circular',
+      clean(body.experience) || 'Fresher / Experienced (see circular)',
+      clean(body.age_cutoff) || 'Not stated in circular',
+      deadline,
+      clean(body.location) || 'Bangladesh',
+      officialUrl,
+      applyUrl,
+      howToApply || `Visit ${officialUrl} and follow the circular instructions.`,
+      JSON.stringify(skills),
+      JSON.stringify(docs),
+      clean(body.cv_preset) || 'standard',
+      logoUrl,
+      clean(body.overview),
+      clean(body.selection_process),
+      clean(body.cv_tips),
+      typeof body.faqs_json === 'string' && body.faqs_json.trim() ? body.faqs_json.trim() : JSON.stringify(faqs),
+      status,
+      now,
+      now,
+      status === 'closed' ? now : null,
+    )
+    .run();
+
+  if (clean(body.lead_id)) {
+    await db.prepare(`UPDATE job_radar_leads SET status = 'published' WHERE id = ?`).bind(clean(body.lead_id)).run();
+  }
+  return { id, slug, status };
+}
 
 export async function handleCircularsAdmin(request: Request, env: RadarEnv, pathname: string): Promise<Response> {
   if (!env.DB) return json({ ok: false, error: 'config' }, 503);
@@ -73,7 +176,7 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
       (await env.DB.prepare(`SELECT * FROM circulars ORDER BY updated_at DESC LIMIT 200`).all<CircularRow>()).results ?? [];
     const leads =
       (
-        await env.DB.prepare(`SELECT * FROM job_radar_leads WHERE status = 'new' ORDER BY discovered_at DESC LIMIT 100`).all<{
+        await env.DB.prepare(`SELECT * FROM job_radar_leads WHERE status = 'new' ORDER BY discovered_at DESC LIMIT 250`).all<{
           id: string;
           source_name: string;
           source_url: string;
@@ -96,89 +199,85 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
   if (pathname === '/api/admin/circulars/save' && request.method === 'POST') {
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body) return json({ ok: false, error: 'invalid' }, 400);
+    const saved = await upsertCircular(env.DB, body);
+    if (!saved) return json({ ok: false, error: 'missing_fields_or_deadline' }, 400);
+    return json({ ok: true, id: saved.id, slug: saved.slug, status: saved.status, url: `/jobs/${saved.slug}` });
+  }
 
-    const titleEn = clean(body.title_en);
-    const titleBn = clean(body.title_bn) || titleEn;
-    const employer = clean(body.employer);
-    const sector = clean(body.sector);
-    const education = clean(body.education);
-    const deadline = clean(body.deadline);
-    const officialUrl = clean(body.official_url);
-    const applyUrl = clean(body.apply_url) || officialUrl;
-    const howToApply = clean(body.how_to_apply);
+  if (pathname === '/api/admin/circulars/ai-draft' && request.method === 'POST') {
+    const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+    const linkUrl = clean(body?.link_url);
+    const linkTitle = clean(body?.link_title) || 'Job Circular';
+    const sourceName = clean(body?.source_name) || 'Employer';
+    if (!linkUrl) return json({ ok: false, error: 'missing_link_url' }, 400);
+    const result = await generateCircularDraft(env.AI, {
+      link_url: linkUrl,
+      link_title: linkTitle,
+      source_name: sourceName,
+      source_url: clean(body?.source_url),
+      sector: clean(body?.sector) || 'private',
+      raw_text: clean(body?.raw_text),
+    });
+    return json({ ok: true, ...result });
+  }
 
-    if (!titleEn || !employer || !VALID_ALERT_SECTORS.has(sector) || !/^\d{4}-\d{2}-\d{2}$/.test(deadline) || !officialUrl) {
-      return json({ ok: false, error: 'missing_fields' }, 400);
-    }
+  if (pathname === '/api/admin/circulars/ai-batch' && request.method === 'POST') {
+    const body = (await request.json().catch(() => null)) as { lead_ids?: unknown; publish_if_deadline?: boolean } | null;
+    const leadIds = Array.isArray(body?.lead_ids)
+      ? body.lead_ids.filter((id): id is string => typeof id === 'string' && Boolean(id.trim())).slice(0, 5)
+      : [];
+    if (!leadIds.length) return json({ ok: false, error: 'no_leads' }, 400);
 
-    const id = clean(body.id) || crypto.randomUUID();
-    const slug = slugify(clean(body.slug) || `${employer}-${titleEn}-${deadline.slice(0, 4)}`);
-    const skills = Array.isArray(body.skills) ? body.skills : clean(body.skills).split(',').map((s) => s.trim()).filter(Boolean);
-    const docs = Array.isArray(body.documents) ? body.documents : clean(body.documents).split(',').map((s) => s.trim()).filter(Boolean);
-    const status = body.status === 'closed' || body.status === 'draft' ? body.status : 'active';
-    const now = Date.now();
+    const publishIfDeadline = Boolean(body?.publish_if_deadline);
+    const today = bdTodayIso();
+    let created = 0;
+    let published = 0;
+    let drafted = 0;
+    let skipped = 0;
+    const items: { lead_id: string; outcome: string; slug?: string; title?: string }[] = [];
 
-    await env.DB.prepare(
-      `INSERT INTO circulars (
-        id, slug, title_bn, title_en, employer, sector, vacancies, salary_text, education, experience,
-        age_cutoff, deadline, location, official_url, apply_url, how_to_apply, skills_json, documents_json,
-        cv_preset, status, created_at, updated_at, closed_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(id) DO UPDATE SET
-        slug = excluded.slug,
-        title_bn = excluded.title_bn,
-        title_en = excluded.title_en,
-        employer = excluded.employer,
-        sector = excluded.sector,
-        vacancies = excluded.vacancies,
-        salary_text = excluded.salary_text,
-        education = excluded.education,
-        experience = excluded.experience,
-        age_cutoff = excluded.age_cutoff,
-        deadline = excluded.deadline,
-        location = excluded.location,
-        official_url = excluded.official_url,
-        apply_url = excluded.apply_url,
-        how_to_apply = excluded.how_to_apply,
-        skills_json = excluded.skills_json,
-        documents_json = excluded.documents_json,
-        cv_preset = excluded.cv_preset,
-        status = excluded.status,
-        updated_at = excluded.updated_at,
-        closed_at = CASE WHEN excluded.status = 'closed' THEN COALESCE(circulars.closed_at, excluded.updated_at) ELSE NULL END`,
-    )
-      .bind(
-        id,
-        slug,
-        titleBn,
-        titleEn,
-        employer,
-        sector,
-        clean(body.vacancies) || 'Not stated in circular',
-        clean(body.salary_text) || 'Not stated in circular',
-        education || 'See official circular',
-        clean(body.experience) || 'Fresher / Experienced (see circular)',
-        clean(body.age_cutoff) || 'Not stated in circular',
-        deadline,
-        clean(body.location) || 'Bangladesh',
-        officialUrl,
-        applyUrl,
-        howToApply || `Visit ${officialUrl} and follow the circular instructions.`,
-        JSON.stringify(skills),
-        JSON.stringify(docs),
-        clean(body.cv_preset) || 'standard',
-        status,
-        now,
-        now,
-        status === 'closed' ? now : null,
+    for (const lid of leadIds) {
+      const lead = await env.DB.prepare(
+        `SELECT id, source_name, source_url, sector, link_url, link_title FROM job_radar_leads WHERE id = ?`,
       )
-      .run();
+        .bind(lid)
+        .first<{ id: string; source_name: string; source_url: string; sector: string; link_url: string; link_title: string }>();
+      if (!lead) continue;
 
-    if (clean(body.lead_id)) {
-      await env.DB.prepare(`UPDATE job_radar_leads SET status = 'published' WHERE id = ?`).bind(clean(body.lead_id)).run();
+      const { draft } = await generateCircularDraft(env.AI, {
+        link_url: lead.link_url,
+        link_title: lead.link_title,
+        source_name: lead.source_name,
+        source_url: lead.source_url,
+        sector: lead.sector,
+      });
+
+      if (!draft.is_job_circular) {
+        await env.DB.prepare(`UPDATE job_radar_leads SET status = 'ignored' WHERE id = ?`).bind(lead.id).run();
+        skipped++;
+        items.push({ lead_id: lead.id, outcome: 'skipped_non_job', title: lead.link_title });
+        continue;
+      }
+
+      const canPublish = publishIfDeadline && /^\d{4}-\d{2}-\d{2}$/.test(draft.deadline) && draft.deadline >= today;
+      const saved = await upsertCircular(env.DB, {
+        ...draft,
+        sector: lead.sector,
+        official_url: lead.link_url,
+        apply_url: lead.link_url,
+        lead_id: lead.id,
+        status: canPublish ? 'active' : 'draft',
+      });
+
+      if (saved) {
+        created++;
+        if (saved.status === 'active') published++;
+        else drafted++;
+        items.push({ lead_id: lead.id, outcome: saved.status, slug: saved.slug, title: draft.title_en });
+      }
     }
 
-    return json({ ok: true, id, slug, url: `/jobs/${slug}` });
+    return json({ ok: true, created, published, drafted, skipped, items });
   }
 
   if (pathname === '/api/admin/circulars/status' && request.method === 'POST') {

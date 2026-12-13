@@ -134,7 +134,8 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
   const skills = parseList(c.skills_json);
   const docs = parseList(c.documents_json);
   const title = `${c.title_en} – ${c.employer} Job Circular | HereWeGrow`;
-  const description = `${c.employer} job circular (${c.title_bn}): deadline ${c.deadline}, qualification ${c.education}. How to apply, required skills, CV format & documents.`;
+  const deadlineLabel = c.deadline ? esc(c.deadline) : 'চলমান (Ongoing)';
+  const description = `${c.employer} job circular (${c.title_bn}): ${c.deadline ? `deadline ${c.deadline}` : 'ongoing recruitment'}, qualification ${c.education}. How to apply, required skills, CV format & documents.`;
 
   const customFaqs: { q: string; a: string }[] = (() => {
     try {
@@ -152,8 +153,10 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
     {
       q: `${c.employer}-এ ${c.title_en} পদে আবেদনের শেষ তারিখ কবে?`,
       a: closed
-        ? `এই সার্কুলারটির আবেদনের শেষ তারিখ (${c.deadline}) ইতিমধ্যে শেষ হয়েছে। নিচে একই সেক্টরের চলমান সার্কুলার দেখুন।`
-        : `অফিসিয়াল বিজ্ঞপ্তি অনুযায়ী আবেদনের শেষ তারিখ ${c.deadline}। সময়ের আগেই আবেদন সম্পন্ন করুন।`,
+        ? `এই সার্কুলারটির আবেদনের শেষ তারিখ (${c.deadline || 'Closed'}) ইতিমধ্যে শেষ হয়েছে। নিচে একই সেক্টরের চলমান সার্কুলার দেখুন।`
+        : c.deadline
+          ? `অফিসিয়াল বিজ্ঞপ্তি অনুযায়ী আবেদনের শেষ তারিখ ${c.deadline}। সময়ের আগেই আবেদন সম্পন্ন করুন।`
+          : `অফিসিয়াল বিজ্ঞপ্তি অনুযায়ী এই নিয়োগটি বর্তমানে চলমান (Ongoing)। নির্দিষ্ট তারিখ বা বিস্তারিত জানতে মূল বিজ্ঞপ্তি দেখুন।`,
     },
     {
       q: `${c.title_en} পদে আবেদনের জন্য কী ধরনের সিভি ও কাগজপত্র লাগবে?`,
@@ -203,7 +206,7 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
       title: c.title_en,
       description: `${c.overview ? `${c.overview} ` : ''}${c.title_bn} at ${c.employer}. Education: ${c.education}. Experience: ${c.experience}.`,
       datePosted: new Date(c.created_at).toISOString().slice(0, 10),
-      validThrough: `${c.deadline}T23:59:59+06:00`,
+      ...(c.deadline ? { validThrough: `${c.deadline}T23:59:59+06:00` } : {}),
       hiringOrganization: {
         '@type': 'Organization',
         name: c.employer,
@@ -218,7 +221,7 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
     ? `<section id="related"><h2>${closed ? 'একই সেক্টরের চলমান সার্কুলার (Active Related Jobs)' : 'একই সেক্টরের আরও চাকরি'}</h2><div class="grid">${related
         .map(
           (r) =>
-            `<a class="rel" href="/jobs/${esc(r.slug)}"><strong>${esc(r.title_bn)}</strong><span>${esc(r.employer)} · শেষ তারিখ: ${esc(r.deadline)}</span></a>`,
+            `<a class="rel" href="/jobs/${esc(r.slug)}"><strong>${esc(r.title_bn)}</strong><span>${esc(r.employer)} · ${r.deadline ? `শেষ তারিখ: ${esc(r.deadline)}` : 'চলমান (Ongoing)'}</span></a>`,
         )
         .join('')}</div></section>`
     : `<section id="related"><h2>চলমান চাকরির খবর</h2><p><a class="cta-quiet" href="/job-circular-bangladesh">সকল অফিসিয়াল পোর্টাল ও জব অ্যালার্ট দেখুন →</a></p></section>`;
@@ -274,7 +277,7 @@ ${jsonLd.map((d) => `<script type="application/ld+json">${ldJson(d)}</script>`).
 ${SHELL_HEAD}
 <main>
 <nav class="crumbs"><a href="/">Home</a> / <a href="/jobs">Jobs</a> / ${esc(c.employer)}</nav>
-<p style="margin-top:12px"><span class="badge ${closed ? 'badge-closed' : 'badge-open'}">${closed ? `Closed (${esc(c.deadline)})` : `Open · শেষ তারিখ: ${esc(c.deadline)}`}</span> <span class="crumbs"> · ${esc(sec.bn)}</span></p>
+<p style="margin-top:12px"><span class="badge ${closed ? 'badge-closed' : 'badge-open'}">${closed ? `Closed (${esc(c.deadline || 'Closed')})` : `Open · শেষ তারিখ: ${deadlineLabel}`}</span> <span class="crumbs"> · ${esc(sec.bn)}</span></p>
 <div class="co-head">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'lg')}<div><div class="crumbs">${esc(c.employer)} · ${esc(c.location)}</div><h1 style="margin:2px 0 0">${esc(c.title_bn)} — ${esc(c.employer)}</h1></div></div>
 <p>${esc(c.title_en)} at ${esc(c.employer)} (${esc(c.location)}). নিচে অফিসিয়াল সার্কুলারের বিস্তারিত, যোগ্যতা, আবেদন পদ্ধতি, সিভি গাইড ও প্রয়োজনীয় কাগজপত্র দেওয়া হলো।</p>
 ${closedBanner}
@@ -292,7 +295,7 @@ ${overviewHtml}
 <tr><th>শিক্ষাগত যোগ্যতা</th><td>${esc(c.education)}</td></tr>
 <tr><th>অভিজ্ঞতা</th><td>${esc(c.experience)}</td></tr>
 <tr><th>বয়সসীমা</th><td>${esc(c.age_cutoff)}</td></tr>
-<tr><th>আবেদনের শেষ তারিখ</th><td><strong>${esc(c.deadline)}</strong></td></tr>
+<tr><th>আবেদনের শেষ তারিখ</th><td><strong>${deadlineLabel}</strong></td></tr>
 <tr><th>অফিসিয়াল ওয়েবসাইট</th><td><a href="${esc(c.official_url)}" target="_blank" rel="nofollow noopener">${esc(c.official_url)}</a></td></tr>
 </table>
 
@@ -332,7 +335,7 @@ export function renderJobsIndex(active: CircularSummary[], closed: CircularSumma
     ? `<div class="grid">${active
         .map(
           (c) =>
-            `<a class="rel" href="/jobs/${esc(c.slug)}"><div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div><span class="badge badge-open">Open · ${esc(c.deadline)}</span><strong style="margin-top:4px">${esc(c.title_bn)}</strong><span>${esc(c.employer)} · ${esc(sectorLabel(c.sector).bn)}</span></div></div></a>`,
+            `<a class="rel" href="/jobs/${esc(c.slug)}"><div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div><span class="badge badge-open">Open · ${c.deadline ? esc(c.deadline) : 'Ongoing'}</span><strong style="margin-top:4px">${esc(c.title_bn)}</strong><span>${esc(c.employer)} · ${esc(sectorLabel(c.sector).bn)}</span></div></div></a>`,
         )
         .join('')}</div>`
     : `<p class="card">নতুন ভেরিফায়েড সার্কুলার শীঘ্রই যুক্ত হচ্ছে। <a href="/job-circular-bangladesh#job-alerts">ফ্রি সেক্টর অ্যালার্ট চালু করুন</a> অথবা <a href="/job-circular-bangladesh">অফিসিয়াল পোর্টালগুলো দেখুন</a>।</p>`;

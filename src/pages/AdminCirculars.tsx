@@ -106,9 +106,9 @@ export function AdminCircularsPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form),
     });
-    const data = (await res.json().catch(() => null)) as { ok?: boolean; url?: string; error?: string } | null;
+    const data = (await res.json().catch(() => null)) as { ok?: boolean; status?: string; url?: string; error?: string } | null;
     if (data?.ok) {
-      setMsg(`Saved & live at ${data.url}`);
+      setMsg(data.status === 'draft' ? `Saved as DRAFT (set Active & save to publish ${data.url})` : `Saved & live at ${data.url}`);
       setForm(EMPTY_FORM);
       void load();
     } else {
@@ -225,7 +225,7 @@ export function AdminCircularsPage() {
           how_to_apply: d.how_to_apply,
           skills: d.skills.join(', '),
           documents: d.documents.join(', '),
-          status: d.deadline ? 'active' : 'draft',
+          status: 'active',
         }));
         setMsg(`AI filled (${data.fetchedChars ?? 0} chars read${data.aiUsed ? ', Workers AI' : ', fallback'}). Review & Save!`);
       } else {
@@ -387,8 +387,8 @@ export function AdminCircularsPage() {
               </select>
             </div>
             <div>
-              <label className="label">Deadline (YYYY-MM-DD) {form.status !== 'draft' ? '*' : '(optional for draft)'}</label>
-              <input type="date" className="field" required={form.status !== 'draft'} value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} />
+              <label className="label">Deadline (YYYY-MM-DD, blank = Ongoing)</label>
+              <input type="date" className="field" value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} />
             </div>
             <div>
               <label className="label">Status</label>
@@ -556,7 +556,7 @@ export function AdminCircularsPage() {
                     <a href={`/jobs/${c.slug}`} target="_blank" rel="noreferrer" className="font-bold text-ink hover:text-leaf hover:underline">
                       {c.title_bn} — {c.employer}
                     </a>
-                    <p className="text-xs text-muted">Deadline: {c.deadline} · Sector: {c.sector}</p>
+                    <p className="text-xs text-muted">Deadline: {c.deadline || 'Ongoing'} · Sector: {c.sector}</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button type="button" onClick={() => editCircular(c)} className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs">

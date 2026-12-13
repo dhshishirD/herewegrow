@@ -32,14 +32,13 @@ async function upsertCircular(db: D1Like, body: Record<string, unknown>): Promis
   const education = clean(body.education);
   const rawDeadline = clean(body.deadline);
   const hasValidDeadline = /^\d{4}-\d{2}-\d{2}$/.test(rawDeadline);
-  const status: 'active' | 'closed' | 'draft' = body.status === 'closed' ? 'closed' : body.status === 'draft' || !hasValidDeadline ? 'draft' : 'active';
+  const status: 'active' | 'closed' | 'draft' = body.status === 'closed' ? 'closed' : body.status === 'draft' ? 'draft' : 'active';
   const deadline = hasValidDeadline ? rawDeadline : '';
   const officialUrl = clean(body.official_url);
   const applyUrl = clean(body.apply_url) || officialUrl;
   const howToApply = clean(body.how_to_apply);
 
   if (!titleEn || !employer || !officialUrl) return null;
-  if (status === 'active' && !hasValidDeadline) return null;
 
   const id = clean(body.id) || crypto.randomUUID();
   const baseSlug = slugify(clean(body.slug) || `${employer}-${titleEn}-${(deadline || bdTodayIso()).slice(0, 7)}`);
@@ -259,14 +258,15 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
         continue;
       }
 
-      const canPublish = publishIfDeadline && /^\d{4}-\d{2}-\d{2}$/.test(draft.deadline) && draft.deadline >= today;
+      const isExpired = Boolean(draft.deadline) && draft.deadline < today;
+      const canPublish = publishIfDeadline && !isExpired;
       const saved = await upsertCircular(env.DB, {
         ...draft,
         sector: lead.sector,
         official_url: lead.link_url,
         apply_url: lead.link_url,
         lead_id: lead.id,
-        status: canPublish ? 'active' : 'draft',
+        status: isExpired ? 'closed' : canPublish ? 'active' : 'draft',
       });
 
       if (saved) {

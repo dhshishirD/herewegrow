@@ -19,8 +19,8 @@ export async function serveJobsIndex(env: { DB?: D1Like }): Promise<Response> {
       ).all<CircularSummary>()
     ).results ?? [];
 
-  const active = rows.filter((r) => r.status === 'active' && r.deadline >= today);
-  const closed = rows.filter((r) => r.status === 'closed' || r.deadline < today).slice(0, 24);
+  const active = rows.filter((r) => r.status === 'active' && (!r.deadline || r.deadline >= today));
+  const closed = rows.filter((r) => r.status === 'closed' || (Boolean(r.deadline) && r.deadline < today)).slice(0, 24);
   return new Response(renderJobsIndex(active, closed), {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   });
@@ -39,7 +39,7 @@ export async function serveCircularPage(env: { DB?: D1Like }, pathname: string):
       await env.DB.prepare(
         `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at, logo_url, official_url
          FROM circulars
-         WHERE status = 'active' AND deadline >= ? AND slug != ? AND sector = ?
+         WHERE status = 'active' AND (deadline = '' OR deadline >= ?) AND slug != ? AND sector = ?
          ORDER BY deadline ASC LIMIT 6`,
       )
         .bind(today, slug, row.sector)

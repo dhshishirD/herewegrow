@@ -4,7 +4,15 @@
 import { resolveEmployerLogo } from '../shared/circularPage';
 
 export interface AiBinding {
-  run: (model: string, input: { messages: { role: string; content: string }[]; max_tokens?: number; temperature?: number }) => Promise<unknown>;
+  run: (
+    model: string,
+    input: {
+      messages: { role: string; content: string }[];
+      max_tokens?: number;
+      temperature?: number;
+      response_format?: { type: 'json_object' };
+    },
+  ) => Promise<unknown>;
 }
 
 export interface CircularDraftInput {
@@ -240,8 +248,13 @@ Circular URL: ${input.link_url}
 Extracted Page Text (${fetched.fetched ? 'fetched live' : 'page text unavailable, infer carefully from title/employer without inventing dates/salaries'}):
 ${fetched.text || '(No text extracted — use only employer, sector, and link title; leave deadline as "" and salary/vacancies as "Not stated in circular".)'}`;
 
-  const models = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct-fast', '@cf/meta/llama-3.1-8b-instruct'];
-  let lastErr = '';
+  const models = [
+    '@cf/meta/llama-4-scout-17b-16e-instruct',
+    '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+    '@cf/google/gemma-4-26b-a4b-it',
+    '@cf/mistralai/mistral-small-3.1-24b-instruct',
+  ];
+  const errs: string[] = [];
   for (const model of models) {
     try {
       const res = (await ai.run(model, {
@@ -249,8 +262,9 @@ ${fetched.text || '(No text extracted — use only employer, sector, and link ti
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
         ],
-        max_tokens: 1800,
+        max_tokens: 2800,
         temperature: 0.2,
+        response_format: { type: 'json_object' },
       })) as { response?: unknown; choices?: { message?: { content?: string } }[] } | string;
 
       let parsed: Record<string, unknown> | null = null;
@@ -268,7 +282,7 @@ ${fetched.text || '(No text extracted — use only employer, sector, and link ti
         parsed = extractJsonObject(rawText);
       }
       if (!parsed) {
-        lastErr = `${model}: unparseable JSON`;
+        errs.push(`${model}: unparseable JSON`);
         continue;
       }
 
@@ -306,9 +320,9 @@ ${fetched.text || '(No text extracted — use only employer, sector, and link ti
         aiUsed: true,
       };
     } catch (err) {
-      lastErr = `${model}: ${err instanceof Error ? err.message : String(err)}`;
+      errs.push(`${model}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 
-  return { draft: fallbackDraft, fetchedChars: fetched.text.length, aiUsed: false, aiError: lastErr };
+  return { draft: fallbackDraft, fetchedChars: fetched.text.length, aiUsed: false, aiError: errs.join(' | ') };
 }

@@ -7,6 +7,7 @@ import { CATEGORIES, SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, findTemplate, hu
 import { PackGrid } from '../components/Catalog';
 import { useCheckout } from '../components/Checkout';
 import { PageHead } from '../components/PageHead';
+import { LatestJobsBanner } from '../components/LatestJobsBanner';
 import { DiscountLadder } from '../components/CartDrawer';
 import { useCart } from '../lib/cart';
 import { num, taka, useLang } from '../lib/lang';
@@ -298,6 +299,7 @@ export function TemplatesPage() {
           {t({ en: '.', bn: ' থেকে।' })}
         </p>
       </section>
+      <LatestJobsBanner limit={3} />
     </>
   );
 }
@@ -562,6 +564,7 @@ export function TemplateDetail({ id }: { id: string }) {
           </ul>
         </section>
       )}
+      <LatestJobsBanner limit={3} />
     </>
   );
 }

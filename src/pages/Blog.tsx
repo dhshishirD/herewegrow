@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { renderMarkdown } from '../../shared/blogParse';
 import type { PublicPost } from '../../shared/blogSeo';
 import { PageHead } from '../components/PageHead';
+import { LatestJobsBanner } from '../components/LatestJobsBanner';
 import { EXPERT } from '../content/expert';
 import { num, useLang } from '../lib/lang';
 import { Link, navigate } from '../lib/router';
@@ -171,6 +172,10 @@ export function BlogPostPage({ slug }: { slug: string }) {
           <a href={box.href} lang="bn" className="block rounded-2xl bg-mist p-6 text-lg font-semibold text-leaf ring-1 ring-line hover:ring-2 hover:ring-leaf">{box.text} →</a>
         </aside>
       )}
+
+      <div className="wrap max-w-3xl">
+        <LatestJobsBanner limit={3} compact />
+      </div>
 
       <section className="wrap max-w-3xl pb-6">
         {more.length > 0 && (

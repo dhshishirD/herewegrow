@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { GUIDES, GUIDES_HUB_CHOOSE, findGuide, type Block } from '../../shared/guides';
 import { PageHead } from '../components/PageHead';
+import { LatestJobsBanner } from '../components/LatestJobsBanner';
 import { EXPERT } from '../content/expert';
 import { num, useLang } from '../lib/lang';
 import { Link } from '../lib/router';
@@ -146,6 +147,10 @@ export function GuidePage({ slug }: { slug: string }) {
           </ul>
         </section>
       )}
+
+      <div className="wrap max-w-3xl">
+        <LatestJobsBanner limit={3} compact />
+      </div>
 
       <section className="wrap max-w-3xl pb-6">
         <h2 className="font-display text-2xl">{t({ en: 'More guides', bn: 'আরও গাইড' })}</h2>

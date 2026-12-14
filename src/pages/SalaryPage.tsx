@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { BlockView } from '../components/seo/Blocks';
+import { LatestJobsBanner } from '../components/LatestJobsBanner';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
 import { track, tracker } from '../lib/track';
@@ -284,6 +285,8 @@ export function SalaryPage() {
           <div><h2>ইন্টারভিউ কলের জন্য প্রস্তুত CV আছে?</h2><p>HWG CV Builder দিয়ে ব্যাংক ও MNC ট্রেইনি প্রোগ্রামের উপযোগী CV বানান।</p></div>
           <Link href="/builder" className="sal-btn">CV বানান →</Link>
         </div>
+
+        <LatestJobsBanner limit={3} compact />
 
         <section className="sal-links" id="more"><h2 className="text-2xl">{SALARY_LINKS_HEADING}</h2><ul>{SALARY_LINKS.map((l) => <li key={l.href}><Link href={l.href}>{l.text}</Link></li>)}</ul></section>
 

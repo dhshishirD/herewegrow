@@ -8,6 +8,7 @@ export const BUILDER_LINK: NavLink = { href: '/builder', label: { en: 'CV Builde
 
 /** The few links that sit in the header bar itself. */
 export const PRIMARY_LINKS: NavLink[] = [
+  { href: '/jobs', label: { en: 'Jobs', bn: 'চাকরি' } },
   { href: '/templates', label: { en: 'Templates', bn: 'টেমপ্লেট' } },
   { href: '/services', label: { en: 'Services', bn: 'সার্ভিস' } },
   { href: '/tools', label: { en: 'Free tools', bn: 'ফ্রি টুলস' } },
@@ -15,10 +16,12 @@ export const PRIMARY_LINKS: NavLink[] = [
 
 /** The "Resources" menu. */
 export const RESOURCE_LINKS: NavLink[] = [
+  { href: '/jobs', label: { en: 'Verified BD jobs', bn: 'যাচাইকৃত চাকরির খবর' } },
+  { href: '/job-circular-bangladesh', label: { en: 'Job circulars & alerts', bn: 'জব সার্কুলার ও অ্যালার্ট' } },
+  { href: '/top-companies-salary-bangladesh', label: { en: 'BD salary guide', bn: 'বেতন গাইড (২০২৬)' } },
   { href: '/guides', label: { en: 'Career guides', bn: 'ক্যারিয়ার গাইড' } },
   { href: '/blog', label: { en: 'Blog', bn: 'ব্লগ' } },
   { href: '/careers', label: { en: 'Career roles and salaries', bn: 'ক্যারিয়ার রোল ও বেতন' } },
-  { href: '/job-circular-bangladesh', label: { en: 'Job circulars BD', bn: 'জব সার্কুলার বাংলাদেশ' } },
   { href: '/interview-questions-bangladesh', label: { en: 'Interview Q&A', bn: 'ইন্টারভিউ প্রশ্ন ও উত্তর' } },
   { href: '/about', label: { en: 'About us', bn: 'আমাদের কথা' } },
 ];

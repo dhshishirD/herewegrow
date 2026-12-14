@@ -96,6 +96,7 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     expect(openHtml).toContain('/cover-letter');
     expect(openHtml).toContain('/bdjobs-profile-optimization');
     expect(openHtml).toContain('/linkedin-profile-optimization');
+    expect(openHtml).toContain('/account');
 
     const bankIdx = await worker.fetch(new Request('https://herewegrow.pro/jobs?filter=bank'), env as Parameters<typeof worker.fetch>[1]);
     expect(bankIdx.status).toBe(200);

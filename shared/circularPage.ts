@@ -366,6 +366,7 @@ ${cvTipsHtml}
 <a class="cta-quiet" href="/interview-questions-bangladesh">ইন্টারভিউ প্রশ্ন ও উত্তর</a>
 <a class="cta-quiet" href="/pro">প্রফেশনাল CV সার্ভিস (Pro)</a>
 </div>
+<p style="margin:12px 0 0;font-size:.92rem">🔔 <strong>নতুন চাকরির খবর ও সম্পর্কিত নিয়োগ বিজ্ঞপ্তি পেতে চান?</strong> <a href="/account">HereWeGrow প্রোফাইলে সাইন ইন করুন</a> বা <a href="/job-circular-bangladesh#job-alerts">সেক্টর অ্যালার্ট চালু করুন</a> — নতুন সার্কুলার প্রকাশ হলেই আপনার প্রোফাইলে আপডেট পাবেন।</p>
 </div>
 
 <h2>সাধারণ প্রশ্নোত্তর (FAQ)</h2>
@@ -439,7 +440,8 @@ ${SHELL_HEAD}
 <h1>Verified Bangladesh Job Circulars (2026)</h1>
 <p>প্রতিটি চাকরির বিজ্ঞপ্তি অফিসিয়াল ওয়েবসাইট থেকে যাচাইকৃত—সাথে আবেদন পদ্ধতি, প্রয়োজনীয় দক্ষতা ও সিভি গাইড।</p>
 <div class="cta-row">
-<a class="cta" href="/job-circular-bangladesh#job-alerts">১১ সেক্টরের ফ্রি জব অ্যালার্ট নিন</a>
+<a class="cta" href="/account">প্রোফাইলে সাইন ইন করে জব অ্যালার্ট পান</a>
+<a class="cta-quiet" href="/job-circular-bangladesh#job-alerts">১১ সেক্টরের ফ্রি জব অ্যালার্ট</a>
 <a class="cta-quiet" href="/job-circular-bangladesh">অফিসিয়াল পোর্টাল ও বয়স ক্যালকুলেটর</a>
 </div>
 <h2>চলমান চাকরির বিজ্ঞপ্তি (Active Circulars)</h2>

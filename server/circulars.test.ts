@@ -41,6 +41,27 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     );
     expect(ok.status).toBe(200);
     expect(await ok.json()).toEqual({ ok: true, received: 1, inserted: 1 });
+
+    const filtered = await worker.fetch(
+      new Request('https://herewegrow.pro/api/admin/circulars/radar-ingest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer test-radar-secret' },
+        body: JSON.stringify({
+          leads: [
+            { source_name: 'Bangladesh Police', source_url: 'https://police.gov.bd', sector: 'defense', link_url: 'https://police.gov.bd/c', link_title: 'Circular', link_hash: 'h-gen-1' },
+            { source_name: 'Bangladesh Police', source_url: 'https://police.gov.bd', sector: 'defense', link_url: 'https://police.gov.bd/n', link_title: 'Notice', link_hash: 'h-gen-2' },
+            { source_name: 'Bangladesh Police', source_url: 'https://police.gov.bd', sector: 'defense', link_url: 'https://police.gov.bd/p', link_title: 'Circular/Posting Order', link_hash: 'h-gen-3' },
+            { source_name: 'Bangladesh Police', source_url: 'https://police.gov.bd', sector: 'defense', link_url: 'https://police.gov.bd/r', link_title: 'Recruitment', link_hash: 'h-gen-4' },
+            { source_name: 'Grameenphone', source_url: 'https://grameenphone.com', sector: 'tech-corp', link_url: 'https://career.grameenphone.com/', link_title: '.css-1i0sf9g{display:inline-flex;}', link_hash: 'h-gen-5' },
+            { source_name: 'Agrani Bank', source_url: 'https://agranibank.org', sector: 'bank-govt', link_url: 'http://192.168.189.17/Home', link_title: 'External Circulars', link_hash: 'h-gen-6' },
+            { source_name: 'Pathao', source_url: 'https://careers.pathao.com', sector: 'tech-corp', link_url: 'https://careers.pathao.com/blog/jobs/intern-commerce/', link_title: 'Intern, Commerce', link_hash: 'h-real-1' },
+          ],
+        }),
+      }),
+      env as Parameters<typeof worker.fetch>[1],
+    );
+    expect(filtered.status).toBe(200);
+    expect(await filtered.json()).toEqual({ ok: true, received: 7, inserted: 1 });
   });
 
   it('serves /jobs, active /jobs/<slug> with JobPosting, and closed /jobs/<slug> with 200 OK and no JobPosting', async () => {

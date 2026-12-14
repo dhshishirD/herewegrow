@@ -6,7 +6,7 @@ import { VALID_ALERT_SECTORS } from '../shared/jobAlerts';
 import { requireAdmin } from './admin';
 import type { AuthEnv } from './auth';
 import type { D1Like } from './cf';
-import { generateCircularDraft, type AiBinding } from './circularAi';
+import { generateCircularDraft, isGenericOrNonJobLead, type AiBinding } from './circularAi';
 import { bdTodayIso } from './circulars';
 import { isAllowedOrigin, json } from './paymently';
 
@@ -144,6 +144,7 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
     const now = Date.now();
     for (const l of leads) {
       if (!l.link_url || !l.link_hash || !l.link_title) continue;
+      if (isGenericOrNonJobLead(l.link_title, l.link_url)) continue;
       const r = await env.DB.prepare(
         `INSERT INTO job_radar_leads (id, source_name, source_url, sector, link_url, link_title, link_hash, status, discovered_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?)

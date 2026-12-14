@@ -109,14 +109,45 @@ const strArr = (v: unknown, fallback: string[]) =>
         .slice(0, 10)
     : fallback;
 
-const NON_JOB_RE = /\b(election|ballot|voter|tender|rfq|eoi|privacy|terms|cookie|about us|contact us|login|sign in|annual report|audit|procurement notice)\b|নির্বাচন|খসড়া|খসড়া|মতামত|দরপত্র|টেন্ডার/i;
+const NON_JOB_RE = /\b(election|ballot|voter|tender|rfq|eoi|privacy|terms|cookie|about us|contact us|login|sign in|sign up|forgot your password|forgot username|annual report|annual procurement|procurement plan|audit|procurement notice|deposit account|legal notice|capital market|press release|bill payment|agm|egm|general meeting|zero coupon bond|dividend|shareholders|credit card|apply for loans|illegal forex|code of conduct|send a feedback|skill gap tool|united kingdom|united states|español|français|português)\b|নির্বাচন|খসড়া|খসড়া|মতামত|দরপত্র|টেন্ডার|বিধিমালা|আদালত আইন|সচরাচর জিজ্ঞাসা|সতর্কীকরণ|পুঁজিবাজার|বিনিয়োগকারী|বিনিয়োগকারী/i;
 const JOB_HINT_RE = /\b(job|jobs|career|careers|recruit|recruitment|vacancy|vacancies|hiring|apply|officer|engineer|manager|assistant|trainee|intern|nurse|doctor|pharmacist|instructor|teacher|circular)\b|নিয়োগ|নিয়োগ|চাকরি|সার্কুলার|পদ/i;
+
+const GENERIC_NAV_WORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'of', 'for', 'to', 'in', 'on', 'at', 'by', 'with',
+  'career', 'careers', 'circular', 'circulars', 'circuler', 'notice', 'notices', 'recruitment', 'recruitments',
+  'vacancy', 'vacancies', 'job', 'jobs', 'apply', 'now', 'here', 'how', 'view', 'details',
+  'more', 'read', 'learn', 'see', 'show', 'current', 'available', 'opening', 'openings',
+  'opportunities', 'opportunity', 'archived', 'archive', 'office', 'order', 'posting', 'other',
+  'all', 'find', 'search', 'explore', 'portal', 'external', 'internal', 'online', 'download',
+  'pdf', 'ongoing', 'browse', 'home', 'page', 'login', 'admin', 'register', 'registration', 'new',
+  'sign', 'up', 'forgot', 'password', 'username', 'verify', 'refund', 'payment', 'faq', 'faqs',
+  'frequently', 'asked', 'questions', 'about', 'us', 'contact', 'privacy', 'policy', 'terms',
+  'use', 'legal', 'tender', 'un', 'plan', 'your', 'profile', 'trends', 'skill', 'skills',
+  'employment', 'reporting', 'appointment', 'guidance', 'application', 'erecruitment', 'status',
+  'result', 'results', 'admit', 'card', 'applicants', 'copy', 'recover', 'reg', 'no', 'growth',
+  'special', 'bank', 'sales',
+  'সার্কুলার', 'বিজ্ঞপ্তি', 'নিয়োগ', 'নিয়োগের', 'বিধি', 'সংক্রান্ত', 'সচরাচর', 'জিজ্ঞাসা', 'বিস্তারিত', 'আবেদন', 'করুন', 'দেখুন', 'অন্যান্য', 'এসিআর', 'নোটিশ', 'বোর্ড',
+]);
+
+export function isGenericOrNonJobLead(title: string, url = ''): boolean {
+  const cleanTitle = title.replace(/&amp;/gi, '&').replace(/&#0*38;/g, '&').trim();
+  if (!cleanTitle || cleanTitle.length < 8) return true;
+  if (/[{};]/.test(cleanTitle) || cleanTitle.startsWith('.')) return true;
+  if (/^https?:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url)) return true;
+  const norm = cleanTitle.normalize('NFC').toLowerCase().replace(/[\s|–—/\\,&+?:()[\]*"'’]+/g, ' ').trim();
+  const words = norm.split(/\s+/).filter(Boolean);
+  if (words.length <= 1) return true;
+  if (words.every((w) => GENERIC_NAV_WORDS.has(w))) return true;
+  if (/^(about |why join us|career advice|unicef careers home|europass |careers at |download .+ job application)/i.test(norm)) return true;
+  if (NON_JOB_RE.test(cleanTitle) && !/\b(officer|engineer|manager|assistant|trainee|intern|specialist|analyst|coordinator|consultant)\b/i.test(cleanTitle)) return true;
+  return false;
+}
 
 export async function generateCircularDraft(
   ai: AiBinding | undefined,
   input: CircularDraftInput,
 ): Promise<{ draft: CircularDraftResult; fetchedChars: number; aiUsed: boolean; aiError?: string }> {
-  if (NON_JOB_RE.test(input.link_title) && !JOB_HINT_RE.test(input.link_title)) {
+  if (isGenericOrNonJobLead(input.link_title, input.link_url) || (NON_JOB_RE.test(input.link_title) && !JOB_HINT_RE.test(input.link_title))) {
     return {
       draft: {
         is_job_circular: false,
@@ -178,7 +209,7 @@ export async function generateCircularDraft(
 Your task is to analyze an official employer job link and extracted page text, verify if it is a genuine job circular/career notice, extract ONLY factual details stated in the text, and write rich, high-value, non-thin bilingual (Bangla + English) career guidance.
 STRICT RULES:
 1. NEVER invent deadlines, salaries, vacancies, or qualifications not present in the source text. If deadline is not explicitly stated in YYYY-MM-DD or clear date format, return "" for deadline. If salary/vacancies/age are not stated, return "Not stated in circular".
-2. Set "is_job_circular" to false ONLY if the page is clearly NOT a job/career/recruitment notice (e.g., privacy policy, generic contact page, login page, or unrelated blog).
+2. Set "is_job_circular" to false ONLY if the page is clearly NOT a specific job/career/recruitment circular (e.g., generic navigation/menu links like "Career", "Notice", "Circular", "How to Apply", "View Details", privacy policy, contact page, login page, tender, election notice, or unrelated news/blog).
 3. Write substantial, helpful, original editorial content for "overview" (2-3 paragraphs, ~180-250 words), "selection_process" (1-2 paragraphs, ~120-180 words), and "cv_tips" (1-2 paragraphs, ~120-180 words) tailored specifically to this employer and role in Bangladesh so the page is genuinely useful and never thin.
 4. Return ONLY valid JSON matching this exact schema, no markdown or commentary:
 {

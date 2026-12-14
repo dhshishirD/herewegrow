@@ -35,6 +35,11 @@ describe('circularPage SEO & closed-job lifecycle', () => {
     expect(html).toContain('"@type":"JobPosting"');
     expect(html).toContain('"@type":"FAQPage"');
     expect(html).toContain('Open · শেষ তারিখ: 2026-12-31');
+    expect(html).toContain('নিয়োগ বিজ্ঞপ্তি');
+    expect(html).not.toContain('baseSalary');
+
+    const unstatedSalary = renderCircularPage(sample({ salary_text: 'Not stated in circular' }), [], '2026-12-14');
+    expect(unstatedSalary).toContain('/top-companies-salary-bangladesh');
   });
 
   it('keeps 200-ready page without JobPosting JSON-LD when closed or expired, showing related active jobs', () => {

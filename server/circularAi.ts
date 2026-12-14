@@ -51,6 +51,8 @@ export function htmlToPlainText(html: string): string {
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<(header|nav|footer|aside)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<(br|p|div|li|tr|h[1-6])[^>]*>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
@@ -82,7 +84,9 @@ async function fetchCircularText(url: string): Promise<{ text: string; fetched: 
         return { text: '', fetched: false };
       }
       const html = await res.text();
-      const plain = htmlToPlainText(html).slice(0, 6500);
+      const mainMatch = /<(main|article)\b[^>]*>([\s\S]*?)<\/\1>/i.exec(html);
+      const mainPlain = mainMatch ? htmlToPlainText(mainMatch[2]) : '';
+      const plain = (mainPlain.length > 300 ? mainPlain : htmlToPlainText(html)).slice(0, 12000);
       if (plain.length > 80) return { text: plain, fetched: true };
     } catch {
       // try next candidate
@@ -183,7 +187,7 @@ export async function generateCircularDraft(
     };
   }
 
-  const manualText = (input.raw_text ?? '').trim().slice(0, 6500);
+  const manualText = (input.raw_text ?? '').trim().slice(0, 12000);
   const fetched = manualText ? { text: manualText, fetched: true } : await fetchCircularText(input.link_url);
   const logoUrl = resolveEmployerLogo('', input.source_url || input.link_url);
 
@@ -218,7 +222,7 @@ Your task is to analyze an official employer job link and extracted page text, v
 STRICT RULES:
 1. NEVER invent deadlines, salaries, vacancies, or qualifications not present in the source text. If deadline is not explicitly stated in YYYY-MM-DD or clear date format, return "" for deadline. If salary/vacancies/age are not stated, return "Not stated in circular".
 2. Set "is_job_circular" to false ONLY if the page is clearly NOT a specific job/career/recruitment circular (e.g., generic navigation/menu links like "Career", "Notice", "Circular", "How to Apply", "View Details", privacy policy, contact page, login page, tender, election notice, or unrelated news/blog).
-3. Write substantial, helpful, original editorial content for "overview" (2-3 paragraphs, ~180-250 words), "selection_process" (1-2 paragraphs, ~120-180 words), and "cv_tips" (1-2 paragraphs, ~120-180 words) tailored specifically to this employer and role in Bangladesh so the page is genuinely useful and never thin.
+3. Write substantial, helpful, original editorial content for "overview" (2-3 paragraphs, ~180-250 words), "selection_process" (1-2 paragraphs, ~120-180 words), and "cv_tips" (1-2 paragraphs, ~120-180 words) tailored specifically to this employer and role in Bangladesh so the page is genuinely useful and never thin. Keep "location" concise (city/district, e.g., "Dhaka" or "Bangladesh", not a full street address). Do NOT generate FAQs whose answer is "Not stated in circular" or that duplicate the application deadline question.
 4. Return ONLY valid JSON matching this exact schema, no markdown or commentary:
 {
   "is_job_circular": true,
@@ -290,7 +294,16 @@ ${fetched.text || '(No text extracted — use only employer, sector, and link ti
       const validDeadline = /^\d{4}-\d{2}-\d{2}$/.test(rawDeadline) ? rawDeadline : '';
       const faqs = Array.isArray(parsed.faqs)
         ? parsed.faqs
-            .filter((f): f is { q: string; a: string } => Boolean(f && typeof f === 'object' && typeof (f as { q?: unknown }).q === 'string' && typeof (f as { a?: unknown }).a === 'string'))
+            .filter((f): f is { q: string; a: string } => {
+              if (!f || typeof f !== 'object') return false;
+              const q = (f as { q?: unknown }).q;
+              const a = (f as { a?: unknown }).a;
+              if (typeof q !== 'string' || typeof a !== 'string') return false;
+              if (!q.trim() || !a.trim()) return false;
+              if (/not stated|see official|জানা যায়নি/i.test(a)) return false;
+              if (/শেষ তারিখ|deadline/i.test(q)) return false;
+              return true;
+            })
             .slice(0, 4)
         : [];
 

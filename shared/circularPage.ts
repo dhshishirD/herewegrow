@@ -176,8 +176,9 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
   const sec = sectorLabel(c.sector);
   const skills = parseList(c.skills_json);
   const docs = parseList(c.documents_json);
-  const title = `${c.title_en} – ${c.employer} Job Circular | HereWeGrow`;
+  const title = `${c.employer} ${c.title_en} Job Circular | ${c.title_bn} নিয়োগ বিজ্ঞপ্তি | HereWeGrow`;
   const deadlineLabel = c.deadline ? esc(c.deadline) : 'চলমান (Ongoing)';
+  const shortLocation = (c.location || 'Bangladesh').length > 60 ? `${c.location.slice(0, 57).trim()}...` : (c.location || 'Bangladesh');
   const description = `${c.employer} job circular (${c.title_bn}): ${c.deadline ? `deadline ${c.deadline}` : 'ongoing recruitment'}, qualification ${c.education}. How to apply, required skills, CV format & documents.`;
 
   const customFaqs: { q: string; a: string }[] = (() => {
@@ -321,8 +322,8 @@ ${SHELL_HEAD}
 <main>
 <nav class="crumbs"><a href="/">Home</a> / <a href="/jobs">Jobs</a> / ${esc(c.employer)}</nav>
 <p style="margin-top:12px"><span class="badge ${closed ? 'badge-closed' : 'badge-open'}">${closed ? `Closed (${esc(c.deadline || 'Closed')})` : `Open · শেষ তারিখ: ${deadlineLabel}`}</span> <span class="crumbs"> · ${esc(sec.bn)}</span></p>
-<div class="co-head">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'lg')}<div><div class="crumbs">${esc(c.employer)} · ${esc(c.location)}</div><h1 style="margin:2px 0 0">${esc(c.title_bn)} — ${esc(c.employer)}</h1></div></div>
-<p>${esc(c.title_en)} at ${esc(c.employer)} (${esc(c.location)}). নিচে অফিসিয়াল সার্কুলারের বিস্তারিত, যোগ্যতা, আবেদন পদ্ধতি, সিভি গাইড ও প্রয়োজনীয় কাগজপত্র দেওয়া হলো।</p>
+<div class="co-head">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'lg')}<div><div class="crumbs">${esc(c.employer)} · ${esc(shortLocation)}</div><h1 style="margin:2px 0 0">${esc(c.title_bn)} — ${esc(c.employer)} নিয়োগ বিজ্ঞপ্তি (${esc(c.title_en)})</h1></div></div>
+<p>${esc(c.employer)} Job Circular (${esc(c.title_en)} · ${esc(shortLocation)}). নিচে অফিসিয়াল নিয়োগ বিজ্ঞপ্তির বিস্তারিত, শিক্ষাগত যোগ্যতা, আবেদন পদ্ধতি, সিভি গাইড ও প্রয়োজনীয় কাগজপত্র দেওয়া হলো।</p>
 ${closedBanner}
 ${applyCta}
 ${closed ? relatedHtml : ''}
@@ -341,6 +342,7 @@ ${overviewHtml}
 <tr><th>আবেদনের শেষ তারিখ</th><td><strong>${deadlineLabel}</strong></td></tr>
 <tr><th>অফিসিয়াল ওয়েবসাইট</th><td><a href="${esc(c.official_url)}" target="_blank" rel="nofollow noopener">${esc(c.official_url)}</a></td></tr>
 </table>
+${!c.salary_text || /not stated/i.test(c.salary_text) ? `<div class="card"><strong>বেতন ও ক্যারিয়ার ধারণা (Market Salary Context)</strong><p>এই সার্কুলারে অফিসিয়াল বেতন উল্লেখ করা হয়নি (Not stated in circular)। তবে বাংলাদেশে <strong>${esc(sec.bn)}</strong> খাতে পদমর্যাদা, অভিজ্ঞতা ও প্রতিষ্ঠানের নীতিমালা অনুযায়ী বেতন কাঠামো নির্ধারিত হয়। বাংলাদেশের শীর্ষ ব্যাংক ও কর্পোরেট প্রতিষ্ঠানের ভেরিফায়েড বেতন ধারণা দেখতে আমাদের <a href="/top-companies-salary-bangladesh">Top Companies Salary Guide (2026)</a> দেখুন।</p></div>` : ''}
 
 <h2>আবেদন করার নিয়ম (Step-by-Step How to Apply)</h2>
 <ol>${applySteps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>

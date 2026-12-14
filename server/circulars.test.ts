@@ -118,7 +118,7 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     expect(await sm.text()).toContain('https://herewegrow.pro/jobs/open-role');
   });
 
-  it('dispatches SMS, Email, and WhatsApp links to matching sector subscribers', async () => {
+  it('matches sector subscribers for in-app alerts, WhatsApp links, and optional Email without paid SMS', async () => {
     const env = makeEnv();
     const now = Date.now();
     await env.DB!.prepare(
@@ -131,21 +131,21 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     const calls: string[] = [];
     const mockFetch: typeof fetch = async (input) => {
       calls.push(String(input));
-      return new Response(JSON.stringify({ response_code: 202, id: 'ok' }), { status: 200 });
+      return new Response(JSON.stringify({ id: 'ok' }), { status: 200 });
     };
 
     const res = await dispatchCircularAlerts(
       env.DB!,
-      { SMS_API_KEY: 'k', SMS_SENDER_ID: 'HWG', RESEND_API_KEY: 're_test' },
+      { RESEND_API_KEY: 're_test' },
       { slug: 'ebl-tro', employer: 'Eastern Bank PLC', title_bn: 'টিআরও', title_en: 'Trainee Relationship Officer', sector: 'bank-private', deadline: '2026-12-22' },
-      { sendSms: true, sendEmail: true },
+      { sendEmail: true },
       mockFetch,
     );
 
     expect(res.count).toBe(1);
-    expect(res.smsSent).toBe(1);
     expect(res.emailSent).toBe(1);
     expect(res.whatsappLinks[0]?.url).toContain('https://wa.me/8801711000000?text=');
-    expect(calls.length).toBe(2);
+    expect(calls.length).toBe(1);
+    expect(calls[0]).toBe('https://api.resend.com/emails');
   });
 });

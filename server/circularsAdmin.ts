@@ -355,7 +355,6 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
       deadline: '',
     };
     const result = await dispatchCircularAlerts(env.DB, env, target, {
-      sendSms: Boolean(body.send_sms),
       sendEmail: Boolean(body.send_email),
     });
     return json({ ok: true, ...result });

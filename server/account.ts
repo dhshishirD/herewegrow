@@ -6,6 +6,7 @@ import { getSessionUser, type User } from './auth';
 import type { D1Like } from './cf';
 import { cvLimit, listCvs } from './cvs';
 import { getPartner } from './partner';
+import { bdTodayIso } from './circulars';
 import { json, type Env } from './paymently';
 
 type B = { en: string; bn: string };
@@ -44,11 +45,35 @@ export async function accountSummary(db: D1Like, user: User, now = Date.now()) {
     .sort((a, b) => b.at - a.at)
     .slice(0, 12);
   const partner = await getPartner(db, user.id, now).catch(() => null);
+  const today = bdTodayIso(now);
+  const subRows = await db
+    .prepare(
+      `SELECT sector FROM job_subscribers WHERE status = 'active' AND ((? IS NOT NULL AND email = ?) OR (? IS NOT NULL AND phone = ?))`,
+    )
+    .bind(user.email, user.email, user.phone, user.phone)
+    .all<{ sector: string }>()
+    .catch(() => ({ results: [] as { sector: string }[] }));
+  const subSectors = (subRows.results ?? []).map((r) => r.sector);
+  const allJobs = (
+    await db
+      .prepare(
+        `SELECT slug, title_bn, title_en, employer, sector, deadline, updated_at
+         FROM circulars WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
+         ORDER BY updated_at DESC LIMIT 30`,
+      )
+      .bind(today)
+      .all<{ slug: string; title_bn: string; title_en: string; employer: string; sector: string; deadline: string; updated_at: number }>()
+      .catch(() => ({ results: [] }))
+  ).results ?? [];
+  const hasSpecific = subSectors.length > 0 && !subSectors.includes('all');
+  const matchingJobs = (hasSpecific ? allJobs.filter((j) => subSectors.includes(j.sector)) : allJobs).slice(0, 6);
+
   return {
     cvs: cvs.slice(0, 20),
     cvLimit: cvLimit(user, now),
     activity,
     partner: { applied: !!partner, active: !!partner?.active },
+    jobAlerts: { sectors: subSectors, jobs: matchingJobs },
   };
 }
 

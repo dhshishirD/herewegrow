@@ -10,11 +10,22 @@ import { Link, navigate } from '../lib/router';
 import { track } from '../lib/track';
 
 type B = { en: string; bn: string };
+interface JobAlertItem {
+  slug: string;
+  title_bn: string;
+  title_en: string;
+  employer: string;
+  sector: string;
+  deadline: string;
+  updated_at: number;
+}
+
 interface Summary {
   cvs: { id: string; title: string; design: string | null; updatedAt: number }[];
   cvLimit: number;
   activity: { id: string; kind: string; name: B; amount: number; at: number }[];
   partner: { applied: boolean; active: boolean };
+  jobAlerts?: { sectors: string[]; jobs: JobAlertItem[] };
 }
 
 const DAY = 86_400_000;
@@ -78,6 +89,7 @@ export function AccountPage() {
   const cvs = data?.cvs ?? [];
   const activity = data?.activity ?? [];
   const partner = data?.partner;
+  const jobAlerts = data?.jobAlerts;
   const proDays = user.pro && user.proUntil ? Math.max(0, Math.ceil((user.proUntil - Date.now()) / DAY)) : 0;
   const boughtService = activity.some((a) => a.kind === 'service');
   const wa = (text: string) => `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(text)}`;
@@ -173,6 +185,54 @@ export function AccountPage() {
             <Link href="/builder" className="btn btn-primary mt-4">{t({ en: 'Start my CV', bn: 'CV শুরু করুন' })}</Link>
           </div>
         )}
+
+        <div className="mt-12 rounded-2xl border border-line bg-white p-6 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-2xl font-bold">{t({ en: 'Job alerts & openings', bn: 'চাকরির অ্যালার্ট ও নতুন বিজ্ঞপ্তি' })}</h2>
+              <p className="mt-1 text-sm text-muted">
+                {jobAlerts?.sectors?.length
+                  ? t({
+                      en: `Active sectors: ${jobAlerts.sectors.join(', ')}`,
+                      bn: `আপনার সেক্টর অ্যালার্ট: ${jobAlerts.sectors.join(', ')}`,
+                    })
+                  : t({
+                      en: 'Latest verified circulars. Subscribe to your sector for tailored alerts here.',
+                      bn: 'সর্বশেষ যাচাইকৃত চাকরির বিজ্ঞপ্তি। পছন্দের সেক্টর বেছে নিলে এখানেই অ্যালার্ট পাবেন।',
+                    })}
+              </p>
+            </div>
+            <Link href="/job-circular-bangladesh#job-alerts" className="btn btn-quiet min-h-[38px] text-sm">
+              {jobAlerts?.sectors?.length ? t({ en: 'Manage sectors', bn: 'সেক্টর বদলান' }) : t({ en: 'Set sector alert', bn: 'সেক্টর অ্যালার্ট নিন' })}
+            </Link>
+          </div>
+          {jobAlerts?.jobs?.length ? (
+            <ul className="mt-4 divide-y divide-line">
+              {jobAlerts.jobs.map((j) => (
+                <li key={j.slug} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <div className="min-w-0 flex-1">
+                    <a href={`/jobs/${j.slug}`} className="font-bold text-ink hover:text-leaf hover:underline">
+                      {lang === 'bn' ? j.title_bn : j.title_en}
+                    </a>
+                    <p className="text-xs text-muted">
+                      {j.employer} · {j.deadline ? `${t({ en: 'Deadline', bn: 'শেষ তারিখ' })}: ${j.deadline}` : t({ en: 'Ongoing', bn: 'চলমান' })}
+                    </p>
+                  </div>
+                  <a href={`/jobs/${j.slug}`} className="btn btn-primary min-h-[34px] !px-3 !py-1 text-xs">
+                    {t({ en: 'View circular', bn: 'বিস্তারিত' })} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-sm text-muted">
+              {t({
+                en: 'New verified job circulars matching your sector will appear right here automatically.',
+                bn: 'আপনার সেক্টরের নতুন যাচাইকৃত চাকরির বিজ্ঞপ্তি প্রকাশিত হলেই এখানে স্বয়ংক্রিয়ভাবে দেখাবে।',
+              })}
+            </p>
+          )}
+        </div>
 
         <h2 className="mt-12 text-2xl font-bold">{t({ en: 'Recommended for you', bn: 'আপনার জন্য' })}</h2>
         <p className="mt-1 text-muted">{t({ en: 'Pick what you need next. We keep adding more here.', bn: 'এরপর যা দরকার বেছে নিন। এখানে আমরা আরও যোগ করছি।' })}</p>

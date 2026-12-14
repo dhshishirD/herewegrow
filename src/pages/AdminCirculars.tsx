@@ -64,9 +64,7 @@ export function AdminCircularsPage() {
     count: number;
     emails: string[];
     jobUrl: string;
-    smsSent: number;
     emailSent: number;
-    smsConfigured: boolean;
     emailConfigured: boolean;
     whatsappLinks: { phone: string; url: string }[];
   } | null>(null);
@@ -122,11 +120,11 @@ export function AdminCircularsPage() {
       status?: string;
       url?: string;
       error?: string;
-      dispatch?: { count?: number; smsSent?: number; emailSent?: number } | null;
+      dispatch?: { count?: number; emailSent?: number } | null;
     } | null;
     if (data?.ok) {
       const d = data.dispatch;
-      const alertNote = d && d.count ? ` · Matched ${d.count} subscribers (SMS: ${d.smsSent ?? 0}, Email: ${d.emailSent ?? 0})` : '';
+      const alertNote = d && d.count ? ` · Matched ${d.count} subscribers (Profile feed updated${d.emailSent ? `, Email: ${d.emailSent}` : ''})` : '';
       setMsg(
         data.status === 'draft'
           ? `Saved as DRAFT (set Active & save to publish ${data.url})`
@@ -349,16 +347,14 @@ export function AdminCircularsPage() {
     const res = await fetch('/api/admin/circulars/notify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sector, slug, send_sms: sendNow, send_email: sendNow }),
+      body: JSON.stringify({ sector, slug, send_email: sendNow }),
     });
     const data = (await res.json().catch(() => null)) as {
       ok?: boolean;
       count?: number;
       emails?: string[];
       jobUrl?: string;
-      smsSent?: number;
       emailSent?: number;
-      smsConfigured?: boolean;
       emailConfigured?: boolean;
       whatsappLinks?: { phone: string; url: string }[];
     } | null;
@@ -369,9 +365,7 @@ export function AdminCircularsPage() {
         count: data.count ?? 0,
         emails: data.emails ?? [],
         jobUrl: data.jobUrl ?? '',
-        smsSent: data.smsSent ?? 0,
         emailSent: data.emailSent ?? 0,
-        smsConfigured: Boolean(data.smsConfigured),
         emailConfigured: Boolean(data.emailConfigured),
         whatsappLinks: data.whatsappLinks ?? [],
       });
@@ -536,21 +530,21 @@ export function AdminCircularsPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-lg font-bold">Matching Subscribers ({notifyInfo.count}) for {notifyInfo.jobUrl}</h3>
               <div className="flex items-center gap-2">
-                {notifyInfo.count > 0 && (
+                {notifyInfo.count > 0 && notifyInfo.emailConfigured && (
                   <button
                     type="button"
                     onClick={() => void notifySubscribers(notifyInfo.sector, notifyInfo.slug, true)}
                     className="btn btn-primary min-h-[32px] !px-3 !py-1 text-xs"
                   >
-                    Send SMS &amp; Email Now
+                    Send Email Alerts Now
                   </button>
                 )}
                 <button type="button" onClick={() => setNotifyInfo(null)} className="text-xs font-semibold text-muted hover:underline">Close</button>
               </div>
             </div>
             <p className="text-xs text-muted">
-              SMS: {notifyInfo.smsConfigured ? `${notifyInfo.smsSent} sent` : 'Not configured (SMS_API_KEY)'} · Email:{' '}
-              {notifyInfo.emailConfigured ? `${notifyInfo.emailSent} sent` : 'Add RESEND_API_KEY secret for automated email'}
+              Profile Alerts: Active on /account (0 cost) · Email:{' '}
+              {notifyInfo.emailConfigured ? `${notifyInfo.emailSent} sent` : 'Optional — add RESEND_API_KEY secret for automated email'}
             </p>
             <p className="break-all text-sm text-ink">{notifyInfo.emails.join(', ') || 'No active subscribers in this sector yet.'}</p>
             {notifyInfo.whatsappLinks.length > 0 && (

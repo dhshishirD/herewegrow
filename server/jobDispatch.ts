@@ -1,11 +1,9 @@
-// Automated subscriber alert dispatch for newly published job circulars.
-// Uses BulkSMSBD (when SMS_API_KEY is configured) and Resend (when RESEND_API_KEY is configured),
-// plus generates 1-click WhatsApp share links for subscribers with BD phone numbers.
+// Zero-cost subscriber alert matching & optional email dispatch for newly published job circulars.
+// Paid SMS is intentionally NOT sent: matching users see alerts directly in their /account profile.
 
 import type { D1Like } from './cf';
-import { bulkSmsBd, type SmsEnv } from './sms';
 
-export interface DispatchEnv extends SmsEnv {
+export interface DispatchEnv {
   RESEND_API_KEY?: string;
   RESEND_FROM?: string;
 }
@@ -23,10 +21,7 @@ export interface DispatchResult {
   count: number;
   jobUrl: string;
   emails: string[];
-  smsConfigured: boolean;
   emailConfigured: boolean;
-  smsSent: number;
-  smsFailed: number;
   emailSent: number;
   emailFailed: number;
   whatsappLinks: { phone: string; url: string }[];
@@ -40,19 +35,11 @@ function normalizeBdWaPhone(raw: string): string {
   return digits;
 }
 
-function normalizeBdLocalPhone(raw: string): string {
-  const digits = raw.replace(/\D/g, '');
-  if (digits.startsWith('8801') && digits.length === 13) return digits.slice(2);
-  if (digits.startsWith('01') && digits.length === 11) return digits;
-  if (digits.startsWith('1') && digits.length === 10) return `0${digits}`;
-  return digits;
-}
-
 export async function dispatchCircularAlerts(
   db: D1Like,
   env: DispatchEnv,
   circular: CircularAlertTarget,
-  opts: { sendSms?: boolean; sendEmail?: boolean } = { sendSms: true, sendEmail: true },
+  opts: { sendEmail?: boolean } = { sendEmail: true },
   fetchFn: typeof fetch = fetch,
 ): Promise<DispatchResult> {
   const subs =
@@ -67,15 +54,9 @@ export async function dispatchCircularAlerts(
 
   const jobUrl = `https://herewegrow.pro/jobs/${circular.slug}`;
   const deadlineText = circular.deadline ? `Deadline: ${circular.deadline}` : 'Ongoing';
-  const smsBody = `HereWeGrow Job Alert: ${circular.title_en} at ${circular.employer} (${deadlineText}). Apply & CV guide: ${jobUrl}`;
   const waText = `নতুন চাকরির বিজ্ঞপ্তি (HereWeGrow):\n*${circular.title_bn}*\nপ্রতিষ্ঠান: ${circular.employer}\n${circular.deadline ? `শেষ তারিখ: ${circular.deadline}` : 'চলমান নিয়োগ'}\nবিস্তারিত ও আবেদন: ${jobUrl}`;
 
-  const smsConfigured = Boolean(env.SMS_API_KEY && env.SMS_SENDER_ID);
   const emailConfigured = Boolean(env.RESEND_API_KEY);
-  const smsProvider = smsConfigured ? bulkSmsBd(env, fetchFn) : null;
-
-  let smsSent = 0;
-  let smsFailed = 0;
   let emailSent = 0;
   let emailFailed = 0;
   const whatsappLinks: { phone: string; url: string }[] = [];
@@ -88,11 +69,6 @@ export async function dispatchCircularAlerts(
           phone: s.phone,
           url: `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`,
         });
-      }
-      if (opts.sendSms && smsProvider) {
-        const ok = await smsProvider.send(normalizeBdLocalPhone(s.phone), smsBody);
-        if (ok) smsSent++;
-        else smsFailed++;
       }
     }
 
@@ -124,10 +100,7 @@ export async function dispatchCircularAlerts(
     count: subs.length,
     jobUrl,
     emails: subs.map((s) => s.email),
-    smsConfigured,
     emailConfigured,
-    smsSent,
-    smsFailed,
     emailSent,
     emailFailed,
     whatsappLinks,

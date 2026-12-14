@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fakeD1, fakeKV } from './testkit';
 import worker from '../worker/index';
 import type { RadarEnv } from './circularsAdmin';
+import { dispatchCircularAlerts } from './jobDispatch';
 
 function makeEnv(): RadarEnv {
   return { DB: fakeD1(), KV: fakeKV(), SESSION_SECRET: 'test-secret', RADAR_SECRET: 'test-radar-secret' } as unknown as RadarEnv;
@@ -89,7 +90,22 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
 
     const openRes = await worker.fetch(new Request('https://herewegrow.pro/jobs/open-role'), env as Parameters<typeof worker.fetch>[1]);
     expect(openRes.status).toBe(200);
-    expect(await openRes.text()).toContain('"@type":"JobPosting"');
+    const openHtml = await openRes.text();
+    expect(openHtml).toContain('"@type":"JobPosting"');
+    expect(openHtml).toContain('/templates/category/bank-job-cv');
+    expect(openHtml).toContain('/cover-letter');
+    expect(openHtml).toContain('/bdjobs-profile-optimization');
+    expect(openHtml).toContain('/linkedin-profile-optimization');
+
+    const bankIdx = await worker.fetch(new Request('https://herewegrow.pro/jobs?filter=bank'), env as Parameters<typeof worker.fetch>[1]);
+    expect(bankIdx.status).toBe(200);
+    const bankHtml = await bankIdx.text();
+    expect(bankHtml).toContain('/jobs/open-role');
+    expect(bankHtml).toContain('Govt &amp; Teletalk');
+
+    const ngoIdx = await worker.fetch(new Request('https://herewegrow.pro/jobs?filter=ngo'), env as Parameters<typeof worker.fetch>[1]);
+    expect(ngoIdx.status).toBe(200);
+    expect(await ngoIdx.text()).not.toContain('/jobs/open-role');
 
     const closedRes = await worker.fetch(new Request('https://herewegrow.pro/jobs/closed-role'), env as Parameters<typeof worker.fetch>[1]);
     expect(closedRes.status).toBe(200);
@@ -100,5 +116,36 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     const sm = await worker.fetch(new Request('https://herewegrow.pro/sitemap-jobs.xml'), env as Parameters<typeof worker.fetch>[1]);
     expect(sm.status).toBe(200);
     expect(await sm.text()).toContain('https://herewegrow.pro/jobs/open-role');
+  });
+
+  it('dispatches SMS, Email, and WhatsApp links to matching sector subscribers', async () => {
+    const env = makeEnv();
+    const now = Date.now();
+    await env.DB!.prepare(
+      `INSERT INTO job_subscribers (id, email, phone, sector, status, unsubscribe_token, created_at, updated_at)
+       VALUES (?, ?, ?, ?, 'active', ?, ?, ?), (?, ?, ?, ?, 'active', ?, ?, ?)`,
+    )
+      .bind('s1', 'bank@example.com', '01711000000', 'bank-private', 'tok1', now, now, 's2', 'ngo@example.com', null, 'ngo', 'tok2', now, now)
+      .run();
+
+    const calls: string[] = [];
+    const mockFetch: typeof fetch = async (input) => {
+      calls.push(String(input));
+      return new Response(JSON.stringify({ response_code: 202, id: 'ok' }), { status: 200 });
+    };
+
+    const res = await dispatchCircularAlerts(
+      env.DB!,
+      { SMS_API_KEY: 'k', SMS_SENDER_ID: 'HWG', RESEND_API_KEY: 're_test' },
+      { slug: 'ebl-tro', employer: 'Eastern Bank PLC', title_bn: 'টিআরও', title_en: 'Trainee Relationship Officer', sector: 'bank-private', deadline: '2026-12-22' },
+      { sendSms: true, sendEmail: true },
+      mockFetch,
+    );
+
+    expect(res.count).toBe(1);
+    expect(res.smsSent).toBe(1);
+    expect(res.emailSent).toBe(1);
+    expect(res.whatsappLinks[0]?.url).toContain('https://wa.me/8801711000000?text=');
+    expect(calls.length).toBe(2);
   });
 });

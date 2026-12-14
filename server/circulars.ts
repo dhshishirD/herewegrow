@@ -8,20 +8,21 @@ const JOB_PATH = /^\/jobs\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
 /** Current Bangladesh date (UTC+6) in YYYY-MM-DD. */
 export const bdTodayIso = (now = Date.now()) => new Date(now + 6 * 3600_000).toISOString().slice(0, 10);
 
-export async function serveJobsIndex(env: { DB?: D1Like }): Promise<Response> {
+export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request): Promise<Response> {
   if (!env.DB) return new Response('Service unavailable', { status: 503 });
   const today = bdTodayIso();
+  const filterKey = request ? (new URL(request.url).searchParams.get('filter') ?? 'all').trim() : 'all';
   const rows =
     (
       await env.DB.prepare(
-        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at, logo_url, official_url
+        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url
          FROM circulars WHERE status != 'draft' ORDER BY deadline DESC LIMIT 100`,
       ).all<CircularSummary>()
     ).results ?? [];
 
   const active = rows.filter((r) => r.status === 'active' && (!r.deadline || r.deadline >= today));
   const closed = rows.filter((r) => r.status === 'closed' || (Boolean(r.deadline) && r.deadline < today)).slice(0, 24);
-  return new Response(renderJobsIndex(active, closed), {
+  return new Response(renderJobsIndex(active, closed, filterKey), {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   });
 }

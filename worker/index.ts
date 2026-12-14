@@ -83,7 +83,7 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
       if (pathname === '/sitemap-careers.xml') return careersSitemap(env);
       if (pathname === '/sitemap-blog.xml') return blogSitemap(env);
       if (pathname === '/sitemap-jobs.xml') return jobsSitemap(env);
-      if (pathname === '/jobs' || pathname === '/jobs/') return serveJobsIndex(env);
+      if (pathname === '/jobs' || pathname === '/jobs/') return serveJobsIndex(env, request);
       if (pathname.startsWith('/jobs/')) {
         const jobPage = await serveCircularPage(env, pathname);
         if (jobPage) return jobPage;

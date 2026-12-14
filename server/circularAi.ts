@@ -117,7 +117,7 @@ const strArr = (v: unknown, fallback: string[]) =>
         .slice(0, 10)
     : fallback;
 
-const NON_JOB_RE = /\b(election|ballot|voter|tender|rfq|eoi|privacy|terms|cookie|about us|contact us|login|sign in|sign up|forgot your password|forgot username|annual report|annual procurement|procurement plan|audit|procurement notice|deposit account|legal notice|capital market|press release|bill payment|agm|egm|general meeting|zero coupon bond|dividend|shareholders|credit card|apply for loans|illegal forex|code of conduct|send a feedback|skill gap tool|united kingdom|united states|español|français|português)\b|নির্বাচন|খসড়া|খসড়া|মতামত|দরপত্র|টেন্ডার|বিধিমালা|আদালত আইন|সচরাচর জিজ্ঞাসা|সতর্কীকরণ|পুঁজিবাজার|বিনিয়োগকারী|বিনিয়োগকারী/i;
+const NON_JOB_RE = /\b(election|ballot|voter|tender|rfq|eoi|privacy|terms|cookie|about us|contact us|login|sign in|sign up|forgot your password|forgot username|annual report|annual procurement|procurement plan|audit|procurement notice|deposit account|legal notice|capital market|press release|bill payment|agm|egm|general meeting|zero coupon bond|dividend|shareholders|credit card|apply for loans|loan application|important circulars of bangladesh bank|infectious disease surveillance|recover reg|uav\/?\s*drone|illegal forex|code of conduct|send a feedback|skill gap tool|united kingdom|united states|español|français|português)\b|নির্বাচন|খসড়া|খসড়া|মতামত|দরপত্র|টেন্ডার|বিধিমালা|আদালত আইন|সচরাচর জিজ্ঞাসা|সতর্কীকরণ|পুঁজিবাজার|বিনিয়োগকারী|বিনিয়োগকারী|এভসেক|এরোড্রাম/i;
 const JOB_HINT_RE = /\b(job|jobs|career|careers|recruit|recruitment|vacancy|vacancies|hiring|apply|officer|engineer|manager|assistant|trainee|intern|nurse|doctor|pharmacist|instructor|teacher|circular)\b|নিয়োগ|নিয়োগ|চাকরি|সার্কুলার|পদ/i;
 
 const GENERIC_NAV_WORDS = new Set([
@@ -146,7 +146,7 @@ export function isGenericOrNonJobLead(title: string, url = ''): boolean {
   const words = norm.split(/\s+/).filter(Boolean);
   if (words.length <= 1) return true;
   if (words.every((w) => GENERIC_NAV_WORDS.has(w))) return true;
-  if (/^(about |why join us|career advice|unicef careers home|europass |careers at |download .+ job application)/i.test(norm)) return true;
+  if (/^(about |why join us|career advice|unicef careers home|europass |careers at |download .+ job application|bangladesh bank\s*bb|banker'?s selection committee)/i.test(norm)) return true;
   if (NON_JOB_RE.test(cleanTitle) && !/\b(officer|engineer|manager|assistant|trainee|intern|specialist|analyst|coordinator|consultant)\b/i.test(cleanTitle)) return true;
   return false;
 }

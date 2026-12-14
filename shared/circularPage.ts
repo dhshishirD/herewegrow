@@ -42,7 +42,45 @@ export interface CircularRow {
 export type CircularSummary = Pick<
   CircularRow,
   'slug' | 'title_bn' | 'title_en' | 'employer' | 'sector' | 'deadline' | 'vacancies' | 'status' | 'updated_at' | 'logo_url' | 'official_url'
->;
+> & { location?: string; experience?: string };
+
+export const JOB_FILTER_PILLS = [
+  { id: 'all', label: 'All Jobs', bn: 'সব চাকরি' },
+  { id: 'govt', label: 'Govt & Teletalk', bn: 'সরকারি ও টেলিটক' },
+  { id: 'bank', label: 'Bank', bn: 'ব্যাংক' },
+  { id: 'ngo', label: 'NGO & UN', bn: 'এনজিও ও UN' },
+  { id: 'it', label: 'IT & Remote', bn: 'আইটি ও রিমোট' },
+  { id: 'freshers', label: 'Freshers', bn: 'ফ্রেশার' },
+  { id: 'dhaka', label: 'Dhaka', bn: 'ঢাকা' },
+] as const;
+
+export function matchesJobFilter(c: CircularSummary, filterKey: string): boolean {
+  const f = filterKey.toLowerCase();
+  if (!f || f === 'all') return true;
+  if (f === 'govt') return c.sector === 'govt' || c.sector === 'bcs' || c.sector === 'defense';
+  if (f === 'bank') return c.sector === 'bank-govt' || c.sector === 'bank-private';
+  if (f === 'ngo') return c.sector === 'ngo';
+  if (f === 'it') return c.sector === 'tech-corp' || /\b(remote|software|developer|engineer|it|tech|data|devops|qa)\b/i.test(c.title_en);
+  if (f === 'freshers') return /\b(fresher|intern|trainee|entry|mto|assistant|graduate)\b/i.test(`${c.title_en} ${c.experience ?? ''}`);
+  if (f === 'dhaka') return /dhaka|ঢাকা/i.test(`${c.location ?? ''} ${c.title_en} ${c.title_bn}`);
+  return c.sector === f;
+}
+
+function sectorTemplateLink(sector: string): { href: string; label: string } {
+  if (sector === 'bank-govt' || sector === 'bank-private') {
+    return { href: '/templates/category/bank-job-cv', label: 'ব্যাংক জব সিভি টেমপ্লেট' };
+  }
+  if (sector === 'tech-corp') {
+    return { href: '/templates/category/it-engineering-cv', label: 'আইটি ও ইঞ্জিনিয়ারিং সিভি টেমপ্লেট' };
+  }
+  if (sector === 'pharma' || sector === 'healthcare') {
+    return { href: '/templates/category/nursing-doctor-cv', label: 'হেলথকেয়ার ও ফার্মা সিভি টেমপ্লেট' };
+  }
+  if (sector === 'rmg') {
+    return { href: '/templates/category/sales-marketing-cv', label: 'সেলস ও কর্পোরেট সিভি টেমপ্লেট' };
+  }
+  return { href: '/templates/category/fresher-cv', label: 'ফ্রেশার ও স্ট্যান্ডার্ড সিভি টেমপ্লেট' };
+}
 
 export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string): string {
   const custom = (logoUrl ?? '').trim();
@@ -122,6 +160,11 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;ove
 .co-logo-lg{width:54px;height:54px;border-radius:12px;padding:6px}
 .co-mono{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:var(--navy);color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
 .co-mono-lg{width:54px;height:54px;border-radius:12px;font-size:1.05rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;font-size:.86rem;font-weight:600;text-decoration:none;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.pill:hover{border-color:var(--blue);color:var(--blue)}
+.pill-on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pill-on:hover{color:#fff}
 footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);font-size:.875rem;max-width:820px;margin:0 auto}
 `;
 
@@ -309,12 +352,19 @@ ${selectionHtml}
 ${cvTipsHtml}
 
 <div class="card">
-<strong>এই পদের জন্য পেশাদার সিভি তৈরি করুন</strong>
-<p>রিক্রুটার বা ATS সফটওয়্যারে সিভি যেন বাদ না পড়ে, সেজন্য পরিষ্কার ফরম্যাটে সিভি বানান এবং জমা দেওয়ার আগে স্কোর যাচাই করুন।</p>
+<strong>এই পদের জন্য পেশাদার সিভি, কভার লেটার ও প্রোফাইল প্রস্তুতি</strong>
+<p>রিক্রুটার বা ATS সফটওয়্যারে সিভি যেন বাদ না পড়ে, সেজন্য পদের সাথে মানানসই টেমপ্লেটে সিভি বানান এবং আপনার BDJobs/LinkedIn প্রোফাইল আপডেট করুন।</p>
 <div class="cta-row">
-<a class="cta" href="/builder">ফ্রি সিভি তৈরি করুন</a>
+<a class="cta" href="/builder">ফ্রি ATS CV তৈরি করুন</a>
+<a class="cta-quiet" href="${esc(sectorTemplateLink(c.sector).href)}">${esc(sectorTemplateLink(c.sector).label)}</a>
+<a class="cta-quiet" href="/cover-letter">কভার লেটার নমুনা</a>
+<a class="cta-quiet" href="/application-letter-bangla">বাংলা আবেদনপত্র</a>
+<a class="cta-quiet" href="/bdjobs-profile-optimization">BDJobs প্রোফাইল অপটিমাইজেশন</a>
+<a class="cta-quiet" href="/linkedin-profile-optimization">LinkedIn অপটিমাইজেশন</a>
+<a class="cta-quiet" href="/tools/photo-signature-resizer">৩০০×৩০০ ছবি ও স্বাক্ষর</a>
 <a class="cta-quiet" href="/tools/cv-checker">ফ্রি CV চেকার</a>
 <a class="cta-quiet" href="/interview-questions-bangladesh">ইন্টারভিউ প্রশ্ন ও উত্তর</a>
+<a class="cta-quiet" href="/pro">প্রফেশনাল CV সার্ভিস (Pro)</a>
 </div>
 </div>
 
@@ -330,15 +380,24 @@ ${!closed ? relatedHtml : ''}
 </html>`;
 }
 
-export function renderJobsIndex(active: CircularSummary[], closed: CircularSummary[]): string {
-  const activeHtml = active.length
-    ? `<div class="grid">${active
+export function renderJobsIndex(active: CircularSummary[], closed: CircularSummary[], activeFilter = 'all'): string {
+  const normFilter = JOB_FILTER_PILLS.some((p) => p.id === activeFilter) ? activeFilter : 'all';
+  const filteredActive = normFilter === 'all' ? active : active.filter((c) => matchesJobFilter(c, normFilter));
+
+  const pillsHtml = `<nav class="pills" aria-label="Job sector and location filters">${JOB_FILTER_PILLS.map((p) => {
+    const href = p.id === 'all' ? '/jobs' : `/jobs?filter=${p.id}`;
+    const cls = p.id === normFilter ? 'pill pill-on' : 'pill';
+    return `<a class="${cls}" href="${href}">${esc(p.label)} (${esc(p.bn)})</a>`;
+  }).join('')}</nav>`;
+
+  const activeHtml = filteredActive.length
+    ? `<div class="grid">${filteredActive
         .map(
           (c) =>
             `<a class="rel" href="/jobs/${esc(c.slug)}"><div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div><span class="badge badge-open">Open · ${c.deadline ? esc(c.deadline) : 'Ongoing'}</span><strong style="margin-top:4px">${esc(c.title_bn)}</strong><span>${esc(c.employer)} · ${esc(sectorLabel(c.sector).bn)}</span></div></div></a>`,
         )
         .join('')}</div>`
-    : `<p class="card">নতুন ভেরিফায়েড সার্কুলার শীঘ্রই যুক্ত হচ্ছে। <a href="/job-circular-bangladesh#job-alerts">ফ্রি সেক্টর অ্যালার্ট চালু করুন</a> অথবা <a href="/job-circular-bangladesh">অফিসিয়াল পোর্টালগুলো দেখুন</a>।</p>`;
+    : `<p class="card">${normFilter === 'all' ? 'নতুন ভেরিফায়েড সার্কুলার শীঘ্রই যুক্ত হচ্ছে।' : 'এই ক্যাটাগরিতে বর্তমানে কোনো চলমান সার্কুলার নেই —'} <a href="/jobs">সব চলমান চাকরি দেখুন</a> অথবা <a href="/job-circular-bangladesh#job-alerts">ফ্রি সেক্টর অ্যালার্ট চালু করুন</a>।</p>`;
 
   const closedHtml = closed.length
     ? `<h2>সাম্প্রতিক শেষ হওয়া সার্কুলার (Archive &amp; CV Guides)</h2><div class="grid">${closed
@@ -348,6 +407,20 @@ export function renderJobsIndex(active: CircularSummary[], closed: CircularSumma
         )
         .join('')}</div>`
     : '';
+
+  const seoGuidesHtml = `<section class="card">
+<h2>সেক্টর অনুযায়ী চাকরির খবর ও ক্যারিয়ার গাইড (Related Jobs &amp; Guides)</h2>
+<p>আপনার পছন্দের সেক্টর ও পদের ধরন অনুযায়ী বাছাইকৃত সার্কুলার এবং আবেদন প্রস্তুতির গাইড:</p>
+<ul>
+<li><a href="/jobs?filter=govt">Govt &amp; Teletalk Job Circulars in Bangladesh (সরকারি ও টেলিটক নিয়োগ)</a></li>
+<li><a href="/jobs?filter=bank">Bank Job Circulars in Bangladesh (সরকারি ও প্রাইভেট ব্যাংক চাকরি)</a> · <a href="/templates/category/bank-job-cv">Bank Job CV Templates</a></li>
+<li><a href="/jobs?filter=ngo">NGO &amp; UN Development Jobs in Bangladesh (এনজিও ও আন্তর্জাতিক সংস্থা)</a></li>
+<li><a href="/jobs?filter=it">IT, Telecom &amp; Remote Jobs in Dhaka (আইটি, টেলিকম ও রিমোট চাকরি)</a> · <a href="/templates/category/it-engineering-cv">IT &amp; Engineering CV Templates</a></li>
+<li><a href="/jobs?filter=freshers">Freshers, Intern &amp; Trainee Job Circulars (ফ্রেশার ও স্নাতক চাকরি)</a> · <a href="/templates/category/fresher-cv">Fresher CV Format</a></li>
+<li><a href="/jobs?filter=dhaka">Latest Dhaka Job Circulars (ঢাকা ভিত্তিক চাকরির বিজ্ঞপ্তি)</a></li>
+<li><a href="/cover-letter">Cover Letter &amp; Job Application Email Samples</a> · <a href="/bdjobs-profile-optimization">BDJobs Profile Optimization</a> · <a href="/linkedin-profile-optimization">LinkedIn Profile Optimization</a></li>
+</ul>
+</section>`;
 
   return `<!doctype html>
 <html lang="bn">
@@ -370,8 +443,10 @@ ${SHELL_HEAD}
 <a class="cta-quiet" href="/job-circular-bangladesh">অফিসিয়াল পোর্টাল ও বয়স ক্যালকুলেটর</a>
 </div>
 <h2>চলমান চাকরির বিজ্ঞপ্তি (Active Circulars)</h2>
+${pillsHtml}
 ${activeHtml}
 ${closedHtml}
+${seoGuidesHtml}
 </main>
 <footer><p>HereWeGrow — Bangladesh Career &amp; CV Platform (<a href="/">herewegrow.pro</a>)</p></footer>
 </body>

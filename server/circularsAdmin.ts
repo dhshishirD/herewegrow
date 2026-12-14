@@ -8,9 +8,10 @@ import type { AuthEnv } from './auth';
 import type { D1Like } from './cf';
 import { generateCircularDraft, isGenericOrNonJobLead, type AiBinding } from './circularAi';
 import { bdTodayIso } from './circulars';
+import { dispatchCircularAlerts, type DispatchEnv } from './jobDispatch';
 import { isAllowedOrigin, json } from './paymently';
 
-export interface RadarEnv extends AuthEnv {
+export interface RadarEnv extends AuthEnv, DispatchEnv {
   RADAR_SECRET?: string;
   AI?: AiBinding;
 }
@@ -199,9 +200,25 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
   if (pathname === '/api/admin/circulars/save' && request.method === 'POST') {
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body) return json({ ok: false, error: 'invalid' }, 400);
+    const prevId = clean(body.id);
+    const prev = prevId
+      ? await env.DB.prepare(`SELECT status FROM circulars WHERE id = ?`).bind(prevId).first<{ status: string }>()
+      : null;
     const saved = await upsertCircular(env.DB, body);
     if (!saved) return json({ ok: false, error: 'missing_fields_or_deadline' }, 400);
-    return json({ ok: true, id: saved.id, slug: saved.slug, status: saved.status, url: `/jobs/${saved.slug}` });
+
+    let dispatch = null;
+    if (saved.status === 'active' && prev?.status !== 'active' && body.auto_notify !== false) {
+      dispatch = await dispatchCircularAlerts(env.DB, env, {
+        slug: saved.slug,
+        employer: clean(body.employer),
+        title_bn: clean(body.title_bn) || clean(body.title_en),
+        title_en: clean(body.title_en),
+        sector: VALID_ALERT_SECTORS.has(clean(body.sector)) ? clean(body.sector) : 'private',
+        deadline: /^\d{4}-\d{2}-\d{2}$/.test(clean(body.deadline)) ? clean(body.deadline) : '',
+      });
+    }
+    return json({ ok: true, id: saved.id, slug: saved.slug, status: saved.status, url: `/jobs/${saved.slug}`, dispatch });
   }
 
   if (pathname === '/api/admin/circulars/ai-draft' && request.method === 'POST') {
@@ -286,13 +303,22 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
     if (!body?.id || !body.status || !['active', 'closed', 'draft'].includes(body.status)) {
       return json({ ok: false, error: 'invalid' }, 400);
     }
+    const existing = await env.DB.prepare(
+      `SELECT slug, employer, title_bn, title_en, sector, deadline, status FROM circulars WHERE id = ?`,
+    )
+      .bind(body.id)
+      .first<{ slug: string; employer: string; title_bn: string; title_en: string; sector: string; deadline: string; status: string }>();
     const now = Date.now();
     await env.DB.prepare(
       `UPDATE circulars SET status = ?, updated_at = ?, closed_at = CASE WHEN ? = 'closed' THEN COALESCE(closed_at, ?) ELSE NULL END WHERE id = ?`,
     )
       .bind(body.status, now, body.status, now, body.id)
       .run();
-    return json({ ok: true });
+    let dispatch = null;
+    if (existing && body.status === 'active' && existing.status === 'draft') {
+      dispatch = await dispatchCircularAlerts(env.DB, env, existing);
+    }
+    return json({ ok: true, dispatch });
   }
 
   if (pathname === '/api/admin/circulars/delete' && request.method === 'POST') {
@@ -310,22 +336,29 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
   }
 
   if (pathname === '/api/admin/circulars/notify' && request.method === 'POST') {
-    const body = (await request.json().catch(() => null)) as { sector?: string; slug?: string } | null;
+    const body = (await request.json().catch(() => null)) as {
+      sector?: string;
+      slug?: string;
+      send_sms?: boolean;
+      send_email?: boolean;
+    } | null;
     if (!body?.sector || !body.slug) return json({ ok: false, error: 'invalid' }, 400);
-    const subs =
-      (
-        await env.DB.prepare(
-          `SELECT email, phone, sector, unsubscribe_token FROM job_subscribers WHERE status = 'active' AND (sector = ? OR sector = 'all')`,
-        )
-          .bind(body.sector)
-          .all<{ email: string; phone: string | null; sector: string; unsubscribe_token: string }>()
-      ).results ?? [];
-    return json({
-      ok: true,
-      count: subs.length,
-      subscribers: subs,
-      jobUrl: `https://herewegrow.pro/jobs/${body.slug}`,
+    const circ = await env.DB.prepare(`SELECT slug, employer, title_bn, title_en, sector, deadline FROM circulars WHERE slug = ?`)
+      .bind(body.slug)
+      .first<{ slug: string; employer: string; title_bn: string; title_en: string; sector: string; deadline: string }>();
+    const target = circ ?? {
+      slug: body.slug,
+      employer: 'HereWeGrow',
+      title_bn: body.slug,
+      title_en: body.slug,
+      sector: body.sector,
+      deadline: '',
+    };
+    const result = await dispatchCircularAlerts(env.DB, env, target, {
+      sendSms: Boolean(body.send_sms),
+      sendEmail: Boolean(body.send_email),
     });
+    return json({ ok: true, ...result });
   }
 
   return json({ ok: false, error: 'not_found' }, 404);

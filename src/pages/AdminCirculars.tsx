@@ -58,7 +58,18 @@ export function AdminCircularsPage() {
   const [batchProgress, setBatchProgress] = useState('');
   const [publishIfDeadline, setPublishIfDeadline] = useState(true);
   const [msg, setMsg] = useState('');
-  const [notifyInfo, setNotifyInfo] = useState<{ count: number; emails: string[]; jobUrl: string } | null>(null);
+  const [notifyInfo, setNotifyInfo] = useState<{
+    sector: string;
+    slug: string;
+    count: number;
+    emails: string[];
+    jobUrl: string;
+    smsSent: number;
+    emailSent: number;
+    smsConfigured: boolean;
+    emailConfigured: boolean;
+    whatsappLinks: { phone: string; url: string }[];
+  } | null>(null);
 
   const load = useCallback(async () => {
     const res = await fetch('/api/admin/circulars');
@@ -106,9 +117,21 @@ export function AdminCircularsPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form),
     });
-    const data = (await res.json().catch(() => null)) as { ok?: boolean; status?: string; url?: string; error?: string } | null;
+    const data = (await res.json().catch(() => null)) as {
+      ok?: boolean;
+      status?: string;
+      url?: string;
+      error?: string;
+      dispatch?: { count?: number; smsSent?: number; emailSent?: number } | null;
+    } | null;
     if (data?.ok) {
-      setMsg(data.status === 'draft' ? `Saved as DRAFT (set Active & save to publish ${data.url})` : `Saved & live at ${data.url}`);
+      const d = data.dispatch;
+      const alertNote = d && d.count ? ` · Matched ${d.count} subscribers (SMS: ${d.smsSent ?? 0}, Email: ${d.emailSent ?? 0})` : '';
+      setMsg(
+        data.status === 'draft'
+          ? `Saved as DRAFT (set Active & save to publish ${data.url})`
+          : `Saved & live at ${data.url}${alertNote}`,
+      );
       setForm(EMPTY_FORM);
       void load();
     } else {
@@ -322,23 +345,35 @@ export function AdminCircularsPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const notifySubscribers = async (sector: string, slug: string) => {
+  const notifySubscribers = async (sector: string, slug: string, sendNow = false) => {
     const res = await fetch('/api/admin/circulars/notify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sector, slug }),
+      body: JSON.stringify({ sector, slug, send_sms: sendNow, send_email: sendNow }),
     });
     const data = (await res.json().catch(() => null)) as {
       ok?: boolean;
       count?: number;
-      subscribers?: { email: string }[];
+      emails?: string[];
       jobUrl?: string;
+      smsSent?: number;
+      emailSent?: number;
+      smsConfigured?: boolean;
+      emailConfigured?: boolean;
+      whatsappLinks?: { phone: string; url: string }[];
     } | null;
     if (data?.ok) {
       setNotifyInfo({
+        sector,
+        slug,
         count: data.count ?? 0,
-        emails: (data.subscribers ?? []).map((s) => s.email),
+        emails: data.emails ?? [],
         jobUrl: data.jobUrl ?? '',
+        smsSent: data.smsSent ?? 0,
+        emailSent: data.emailSent ?? 0,
+        smsConfigured: Boolean(data.smsConfigured),
+        emailConfigured: Boolean(data.emailConfigured),
+        whatsappLinks: data.whatsappLinks ?? [],
       });
     }
   };
@@ -497,12 +532,36 @@ export function AdminCircularsPage() {
 
         {/* Subscriber Match Drawer */}
         {notifyInfo && (
-          <div className="rounded-2xl border border-gold/40 bg-gold-soft/40 p-5">
-            <div className="flex items-center justify-between gap-2">
+          <div className="rounded-2xl border border-gold/40 bg-gold-soft/40 p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-lg font-bold">Matching Subscribers ({notifyInfo.count}) for {notifyInfo.jobUrl}</h3>
-              <button type="button" onClick={() => setNotifyInfo(null)} className="text-xs font-semibold text-muted hover:underline">Close</button>
+              <div className="flex items-center gap-2">
+                {notifyInfo.count > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => void notifySubscribers(notifyInfo.sector, notifyInfo.slug, true)}
+                    className="btn btn-primary min-h-[32px] !px-3 !py-1 text-xs"
+                  >
+                    Send SMS &amp; Email Now
+                  </button>
+                )}
+                <button type="button" onClick={() => setNotifyInfo(null)} className="text-xs font-semibold text-muted hover:underline">Close</button>
+              </div>
             </div>
-            <p className="mt-2 break-all text-sm text-ink">{notifyInfo.emails.join(', ') || 'No active subscribers in this sector yet.'}</p>
+            <p className="text-xs text-muted">
+              SMS: {notifyInfo.smsConfigured ? `${notifyInfo.smsSent} sent` : 'Not configured (SMS_API_KEY)'} · Email:{' '}
+              {notifyInfo.emailConfigured ? `${notifyInfo.emailSent} sent` : 'Add RESEND_API_KEY secret for automated email'}
+            </p>
+            <p className="break-all text-sm text-ink">{notifyInfo.emails.join(', ') || 'No active subscribers in this sector yet.'}</p>
+            {notifyInfo.whatsappLinks.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {notifyInfo.whatsappLinks.map((w) => (
+                  <a key={w.phone} href={w.url} target="_blank" rel="noreferrer" className="btn btn-quiet min-h-[30px] !px-2.5 !py-1 text-xs">
+                    WhatsApp {w.phone} ↗
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         )}
 

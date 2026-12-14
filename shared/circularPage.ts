@@ -262,13 +262,13 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
   }
 
   const relatedHtml = related.length
-    ? `<section id="related"><h2>${closed ? 'একই সেক্টরের চলমান সার্কুলার (Active Related Jobs)' : 'একই সেক্টরের আরও চাকরি'}</h2><div class="grid">${related
+    ? `<section id="related"><h2>${closed ? 'বর্তমানে চলমান চাকরি (Currently Open Jobs)' : 'সম্পর্কিত ও চলমান চাকরি (Related Open Jobs)'}</h2><div class="grid">${related
         .map(
           (r) =>
-            `<a class="rel" href="/jobs/${esc(r.slug)}"><strong>${esc(r.title_bn)}</strong><span>${esc(r.employer)} · ${r.deadline ? `শেষ তারিখ: ${esc(r.deadline)}` : 'চলমান (Ongoing)'}</span></a>`,
+            `<a class="rel" href="/jobs/${esc(r.slug)}"><div class="co-row">${logoBadgeHtml(r.employer, r.logo_url, r.official_url, 'sm')}<div><strong>${esc(r.title_bn)}</strong><span>${esc(r.employer)} · ${esc(sectorLabel(r.sector).bn)} · ${r.deadline ? `শেষ তারিখ: ${esc(r.deadline)}` : 'চলমান (Ongoing)'}</span></div></div></a>`,
         )
         .join('')}</div></section>`
-    : `<section id="related"><h2>চলমান চাকরির খবর</h2><p><a class="cta-quiet" href="/job-circular-bangladesh">সকল অফিসিয়াল পোর্টাল ও জব অ্যালার্ট দেখুন →</a></p></section>`;
+    : `<section id="related"><h2>চলমান চাকরির খবর</h2><p><a class="cta-quiet" href="/jobs">সব চলমান চাকরি দেখুন →</a></p></section>`;
 
   const closedBanner = closed
     ? `<div class="banner-closed"><strong>🔒 এই সার্কুলারটির আবেদনের সময় শেষ হয়েছে (Closed: ${esc(c.deadline)})</strong><p>পুরোনো তথ্য ও সিভি প্রস্তুতির জন্য পেজটি রাখা হয়েছে। নতুন চাকরি পেতে <a href="/job-circular-bangladesh#job-alerts">ফ্রি সেক্টর অ্যালার্ট চালু করুন</a> অথবা নিচের চলমান চাকরিগুলো দেখুন।</p></div>`

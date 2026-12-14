@@ -79,7 +79,7 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
       `INSERT INTO circulars (id, slug, title_bn, title_en, employer, sector, education, deadline, official_url, apply_url, how_to_apply, status, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-      .bind('c2', 'closed-role', 'পুরোনো পদ', 'Old Role', 'Sonali Bank', 'bank-govt', 'Bachelor', '2020-01-01', 'https://sonalibank.com.bd', 'https://sonalibank.com.bd', 'Apply online', 'closed', now, now)
+      .bind('c2', 'closed-role', 'পুরোনো পদ', 'Old Role', 'BRB Hospitals', 'healthcare', 'Bachelor', '2020-01-01', 'https://brbhospital.com', 'https://brbhospital.com', 'Apply online', 'closed', now, now)
       .run();
 
     const idx = await worker.fetch(new Request('https://herewegrow.pro/jobs'), env as Parameters<typeof worker.fetch>[1]);

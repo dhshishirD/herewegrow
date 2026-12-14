@@ -40,8 +40,8 @@ export async function serveCircularPage(env: { DB?: D1Like }, pathname: string):
       await env.DB.prepare(
         `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at, logo_url, official_url
          FROM circulars
-         WHERE status = 'active' AND (deadline = '' OR deadline >= ?) AND slug != ? AND sector = ?
-         ORDER BY deadline ASC LIMIT 6`,
+         WHERE status = 'active' AND (deadline = '' OR deadline >= ?) AND slug != ?
+         ORDER BY CASE WHEN sector = ? THEN 0 ELSE 1 END, updated_at DESC LIMIT 6`,
       )
         .bind(today, slug, row.sector)
         .all<CircularSummary>()

@@ -15,11 +15,16 @@ const taka = (n: number) => `৳${bnNum(n.toLocaleString('en-US'))}`;
 
 /** Links to the main sections of the site, written as a plain overview. Only pages that are always live. */
 const SECTIONS: [string, string][] = [
+  ['/jobs', 'যাচাইকৃত চাকরির বিজ্ঞপ্তি (Verified Jobs)'],
+  ['/job-circular-bangladesh', 'সরকারি ও ব্যাংক জব সার্কুলার ও অ্যালার্ট'],
   ['/templates', 'সিভি টেমপ্লেট'],
   ['/services', 'সিভি রাইটিং ও সার্ভিস'],
   ['/pro', 'HereWeGrow Pro পাস'],
   ['/tools', 'ফ্রি টুলস'],
   ['/builder', 'অনলাইন সিভি বিল্ডার'],
+  ['/cover-letter', 'কভার লেটার ও আবেদনপত্র'],
+  ['/tools/photo-signature-resizer', '৩০০×৩০০ ছবি ও স্বাক্ষর রিসাইজার'],
+  ['/account', 'ফ্রি প্রোফাইল ও জব অ্যালার্ট'],
   ['/biodata', 'বিয়ের বায়োডাটা মেকার'],
   ['/guides', 'ক্যারিয়ার গাইড'],
   ['/careers', 'ক্যারিয়ার ও বেতন গাইড'],
@@ -31,16 +36,15 @@ const SECTIONS: [string, string][] = [
   ['/scholarship-cv', 'স্কলারশিপ সিভি ফরম্যাট'],
   ['/cv-for-gulf-jobs', 'গাল্ফ চাকরির সিভি'],
   ['/top-companies-salary-bangladesh', 'টপ কোম্পানির ফ্রেশার বেতন'],
-  ['/job-circular-bangladesh', 'সরকারি ও ব্যাংক জব সার্কুলার'],
   ['/interview-questions-bangladesh', 'ইন্টারভিউ প্রশ্ন ও উত্তর'],
   ['/about', 'আমাদের সম্পর্কে'],
-  ['/contact', 'যোগাযোগ'],
+  ['/contact', 'যোগাযোগ ও নিয়োগকর্তা পার্টনারশিপ'],
 ];
 
-export const HOME_H1 = 'সিভি রাইটিং, সিভি টেমপ্লেট ও ফ্রি জব টুলস';
+export const HOME_H1 = 'যাচাইকৃত চাকরির খবর, সিভি রাইটিং, টেমপ্লেট ও ফ্রি জব টুলস';
 
 export const HOME_INTRO =
-  'HereWeGrow বাংলাদেশের চাকরিপ্রার্থীদের জন্য: বিশেষজ্ঞের সিভি রাইটিং ও রিভিউ, Word-এ এডিটযোগ্য সিভি টেমপ্লেট, আর সিভি চেকার, আবেদনপত্র জেনারেটর ও ছবি রিসাইজারের মতো ফ্রি টুলস। বিকাশ, নগদ বা রকেটে পেমেন্ট করা যায়।';
+  'HereWeGrow বাংলাদেশের চাকরিপ্রার্থীদের জন্য একটি পূর্ণাঙ্গ ক্যারিয়ার প্ল্যাটফর্ম: যাচাইকৃত সরকারি, ব্যাংক, এনজিও ও কর্পোরেট চাকরির বিজ্ঞপ্তি, বিশেষজ্ঞের সিভি রাইটিং ও রিভিউ, Word সিভি টেমপ্লেট, আর সিভি চেকার, কভার লেটার ও ৩০০×৩০০ ছবি রিসাইজারের মতো ফ্রি টুলস। বিকাশ, নগদ বা রকেটে পেমেন্ট করা যায়।';
 
 export const HOME_PATHS: { href: string; price: string; title: string; body: string }[] = [
   { href: '/templates', price: '৳২৯ থেকে', title: 'নিজে করুন', body: `ব্যাংক, কর্পোরেট, ইঞ্জিনিয়ারিং, শিক্ষকতা, ফ্রেশারসহ ${bnNum(ON_SALE_COUNT)}টি Word টেমপ্লেট। সাথে সাথে ডাউনলোড।` },
@@ -53,7 +57,8 @@ export function homeBody(): string {
   return [
     `<h1>${esc(HOME_H1)}</h1>`,
     `<p>${esc(HOME_INTRO)}</p>`,
-    `<p>${a('/builder', 'ফ্রি সিভি বানান')} · ${a('/services', 'সার্ভিস ও দাম দেখুন')}</p>`,
+    `<p>${a('/builder', 'ফ্রি সিভি বানান')} · ${a('/jobs', 'যাচাইকৃত চাকরির বিজ্ঞপ্তি দেখুন')} · ${a('/services', 'সার্ভিস ও দাম দেখুন')}</p>`,
+    `<h2>যাচাইকৃত চাকরির খবর ও অ্যালার্ট</h2><p>${a('/jobs', 'সব চলমান চাকরির বিজ্ঞপ্তি')} · ${a('/jobs?filter=govt', 'সরকারি ও টেলিটক')} · ${a('/jobs?filter=bank', 'ব্যাংক')} · ${a('/jobs?filter=ngo', 'এনজিও ও UN')} · ${a('/jobs?filter=it', 'আইটি ও রিমোট')} · ${a('/account', 'প্রোফাইলে ফ্রি জব অ্যালার্ট পান')}</p>`,
     `<h2>তিনটি উপায়ে সিভি তৈরি</h2><ul>${HOME_PATHS.map((p) => `<li>${a(p.href, p.title)} (${esc(p.price)}): ${esc(p.body)}</li>`).join('')}</ul>`,
     `<h2>সার্ভিস ও দাম</h2><ul>${services.map((s) => `<li>${a('/services', s.name.bn)}, ${taka(s.price)}: ${esc(s.summary.bn)}</li>`).join('')}</ul>`,
     `<h2>ফ্রি টুলস</h2><ul>${HUB_TOOLS.map((t) => `<li>${a(t.href, t.name.bn)}: ${esc(t.body.bn)}</li>`).join('')}</ul>`,

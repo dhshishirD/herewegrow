@@ -1,12 +1,33 @@
 // Public handlers for /jobs, /jobs/<slug>, and /sitemap-jobs.xml backed by D1 `circulars`.
 
-import { jobsSitemapXml, renderCircularPage, renderJobsIndex, type CircularRow, type CircularSummary } from '../shared/circularPage';
+import { jobsSitemapXml, renderCircularPage, renderJobsIndex, resolveEmployerLogo, type CircularRow, type CircularSummary } from '../shared/circularPage';
 import type { D1Like } from './cf';
 
 const JOB_PATH = /^\/jobs\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
 
 /** Current Bangladesh date (UTC+6) in YYYY-MM-DD. */
 export const bdTodayIso = (now = Date.now()) => new Date(now + 6 * 3600_000).toISOString().slice(0, 10);
+
+export async function handleLatestJobsApi(env: { DB?: D1Like }): Promise<Response> {
+  if (!env.DB) return new Response(JSON.stringify({ ok: false, jobs: [] }), { status: 503, headers: { 'Content-Type': 'application/json' } });
+  const today = bdTodayIso();
+  const rows =
+    (
+      await env.DB.prepare(
+        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url
+         FROM circulars
+         WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
+         ORDER BY updated_at DESC LIMIT 6`,
+      )
+        .bind(today)
+        .all<CircularSummary>()
+    ).results ?? [];
+
+  const jobs = rows.map((r) => ({ ...r, logo_url: resolveEmployerLogo(r.logo_url, r.official_url) }));
+  return new Response(JSON.stringify({ ok: true, jobs }), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
+  });
+}
 
 export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request): Promise<Response> {
   if (!env.DB) return new Response('Service unavailable', { status: 503 });

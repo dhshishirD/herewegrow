@@ -117,6 +117,13 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     const sm = await worker.fetch(new Request('https://herewegrow.pro/sitemap-jobs.xml'), env as Parameters<typeof worker.fetch>[1]);
     expect(sm.status).toBe(200);
     expect(await sm.text()).toContain('https://herewegrow.pro/jobs/open-role');
+
+    const latest = await worker.fetch(new Request('https://herewegrow.pro/api/jobs/latest'), env as Parameters<typeof worker.fetch>[1]);
+    expect(latest.status).toBe(200);
+    const latestJson = (await latest.json()) as { ok: boolean; jobs: { slug: string }[] };
+    expect(latestJson.ok).toBe(true);
+    expect(latestJson.jobs.some((j) => j.slug === 'open-role')).toBe(true);
+    expect(latestJson.jobs.some((j) => j.slug === 'closed-role')).toBe(false);
   });
 
   it('matches sector subscribers for in-app alerts, WhatsApp links, and optional Email without paid SMS', async () => {

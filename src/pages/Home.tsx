@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { JOB_FILTER_PILLS, sectorLabel, type CircularSummary } from '../../shared/circularPage';
 import { findProduct } from '../../shared/catalog';
 import { GUIDES } from '../../shared/guides';
 import { SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, findTemplate } from '../../shared/templates';
@@ -70,11 +71,16 @@ const SERVICES: { icon: Icon; href: string; price: { en: string; bn: string }; t
   { icon: 'cap', href: '/services#profile', price: { en: 'From ৳699', bn: '৳৬৯৯ থেকে' }, title: { en: 'Higher study', bn: 'উচ্চশিক্ষা' }, body: { en: 'Academic CV and SOP or motivation letter.', bn: 'একাডেমিক সিভি ও এসওপি/মোটিভেশন লেটার।' } },
   { icon: 'heart', href: '/services#profile', price: { en: 'From ৳299', bn: '৳২৯৯ থেকে' }, title: { en: 'Marriage biodata', bn: 'বিয়ের বায়োডাটা' }, body: { en: 'Clean biodata in Bangla or English.', bn: 'বাংলা বা ইংরেজিতে পরিপাটি বায়োডাটা।' } },
   { icon: 'check', href: '/tools/cv-checker', price: { en: 'Free', bn: 'ফ্রি' }, title: { en: 'CV checker', bn: 'সিভি চেকার' }, body: { en: 'Score out of 100 with the exact fixes.', bn: '১০০-এর মধ্যে স্কোর ও কী ঠিক করবেন।' } },
+  { icon: 'briefcase', href: '/jobs', price: { en: 'Free', bn: 'ফ্রি' }, title: { en: 'Verified BD jobs', bn: 'যাচাইকৃত চাকরির খবর' }, body: { en: 'Official govt, bank, NGO & corporate circulars.', bn: 'সরকারি, ব্যাংক, এনজিও ও কর্পোরেট সার্কুলার।' } },
+  { icon: 'file', href: '/cover-letter', price: { en: 'Free', bn: 'ফ্রি' }, title: { en: 'Cover letters', bn: 'কভার লেটার ও আবেদনপত্র' }, body: { en: 'Ready Bangla & English job application samples.', bn: 'চাকরির কভার লেটার ও বাংলা আবেদনপত্রের নমুনা।' } },
+  { icon: 'build', href: '/tools/photo-signature-resizer', price: { en: 'Free', bn: 'ফ্রি' }, title: { en: '300×300 photo tool', bn: '৩০০×৩০০ ছবি ও স্বাক্ষর' }, body: { en: 'Resize photo & signature for Teletalk forms.', bn: 'টেলিটক ও অনলাইন ফর্মের মাপে ছবি রিসাইজ।' } },
+  { icon: 'cap', href: '/top-companies-salary-bangladesh', price: { en: 'Free', bn: 'ফ্রি' }, title: { en: 'BD salary guide', bn: 'বেতন গাইড (২০২৬)' }, body: { en: 'Verified fresher salaries at top BD employers.', bn: 'শীর্ষ ব্যাংক ও কোম্পানির ভেরিফায়েড বেতন তথ্য।' } },
 ];
 
 export function Home() {
   const { t, lang } = useLang();
   const order = useCheckout();
+  const [latestJobs, setLatestJobs] = useState<CircularSummary[]>([]);
 
   useEffect(() => {
     setPageMeta(
@@ -85,6 +91,16 @@ export function Home() {
       }),
       '/',
     );
+    let live = true;
+    void fetch('/api/jobs/latest')
+      .then((r) => r.json() as Promise<{ ok?: boolean; jobs?: CircularSummary[] }>)
+      .then((d) => {
+        if (live && d?.ok && Array.isArray(d.jobs)) setLatestJobs(d.jobs);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
   }, [t]);
 
   const featured = FEATURED.map((id) => findTemplate(id)).filter((x): x is NonNullable<typeof x> => !!x);
@@ -99,23 +115,26 @@ export function Home() {
           <div className="hero-copy">
             <p className="inline-flex items-center gap-2 rounded-full bg-leaf-soft px-3.5 py-1 text-sm font-semibold text-leaf-dark">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 text-leaf" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M11 18.5h2" /></svg>
-              {t({ en: 'No laptop needed. Works on your phone', bn: 'ল্যাপটপ লাগবে না, ফোনেই হবে' })}
+              {t({ en: 'Bangladesh Career & CV Platform · Works on Phone', bn: 'বাংলাদেশের ক্যারিয়ার ও সিভি প্ল্যাটফর্ম · ফোনেই চলে' })}
             </p>
             <h1 className="mt-6 text-[2.5rem] leading-[1.14] sm:text-5xl lg:text-[3.5rem]">
               {t({ en: 'Build a professional CV in minutes. Free to start.', bn: 'কয়েক মিনিটেই বানান প্রফেশনাল সিভি। শুরু ফ্রি।' })}
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted sm:text-xl">
               {t({
-                en: 'Fill the form, pick a design, download your CV. No sign-up to start, and it looks right on any phone.',
-                bn: 'ফর্ম পূরণ করুন, ডিজাইন বেছে নিন, সিভি ডাউনলোড করুন। শুরু করতে সাইন-আপ লাগে না, যেকোনো ফোনে সুন্দরভাবে চলে।',
+                en: 'Verified BD job circulars, ATS CV builder, 300×300 photo tools, and expert CV writing — all in one place.',
+                bn: 'যাচাইকৃত চাকরির বিজ্ঞপ্তি, ATS সিভি বিল্ডার, ৩০০×৩০০ ছবি টুলস ও বিশেষজ্ঞের সিভি রাইটিং — সব এক জায়গায়।',
               })}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link href="/builder" onClick={() => track('cta_click', { where: 'hero_builder' })} className="btn btn-primary !px-7 text-[1.1rem]">
                 {t({ en: 'Build my CV free', bn: 'ফ্রি সিভি বানান' })}
               </Link>
+              <Link href="/jobs" onClick={() => track('cta_click', { where: 'hero_jobs' })} className="btn btn-quiet !px-5">
+                {t({ en: 'Browse verified jobs', bn: 'চাকরির বিজ্ঞপ্তি দেখুন' })} →
+              </Link>
               <Link href="/services" onClick={() => track('cta_click', { where: 'hero_services' })} className="font-display font-semibold text-leaf underline decoration-saffron decoration-2 underline-offset-[6px] hover:decoration-leaf">
-                {t({ en: 'Or get it written for you', bn: 'অথবা লিখিয়ে নিন' })}
+                {t({ en: 'Or get it written', bn: 'অথবা লিখিয়ে নিন' })}
               </Link>
             </div>
             <p className="mt-4 text-sm text-muted">
@@ -137,6 +156,92 @@ export function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Live Verified Job Circulars Strip */}
+      <section aria-label={t({ en: 'Latest verified job circulars', bn: 'সর্বশেষ যাচাইকৃত চাকরির বিজ্ঞপ্তি' })} className="border-b border-line bg-paper">
+        <div className="wrap py-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-display text-gold">{t({ en: 'Updated daily · Official sources only', bn: 'প্রতিদিন আপডেট · শুধুমাত্র অফিসিয়াল সূত্র' })}</p>
+              <h2 className="mt-1 text-2xl sm:text-3xl">{t({ en: 'Latest verified job circulars', bn: 'সর্বশেষ যাচাইকৃত চাকরির বিজ্ঞপ্তি' })}</h2>
+            </div>
+            <a href="/jobs" className="font-display font-semibold text-leaf underline decoration-2 underline-offset-[6px]">
+              {t({ en: 'View all jobs', bn: 'সব চাকরির খবর দেখুন' })} →
+            </a>
+          </div>
+          <nav className="mt-5 flex flex-wrap gap-2" aria-label={t({ en: 'Filter jobs by sector', bn: 'সেক্টর অনুযায়ী চাকরি' })}>
+            {JOB_FILTER_PILLS.map((p) => (
+              <a
+                key={p.id}
+                href={p.id === 'all' ? '/jobs' : `/jobs?filter=${p.id}`}
+                className="rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition hover:border-leaf hover:text-leaf"
+              >
+                {lang === 'bn' ? p.bn : p.label}
+              </a>
+            ))}
+          </nav>
+          {latestJobs.length > 0 && (
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {latestJobs.map((job) => {
+                const initials = job.employer
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .map((w) => w[0]?.toUpperCase() ?? '')
+                  .join('') || 'BD';
+                return (
+                  <li key={job.slug}>
+                    <a
+                      href={`/jobs/${job.slug}`}
+                      className="group flex h-full items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-leaf"
+                    >
+                      {job.logo_url ? (
+                        <img
+                          src={job.logo_url}
+                          alt={`${job.employer} logo`}
+                          loading="lazy"
+                          className="h-10 w-10 shrink-0 rounded-lg border border-line bg-white object-contain p-1"
+                        />
+                      ) : (
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-leaf-dark text-xs font-bold text-white">
+                          {initials}
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <span className="inline-block rounded-full bg-leaf-soft px-2 py-0.5 text-[11px] font-bold text-leaf-dark">
+                          {job.deadline ? `${t({ en: 'Deadline', bn: 'শেষ তারিখ' })}: ${job.deadline}` : t({ en: 'Ongoing', bn: 'চলমান' })}
+                        </span>
+                        <h3 className="mt-1.5 line-clamp-2 font-body text-sm font-bold leading-snug text-ink group-hover:text-leaf">
+                          {lang === 'bn' ? job.title_bn : job.title_en}
+                        </h3>
+                        <p className="mt-1 truncate text-xs text-muted">
+                          {job.employer} · {lang === 'bn' ? sectorLabel(job.sector).bn : sectorLabel(job.sector).en}
+                        </p>
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm">
+            <p className="text-muted">
+              {t({
+                en: 'Want related new job offers automatically in your profile? Sign in free to get sector alerts.',
+                bn: 'সম্পর্কিত নতুন চাকরির খবর ও অ্যালার্ট সরাসরি আপনার প্রোফাইলে পেতে চান? ফ্রিতে সাইন ইন করুন।',
+              })}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/account" className="btn btn-primary min-h-[34px] !px-3.5 !py-1 text-xs">
+                {t({ en: 'Sign in / Free profile', bn: 'সাইন ইন / ফ্রি প্রোফাইল' })}
+              </Link>
+              <Link href="/job-circular-bangladesh#job-alerts" className="btn btn-quiet min-h-[34px] !px-3.5 !py-1 text-xs">
+                {t({ en: '11-sector alerts', bn: '১১ সেক্টরের অ্যালার্ট' })}
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Promo slider: CV, LinkedIn and BDJobs before → after */}
@@ -342,6 +447,32 @@ export function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Employer & Partner Agency Collaboration */}
+      <section className="wrap pb-20">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-leaf-dark p-8 text-white md:flex-row md:items-center">
+          <div className="max-w-2xl">
+            <p className="font-display text-sm text-saffron">{t({ en: 'For Employers, HR Teams & Partner Agencies', bn: 'নিয়োগকর্তা, এইচআর টিম ও পার্টনার এজেন্সির জন্য' })}</p>
+            <h2 className="mt-1 text-2xl text-white sm:text-3xl">
+              {t({ en: 'Hire pre-screened, ATS-ready Bangladeshi talent', bn: 'যাচাইকৃত ও ATS-ফ্রেন্ডলি যোগ্য প্রার্থী খুঁজছেন?' })}
+            </h2>
+            <p className="mt-2 text-white/80">
+              {t({
+                en: 'Feature your verified job circular on HereWeGrow or collaborate with our career agency to receive structured, role-matched applicants.',
+                bn: 'আপনার অফিসিয়াল চাকরির বিজ্ঞপ্তি HereWeGrow-তে প্রকাশ করুন অথবা যোগ্য ও গোছানো সিভিসহ প্রার্থী পেতে আমাদের সাথে যুক্ত হন।',
+              })}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link href="/contact" className="btn bg-saffron text-ink hover:bg-white">
+              {t({ en: 'Collaborate with us', bn: 'যোগাযোগ করুন' })}
+            </Link>
+            <a href={whatsappLink('Hello HereWeGrow, we want to collaborate on hiring / job circulars.')} target="_blank" rel="noreferrer" className="btn border border-white/30 text-white hover:bg-white/10">
+              {t({ en: 'WhatsApp HR Desk', bn: 'হোয়াটসঅ্যাপ' })}
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* FAQ */}

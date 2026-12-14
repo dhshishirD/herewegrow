@@ -11,7 +11,7 @@ import { serveCareersIndex } from '../server/careerIndex';
 import { handlePromo } from '../server/promoHandlers';
 import { handleAuth } from '../server/authHandlers';
 import { handleContact } from '../server/contact';
-import { jobsSitemap, serveCircularPage, serveJobsIndex } from '../server/circulars';
+import { handleLatestJobsApi, jobsSitemap, serveCircularPage, serveJobsIndex } from '../server/circulars';
 import { handleCircularsAdmin } from '../server/circularsAdmin';
 import { handleJobAlertSubscribe, handleJobAlertUnsubscribe } from '../server/jobAlerts';
 import { handleSalaryReport } from '../server/salaryReports';
@@ -48,6 +48,7 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
       if (pathname === '/api/cvs' || pathname.startsWith('/api/cvs/')) return handleCvs(request, env, pathname);
       if (pathname.startsWith('/api/account/')) return handleAccount(request, env, pathname);
       if (pathname.startsWith('/api/partner/')) return handlePartner(request, env, pathname);
+      if (pathname === '/api/jobs/latest' && request.method === 'GET') return handleLatestJobsApi(env);
       if (pathname === '/api/download' && request.method === 'GET') return handleDownload(request, env);
       if (pathname === '/api/job-alerts/unsubscribe' && request.method === 'GET') return handleJobAlertUnsubscribe(request, env);
       if (pathname === '/api/t' && request.method === 'POST') return handleTrack(request, env);

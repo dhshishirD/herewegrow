@@ -10,6 +10,7 @@ metaTitle: "Muslim Marriage Biodata: মুসলিম বিয়ের ব�
 metaDescription: "Muslim marriage biodata কী কী থাকবে? দ্বীনি অনুশীলন, পরিবার ও অভিভাবক অংশসহ ফরমেট ও কাল্পনিক নমুনা। ফ্রি Biodata Maker-এ বানান।"
 cta: Biodata Maker
 ---
+
 <!-- H1 (পেজে দেখানোর সুপারিশ): মুসলিম বিয়ের বায়োডাটা (Muslim Marriage Biodata): কী কী থাকবে -->
 
 **সংক্ষেপে উত্তর:** Muslim marriage biodata হলো সাধারণ বিয়ের বায়োডাটার সঙ্গে দ্বীনি অনুশীলন ও পারিবারিক মূল্যবোধের অংশ যোগ করা একটি ছক। এতে থাকে মৌলিক তথ্য, নিজের সম্পর্কে, নামাজ-কুরআনের অভ্যাস, শিক্ষা, কাজ, পরিবার, কেমন সঙ্গী খুঁজছেন এবং অভিভাবকের মাধ্যমে যোগাযোগ।
@@ -30,6 +31,8 @@ cta: Biodata Maker
 | কেমন সঙ্গী চাই | দ্বীন, চরিত্র, শিক্ষা, বয়স | অল্প কয়েকটি যুক্তিসংগত পয়েন্ট |
 
 বিয়ের মোহর, দেনমোহর বা লেনদেনের আলোচনা বায়োডাটায় লিখবেন না। সেসব দুই পরিবারের সরাসরি আলোচনার বিষয়।
+
+![Muslim Marriage Biodata & Luxury Stationery Formats](/blog-assets/biodata/og-biodata-collage.webp)
 
 ![Muslim Marriage Biodata: মুসলিম বিয়ের বায়োডাটা ফরম্যাট](/blog-assets/muslim-biodata/muslim-marriage-biodata-format-bangla.webp)
 

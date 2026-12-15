@@ -17,6 +17,8 @@ cta: Builder
 
 *লেখক: দেলোয়ার হাসান শিশির, Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। · সর্বশেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬*
 
+![English CV Writing Rules & 4 Print-Editorial Templates](/blog-assets/english-cv/og-english-cv-collage.webp)
+
 ![ইংরেজি সিভি লেখার নিয়ম: Tense, Tone ও ভাষা](/blog-assets/english-cv/english-cv-writing-rules-tense-tone-bangla.webp)
 
 ## ইংরেজি সিভির ৭টি মূল নিয়ম

@@ -10,6 +10,7 @@ metaTitle: "Marriage Biodata Example: মডেল ও নমুনা (Bangla +
 metaDescription: "Marriage biodata example: ছেলে ও মেয়ের জন্য দুটি পূর্ণ নমুনা, বাংলা ও ইংরেজিতে। বিয়ের বায়োডাটার মডেল দেখে নিজেরটা সহজে বানান।"
 cta: Biodata Maker
 ---
+
 <!-- H1 (পেজে দেখানোর সুপারিশ): Marriage Biodata Example: ছেলে ও মেয়ের দুটি পূর্ণ নমুনা -->
 
 *এই নমুনাগুলো কাল্পনিক, বাস্তব ব্যক্তি নন।*
@@ -21,6 +22,8 @@ cta: Biodata Maker
 ধাপে ধাপে লেখার নিয়ম আগে দেখতে চাইলে পড়ুন [বিয়ের বায়োডাটা কীভাবে লিখবেন](/blog/biodata-format)। ছক ও লেআউটের জন্য দেখুন [marriage biodata format](/marriage-biodata-format)।
 
 ## দুটি নমুনারই মিল
+
+![Marriage Biodata Models (8 English & Bangla Luxury Formats)](/blog-assets/biodata/og-biodata-collage.webp)
 
 ![বিয়ের বায়োডাটা ফরম্যাট (Bangla Marriage Biodata Format): ব্যক্তিগত, শিক্ষাগত ও পারিবারিক তথ্যের কাঠামো](/blog-assets/biodata/bangla-marriage-biodata-format-sections.webp)
 

@@ -27,6 +27,8 @@ PDF | পোস্টিং অন্য কিছু না বললে ডি
 
 *সূত্রগুলো মূলত ইংরেজিভাষী দেশের ক্যারিয়ার-সাইটের পরামর্শ। এগুলো রীতি, আইন নয়: বাংলাদেশে প্রতিষ্ঠানভেদে চাওয়া আলাদা হতে পারে, তাই বিজ্ঞপ্তির নির্দেশ সবার আগে।*
 
+![Job Application Email, Cover Letter & Bangla Application Pack](/blog-assets/cover-letter/og-letters-collage.webp)
+
 ![ইমেইলে চাকরির আবেদন: Subject Line ও Email Body ফরম্যাট](/blog-assets/job-email/job-application-email-subject-body-format-bd.webp)
 
 ## প্রথমে কী দেখবেন: বিজ্ঞপ্তিতে কী নির্দেশ আছে?

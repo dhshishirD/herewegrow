@@ -29,6 +29,8 @@ cta: Builder
 
 ## দরখাস্তের কাঠামো কী?
 
+![Chakrir Dorkhasto, Cover Letter & Job Email Templates](/blog-assets/cover-letter/og-letters-collage.webp)
+
 ![বাংলায় চাকরির দরখাস্ত লেখার সঠিক নিয়ম: তারিখ, বরাবর, বিষয় ও মূল অংশের কাঠামো](/blog-assets/chakrir-dorkhasto/bangla-chakrir-dorkhasto-format-sample.webp)
 
 বাংলা আবেদনপত্রের প্রচলিত কাঠামো (শিক্ষামূলক ও সরকারি শিক্ষা-পোর্টালের ব্লগে একই ক্রম দেখা যায়): তারিখ, প্রাপকের পদ ও প্রতিষ্ঠান (বরাবর), বিষয়, সম্বোধন, মূল অংশ, উপসংহার, "বিনীত নিবেদক" লিখে নাম ও ঠিকানা।

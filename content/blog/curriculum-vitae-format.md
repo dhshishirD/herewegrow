@@ -10,6 +10,7 @@ metaTitle: "Curriculum Vitae Format: পূর্ণ গাইড ও ফ্র�
 metaDescription: "Format for curriculum vitae কেমন? CV-র সেকশন, তিন ধরনের ফরম্যাট, Word বনাম PDF, পদভেদে নমুনা ও ফ্রি টেমপ্লেটের পূর্ণ গাইড। বাংলায় সহজ ভাষায়।"
 cta: Templates
 ---
+
 <!-- H1 (পেজে দেখানোর সুপারিশ): Curriculum Vitae Format: সেকশন, ধরন, নমুনা ও ফ্রি টেমপ্লেটের পূর্ণ গাইড -->
 <!-- বিঃদ্রঃ: এটি হাব-পোস্ট। প্রকাশের আগে নিশ্চিত করুন নিচের লিংকগুলোর পোস্টগুলো লাইভ বা নির্ধারিত তারিখে আসছে। যেগুলো তখনও লাইভ নয়, প্রকাশ-তারিখের আগে সেই লিংক ৪০৪ দেখাবে। হাব ১৪ ডিসেম্বর, বাকি সবগুলো তার আগেই (২৫ নভেম্বর – ১৩ ডিসেম্বর) যাচ্ছে, তাই ক্রম মানলে সমস্যা নেই। -->
 
@@ -28,6 +29,8 @@ cta: Templates
 | Biodata | ব্যক্তিগত তথ্যনির্ভর সংক্ষিপ্ত পরিচয় | বিয়ের আবেদন, কিছু পুরনো ধাঁচের চাকরি-ফর্ম |
 
 বাস্তবে বাংলাদেশে CV ও Resume প্রায়ই একই অর্থে ব্যবহৃত হয়। কিন্তু বিয়ের বায়োডাটার ধরন আলাদা: এটি চাকরির CV থেকে ভিন্ন তথ্য নেয়। জানতে দেখুন [Marriage Biodata Example](/blog/marriage-biodata-example) এবং [মুসলিম বিয়ের বায়োডাটা ফরমেট](/blog/muslim-marriage-biodata)।
+
+![Curriculum Vitae Format & Rules — 4 Print-Editorial English CV Templates](/blog-assets/english-cv/og-english-cv-collage.webp)
 
 ![Curriculum Vitae (CV) Format: পূর্ণ কাঠামো ও ফরম্যাটিং নিয়ম](/blog-assets/cv-format-guide/curriculum-vitae-format-bangladesh-guide.webp)
 

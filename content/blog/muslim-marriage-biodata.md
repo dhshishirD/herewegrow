@@ -112,11 +112,11 @@ cta: Biodata Maker
 
 লেখার ধাপগুলো আরও বিস্তারিত চাইলে: [বিয়ের বায়োডাটা কীভাবে লিখবেন](/blog/biodata-format)।
 
-## মুসলিম বিয়ের বায়োডাটার প্রিন্ট-রেডি নমুনা ও ফ্রি Word (.docx) ডাউনলোড
+## মুসলিম বিয়ের বায়োডাটার প্রিন্ট-রেডি ইংরেজি নমুনা ও ফ্রি Word (.docx) ডাউনলোড
 
-*(নিচের নাম ও তথ্য কাল্পনিক ডেমো। দ্বীনি অনুশীলন, পরিবার ও অভিভাবক সেকশনসহ ১ পাতার প্রিন্ট-রেডি বায়োডাটা।)*
+*(নিচের নাম ও তথ্য কাল্পনিক ডেমো। Personal & Deen Profile, Family Background, Partner Expectations ও Guardian Contact-সহ ১ পাতার প্রিন্ট-রেডি ইংরেজি বায়োডাটা।)*
 
-![Muslim Marriage Biodata Print Editorial Sample Bangla](/blog-assets/muslim-biodata/muslim-marriage-biodata-sample.webp)
+![Muslim Marriage Biodata Print Editorial Sample English](/blog-assets/muslim-biodata/muslim-marriage-biodata-sample.webp)
 
 - **ফ্রি Word (.docx) ডাউনলোড:** [মুসলিম বিয়ের বায়োডাটা Word (.docx) টেমপ্লেট ডাউনলোড করুন](/blog-assets/muslim-biodata/docx/muslim-marriage-biodata-sample.docx)
 - **অনলাইন মেকার ও প্রফেশনাল সাপোর্ট:** [Biodata Maker দিয়ে বানান →](/marriage-biodata) · [আমাদের দিয়ে প্রফেশনাল বায়োডাটা লিখিয়ে নিতে WhatsApp-এ যোগাযোগ করুন →](https://wa.me/8801981505761?text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AB%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A6%B2%E0%A6%BF%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%8B%E0%A6%A1%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4)

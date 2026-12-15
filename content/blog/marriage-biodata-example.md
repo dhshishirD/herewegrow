@@ -118,13 +118,13 @@ cta: Biodata Maker
 
 *(নিচের সকল নাম ও তথ্য কাল্পনিক ডেমো। ছেলে ও মেয়ের উভয় নমুনার প্রিন্ট-রেডি **Word (.docx)** ফাইল নিচে থেকে ডাউনলোড করতে পারবেন।)*
 
-### ১. পাত্রের বায়োডাটা নমুনা (ইমরান চৌধুরী — এমারাল্ড ও গোল্ড)
+### ১. পাত্রের বায়োডাটা নমুনা (Imran Chowdhury — English Emerald & Gold)
 
-![Marriage Biodata Example for Groom Bangla Print Editorial Sample](/blog-assets/biodata/groom-biodata-bangla-sample.webp)
+![Marriage Biodata Example for Groom English Print Editorial Sample](/blog-assets/biodata/groom-biodata-bangla-sample.webp)
 
-### ২. পাত্রীর বায়োডাটা নমুনা (ফারজানা রহমান — ওয়ার্ম আইভরি ও বার্গান্ডি)
+### ২. পাত্রীর বায়োডাটা নমুনা (Farzana Rahman — English Ivory & Burgundy)
 
-![Marriage Biodata Example for Bride Bangla Print Editorial Sample](/blog-assets/biodata/bride-biodata-bangla-sample.webp)
+![Marriage Biodata Example for Bride English Print Editorial Sample](/blog-assets/biodata/bride-biodata-bangla-sample.webp)
 
 - **পাত্রের বায়োডাটা Word (.docx):** [পাত্রের বায়োডাটা ডাউনলোড করুন](/blog-assets/biodata/docx/groom-biodata-bangla-sample.docx)
 - **পাত্রীর বায়োডাটা Word (.docx):** [পাত্রীর বায়োডাটা ডাউনলোড করুন](/blog-assets/biodata/docx/bride-biodata-bangla-sample.docx)

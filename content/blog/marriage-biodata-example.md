@@ -114,6 +114,22 @@ cta: Biodata Maker
 
 আপনি কীভাবে শেয়ার করবেন, তার ওপর লেআউট বাছুন: প্রিন্টের জন্য আনুষ্ঠানিক, WhatsApp-এর জন্য পরিষ্কার-সরল। [১০টি বিয়ের বায়োডাটা ফরমেট](/marriage-biodata-format) দেখুন, তারপর [Biodata Maker](/marriage-biodata)-এ নিজের তথ্য বসিয়ে PDF নামান। মুসলিম পরিবারের জন্য বিশেষ অংশগুলো নিয়ে আলাদা লেখা: [মুসলিম বিয়ের বায়োডাটা](/blog/muslim-marriage-biodata)।
 
+## প্রিন্ট-রেডি বিয়ের বায়োডাটা নমুনা ও ফ্রি Word (.docx) ডাউনলোড
+
+*(নিচের সকল নাম ও তথ্য কাল্পনিক ডেমো। ছেলে ও মেয়ের উভয় নমুনার প্রিন্ট-রেডি **Word (.docx)** ফাইল নিচে থেকে ডাউনলোড করতে পারবেন।)*
+
+### ১. পাত্রের বায়োডাটা নমুনা (ইমরান চৌধুরী — এমারাল্ড ও গোল্ড)
+
+![Marriage Biodata Example for Groom Bangla Print Editorial Sample](/blog-assets/biodata/groom-biodata-bangla-sample.webp)
+
+### ২. পাত্রীর বায়োডাটা নমুনা (ফারজানা রহমান — ওয়ার্ম আইভরি ও বার্গান্ডি)
+
+![Marriage Biodata Example for Bride Bangla Print Editorial Sample](/blog-assets/biodata/bride-biodata-bangla-sample.webp)
+
+- **পাত্রের বায়োডাটা Word (.docx):** [পাত্রের বায়োডাটা ডাউনলোড করুন](/blog-assets/biodata/docx/groom-biodata-bangla-sample.docx)
+- **পাত্রীর বায়োডাটা Word (.docx):** [পাত্রীর বায়োডাটা ডাউনলোড করুন](/blog-assets/biodata/docx/bride-biodata-bangla-sample.docx)
+- **অনলাইন মেকার ও প্রফেশনাল সাপোর্ট:** [১০টি বিয়ের বায়োডাটা ফরমেট দেখুন →](/marriage-biodata-format) · [ফ্রি Biodata Maker →](/marriage-biodata) · [আমাদের দিয়ে প্রফেশনাল বায়োডাটা/সিভি তৈরি করাতে WhatsApp-এ মেসেজ দিন →](https://wa.me/8801981505761?text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AB%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%8B%E0%A6%A1%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4)
+
 ## প্রশ্নোত্তর (FAQ)
 
 **এই নমুনা হুবহু কপি করা যাবে?**
@@ -137,20 +153,4 @@ cta: Biodata Maker
 ## সূত্র ও সীমা
 
 - নমুনা ও পরামর্শ আমাদের নিজস্ব; এগুলো ধর্মীয় বা আইনি নির্দেশনা নয়।
-- শেষ হালনাগাদ: ২৪ নভেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir।
-
-<!-- SEO + AI PACK (প্রকাশ-নোট, ছাপবেন না):
-- AI-প্রশ্ন: "marriage biodata example", "বিয়ের বায়োডাটার নমুনা বাংলা", "biodata for marriage sample girl/boy", "বায়োডাটায় কী কী থাকে"।
-- Schema: Article + BreadcrumbList + Person। নমুনাগুলো "কাল্পনিক" লেবেলসহ দৃশ্যমান।
-- Image alt: "Marriage biodata example for boy, sidebar style, page 1 (sample)" ও "Marriage biodata example for girl, minimal style (sample)"।
-- এই পোস্ট primary হিসেবে "biodata example for marriage" ধরে; "marriage biodata format" ধরে /marriage-biodata-format পেজ; ভিন্ন রাখুন।
--->
-
-<!-- OWNER CHECK:
-1) H1-এর নিচে "কাল্পনিক নমুনা" লাইন আছে; রাখুন।
-2) দুটি নমুনার প্রিভিউ ছবি (Sidebar ও Minimal Clean) যোগ করুন, alt: "Sidebar marriage biodata example, page 1 (sample)"।
-3) /marriage-biodata ও /marriage-biodata-format লাইভ কি না যাচাই করুন; না হলে লিংক সরান।
-4) Career Solutions থেকে বাস্তব একটি সতর্কতা (নামহীন) দিলে "সাধারণ ভুল" শক্ত হবে।
-5) ১৮ নভেম্বরের পুরোনো গাইডের দাম (৳২৯/৳২৯৯) এই ড্রাফটে ইচ্ছে করেই দিইনি; দাম প্রকাশের দিন যাচাই করে যোগ করুন।
-6) পুরোনো ইংরেজি গাইডের ড্রাফট আলাদাভাবে প্রকাশ করবেন না, এটিই সেই পোস্ট।
--->
+- শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।

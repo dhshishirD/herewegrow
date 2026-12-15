@@ -112,6 +112,15 @@ cta: Biodata Maker
 
 লেখার ধাপগুলো আরও বিস্তারিত চাইলে: [বিয়ের বায়োডাটা কীভাবে লিখবেন](/blog/biodata-format)।
 
+## মুসলিম বিয়ের বায়োডাটার প্রিন্ট-রেডি নমুনা ও ফ্রি Word (.docx) ডাউনলোড
+
+*(নিচের নাম ও তথ্য কাল্পনিক ডেমো। দ্বীনি অনুশীলন, পরিবার ও অভিভাবক সেকশনসহ ১ পাতার প্রিন্ট-রেডি বায়োডাটা।)*
+
+![Muslim Marriage Biodata Print Editorial Sample Bangla](/blog-assets/muslim-biodata/muslim-marriage-biodata-sample.webp)
+
+- **ফ্রি Word (.docx) ডাউনলোড:** [মুসলিম বিয়ের বায়োডাটা Word (.docx) টেমপ্লেট ডাউনলোড করুন](/blog-assets/muslim-biodata/docx/muslim-marriage-biodata-sample.docx)
+- **অনলাইন মেকার ও প্রফেশনাল সাপোর্ট:** [Biodata Maker দিয়ে বানান →](/marriage-biodata) · [আমাদের দিয়ে প্রফেশনাল বায়োডাটা লিখিয়ে নিতে WhatsApp-এ যোগাযোগ করুন →](https://wa.me/8801981505761?text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AB%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A6%B2%E0%A6%BF%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%8B%E0%A6%A1%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4)
+
 ## প্রশ্নোত্তর (FAQ)
 
 **মুসলিম বায়োডাটায় কি নামাজের কথা লিখব?**
@@ -136,19 +145,4 @@ cta: Biodata Maker
 
 - হাদিস: সহিহ বুখারি ৫০৯০, সহিহ মুসলিম ১৪৬৬ (প্রকাশের আগে হাতে মিলিয়ে নিন)।
 - ছক ও পরামর্শ আমাদের নিজস্ব; ধর্মীয় বা আইনি নির্দেশনা নয়।
-- শেষ হালনাগাদ: ২৪ নভেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir।
-
-<!-- SEO + AI PACK (প্রকাশ-নোট, ছাপবেন না):
-- AI-প্রশ্ন: "muslim marriage biodata", "মুসলিম বিয়ের বায়োডাটা ফরমেট", "muslim biodata for marriage sample", "মুসলিম বায়োডাটায় কী কী লিখব"।
-- Schema: Article + BreadcrumbList + Person। নমুনা কাল্পনিক লেবেলসহ।
-- Image alt: "Muslim marriage biodata format sample, page 1 (কাল্পনিক নমুনা)"।
-- Cannibalisation: /muslim-marriage-biodata পেজ "template"; এই পোস্ট গাইড, "কী কী থাকবে"। দুটিতে আলাদা H1 রাখুন।
-- সংবেদনশীল বিষয়: ধর্মীয় রায় দেওয়া হয়নি; "ফতোয়া নয়" বলা আছে।
--->
-
-<!-- OWNER CHECK:
-1) হাদিসের অনুবাদ ও রেফারেন্স আপনি নিজে বা বিশ্বস্ত কারও দিয়ে একবার মিলিয়ে নিন। না চাইলে পুরো "হাদিস" অংশ বাদ দিলেও পোস্ট ঠিক থাকবে (আপনি বলেছিলেন Hadith সবখানে জরুরি নয়)।
-2) "পর্দা মেনে চলার চেষ্টা করি" লাইনটি নমুনা হিসেবে রাখা হবে কি না ঠিক করুন; সংবেদনশীল মনে হলে সরান।
-3) /muslim-marriage-biodata পেজ লাইভ কি না যাচাই করুন; না থাকলে /marriage-biodata-format-এ লিংক করুন।
-4) জাত-গোত্র নিয়ে আপনার অবস্থান (কেবল "বাদ দিন") ঠিক আছে কি না।
--->
+- শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।

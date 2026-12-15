@@ -82,9 +82,19 @@ function sectorTemplateLink(sector: string): { href: string; label: string } {
   return { href: '/templates/category/fresher-cv', label: 'ফ্রেশার ও স্ট্যান্ডার্ড সিভি টেমপ্লেট' };
 }
 
-export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string): string {
+const KNOWN_EMPLOYER_LOGOS: Array<[RegExp, string]> = [
+  [/square\s*pharma|squarepharma\.com\.bd/i, '/logos/square-pharma.png'],
+  [/bangladesh\s*air\s*force|baf\.mil\.bd/i, '/logos/bangladesh-air-force.png'],
+  [/unicef/i, '/logos/unicef.png'],
+];
+
+export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string, employer?: string): string {
   const custom = (logoUrl ?? '').trim();
-  if (/^https?:\/\//i.test(custom)) return custom;
+  if (/^https?:\/\//i.test(custom) || custom.startsWith('/')) return custom;
+  const hay = `${employer ?? ''} ${officialUrl ?? ''}`;
+  for (const [pattern, path] of KNOWN_EMPLOYER_LOGOS) {
+    if (pattern.test(hay)) return path;
+  }
   try {
     if (officialUrl) {
       const host = new URL(officialUrl).hostname.replace(/^www\./, '');
@@ -103,7 +113,7 @@ function logoBadgeHtml(employer: string, logoUrl?: string, officialUrl?: string,
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase() ?? '')
     .join('') || 'BD';
-  const resolved = resolveEmployerLogo(logoUrl, officialUrl);
+  const resolved = resolveEmployerLogo(logoUrl, officialUrl, employer);
   const cls = size === 'lg' ? 'co-logo co-logo-lg' : 'co-logo';
   const monoCls = size === 'lg' ? 'co-mono co-mono-lg' : 'co-mono';
   if (!resolved) return `<span class="${monoCls}" aria-hidden="true">${esc(initials)}</span>`;
@@ -154,12 +164,12 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;ove
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0}
 .rel{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}.rel:hover{border-color:var(--blue)}
 .rel strong{display:block;font-size:.98rem}.rel span{font-size:.84rem;color:var(--muted)}
-.co-head{display:flex;align-items:center;gap:14px;margin:10px 0 6px}
-.co-row{display:flex;align-items:center;gap:10px}
-.co-logo{width:38px;height:38px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:4px;flex-shrink:0}
-.co-logo-lg{width:54px;height:54px;border-radius:12px;padding:6px}
-.co-mono{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:var(--navy);color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
-.co-mono-lg{width:54px;height:54px;border-radius:12px;font-size:1.05rem}
+.co-head{display:flex;align-items:center;gap:16px;margin:10px 0 6px}
+.co-row{display:flex;align-items:flex-start;gap:12px}
+.co-logo{width:46px;height:46px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:4px;flex-shrink:0;box-shadow:0 1px 2px rgba(11,26,51,.05)}
+.co-logo-lg{width:64px;height:64px;border-radius:14px;padding:6px}
+.co-mono{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;font-size:.9rem;flex-shrink:0}
+.co-mono-lg{width:64px;height:64px;border-radius:14px;font-size:1.15rem}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .pill{display:inline-block;padding:6px 14px;border-radius:999px;font-size:.86rem;font-weight:600;text-decoration:none;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .pill:hover{border-color:var(--blue);color:var(--blue)}
@@ -240,7 +250,7 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
     },
   ];
 
-  const resolvedLogo = resolveEmployerLogo(c.logo_url, c.official_url);
+  const resolvedLogo = resolveEmployerLogo(c.logo_url, c.official_url, c.employer);
 
   // Google requires JobPosting markup to be omitted on expired/closed circulars.
   if (!closed) {

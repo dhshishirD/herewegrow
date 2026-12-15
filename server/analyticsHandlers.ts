@@ -3,6 +3,7 @@
 import { deviceOf, dhakaDayStart, isBot, parseTrack, recordEvent } from './analytics';
 import { getSessionUser, type AuthEnv } from './auth';
 import type { D1Like } from './cf';
+import { bumpCounters, counterKeysForTrack } from './counters';
 import { isAllowedOrigin } from './paymently';
 
 const MAX_BODY_BYTES = 1024;
@@ -91,6 +92,8 @@ export async function handleTrack(request: Request, env: AuthEnv): Promise<Respo
 
     const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? null;
     await recordEvent(env.DB, input, { ts, country, device: deviceOf(ua), userId: user?.id ?? null });
+    const cKeys = counterKeysForTrack(input);
+    if (cKeys.length) await bumpCounters(env.DB, cKeys, ts).catch(() => {});
   } catch (e) {
     console.error('track failed', e);
   }

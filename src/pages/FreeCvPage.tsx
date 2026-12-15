@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { PageHead } from '../components/PageHead';
+import { ShareBar } from '../components/ShareBar';
 import { BlockView, FaqView, Foot, LINK } from '../components/seo/Blocks';
+import { useCounters } from '../lib/counters';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
 import { track } from '../lib/track';
@@ -12,7 +14,7 @@ import {
 const CHIP = 'inline-flex min-h-[44px] items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-leaf hover:bg-mist';
 const count = (format: string, file: string) => () => track('free_cv_download', { format, file });
 
-function Card({ f, eager }: { f: FreeCvFormat; eager: boolean }) {
+function Card({ f, eager, dlCount }: { f: FreeCvFormat; eager: boolean; dlCount: number }) {
   const files = freeCvFiles(f);
   return (
     <li id={f.slug} className="flex scroll-mt-24 flex-col rounded-xl border border-line bg-white p-3">
@@ -20,7 +22,10 @@ function Card({ f, eager }: { f: FreeCvFormat; eager: boolean }) {
         <img src={files.previews[0]} alt={f.alt} width={600} height={849} loading={eager ? 'eager' : 'lazy'} decoding="async" className="h-auto w-full rounded-lg border border-line" />
       </a>
       <h3 className="mt-3 text-lg leading-snug">{f.name}<span lang="bn" className="mt-0.5 block text-sm font-normal text-muted">{f.bn}</span></h3>
-      <p className="mt-2 text-sm font-semibold">{pagesLabel(f.pages)}</p>
+      <p className="mt-2 flex items-center justify-between gap-2 text-sm font-semibold">
+        <span>{pagesLabel(f.pages)}</span>
+        {dlCount > 0 && <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-medium text-leaf">{dlCount.toLocaleString()} downloads</span>}
+      </p>
       <p className="mt-1 flex-1 text-sm text-muted">{f.bestFor}</p>
       <a className="btn btn-primary mt-3 w-full" href={files.docx} download onClick={count(f.slug, 'docx')}>{FREE_CV_LABELS.docx}</a>
       <div className="mt-2 flex flex-wrap gap-2">
@@ -33,6 +38,8 @@ function Card({ f, eager }: { f: FreeCvFormat; eager: boolean }) {
 
 /** /free-cv-template. Same copy as the prerendered HTML (shared/freeCvHtml.ts). Files are static, in public/free-cv/. */
 export function FreeCvPage() {
+  const counters = useCounters({ keys: ['view:/free-cv-template'], prefix: 'dl:free-cv:' });
+  const views = counters['view:/free-cv-template'] ?? 0;
   useEffect(() => {
     setPageMeta(FREE_CV_PAGE.title, FREE_CV_PAGE.description, FREE_CV_PATH);
     // A link such as #driver-cv-format opens the page before React has drawn it, so jump again once it has.
@@ -41,8 +48,18 @@ export function FreeCvPage() {
   }, []);
   return (
     <>
-      <PageHead crumbs={[]} title={FREE_CV_PAGE.h1} intro={<p className="text-base font-medium text-ink sm:text-lg">{FREE_CV_PAGE.answer}</p>} />
+      <PageHead
+        crumbs={[]}
+        title={FREE_CV_PAGE.h1}
+        intro={
+          <div className="space-y-3">
+            <p className="text-base font-medium text-ink sm:text-lg">{FREE_CV_PAGE.answer}</p>
+            {views > 0 && <p className="text-sm font-semibold text-leaf">{views.toLocaleString()} জন দেখেছেন</p>}
+          </div>
+        }
+      />
       <div className="wrap space-y-10 py-8 text-base sm:space-y-12 sm:py-10">
+        <ShareBar title={FREE_CV_PAGE.h1} path={FREE_CV_PATH} />
         <nav aria-labelledby="jump">
           <h2 id="jump" className="text-xl sm:text-2xl">{FREE_CV_PAGE.jumpHeading}</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
@@ -56,7 +73,9 @@ export function FreeCvPage() {
             <h2 id={`${g.id}-h`} className="text-2xl sm:text-3xl">{g.h2}</h2>
             <p className="mt-2 max-w-3xl text-muted">{g.intro}</p>
             <ul className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {FREE_CV_FORMATS.filter((f) => f.group === g.id).map((f) => <Card key={f.slug} f={f} eager={FREE_CV_FORMATS.indexOf(f) < 2} />)}
+              {FREE_CV_FORMATS.filter((f) => f.group === g.id).map((f) => (
+                <Card key={f.slug} f={f} eager={FREE_CV_FORMATS.indexOf(f) < 2} dlCount={counters[`dl:free-cv:${f.slug}`] ?? 0} />
+              ))}
             </ul>
           </section>
         ))}

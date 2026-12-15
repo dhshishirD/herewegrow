@@ -23,6 +23,7 @@ interface Revenue { today: number; week: number; proActivations: number; orders:
 interface Audience { devices: { device: string; visitors: number }[]; countries: { country: string; visitors: number }[]; newVsReturning: { new: number; returning: number } }
 interface Actions { actions: { name: string; n: number; visitors: number }[] }
 interface Live { count: number; visitors: { page: string; agoSec: number }[]; newMessages?: number; pendingReports?: number }
+interface CountersData { summary: { cvMakers: number; cvExports: number; totalFreeDownloads: number; totalBlogViews: number }; downloads: { key: string; count: number }[]; views: { key: string; count: number }[] }
 type MsgStatus = 'new' | 'replied' | 'closed';
 interface Msg { id: string; createdAt: number; name: string; phone: string; email: string | null; message: string; page: string | null; utmSource: string | null; status: MsgStatus; note: string | null }
 
@@ -365,6 +366,7 @@ export function AdminDashboardPage() {
   const [live, setLive] = useState<Live | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
   const [data, setData] = useState<{ overview: Overview; pages: Pages; sources: Sources; audience: Audience; actions: Actions; funnel: Funnel; revenue: Revenue } | null>(null);
+  const [counters, setCounters] = useState<CountersData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const isAdmin = !!user?.isAdmin;
 
@@ -405,7 +407,7 @@ export function AdminDashboardPage() {
     setData(null);
     setError(null);
     void (async () => {
-      const [overview, pages, sources, audience, actions, funnel, revenue] = await Promise.all([
+      const [overview, pages, sources, audience, actions, funnel, revenue, ctr] = await Promise.all([
         get<Overview>(`/api/admin/stats/overview?${query}`),
         get<Pages>(`/api/admin/stats/pages?${query}`),
         get<Sources>(`/api/admin/stats/sources?${query}`),
@@ -413,8 +415,10 @@ export function AdminDashboardPage() {
         get<Actions>(`/api/admin/stats/actions?${query}`),
         get<Funnel>(`/api/admin/stats/funnel?${query}`),
         get<Revenue>('/api/admin/stats/revenue'),
+        get<CountersData>('/api/admin/stats/counters'),
       ]);
       if (cancelled) return;
+      if (ctr.ok) setCounters(ctr.data);
       if (overview.ok && pages.ok && sources.ok && audience.ok && actions.ok && funnel.ok && revenue.ok) {
         setData({ overview: overview.data, pages: pages.data, sources: sources.data, audience: audience.data, actions: actions.data, funnel: funnel.data, revenue: revenue.data });
       } else {
@@ -535,6 +539,22 @@ export function AdminDashboardPage() {
             <Table title="Countries" head={['Country', 'Visitors']} rows={data.audience.countries.map((c) => [c.country, c.visitors])} />
             <Table title="New vs returning" head={['Visitors', 'Count']} rows={[['New', data.audience.newVsReturning.new], ['Returning', data.audience.newVsReturning.returning]]} />
           </div>
+
+          {counters && (
+            <div className="mt-8">
+              <h2 className="mb-3 text-lg font-bold text-ink">Free CV Downloads, Views &amp; CV Makers (All-Time D1 Counters)</h2>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <Kpi label="People making CVs" value={String(counters.summary.cvMakers)} />
+                <Kpi label="Builder CV exports" value={String(counters.summary.cvExports)} />
+                <Kpi label="Free CV downloads" value={String(counters.summary.totalFreeDownloads)} accent="bg-saffron" />
+                <Kpi label="Tracked blog views" value={String(counters.summary.totalBlogViews)} accent="bg-saffron" />
+              </div>
+              <div className="mt-4 grid gap-5 md:grid-cols-2">
+                <Table title="Free CV Downloads (Per File)" head={['File / Format', 'Downloads']} rows={counters.downloads.map((d) => [d.key, d.count])} />
+                <Table title="Tracked Views (Blog, Free CV, Builder)" head={['Path', 'Views']} rows={counters.views.map((v) => [v.key, v.count])} />
+              </div>
+            </div>
+          )}
         </>
       )}
     </AdminShell>

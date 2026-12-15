@@ -9,6 +9,7 @@ import { bulkHide, listOverrides, setOverride, templateStats } from './templateA
 import { adminPartnerAction, listPartners, partnerStats, setDailyAlert } from './partnerAdmin';
 import { CV_ACTIONS, cleanQuery, openCustomerCv, recentLookups, searchCustomers, type CvAction } from './customers';
 import { createManualGrant, listManualGrants, type ManualInput } from './manualAccess';
+import { adminCounters } from './counters';
 import { isAllowedOrigin, json } from './paymently';
 import { bulkCreatePromos, createPromo, listPromos, setPromoActive, type PromoInput } from './promo';
 import { MAX_PACK_BYTES, saveRolePack, validateRolePack } from './rolePack';
@@ -40,11 +41,12 @@ async function route(request: Request, env: AuthEnv, pathname: string): Promise<
   if (admin instanceof Response) return admin;
   const db = env.DB!;
 
-  const stats = /^\/api\/admin\/stats\/(live|overview|pages|sources|audience|actions|funnel|revenue)$/.exec(pathname);
+  const stats = /^\/api\/admin\/stats\/(live|overview|pages|sources|audience|actions|funnel|revenue|counters)$/.exec(pathname);
   if (stats) {
     if (request.method !== 'GET') return json({ ok: false, error: 'method' }, 405);
     if (stats[1] === 'live') return json({ ok: true, ...(await liveNow(db)), newMessages: await countNewContacts(db), pendingReports: await countPendingReports(db).catch(() => 0) });
     if (stats[1] === 'revenue') return json({ ok: true, ...(await revenue(db)) });
+    if (stats[1] === 'counters') return json({ ok: true, ...(await adminCounters(db).catch(() => ({ summary: { cvMakers: 0, cvExports: 0, totalFreeDownloads: 0, totalBlogViews: 0 }, downloads: [], views: [] }))) });
     const r = parseRange(new URL(request.url).searchParams);
     if (!r) return json({ error: 'range' }, 400);
     switch (stats[1]) {

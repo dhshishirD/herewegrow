@@ -8,6 +8,7 @@ import { PackGrid } from '../components/Catalog';
 import { useCheckout } from '../components/Checkout';
 import { PageHead } from '../components/PageHead';
 import { LatestJobsBanner } from '../components/LatestJobsBanner';
+import { ShareBar } from '../components/ShareBar';
 import { DiscountLadder } from '../components/CartDrawer';
 import { useCart } from '../lib/cart';
 import { num, taka, useLang } from '../lib/lang';
@@ -523,6 +524,10 @@ export function TemplateDetail({ id }: { id: string }) {
           </div>
         </aside>
       </section>
+
+      <div className="wrap max-w-3xl">
+        <ShareBar title={t(item.name)} path={canonicalPathFor(item)} />
+      </div>
 
       <section className="wrap max-w-3xl py-10" aria-label={guide.summary}>
         <p className="text-lg text-muted">{guide.summary}</p>

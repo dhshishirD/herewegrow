@@ -43,7 +43,9 @@ import { JobTailor, type CopyResult } from '../builder/JobTailor';
 import { addSkill } from '../builder/tailor';
 import { PageHead } from '../components/PageHead';
 import { ProGate } from '../components/ProGate';
+import { ShareBar } from '../components/ShareBar';
 import { useAuth } from '../lib/auth';
+import { useCounters } from '../lib/counters';
 import { presetFor } from '../../shared/templatePresets';
 import { abroadPreset } from '../../shared/abroadPresets';
 import { CEFR_LEVELS, CEFR_LEVEL_INFO, CEFR_NOTE, CEFR_SKILLS, CEFR_SKILL_LABEL, newLanguage, setSameLevel, sharedLevel, type CefrLevel, type LanguageEntry } from '../builder/cefr';
@@ -749,6 +751,8 @@ export function BuilderPage() {
 
   const isEmpty = !d.name && d.experience.length === 0 && d.education.length === 0;
   const failing = score.checks.filter((c) => !c.pass).sort((a, b) => b.weight - a.weight).slice(0, 3);
+  const builderCounters = useCounters({ keys: ['cv:makers', 'cv:exports'] });
+  const cvMakers = builderCounters['cv:makers'] ?? 0;
 
   return (
     <>
@@ -761,6 +765,23 @@ export function BuilderPage() {
         <div className="max-md:hidden">
         <PageHead crumbs={[{ href: '/tools', label: { en: 'Free tools', bn: 'ফ্রি টুলস' } }, { href: '/builder', label: { en: 'CV builder', bn: 'সিভি বিল্ডার' } }]} title={title} intro={intro} />
         </div>
+        {!clientId && (
+          <div className="border-b border-line bg-white">
+            <div className="wrap flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm">
+              {cvMakers > 0 ? (
+                <span className="font-medium text-leaf">
+                  {t({
+                    en: `${num(cvMakers, 'en')}+ people have built their CV here`,
+                    bn: `${num(cvMakers, 'bn')}+ জন এখানে সিভি তৈরি করেছেন`,
+                  })}
+                </span>
+              ) : (
+                <span />
+              )}
+              <ShareBar title={t({ en: 'Free Online CV Builder — HereWeGrow', bn: 'ফ্রি অনলাইন সিভি বিল্ডার — HereWeGrow' })} path="/builder" compact />
+            </div>
+          </div>
+        )}
 
         {clientId && (
           <div className="border-b border-line bg-leaf-soft">

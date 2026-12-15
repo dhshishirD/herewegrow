@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { GUIDES, GUIDES_HUB_CHOOSE, findGuide, type Block } from '../../shared/guides';
 import { PageHead } from '../components/PageHead';
 import { LatestJobsBanner } from '../components/LatestJobsBanner';
+import { ShareBar } from '../components/ShareBar';
 import { EXPERT } from '../content/expert';
 import { num, useLang } from '../lib/lang';
 import { Link } from '../lib/router';
@@ -136,6 +137,9 @@ export function GuidePage({ slug }: { slug: string }) {
         <div className="mt-14 flex flex-col items-start gap-4 rounded-2xl bg-leaf-dark px-7 py-7 text-white sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-xl">{t({ en: 'Ready for the next step?', bn: 'পরের ধাপের জন্য প্রস্তুত?' })}</p>
           <Link href={g.cta.href} className="btn shrink-0 bg-saffron text-ink hover:bg-white">{t(g.cta.label)}</Link>
+        </div>
+        <div className="mt-8">
+          <ShareBar title={t(g.title)} path={`/guides/${g.slug}`} />
         </div>
       </article>
 

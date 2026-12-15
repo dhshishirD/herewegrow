@@ -3,12 +3,15 @@ import { renderMarkdown } from '../../shared/blogParse';
 import type { PublicPost } from '../../shared/blogSeo';
 import { PageHead } from '../components/PageHead';
 import { LatestJobsBanner } from '../components/LatestJobsBanner';
+import { ShareBar } from '../components/ShareBar';
 import { EXPERT } from '../content/expert';
 import { num, useLang } from '../lib/lang';
 import { Link, navigate } from '../lib/router';
 import { freeCvCallout } from '../../shared/freeCvPage';
 import { useBlogReadTracking, trackCtaClick } from '../lib/blogTrack';
+import { useCounters } from '../lib/counters';
 import { setPageMeta } from '../lib/seo';
+import { tracker } from '../lib/track';
 import { NotFound } from './Policies';
 
 const BLOG_CRUMB = { href: '/blog', label: { en: 'Blog', bn: 'ব্লগ' } };
@@ -131,11 +134,37 @@ export function BlogPostPage({ slug }: { slug: string }) {
   }, [post]);
   const articleRef = useRef<HTMLElement>(null);
   useBlogReadTracking(post?.slug ?? null, articleRef);
+  const counters = useCounters({ keys: [`view:/blog/${slug}`], prefix: 'dl:/blog-assets/' });
+  const [localDl, setLocalDl] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    const el = articleRef.current;
+    if (!el) return;
+    const links = el.querySelectorAll<HTMLAnchorElement>('a[href^="/blog-assets/"]');
+    links.forEach((a) => {
+      const href = a.getAttribute('href')?.split('?')[0] ?? '';
+      if (!/\.(docx?|pdf|xlsx?|zip)$/i.test(href)) return;
+      const n = (counters[`dl:${href}`] ?? 0) + (localDl[href] ?? 0);
+      let badge = a.querySelector<HTMLSpanElement>('.dl-count');
+      if (n <= 0) {
+        if (badge) badge.remove();
+        return;
+      }
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'dl-count ml-1.5 text-xs font-medium text-muted';
+        a.appendChild(badge);
+      }
+      badge.textContent = `(${num(n, lang)})`;
+    });
+  }, [html, counters, localDl, lang]);
+
   if (loaded.state === 'missing') return <NotFound />;
   if (loaded.state === 'loading') return <div className="wrap py-24 text-muted">…</div>;
   if (!post) return <div className="wrap max-w-lg py-24 text-muted">{t({ en: 'This post could not be loaded. Please try again in a minute.', bn: 'পোস্টটি লোড হয়নি। এক মিনিট পর আবার চেষ্টা করুন।' })}</div>;
   const box = freeCvCallout(post.slug);
   const more = (list.state === 'ok' ? list.value.posts : []).filter((x) => x.slug !== post.slug).slice(0, 3);
+  const postViews = counters[`view:/blog/${slug}`] ?? 0;
 
   // The body is plain HTML, so same-site links are handled here to keep page changes instant.
   const onClick = (e: MouseEvent<HTMLElement>) => {
@@ -143,7 +172,14 @@ export function BlogPostPage({ slug }: { slug: string }) {
     if (a && articleRef.current) trackCtaClick(post.slug, a, articleRef.current);
     const href = a?.getAttribute('href');
     if (!a || !href?.startsWith('/') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (a.hasAttribute('download') || href.startsWith('/blog-assets/') || href.startsWith('/downloads/') || /\.(docx?|pdf|xlsx?|zip|webp|png|jpe?g)$/i.test(href)) return;
+    if (a.hasAttribute('download') || href.startsWith('/blog-assets/') || href.startsWith('/downloads/') || /\.(docx?|pdf|xlsx?|zip|webp|png|jpe?g)$/i.test(href)) {
+      const clean = href.split('?')[0];
+      if (/\.(docx?|pdf|xlsx?|zip)$/i.test(clean)) {
+        tracker.event('blog_file_download', { file: clean, s: post.slug });
+        setLocalDl((prev) => ({ ...prev, [clean]: (prev[clean] ?? 0) + 1 }));
+      }
+      return;
+    }
     e.preventDefault();
     navigate(href);
   };
@@ -161,11 +197,21 @@ export function BlogPostPage({ slug }: { slug: string }) {
             <time dateTime={post.publishDate}>{dateLabel(post.publishDate, lang)}</time>
             <span aria-hidden="true">/</span>
             <span>{minutes(post, t, lang)}</span>
+            {postViews > 0 && (
+              <>
+                <span aria-hidden="true">/</span>
+                <span>{t({ en: `${num(postViews, 'en')} views`, bn: `${num(postViews, 'bn')} বার পড়া হয়েছে` })}</span>
+              </>
+            )}
           </p>
         }
       />
       {/* eslint-disable-next-line */}
       <article ref={articleRef} lang="bn" className="blog-prose wrap max-w-3xl py-12 text-lg leading-[1.85]" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
+
+      <div className="wrap max-w-3xl pb-8">
+        <ShareBar title={post.title} path={`/blog/${post.slug}`} />
+      </div>
 
       {box && (
         <aside className="wrap max-w-3xl pb-10">

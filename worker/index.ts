@@ -16,6 +16,7 @@ import { handleCircularsAdmin } from '../server/circularsAdmin';
 import { handleJobAlertSubscribe, handleJobAlertUnsubscribe } from '../server/jobAlerts';
 import { handleSalaryReport } from '../server/salaryReports';
 import { handleTrack } from '../server/analyticsHandlers';
+import { handlePublicCounters } from '../server/counters';
 import { handleAccount } from '../server/account';
 import { handleCvs } from '../server/cvs';
 import { handlePartner } from '../server/partner';
@@ -42,6 +43,7 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
       if (pathname === '/api/admin/blog' || pathname.startsWith('/api/admin/blog/')) return handleAdminBlog(request, env, pathname);
       if (pathname.startsWith('/api/admin/')) return handleAdmin(request, env, pathname);
       if (pathname === '/api/template-overrides' && request.method === 'GET') return handleTemplateOverrides(env);
+      if (pathname === '/api/counters' && request.method === 'GET') return handlePublicCounters(request, env);
       if (pathname.startsWith('/api/blog/')) return handleBlogApi(request, env, pathname);
       if (pathname.startsWith('/api/promo/')) return handlePromo(request, env, pathname);
       if (pathname.startsWith('/api/auth/')) return handleAuth(request, env, pathname);

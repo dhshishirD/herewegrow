@@ -150,6 +150,7 @@ Bangladesh Bank বা যেকোনো ব্যাংকের আবেদ�
 
 - **ফ্রি Word ফাইল ডাউনলোড:** [ব্যাংক জব সিভি Word (.docx) টেমপ্লেট ডাউনলোড করুন](/blog-assets/bank-cv/docx/bank-job-cv-sample.docx)
 - **অনলাইন এডিটর:** [Bank templates দেখুন →](/templates/category/bank-job-cv) · [ফ্রি CV Builder →](/builder)
+- **প্রফেশনাল ব্যাংক CV রাইটিং সাপোর্ট:** ব্যাংকের MTO / Probationary Officer বা অভিজ্ঞ ব্যাংকিং পদের জন্য উপরের মানের মতো প্রফেশনাল সিভি আমাদের দিয়ে লিখিয়ে নিতে চাইলে [WhatsApp-এ সরাসরি যোগাযোগ করুন →](https://wa.me/8801981505761?text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95%20%E0%A6%9A%E0%A6%BE%E0%A6%95%E0%A6%B0%E0%A6%BF%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AB%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%AD%E0%A6%BF%20%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4)
 
 ## সূত্র ও সীমা
 

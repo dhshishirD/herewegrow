@@ -89,12 +89,12 @@ const KNOWN_EMPLOYER_LOGOS: Array<[RegExp, string]> = [
 ];
 
 export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string, employer?: string): string {
-  const custom = (logoUrl ?? '').trim();
-  if (/^https?:\/\//i.test(custom) || custom.startsWith('/')) return custom;
   const hay = `${employer ?? ''} ${officialUrl ?? ''}`;
   for (const [pattern, path] of KNOWN_EMPLOYER_LOGOS) {
     if (pattern.test(hay)) return path;
   }
+  const custom = (logoUrl ?? '').trim();
+  if (/^https?:\/\//i.test(custom) || custom.startsWith('/')) return custom;
   try {
     if (officialUrl) {
       const host = new URL(officialUrl).hostname.replace(/^www\./, '');

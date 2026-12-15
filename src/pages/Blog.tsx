@@ -143,6 +143,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
     if (a && articleRef.current) trackCtaClick(post.slug, a, articleRef.current);
     const href = a?.getAttribute('href');
     if (!a || !href?.startsWith('/') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.hasAttribute('download') || href.startsWith('/blog-assets/') || href.startsWith('/downloads/') || /\.(docx?|pdf|xlsx?|zip|webp|png|jpe?g)$/i.test(href)) return;
     e.preventDefault();
     navigate(href);
   };

@@ -178,6 +178,59 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;ove
 footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);font-size:.875rem;max-width:1120px;margin:0 auto}
 `;
 
+function bdAddressFromLocation(loc: string) {
+  const raw = (loc || 'Dhaka, Bangladesh').trim();
+  const low = raw.toLowerCase();
+  const DIVS: [RegExp, string, string, string][] = [
+    [/chittagong|chattogram/i, 'Chattogram', 'Chattogram Division', '4000'],
+    [/rajshahi/i, 'Rajshahi', 'Rajshahi Division', '6000'],
+    [/khulna/i, 'Khulna', 'Khulna Division', '9000'],
+    [/sylhet/i, 'Sylhet', 'Sylhet Division', '3100'],
+    [/rangpur/i, 'Rangpur', 'Rangpur Division', '5400'],
+    [/barishal|barisal/i, 'Barishal', 'Barishal Division', '8200'],
+    [/mymensingh/i, 'Mymensingh', 'Mymensingh Division', '2200'],
+  ];
+  for (const [re, city, region, zip] of DIVS) {
+    if (re.test(low)) {
+      return { '@type': 'PostalAddress', streetAddress: raw.slice(0, 120), addressLocality: city, addressRegion: region, postalCode: zip, addressCountry: 'BD' };
+    }
+  }
+  const zipMatch = /\b(\d{4})\b/.exec(raw);
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: raw.slice(0, 120),
+    addressLocality: /dhaka/i.test(low) ? 'Dhaka' : raw.slice(0, 60),
+    addressRegion: 'Dhaka Division',
+    postalCode: zipMatch ? zipMatch[1] : '1000',
+    addressCountry: 'BD',
+  };
+}
+
+function employmentTypeFromRow(c: CircularRow): string {
+  const text = `${c.title_en} ${c.overview ?? ''}`.toLowerCase();
+  if (/\bintern(ship)?\b/.test(text)) return 'INTERN';
+  if (/\bpart[\s-]?time\b/.test(text)) return 'PART_TIME';
+  if (/\bcontract(ual|or)?\b|\btemporary\b/.test(text)) return 'CONTRACTOR';
+  return 'FULL_TIME';
+}
+
+function parseBaseSalary(salaryText: string) {
+  if (!salaryText || /not stated|negotiable|est\.|approx/i.test(salaryText)) return null;
+  const nums = (salaryText.replace(/,/g, '').match(/\d{4,7}/g) ?? []).map(Number).filter((n) => n >= 3000 && n <= 2000000);
+  if (!nums.length) return null;
+  const min = Math.min(...nums);
+  const max = Math.max(...nums);
+  return {
+    '@type': 'MonetaryAmount',
+    currency: 'BDT',
+    value: {
+      '@type': 'QuantitativeValue',
+      ...(min === max ? { value: min } : { minValue: min, maxValue: max }),
+      unitText: 'MONTH',
+    },
+  };
+}
+
 const SHELL_HEAD = `<header><div class="in"><a href="/">HereWeGrow</a><nav><a href="/job-circular-bangladesh">Circular Hub</a><a href="/jobs">All Jobs</a><a href="/builder">CV Builder</a><a href="/tools/photo-signature-resizer">300×300 Photo</a><a href="/interview-questions-bangladesh">Interview Q&amp;A</a></nav></div></header>`;
 
 export function renderCircularPage(c: CircularRow, related: CircularSummary[], todayIso: string): string {
@@ -254,12 +307,14 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
 
   // Google requires JobPosting markup to be omitted on expired/closed circulars.
   if (!closed) {
+    const baseSalary = parseBaseSalary(c.salary_text);
     jsonLd.push({
       '@context': 'https://schema.org',
       '@type': 'JobPosting',
       title: c.title_en,
       description: `${c.overview ? `${c.overview} ` : ''}${c.title_bn} at ${c.employer}. Education: ${c.education}. Experience: ${c.experience}.`,
       datePosted: new Date(c.created_at).toISOString().slice(0, 10),
+      employmentType: employmentTypeFromRow(c),
       ...(c.deadline ? { validThrough: `${c.deadline}T23:59:59+06:00` } : {}),
       hiringOrganization: {
         '@type': 'Organization',
@@ -267,7 +322,8 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
         sameAs: c.official_url,
         ...(resolvedLogo ? { logo: resolvedLogo } : {}),
       },
-      jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: c.location || 'Dhaka', addressCountry: 'BD' } },
+      jobLocation: { '@type': 'Place', address: bdAddressFromLocation(c.location) },
+      ...(baseSalary ? { baseSalary } : {}),
     });
   }
 

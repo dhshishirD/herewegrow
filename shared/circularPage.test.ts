@@ -40,6 +40,15 @@ describe('circularPage SEO & closed-job lifecycle', () => {
 
     const unstatedSalary = renderCircularPage(sample({ salary_text: 'Not stated in circular' }), [], '2026-12-14');
     expect(unstatedSalary).toContain('/top-companies-salary-bangladesh');
+    expect(unstatedSalary).toContain('"employmentType":"FULL_TIME"');
+    expect(unstatedSalary).toContain('"addressRegion":"Dhaka Division"');
+    expect(unstatedSalary).toContain('"postalCode":"1000"');
+    expect(unstatedSalary).toContain('"streetAddress"');
+
+    const statedSalary = renderCircularPage(sample({ salary_text: 'BDT 22,000 - 53,060 (Grade 9)' }), [], '2026-12-14');
+    expect(statedSalary).toContain('"baseSalary"');
+    expect(statedSalary).toContain('"minValue":22000');
+    expect(statedSalary).toContain('"maxValue":53060');
   });
 
   it('keeps 200-ready page without JobPosting JSON-LD when closed or expired, showing related active jobs', () => {

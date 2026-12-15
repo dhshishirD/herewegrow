@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { BlockView, FaqView, Foot, LINK } from '../components/seo/Blocks';
 import { StickyBar } from '../components/seo/StickyBar';
 import { JobAlertCard } from '../components/JobAlertCard';
+import { ShareBar } from '../components/ShareBar';
+import { useCounters } from '../lib/counters';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
 import { track } from '../lib/track';
@@ -46,6 +48,8 @@ export function JobCircularsPage() {
   const visiblePortals = filter === 'all' ? OFFICIAL_PORTALS : OFFICIAL_PORTALS.filter((p) => p.id === filter);
   const age = useMemo(() => calculateAgeOnDate(dob, cutoff), [dob, cutoff]);
   const scamFlags = useMemo(() => quickScamScan(scamText), [scamText]);
+  const counters = useCounters({ keys: ['view:/job-circular-bangladesh'] });
+  const pageViews = counters['view:/job-circular-bangladesh'] ?? 0;
 
   return (
     <>
@@ -83,6 +87,10 @@ export function JobCircularsPage() {
       </section>
 
       <div className="wrap space-y-12 py-8 sm:space-y-16 sm:py-12">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <ShareBar title={JOB_CIRCULARS_SEO.h1} path={JOB_CIRCULARS_PATH} compact />
+          {pageViews > 0 && <span className="text-sm font-semibold text-leaf">{pageViews.toLocaleString()} জন দেখেছেন</span>}
+        </div>
         {/* Official Portals */}
         <section id="portals" className="space-y-4">
           <h2 className="text-2xl sm:text-3xl">অফিসিয়াল জব সার্কুলার পোর্টাল (বাংলাদেশ ২০২৬)</h2>

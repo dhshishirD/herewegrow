@@ -2,7 +2,7 @@
 INSERT INTO counters (k, n, updated_at)
 SELECT 'view:' || path, COUNT(*), strftime('%s','now') * 1000
 FROM events
-WHERE type = 'pageview' AND (path LIKE '/blog/%' OR path IN ('/free-cv-template', '/builder'))
+WHERE type = 'pageview' AND (path LIKE '/blog/%' OR path LIKE '/jobs/%' OR path IN ('/free-cv-template', '/builder', '/jobs', '/job-circular-bangladesh'))
 GROUP BY path
 ON CONFLICT(k) DO UPDATE SET n = MAX(counters.n, excluded.n), updated_at = excluded.updated_at;
 

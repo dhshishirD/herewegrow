@@ -381,6 +381,8 @@ ${cvTipsHtml}
 <p style="margin:12px 0 0;font-size:.92rem">🔔 <strong>নতুন চাকরির খবর ও সম্পর্কিত নিয়োগ বিজ্ঞপ্তি পেতে চান?</strong> <a href="/account">HereWeGrow প্রোফাইলে সাইন ইন করুন</a> বা <a href="/job-circular-bangladesh#job-alerts">সেক্টর অ্যালার্ট চালু করুন</a> — নতুন সার্কুলার প্রকাশ হলেই আপনার প্রোফাইলে আপডেট পাবেন।</p>
 </div>
 
+${renderJobShareAndMetrics(c.title_bn, `/jobs/${c.slug}`)}
+
 <h2>সাধারণ প্রশ্নোত্তর (FAQ)</h2>
 ${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}
 
@@ -456,6 +458,7 @@ ${SHELL_HEAD}
 <a class="cta-quiet" href="/job-circular-bangladesh#job-alerts">১১ সেক্টরের ফ্রি জব অ্যালার্ট</a>
 <a class="cta-quiet" href="/job-circular-bangladesh">অফিসিয়াল পোর্টাল ও বয়স ক্যালকুলেটর</a>
 </div>
+${renderJobShareAndMetrics('Verified Bangladesh Job Circulars (2026)', '/jobs')}
 <h2>চলমান চাকরির বিজ্ঞপ্তি (Active Circulars)</h2>
 ${pillsHtml}
 ${activeHtml}
@@ -465,6 +468,22 @@ ${seoGuidesHtml}
 <footer><p>HereWeGrow — Bangladesh Career &amp; CV Platform (<a href="/">herewegrow.pro</a>)</p></footer>
 </body>
 </html>`;
+}
+
+function renderJobShareAndMetrics(title: string, path: string): string {
+  const fullUrl = `${SITE}${path}`;
+  const waHref = `https://wa.me/?text=${encodeURIComponent(`${title}\n${fullUrl}`)}`;
+  const fbHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullUrl)}`;
+  return `<div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<strong style="margin-right:4px">শেয়ার করুন:</strong>
+<a class="cta-quiet" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<a class="cta-quiet" href="${esc(fbHref)}" target="_blank" rel="noopener noreferrer">Facebook</a>
+<button type="button" class="cta-quiet" id="hwg-copy-link" style="cursor:pointer;font:inherit">লিংক কপি</button>
+</div>
+<span id="hwg-views" style="font-size:.9rem;font-weight:600;color:#115e38"></span>
+</div>
+<script>(function(){try{var p=${JSON.stringify(path)};var u=${JSON.stringify(fullUrl)};var b=document.getElementById('hwg-copy-link');if(b){b.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='কপি হয়েছে!';setTimeout(function(){b.textContent='লিংক কপি';},2000);});}};}var k='hwg_vid';var v=localStorage.getItem(k);if(!v){v=(crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem(k,v);}var s=sessionStorage.getItem('hwg_sid');if(!s){s=String(Date.now());sessionStorage.setItem('hwg_sid',s);}var body=JSON.stringify({vid:v,sid:s,type:'pageview',path:p});if(navigator.sendBeacon){navigator.sendBeacon('/api/t',new Blob([body],{type:'application/json'}));}else{fetch('/api/t',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true});}fetch('/api/counters?keys='+encodeURIComponent('view:'+p)).then(function(r){return r.ok?r.json():null;}).then(function(d){var el=document.getElementById('hwg-views');if(el&&d&&d.counters&&d.counters['view:'+p]){el.textContent=Number(d.counters['view:'+p]).toLocaleString()+' বার দেখা হয়েছে';}});}catch(e){}})();</script>`;
 }
 
 export function jobsSitemapXml(rows: Pick<CircularRow, 'slug' | 'updated_at'>[]): string {

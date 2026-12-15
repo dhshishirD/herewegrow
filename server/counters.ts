@@ -9,8 +9,8 @@ export function counterKeysForTrack(input: TrackInput): string[] {
   const keys: string[] = [];
   if (input.type === 'pageview') {
     const p = input.path.split('?')[0].replace(/\/+$/, '') || '/';
-    if (p.startsWith('/blog/') && p.length > 6) keys.push(`view:${p}`);
-    else if (p === '/free-cv-template' || p === '/builder') keys.push(`view:${p}`);
+    if ((p.startsWith('/blog/') && p.length > 6) || (p.startsWith('/jobs/') && p.length > 6)) keys.push(`view:${p}`);
+    else if (p === '/free-cv-template' || p === '/builder' || p === '/jobs' || p === '/job-circular-bangladesh') keys.push(`view:${p}`);
     if (p === '/builder') keys.push('cv:makers');
     return keys;
   }

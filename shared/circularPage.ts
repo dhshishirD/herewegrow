@@ -148,9 +148,9 @@ export const isCircularClosed = (c: Pick<CircularRow, 'status' | 'deadline'>, to
 const CSS = `
 :root{--ink:#0b1a33;--muted:#51607a;--line:#e2e8f2;--mist:#f2f5fa;--blue:#1d5bd8;--navy:#0b1f3f;--teal:#0f766e;--teal-bg:#d5f5ee;--alert:#b3402a;--alert-bg:#fef2f2}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Hind Siliguri",sans-serif;color:var(--ink);background:#fbfcfe}
-header{background:var(--navy);color:#fff;padding:14px 20px}header .in{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:var(--navy);color:#fff;padding:14px 20px}header .in{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header a{color:#fff;text-decoration:none;font-weight:700}header nav a{font-weight:500;font-size:.92rem;margin-left:14px;color:rgba(255,255,255,.85)}
-main{max-width:820px;margin:0 auto;padding:28px 20px 64px}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
 h1{font-size:1.9rem;line-height:1.22;margin:.35em 0}h2{font-size:1.35rem;margin:1.8em 0 .5em}
 .crumbs{font-size:.875rem;color:var(--muted)}.crumbs a{color:var(--blue)}
 .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
@@ -161,7 +161,7 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;ove
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .cta{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}
 .cta-quiet{display:inline-block;background:#fff;color:var(--ink);border:1.5px solid var(--line);text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:12px 0}
 .rel{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}.rel:hover{border-color:var(--blue)}
 .rel strong{display:block;font-size:.98rem}.rel span{font-size:.84rem;color:var(--muted)}
 .co-head{display:flex;align-items:center;gap:16px;margin:10px 0 6px}
@@ -175,7 +175,7 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;ove
 .pill:hover{border-color:var(--blue);color:var(--blue)}
 .pill-on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pill-on:hover{color:#fff}
-footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);font-size:.875rem;max-width:820px;margin:0 auto}
+footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);font-size:.875rem;max-width:1120px;margin:0 auto}
 `;
 
 const SHELL_HEAD = `<header><div class="in"><a href="/">HereWeGrow</a><nav><a href="/job-circular-bangladesh">Circular Hub</a><a href="/jobs">All Jobs</a><a href="/builder">CV Builder</a><a href="/tools/photo-signature-resizer">300×300 Photo</a><a href="/interview-questions-bangladesh">Interview Q&amp;A</a></nav></div></header>`;

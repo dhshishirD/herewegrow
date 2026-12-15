@@ -29,9 +29,7 @@ cta: Builder
 
 ## দরখাস্তের কাঠামো কী?
 
-![Chakrir Dorkhasto, Cover Letter & Job Email Templates](/blog-assets/cover-letter/og-letters-collage.webp)
-
-![বাংলায় চাকরির দরখাস্ত লেখার সঠিক নিয়ম: তারিখ, বরাবর, বিষয় ও মূল অংশের কাঠামো](/blog-assets/chakrir-dorkhasto/bangla-chakrir-dorkhasto-format-sample.webp)
+![Chakrir Dorkhasto, Cover Letter & Job Email Templates](/blog-assets/cover-letter/cover-letter-job-application-herewegrow.webp)
 
 বাংলা আবেদনপত্রের প্রচলিত কাঠামো (শিক্ষামূলক ও সরকারি শিক্ষা-পোর্টালের ব্লগে একই ক্রম দেখা যায়): তারিখ, প্রাপকের পদ ও প্রতিষ্ঠান (বরাবর), বিষয়, সম্বোধন, মূল অংশ, উপসংহার, "বিনীত নিবেদক" লিখে নাম ও ঠিকানা।
 
@@ -100,6 +98,8 @@ cta: Builder
 সম্বোধনে সম্ভব হলে নিয়োগকারীর নাম ধরে লিখুন। Naukri-র পরামর্শও তা-ই: নাম জানা থাকলে নাম ধরে সম্বোধন ব্যক্তিগত ছোঁয়া দেয়। নাম না জানলে "Dear Hiring Manager" নিরাপদ।
 
 ## সদ্য স্নাতক বা অভিজ্ঞতা নেই: কী লিখবেন?
+
+![বাংলায় চাকরির দরখাস্ত লেখার সঠিক নিয়ম: তারিখ, বরাবর, বিষয় ও মূল অংশের কাঠামো](/blog-assets/chakrir-dorkhasto/bangla-chakrir-dorkhasto-format-sample.webp)
 
 অভিজ্ঞতা না থাকলে ইন্টার্নশিপ, ক্লাস-প্রজেক্ট, স্বেচ্ছাসেবা বা কম্পিউটার দক্ষতার একটি সত্যি উদাহরণ মূল অংশে লিখুন। এর বিস্তারিত কৌশল আছে [ফ্রেশারের সিভি](/blog/fresher-cv-niyom) পোস্টে। কখনো বানানো অভিজ্ঞতা লিখবেন না; সাক্ষাৎকারে ধরা পড়ে।
 

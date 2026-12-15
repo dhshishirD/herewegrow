@@ -32,9 +32,7 @@ cta: Biodata Maker
 
 বিয়ের মোহর, দেনমোহর বা লেনদেনের আলোচনা বায়োডাটায় লিখবেন না। সেসব দুই পরিবারের সরাসরি আলোচনার বিষয়।
 
-![Muslim Marriage Biodata & Luxury Stationery Formats](/blog-assets/biodata/og-biodata-collage.webp)
-
-![Muslim Marriage Biodata: মুসলিম বিয়ের বায়োডাটা ফরম্যাট](/blog-assets/muslim-biodata/muslim-marriage-biodata-format-bangla.webp)
+![Muslim Marriage Biodata & Luxury Stationery Formats](/blog-assets/biodata/marriage-biodata-models-herewegrow.webp)
 
 ## হাদিসের একটি পরামর্শ: দ্বীনকে গুরুত্ব দেওয়া
 
@@ -81,6 +79,8 @@ cta: Biodata Maker
 মুসলিম পরিবারে সাধারণত অভিভাবক প্রথম যোগাযোগ করেন। তাই বায়োডাটার শেষে একজন অভিভাবকের নাম ও সম্পর্ক রাখুন। ব্যক্তিগত নম্বর পরে, দুই পরিবারের আগ্রহ নিশ্চিত হলে দিন। যে নম্বর দেবেন, সেটি সংশ্লিষ্ট অভিভাবকের হাতে থাকা ভালো, যাতে অচেনা কলে প্রার্থী বিব্রত না হন।
 
 ## অনলাইনে বায়োডাটা শেয়ার করার সতর্কতা
+
+![Muslim Marriage Biodata: মুসলিম বিয়ের বায়োডাটা ফরম্যাট](/blog-assets/muslim-biodata/muslim-marriage-biodata-format-bangla.webp)
 
 বায়োডাটায় ব্যক্তিগত ও পারিবারিক তথ্য থাকে। ফেসবুক গ্রুপ বা অপরিচিত নম্বরে পাঠানোর আগে ভাবুন।
 

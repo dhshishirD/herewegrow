@@ -17,9 +17,7 @@ cta: Builder
 
 *লেখক: দেলোয়ার হাসান শিশির, Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। · সর্বশেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬*
 
-![English CV Writing Rules & 4 Print-Editorial Templates](/blog-assets/english-cv/og-english-cv-collage.webp)
-
-![ইংরেজি সিভি লেখার নিয়ম: Tense, Tone ও ভাষা](/blog-assets/english-cv/english-cv-writing-rules-tense-tone-bangla.webp)
+![English CV Writing Rules & 4 Print-Editorial Templates](/blog-assets/english-cv/curriculum-vitae-format-templates-herewegrow.webp)
 
 ## ইংরেজি সিভির ৭টি মূল নিয়ম
 
@@ -61,6 +59,8 @@ cta: Builder
 ![Fresh Graduate English CV Format Bangladesh Sample](/blog-assets/english-cv/english-cv-fresher-graduate.webp)
 
 ## বাংলায় ভেবে ইংরেজিতে লিখলে সাধারণ ভুল
+
+![ইংরেজি সিভি লেখার নিয়ম: Tense, Tone ও ভাষা](/blog-assets/english-cv/english-cv-writing-rules-tense-tone-bangla.webp)
 
 - বাংলা বাক্যের গঠন হুবহু ইংরেজিতে অনুবাদ করা (যেমন *"I am doing job in..."*)
 - *"Fresher"* বা *"Job holder"*-এর মতো অনানুষ্ঠানিক শব্দ ব্যবহার করা

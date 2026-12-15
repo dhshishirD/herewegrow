@@ -27,9 +27,7 @@ cta: Builder
 
 ## কভার লেটার কি সবসময় লাগে?
 
-![Cover Letter, Job Application Email & Bangla Application Pack](/blog-assets/cover-letter/og-letters-collage.webp)
-
-![Cover Letter লেখার ৪-প্যারাগ্রাফ ফর্মুলা: চাকরির আবেদনের কার্যকর কাঠামো](/blog-assets/cover-letter/cover-letter-format-structure-bangladesh.webp)
+![Cover Letter, Job Application Email & Bangla Application Pack](/blog-assets/cover-letter/cover-letter-job-application-herewegrow.webp)
 
 না। দ্য ডেইলি স্টারের একটি প্রতিবেদন অনুযায়ী বেশিরভাগ ক্ষেত্রে এটি বাধ্যতামূলক নয়, তবে নিয়োগকর্তারা সিভির সঙ্গে একটি কভার লেটার জুড়ে দেওয়াকে ভালো অভ্যাস মনে করেন। প্রতিবেদনে একটি জরিপের কথা আছে যেখানে অধিকাংশ নিয়োগকর্তা কভার লেটারসহ আবেদনকারীদের তালিকায় এগিয়ে রেখেছেন; সেই জরিপের মূল তথ্য আমরা নিজে যাচাই করিনি, তাই সংখ্যাটি এখানে লিখলাম না।
 
@@ -90,6 +88,8 @@ Enhancv-সহ একাধিক সাইটের পরামর্শ: ২�
 > [Phone] | [Email]
 
 ## বাংলা নমুনা
+
+![Cover Letter লেখার ৪-প্যারাগ্রাফ ফর্মুলা: চাকরির আবেদনের কার্যকর কাঠামো](/blog-assets/cover-letter/cover-letter-format-structure-bangladesh.webp)
 
 > জনাব,
 >

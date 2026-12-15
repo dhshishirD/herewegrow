@@ -32,9 +32,7 @@ cta: CV service
 
 এই ছকটি সাধারণ ধারণা; প্রতিটি সংস্থা ও পদের চাহিদা আলাদা। সার্কুলারের "Job Description" পড়ে নিজের CV-র জোর ঠিক করুন।
 
-![NGO, Bank & Fresher Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/og-sector-cv-collage.webp)
-
-![NGO চাকরির সিভি ফরম্যাট (BRAC, UN ও ডেভেলপমেন্ট সেক্টর)](/blog-assets/ngo-cv/ngo-job-cv-format-bangladesh-brac-un.webp)
+![NGO, Bank & Fresher Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/fresher-bank-ngo-cv-samples-herewegrow.webp)
 
 ## সেকশনের ক্রম (টেবিল)
 
@@ -98,6 +96,8 @@ NGO পদে প্রকল্প-অভিজ্ঞতার অংশটি 
 <!-- মালিকের অভিজ্ঞতা-অংশ (পরিকল্পনা §৬): এখানে "আমাদের অভিজ্ঞতায় NGO নিয়োগ" শিরোনামে ২–৩ বাক্য বসবে। না পেলে এই কমেন্ট মুছে দিন; পাবলিক লেখায় কিছু দেখা যাবে না। -->
 
 ## কাল্পনিক নমুনা: ১ পাতার NGO CV
+
+![NGO চাকরির সিভি ফরম্যাট (BRAC, UN ও ডেভেলপমেন্ট সেক্টর)](/blog-assets/ngo-cv/ngo-job-cv-format-bangladesh-brac-un.webp)
 
 **Nasrin Akter (কাল্পনিক)** | Jashore | +880 1XXX-XXXXXX | nasrin@example.com | মাঠে কাজ করতে প্রস্তুত
 

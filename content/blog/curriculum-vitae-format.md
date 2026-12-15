@@ -30,9 +30,7 @@ cta: Templates
 
 বাস্তবে বাংলাদেশে CV ও Resume প্রায়ই একই অর্থে ব্যবহৃত হয়। কিন্তু বিয়ের বায়োডাটার ধরন আলাদা: এটি চাকরির CV থেকে ভিন্ন তথ্য নেয়। জানতে দেখুন [Marriage Biodata Example](/blog/marriage-biodata-example) এবং [মুসলিম বিয়ের বায়োডাটা ফরমেট](/blog/muslim-marriage-biodata)।
 
-![Curriculum Vitae Format & Rules — 4 Print-Editorial English CV Templates](/blog-assets/english-cv/og-english-cv-collage.webp)
-
-![Curriculum Vitae (CV) Format: পূর্ণ কাঠামো ও ফরম্যাটিং নিয়ম](/blog-assets/cv-format-guide/curriculum-vitae-format-bangladesh-guide.webp)
+![Curriculum Vitae Format & Rules — 4 Print-Editorial English CV Templates](/blog-assets/english-cv/curriculum-vitae-format-templates-herewegrow.webp)
 
 ## CV-র সাধারণ সেকশন ও ক্রম (টেবিল)
 
@@ -119,6 +117,8 @@ cta: Templates
 যেটিই বাছুন, শেষ কপি সবসময় নির্বাচনযোগ্য লেখার PDF-এ পাঠানো সবচেয়ে নিরাপদ।
 
 ## একটি সরল CV-র কাঠামো (কাল্পনিক নমুনা)
+
+![Curriculum Vitae (CV) Format: পূর্ণ কাঠামো ও ফরম্যাটিং নিয়ম](/blog-assets/cv-format-guide/curriculum-vitae-format-bangladesh-guide.webp)
 
 **[আপনার নাম]**
 [শহর] | [ফোন] | [ইমেইল]

@@ -27,9 +27,7 @@ PDF | পোস্টিং অন্য কিছু না বললে ডি
 
 *সূত্রগুলো মূলত ইংরেজিভাষী দেশের ক্যারিয়ার-সাইটের পরামর্শ। এগুলো রীতি, আইন নয়: বাংলাদেশে প্রতিষ্ঠানভেদে চাওয়া আলাদা হতে পারে, তাই বিজ্ঞপ্তির নির্দেশ সবার আগে।*
 
-![Job Application Email, Cover Letter & Bangla Application Pack](/blog-assets/cover-letter/og-letters-collage.webp)
-
-![ইমেইলে চাকরির আবেদন: Subject Line ও Email Body ফরম্যাট](/blog-assets/job-email/job-application-email-subject-body-format-bd.webp)
+![Job Application Email, Cover Letter & Bangla Application Pack](/blog-assets/cover-letter/cover-letter-job-application-herewegrow.webp)
 
 ## প্রথমে কী দেখবেন: বিজ্ঞপ্তিতে কী নির্দেশ আছে?
 
@@ -117,6 +115,8 @@ PDF | পোস্টিং অন্য কিছু না বললে ডি
 | ফোন নম্বর, নাম | বেতনের দাবি (বিজ্ঞপ্তি না চাইলে) |
 
 ## ফাইলের নাম ও ফরম্যাট কী হবে?
+
+![ইমেইলে চাকরির আবেদন: Subject Line ও Email Body ফরম্যাট](/blog-assets/job-email/job-application-email-subject-body-format-bd.webp)
 
 ফরম্যাট: নির্দেশ না থাকলে PDF। Resume Genius ও অন্যান্য সূত্র তা-ই বলে, কারণ PDF-এ লেআউট বদলায় না। ফাইলে নিজের নাম রাখুন: Resume Genius-এর নিয়ম নাম, পদ ও "resume" হাইফেনে জোড়া। ফাইলের নাম এলোমেলো থাকলে নিয়োগকারীর ফোল্ডারে আপনাকে খুঁজে পাওয়া কঠিন।
 

@@ -27,9 +27,7 @@ cta: Bank templates
 
 ## সেকশনের ক্রম (টেবিল)
 
-![Bank, Fresher & NGO Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/og-sector-cv-collage.webp)
-
-![বাংলাদেশ ব্যাংক জব সিভি ফরম্যাট চেকলিস্ট: যা রাখবেন এবং যা এড়িয়ে চলবেন](/blog-assets/bank-cv/bangladesh-bank-job-cv-format-checklist.webp)
+![Bank, Fresher & NGO Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/fresher-bank-ngo-cv-samples-herewegrow.webp)
 
 | ক্রম | সেকশন | কী লিখবেন | সাধারণ ভুল |
 |---|---|---|---|
@@ -88,6 +86,8 @@ Career objective লিখতে হলে ছোট ও নির্দিষ�
 দুর্বল: "গ্রাহকসেবার কাজ করেছি।" ভালো: "প্রতিদিন গ্রাহকের ফর্ম ও নথি যাচাই করে সংশ্লিষ্ট কর্মকর্তার কাছে পাঠিয়েছি।" দ্বিতীয় লাইনে কাজ ও ফল দুটোই দেখা যায়।
 
 ## সিভি থেকে ইন্টারভিউতে কী প্রশ্ন আসতে পারে?
+
+![বাংলাদেশ ব্যাংক জব সিভি ফরম্যাট চেকলিস্ট: যা রাখবেন এবং যা এড়িয়ে চলবেন](/blog-assets/bank-cv/bangladesh-bank-job-cv-format-checklist.webp)
 
 ইন্টারভিউয়ে সিভির প্রতিটি লাইন আপনার প্রশ্নপত্র হয়ে ওঠে। তাই লেখার সময়ই ভেবে নিন, প্রতিটি লাইনের পেছনের গল্প আপনি বলতে পারবেন কি না।
 

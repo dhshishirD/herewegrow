@@ -21,9 +21,7 @@ UPDATE blog_posts SET title = 'বাংলা সিভি ফরমেট (Ban
 
 ## বাংলা সিভির সেকশন (বাংলা ও ইংরেজি শিরোনাম)
 
-![Bangla & English CV Format (2026) — 8 Print-Editorial Templates](/blog-assets/bangla-cv/og-bangla-cv-collage.webp)
-
-![বাংলা সিভি ফরম্যাট (Bangla CV Format): ব্যক্তিগত তথ্য, শিক্ষাগত যোগ্যতা ও অভিজ্ঞতার সঠিক কাঠামো](/blog-assets/bangla-cv/bangla-cv-format-sample-diagram.webp)
+![Bangla & English CV Format (2026) — 8 Print-Editorial Templates](/blog-assets/bangla-cv/bangla-cv-format-templates-herewegrow.webp)
 
 | ইংরেজি শিরোনাম | বাংলা শিরোনাম | কী লিখবেন |
 |---|---|---|
@@ -90,6 +88,8 @@ UPDATE blog_posts SET title = 'বাংলা সিভি ফরমেট (Ban
 যখন কোনো প্রতিষ্ঠান বিশেষভাবে বাংলা ভাষায় জীবনবৃত্তান্ত চায়, তখন ব্যবহারের জন্য ১ পাতার আধুনিক বাংলা ফরম্যাট।
 
 ## Bangla CV format Word: ফন্ট নিয়ে সমস্যা ও সমাধান
+
+![বাংলা সিভি ফরম্যাট (Bangla CV Format): ব্যক্তিগত তথ্য, শিক্ষাগত যোগ্যতা ও অভিজ্ঞতার সঠিক কাঠামো](/blog-assets/bangla-cv/bangla-cv-format-sample-diagram.webp)
 
 বাংলা ভাষায় সিভি বানানোর সবচেয়ে বড় ঝামেলা ফন্ট। অনেকের কম্পিউটারে লেখা ঠিক দেখায়, কিন্তু অন্যের ফোনে বা কম্পিউটারে যুক্তাক্ষর ভেঙে যায়। সহজ নিয়ম:
 
@@ -165,7 +165,7 @@ PDF পাঠালে লেআউট ঠিক থাকে; Word পাঠা
 
 - ফন্ট ও PDF পরামর্শ আমাদের ব্যবহারিক অভিজ্ঞতা ও সাধারণ জ্ঞানভিত্তিক। কোনো সরকারি ফন্ট-নির্দেশনা নয়।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P017' OR slug = 'bangla-cv-format';
+', updated_at = 1797340613977 WHERE id = 'P017' OR slug = 'bangla-cv-format';
 UPDATE blog_posts SET title = 'Curriculum Vitae Format: পূর্ণ গাইড ও ফ্রি টেমপ্লেট', meta_title = 'Curriculum Vitae Format: পূর্ণ গাইড ও ফ্রি টেমপ্লেট', meta_description = 'Format for curriculum vitae কেমন? CV-র সেকশন, তিন ধরনের ফরম্যাট, Word বনাম PDF, পদভেদে নমুনা ও ফ্রি টেমপ্লেটের পূর্ণ গাইড। বাংলায় সহজ ভাষায়।', secondary_keywords = '["curriculum vitae format free", "curriculum vitae format free download", "curriculum vitae templates", "curriculum vitae format word", "curriculum vitae format pdf free download", "simple curriculum vitae format", "normal curriculum vitae format"]', body_md = '<!-- H1 (পেজে দেখানোর সুপারিশ): Curriculum Vitae Format: সেকশন, ধরন, নমুনা ও ফ্রি টেমপ্লেটের পূর্ণ গাইড -->
 <!-- বিঃদ্রঃ: এটি হাব-পোস্ট। প্রকাশের আগে নিশ্চিত করুন নিচের লিংকগুলোর পোস্টগুলো লাইভ বা নির্ধারিত তারিখে আসছে। যেগুলো তখনও লাইভ নয়, প্রকাশ-তারিখের আগে সেই লিংক ৪০৪ দেখাবে। হাব ১৪ ডিসেম্বর, বাকি সবগুলো তার আগেই (২৫ নভেম্বর – ১৩ ডিসেম্বর) যাচ্ছে, তাই ক্রম মানলে সমস্যা নেই। -->
 
@@ -185,9 +185,7 @@ UPDATE blog_posts SET title = 'Curriculum Vitae Format: পূর্ণ গা�
 
 বাস্তবে বাংলাদেশে CV ও Resume প্রায়ই একই অর্থে ব্যবহৃত হয়। কিন্তু বিয়ের বায়োডাটার ধরন আলাদা: এটি চাকরির CV থেকে ভিন্ন তথ্য নেয়। জানতে দেখুন [Marriage Biodata Example](/blog/marriage-biodata-example) এবং [মুসলিম বিয়ের বায়োডাটা ফরমেট](/blog/muslim-marriage-biodata)।
 
-![Curriculum Vitae Format & Rules — 4 Print-Editorial English CV Templates](/blog-assets/english-cv/og-english-cv-collage.webp)
-
-![Curriculum Vitae (CV) Format: পূর্ণ কাঠামো ও ফরম্যাটিং নিয়ম](/blog-assets/cv-format-guide/curriculum-vitae-format-bangladesh-guide.webp)
+![Curriculum Vitae Format & Rules — 4 Print-Editorial English CV Templates](/blog-assets/english-cv/curriculum-vitae-format-templates-herewegrow.webp)
 
 ## CV-র সাধারণ সেকশন ও ক্রম (টেবিল)
 
@@ -274,6 +272,8 @@ UPDATE blog_posts SET title = 'Curriculum Vitae Format: পূর্ণ গা�
 যেটিই বাছুন, শেষ কপি সবসময় নির্বাচনযোগ্য লেখার PDF-এ পাঠানো সবচেয়ে নিরাপদ।
 
 ## একটি সরল CV-র কাঠামো (কাল্পনিক নমুনা)
+
+![Curriculum Vitae (CV) Format: পূর্ণ কাঠামো ও ফরম্যাটিং নিয়ম](/blog-assets/cv-format-guide/curriculum-vitae-format-bangladesh-guide.webp)
 
 **[আপনার নাম]**
 [শহর] | [ফোন] | [ইমেইল]
@@ -394,16 +394,14 @@ Word বা অনলাইন বিল্ডারে বানান, তা�
 - এই হাব-গাইডের কাঠামো সাধারণ CV-চর্চা ও আমাদের CV-পরামর্শের অভিজ্ঞতা ভিত্তিক; কোনো একক বাধ্যতামূলক ছক নয়। কোনো প্রতিষ্ঠান বা সার্কুলার নির্দিষ্ট ফরম্যাট চাইলে সেটাই চূড়ান্ত।
 - নমুনা কাল্পনিক। কোনো CV চাকরি, ভর্তি বা স্কলারশিপের নিশ্চয়তা দেয় না।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P018' OR slug = 'curriculum-vitae-format';
+', updated_at = 1797340613977 WHERE id = 'P018' OR slug = 'curriculum-vitae-format';
 UPDATE blog_posts SET title = 'ইংরেজি সিভি লেখার নিয়ম: ভাষা, কাল, অ্যাকশন ভার্ব ও ৪টি ফ্রি নমুনা', meta_title = 'ইংরেজি সিভি লেখার নিয়ম: সহজ ভাষা, অ্যাকশন ভার্ব ও ৪টি Word নমুনা', meta_description = 'ইংরেজি সিভিতে ''I'' ব্যবহার না করা, কাল ঠিক রাখা, অ্যাকশন ভার্ব, সংখ্যা এবং ৪টি ফ্রি Word (.docx) ইংরেজি সিভি নমুনা ও ডাউনলোড।', secondary_keywords = '["english cv writing rules", "ইংরেজি সিভি", "cv action verbs", "ইংরেজিতে সিভি লিখব কিভাবে", "english resume bangladesh"]', body_md = '## ইংরেজি সিভি লেখার মূল নিয়ম কী?
 
 ছোট, স্পষ্ট বাক্যে লিখুন। **"I" বা "my" ব্যবহার করবেন না**, প্রতিটি কাজের বুলেট শুরু করুন **অ্যাকশন ভার্ব** দিয়ে (যেমন Managed, Prepared, Led)। বর্তমান চাকরির বর্ণনা বর্তমান কালে (Present Tense) এবং আগের চাকরির বর্ণনা অতীত কালে (Past Tense) লিখুন। **এই পোস্টের শেষে ৪টি প্রিন্ট-রেডি ইংরেজি সিভির ফ্রি Word (.docx) ফাইল দেওয়া আছে**—আগে নিয়ম ও ভিজ্যুয়াল নমুনাগুলো দেখে নিন।
 
 *লেখক: দেলোয়ার হাসান শিশির, Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। · সর্বশেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬*
 
-![English CV Writing Rules & 4 Print-Editorial Templates](/blog-assets/english-cv/og-english-cv-collage.webp)
-
-![ইংরেজি সিভি লেখার নিয়ম: Tense, Tone ও ভাষা](/blog-assets/english-cv/english-cv-writing-rules-tense-tone-bangla.webp)
+![English CV Writing Rules & 4 Print-Editorial Templates](/blog-assets/english-cv/curriculum-vitae-format-templates-herewegrow.webp)
 
 ## ইংরেজি সিভির ৭টি মূল নিয়ম
 
@@ -446,6 +444,8 @@ UPDATE blog_posts SET title = 'ইংরেজি সিভি লেখার �
 
 ## বাংলায় ভেবে ইংরেজিতে লিখলে সাধারণ ভুল
 
+![ইংরেজি সিভি লেখার নিয়ম: Tense, Tone ও ভাষা](/blog-assets/english-cv/english-cv-writing-rules-tense-tone-bangla.webp)
+
 - বাংলা বাক্যের গঠন হুবহু ইংরেজিতে অনুবাদ করা (যেমন *"I am doing job in..."*)
 - *"Fresher"* বা *"Job holder"*-এর মতো অনানুষ্ঠানিক শব্দ ব্যবহার করা
 - প্রতি লাইনে *"Responsible for..."* বা *"Worked on..."* বারবার লেখা
@@ -487,7 +487,7 @@ UPDATE blog_posts SET title = 'ইংরেজি সিভি লেখার �
 
 - সর্বনাম এড়ানো, অ্যাকশন ভার্ব, কাল, সংখ্যা ও ১–২ পাতা: আন্তর্জাতিক ও বাংলাদেশের কর্পোরেট নিয়োগ-চর্চার প্রচলিত নির্দেশনা।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P030' OR slug = 'english-cv-lekhar-niyom';
+', updated_at = 1797340613977 WHERE id = 'P030' OR slug = 'english-cv-lekhar-niyom';
 UPDATE blog_posts SET title = 'ফ্রেশারের সিভি: অভিজ্ঞতা ছাড়া সিভি কীভাবে লিখবেন (নমুনাসহ)', meta_title = 'ফ্রেশারের সিভি: অভিজ্ঞতা ছাড়া সিভি লেখার নিয়ম (নমুনা)', meta_description = 'ফ্রেশার সিভি কীভাবে লিখবেন: কোন অংশ আগে, অভিজ্ঞতা না থাকলে কী লিখবেন, সারসংক্ষেপের নমুনা, আগে-পরে উদাহরণ ও চেকলিস্ট। ফ্রি Builder ও টেমপ্লেটসহ।', secondary_keywords = '["ফ্রেশারের সিভি", "ফ্রেশার সিভি লেখার নিয়ম", "অভিজ্ঞতা ছাড়া সিভি", "fresher cv format", "cv for fresher no experience", "student cv", "সদ্য স্নাতকের সিভি", "প্রথম চাকরির সিভি"]', body_md = '## অভিজ্ঞতা না থাকলে ফ্রেশার সিভিতে কী লিখবেন?
 
 ফ্রেশার সিভিতে ওপরে নাম-যোগাযোগ ও ২–৩ লাইনের সারসংক্ষেপ, তারপর শিক্ষা, এরপর ইন্টার্নশিপ, প্রজেক্ট, টিউশন, ক্লাব বা স্বেচ্ছাসেবার কাজ, শেষে দক্ষতা ও সার্টিফিকেট লিখুন। কাজের অভিজ্ঞতা না থাকলে এই কাজগুলোই আপনার অভিজ্ঞতা। সাধারণত ১ পাতা, PDF ফাইল। প্রতিটি লাইন হবে সত্যি ও পদের সঙ্গে মেলানো।
@@ -496,9 +496,7 @@ UPDATE blog_posts SET title = 'ফ্রেশারের সিভি: অভ�
 
 "আমার তো অভিজ্ঞতাই নেই, সিভিতে কী লিখব?" প্রথম চাকরির আবেদনে এটাই সবচেয়ে বড় দুশ্চিন্তা। কিন্তু প্রথম চাকরির আবেদনে নিয়োগকারী অভিজ্ঞতার বদলে দেখেন আপনি কী শিখেছেন ও কী করতে পারেন। এই লেখায় ধাপে ধাপে দেখানো হলো সেটি সিভিতে কীভাবে ফোটাবেন। সিভির সাধারণ কাঠামো আগে জানতে চাইলে পড়ুন [সিভি লেখার নিয়ম: ৮ ধাপের গাইড](/blog/cv-lekhar-niyom)।
 
-![Fresher, Bank & NGO Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/og-sector-cv-collage.webp)
-
-![অভিজ্ঞতা ছাড়া ফ্রেশারদের সিভি সাজানোর নিয়ম: ইন্টার্নশিপ, প্রজেক্ট ও স্কিল কাঠামো](/blog-assets/fresher-cv/fresher-cv-format-without-experience-bangla.webp)
+![Fresher, Bank & NGO Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/fresher-bank-ngo-cv-samples-herewegrow.webp)
 
 > "আল্লাহর কাছে সবচেয়ে প্রিয় আমল সেটি, যা নিয়মিত করা হয়, যদি তা অল্পও হয়।" – আয়েশা (রা.) বর্ণিত হাদিস, সহিহ বুখারি ৬৪৬৪
 
@@ -585,6 +583,8 @@ Built In বলে, পেশাদার অভিজ্ঞতার জায�
 - ফল দুর্বল হলে জোর দিন প্রজেক্ট, দক্ষতা ও অ্যাক্টিভিটিতে। কিন্তু ফল কখনো বাড়িয়ে লিখবেন না।
 
 ## ফ্রেশার সিভির দক্ষতা অংশে কী থাকবে?
+
+![অভিজ্ঞতা ছাড়া ফ্রেশারদের সিভি সাজানোর নিয়ম: ইন্টার্নশিপ, প্রজেক্ট ও স্কিল কাঠামো](/blog-assets/fresher-cv/fresher-cv-format-without-experience-bangla.webp)
 
 দক্ষতা অংশে পদের সঙ্গে মেলে এমন ৫–৮টি রাখুন: কম্পিউটার (MS Word, Excel, Google Docs/Sheets), ভাষা (বাংলা, ইংরেজি, স্তরসহ), পদভিত্তিক দক্ষতা (যেমন ডিজাইনের টুল, কোডিং ভাষা, ডেটা এন্ট্রির গতি)। "Hard-working", "team player"-এর মতো শব্দ আলাদা করে লিখলে সেটি ফাঁকা কথা হয়; বরং কাজের উদাহরণে দেখিয়ে দিন। যে দক্ষতা নেই, তা লিখবেন না, কারণ ইন্টারভিউতে জিজ্ঞেস করা হতে পারে।
 
@@ -681,7 +681,7 @@ Built In বলে, পেশাদার অভিজ্ঞতার জায�
 - হাদিস: [সহিহ বুখারি ৬৪৬৪, sunnah.com](https://sunnah.com/bukhari:6464) (বর্ণনাকারী আয়েশা (রা.); শেষ দেখা: ১০ নভেম্বর ২০২৬)।
 - নমুনা সারসংক্ষেপ, টেবিলের উদাহরণ ও "আগে-পরে" কাল্পনিক। এগুলো চাকরির নিশ্চয়তা দেয় না।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P006' OR slug = 'fresher-cv-niyom';
+', updated_at = 1797340613977 WHERE id = 'P006' OR slug = 'fresher-cv-niyom';
 UPDATE blog_posts SET title = 'ব্যাংক জবের CV ফরমেট: নমুনা ও নিয়ম (Bank CV Format)', meta_title = 'ব্যাংক জবের CV ফরমেট: নমুনা ও নিয়ম (Bank CV Format)', meta_description = 'Bank CV format বাংলাদেশে কেমন হবে? ব্যাংক জবের CV-তে কী লিখবেন, কী বাদ দেবেন, ফ্রেশার ও অভিজ্ঞদের নমুনাসহ ধাপে ধাপে গাইড।', secondary_keywords = '["bank job cv", "banking cv template", "bangladesh bank cv", "curriculum vitae for bank job", "bank cv"]', body_md = '<!-- H1 (পেজে দেখানোর সুপারিশ): ব্যাংক জবের CV ফরমেট: নমুনা ও লেখার নিয়ম (Bank CV Format) -->
 
 **সংক্ষেপে উত্তর:** Bank CV format হলো ১–২ পাতার পরিষ্কার সিভি, যেখানে আপনার শিক্ষাগত ফল, ইন্টার্নশিপ বা অভিজ্ঞতা, কম্পিউটার দক্ষতা এবং গ্রাহকসেবা ও সংখ্যার কাজের সামর্থ্য এক নজরে বোঝা যায়। ব্যাংকের নিয়োগকারী অল্প সময়ে অনেক সিভি দেখেন, তাই সাজানো, সৎ ও ভুলহীন সিভিই এগিয়ে থাকে।
@@ -698,9 +698,7 @@ UPDATE blog_posts SET title = 'ব্যাংক জবের CV ফরমে�
 
 ## সেকশনের ক্রম (টেবিল)
 
-![Bank, Fresher & NGO Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/og-sector-cv-collage.webp)
-
-![বাংলাদেশ ব্যাংক জব সিভি ফরম্যাট চেকলিস্ট: যা রাখবেন এবং যা এড়িয়ে চলবেন](/blog-assets/bank-cv/bangladesh-bank-job-cv-format-checklist.webp)
+![Bank, Fresher & NGO Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/fresher-bank-ngo-cv-samples-herewegrow.webp)
 
 | ক্রম | সেকশন | কী লিখবেন | সাধারণ ভুল |
 |---|---|---|---|
@@ -759,6 +757,8 @@ Career objective লিখতে হলে ছোট ও নির্দিষ�
 দুর্বল: "গ্রাহকসেবার কাজ করেছি।" ভালো: "প্রতিদিন গ্রাহকের ফর্ম ও নথি যাচাই করে সংশ্লিষ্ট কর্মকর্তার কাছে পাঠিয়েছি।" দ্বিতীয় লাইনে কাজ ও ফল দুটোই দেখা যায়।
 
 ## সিভি থেকে ইন্টারভিউতে কী প্রশ্ন আসতে পারে?
+
+![বাংলাদেশ ব্যাংক জব সিভি ফরম্যাট চেকলিস্ট: যা রাখবেন এবং যা এড়িয়ে চলবেন](/blog-assets/bank-cv/bangladesh-bank-job-cv-format-checklist.webp)
 
 ইন্টারভিউয়ে সিভির প্রতিটি লাইন আপনার প্রশ্নপত্র হয়ে ওঠে। তাই লেখার সময়ই ভেবে নিন, প্রতিটি লাইনের পেছনের গল্প আপনি বলতে পারবেন কি না।
 
@@ -831,7 +831,7 @@ Bangladesh Bank বা যেকোনো ব্যাংকের আবেদ�
 - এই গাইডের কাঠামো আমাদের নিজস্ব। ব্যাংকের নির্দিষ্ট শর্ত (বয়স, ফল, ফর্ম) ব্যাংকভেদে বদলায়; সংখ্যা আমরা ইচ্ছে করেই দিইনি।
 - সার্কুলার ও শর্তের জন্য সংশ্লিষ্ট ব্যাংকের অফিসিয়াল নিয়োগ বিজ্ঞপ্তি দেখুন।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P040' OR slug = 'bank-job-cv-format';
+', updated_at = 1797340613977 WHERE id = 'P040' OR slug = 'bank-job-cv-format';
 UPDATE blog_posts SET title = 'NGO চাকরির সিভি: নমুনা ও লেখার নিয়ম', meta_title = 'NGO চাকরির সিভি: নমুনা ও লেখার নিয়ম', meta_description = 'NGO jobs in Bangladesh-এর জন্য CV কেমন হবে? প্রকল্প-অভিজ্ঞতা, ফিল্ড কাজ ও ফলাফল কীভাবে লিখবেন, কাল্পনিক নমুনা ও সাধারণ ভুলসহ গাইড।', secondary_keywords = '["ngo job cv", "ngo cv format bangladesh", "ngo job circular", "ngo circular", "development sector cv"]', body_md = '<!-- H1 (পেজে দেখানোর সুপারিশ): NGO চাকরির সিভি: বাংলাদেশে উন্নয়ন-খাতের CV-র নমুনা ও নিয়ম -->
 
 **সংক্ষেপে উত্তর:** NGO চাকরির CV সাধারণ কর্পোরেট CV-র মতোই ১–২ পাতার, তবে জোর পড়ে প্রকল্প-অভিজ্ঞতা, মাঠ-পর্যায়ের কাজ, উপকারভোগীর সংখ্যা, দাতা-সংস্থার রিপোর্টিং ও ইংরেজি লেখার দক্ষতায়। প্রতিটি কাজে লিখুন কোন প্রকল্পে, কোন ভূমিকায়, কতজনের জন্য এবং কী ফল এসেছিল। নিয়োগ-সার্কুলারের শর্ত ও আবেদন-পদ্ধতি আগে দেখে নিন, কারণ অনেক সংস্থা নিজস্ব ফর্ম বা পোর্টাল চায়।
@@ -853,9 +853,7 @@ UPDATE blog_posts SET title = 'NGO চাকরির সিভি: নমুন
 
 এই ছকটি সাধারণ ধারণা; প্রতিটি সংস্থা ও পদের চাহিদা আলাদা। সার্কুলারের "Job Description" পড়ে নিজের CV-র জোর ঠিক করুন।
 
-![NGO, Bank & Fresher Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/og-sector-cv-collage.webp)
-
-![NGO চাকরির সিভি ফরম্যাট (BRAC, UN ও ডেভেলপমেন্ট সেক্টর)](/blog-assets/ngo-cv/ngo-job-cv-format-bangladesh-brac-un.webp)
+![NGO, Bank & Fresher Sector CV Samples (Print-Editorial Word + PDF)](/blog-assets/fresher-cv/fresher-bank-ngo-cv-samples-herewegrow.webp)
 
 ## সেকশনের ক্রম (টেবিল)
 
@@ -919,6 +917,8 @@ NGO পদে প্রকল্প-অভিজ্ঞতার অংশটি 
 <!-- মালিকের অভিজ্ঞতা-অংশ (পরিকল্পনা §৬): এখানে "আমাদের অভিজ্ঞতায় NGO নিয়োগ" শিরোনামে ২–৩ বাক্য বসবে। না পেলে এই কমেন্ট মুছে দিন; পাবলিক লেখায় কিছু দেখা যাবে না। -->
 
 ## কাল্পনিক নমুনা: ১ পাতার NGO CV
+
+![NGO চাকরির সিভি ফরম্যাট (BRAC, UN ও ডেভেলপমেন্ট সেক্টর)](/blog-assets/ngo-cv/ngo-job-cv-format-bangladesh-brac-un.webp)
 
 **Nasrin Akter (কাল্পনিক)** | Jashore | +880 1XXX-XXXXXX | nasrin@example.com | মাঠে কাজ করতে প্রস্তুত
 
@@ -1009,7 +1009,7 @@ NGO পদে প্রকল্প-অভিজ্ঞতার অংশটি 
 - কাঠামো ও পরামর্শ সাধারণ CV-চর্চা ও আমাদের CV-পরামর্শের অভিজ্ঞতা থেকে। নির্দিষ্ট সংস্থা, পদ বা সার্কুলারের তথ্য এই লেখায় দেওয়া হয়নি; নিয়োগের শর্ত সংশ্লিষ্ট সংস্থার অফিসিয়াল ঘোষণা থেকে দেখুন।
 - নমুনা কাল্পনিক। কোনো CV চাকরির নিশ্চয়তা দেয় না।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P041' OR slug = 'ngo-job-cv';
+', updated_at = 1797340613977 WHERE id = 'P041' OR slug = 'ngo-job-cv';
 UPDATE blog_posts SET title = 'Marriage Biodata Example: মডেল ও নমুনা (Bangla + English)', meta_title = 'Marriage Biodata Example: মডেল ও নমুনা (Bangla + English)', meta_description = 'Marriage biodata example: ছেলে ও মেয়ের জন্য দুটি পূর্ণ নমুনা, বাংলা ও ইংরেজিতে। বিয়ের বায়োডাটার মডেল দেখে নিজেরটা সহজে বানান।', secondary_keywords = '["biodata model for marriage", "biodata pattern for marriage", "bio data of marriage", "marriage biodata sample bangladesh", "biodata performa for marriage"]', body_md = '<!-- H1 (পেজে দেখানোর সুপারিশ): Marriage Biodata Example: ছেলে ও মেয়ের দুটি পূর্ণ নমুনা -->
 
 *এই নমুনাগুলো কাল্পনিক, বাস্তব ব্যক্তি নন।*
@@ -1022,9 +1022,7 @@ UPDATE blog_posts SET title = 'Marriage Biodata Example: মডেল ও নম
 
 ## দুটি নমুনারই মিল
 
-![Marriage Biodata Models (8 English & Bangla Luxury Formats)](/blog-assets/biodata/og-biodata-collage.webp)
-
-![বিয়ের বায়োডাটা ফরম্যাট (Bangla Marriage Biodata Format): ব্যক্তিগত, শিক্ষাগত ও পারিবারিক তথ্যের কাঠামো](/blog-assets/biodata/bangla-marriage-biodata-format-sections.webp)
+![Marriage Biodata Models (8 English & Bangla Luxury Formats)](/blog-assets/biodata/marriage-biodata-models-herewegrow.webp)
 
 একই ক্রম: মৌলিক তথ্য, নিজের সম্পর্কে, দ্বীন ও মূল্যবোধ, শিক্ষা, কাজ, পরিবার, কেমন পাত্র/পাত্রী খুঁজছেন, যোগাযোগ। লাইনগুলো ছোট, ভাষা সরল, কোনো দাবির তালিকা নেই, ব্যক্তিগত পরিচয়পত্রের তথ্য নেই, যোগাযোগের জন্য একজন অভিভাবক।
 
@@ -1101,6 +1099,8 @@ UPDATE blog_posts SET title = 'Marriage Biodata Example: মডেল ও নম
 ছোট সংস্করণ আগ্রহ জাগায়, পূর্ণ PDF পরের ধাপে যায়।
 
 ## মেয়ের নমুনার ইংরেজি সংস্করণ (সংক্ষেপে)
+
+![বিয়ের বায়োডাটা ফরম্যাট (Bangla Marriage Biodata Format): ব্যক্তিগত, শিক্ষাগত ও পারিবারিক তথ্যের কাঠামো](/blog-assets/biodata/bangla-marriage-biodata-format-sections.webp)
 
 **Farzana Rahman**, 26 (born 14 Aug 2000), 5''3", unmarried. Pharmacist at a private hospital in Chattogram (B.Pharm, 2023). Practising Muslim. Father is a businessman, mother a homemaker; one older brother (engineer, married) and one younger sister (student). Seeking an educated, practising, respectful partner aged 27–34 with a steady job who supports a wife''s career. Contact: guardian (father); phone number on request.
 
@@ -1186,7 +1186,7 @@ UPDATE blog_posts SET title = 'Marriage Biodata Example: মডেল ও নম
 
 - নমুনা ও পরামর্শ আমাদের নিজস্ব; এগুলো ধর্মীয় বা আইনি নির্দেশনা নয়।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P060' OR slug = 'marriage-biodata-example';
+', updated_at = 1797340613977 WHERE id = 'P060' OR slug = 'marriage-biodata-example';
 UPDATE blog_posts SET title = 'Muslim Marriage Biodata: মুসলিম বিয়ের বায়োডাটা ফরমেট', meta_title = 'Muslim Marriage Biodata: মুসলিম বিয়ের বায়োডাটা ফরমেট', meta_description = 'Muslim marriage biodata কী কী থাকবে? দ্বীনি অনুশীলন, পরিবার ও অভিভাবক অংশসহ ফরমেট ও কাল্পনিক নমুনা। ফ্রি Biodata Maker-এ বানান।', secondary_keywords = '["muslim marriage biodata template", "biodata format for marriage muslim"]', body_md = '<!-- H1 (পেজে দেখানোর সুপারিশ): মুসলিম বিয়ের বায়োডাটা (Muslim Marriage Biodata): কী কী থাকবে -->
 
 **সংক্ষেপে উত্তর:** Muslim marriage biodata হলো সাধারণ বিয়ের বায়োডাটার সঙ্গে দ্বীনি অনুশীলন ও পারিবারিক মূল্যবোধের অংশ যোগ করা একটি ছক। এতে থাকে মৌলিক তথ্য, নিজের সম্পর্কে, নামাজ-কুরআনের অভ্যাস, শিক্ষা, কাজ, পরিবার, কেমন সঙ্গী খুঁজছেন এবং অভিভাবকের মাধ্যমে যোগাযোগ।
@@ -1208,9 +1208,7 @@ UPDATE blog_posts SET title = 'Muslim Marriage Biodata: মুসলিম ব�
 
 বিয়ের মোহর, দেনমোহর বা লেনদেনের আলোচনা বায়োডাটায় লিখবেন না। সেসব দুই পরিবারের সরাসরি আলোচনার বিষয়।
 
-![Muslim Marriage Biodata & Luxury Stationery Formats](/blog-assets/biodata/og-biodata-collage.webp)
-
-![Muslim Marriage Biodata: মুসলিম বিয়ের বায়োডাটা ফরম্যাট](/blog-assets/muslim-biodata/muslim-marriage-biodata-format-bangla.webp)
+![Muslim Marriage Biodata & Luxury Stationery Formats](/blog-assets/biodata/marriage-biodata-models-herewegrow.webp)
 
 ## হাদিসের একটি পরামর্শ: দ্বীনকে গুরুত্ব দেওয়া
 
@@ -1257,6 +1255,8 @@ UPDATE blog_posts SET title = 'Muslim Marriage Biodata: মুসলিম ব�
 মুসলিম পরিবারে সাধারণত অভিভাবক প্রথম যোগাযোগ করেন। তাই বায়োডাটার শেষে একজন অভিভাবকের নাম ও সম্পর্ক রাখুন। ব্যক্তিগত নম্বর পরে, দুই পরিবারের আগ্রহ নিশ্চিত হলে দিন। যে নম্বর দেবেন, সেটি সংশ্লিষ্ট অভিভাবকের হাতে থাকা ভালো, যাতে অচেনা কলে প্রার্থী বিব্রত না হন।
 
 ## অনলাইনে বায়োডাটা শেয়ার করার সতর্কতা
+
+![Muslim Marriage Biodata: মুসলিম বিয়ের বায়োডাটা ফরম্যাট](/blog-assets/muslim-biodata/muslim-marriage-biodata-format-bangla.webp)
 
 বায়োডাটায় ব্যক্তিগত ও পারিবারিক তথ্য থাকে। ফেসবুক গ্রুপ বা অপরিচিত নম্বরে পাঠানোর আগে ভাবুন।
 
@@ -1332,7 +1332,7 @@ UPDATE blog_posts SET title = 'Muslim Marriage Biodata: মুসলিম ব�
 - হাদিস: সহিহ বুখারি ৫০৯০, সহিহ মুসলিম ১৪৬৬ (প্রকাশের আগে হাতে মিলিয়ে নিন)।
 - ছক ও পরামর্শ আমাদের নিজস্ব; ধর্মীয় বা আইনি নির্দেশনা নয়।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'NEW-01' OR slug = 'muslim-marriage-biodata';
+', updated_at = 1797340613977 WHERE id = 'NEW-01' OR slug = 'muslim-marriage-biodata';
 UPDATE blog_posts SET title = 'কভার লেটার লেখার নিয়ম: কাঠামো, দৈর্ঘ্য ও বাংলা-ইংরেজি নমুনা', meta_title = 'কভার লেটার লেখার নিয়ম: কাঠামো, দৈর্ঘ্য ও নমুনা (বাংলা ও ইংরেজি)', meta_description = 'কভার লেটারে কী লিখবেন: ৩ অনুচ্ছেদের কাঠামো, ২৫০–৪০০ শব্দের দৈর্ঘ্য, ফ্রেশার ও অভিজ্ঞদের নমুনা, সাধারণ ভুল ও পাঠানোর আগের চেকলিস্ট।', secondary_keywords = '["cover letter", "cover letter format", "cover letter for job", "cover letter লেখার নিয়ম", "cover letter sample", "ভালো কভার লেটার", "cover letter for fresher", "কভার লেটার বাংলা"]', body_md = '## কভার লেটার কী এবং কীভাবে লিখবেন?
 
 কভার লেটার হলো সিভির সঙ্গে পাঠানো এক পাতার ছোট চিঠি, যেখানে আপনি নির্দিষ্ট পদের জন্য কেন মানানসই, তা বলেন। সাধারণ কাঠামো তিন অনুচ্ছেদের: শুরুতে কোন পদ ও কেন আগ্রহ, মাঝে আপনার দুই-একটি আসল প্রমাণ, শেষে ভদ্র সমাপ্তি ও সাক্ষাৎকারের অনুরোধ। সিভির তথ্য হুবহু নকল করবেন না।
@@ -1349,9 +1349,7 @@ UPDATE blog_posts SET title = 'কভার লেটার লেখার ন�
 
 ## কভার লেটার কি সবসময় লাগে?
 
-![Cover Letter, Job Application Email & Bangla Application Pack](/blog-assets/cover-letter/og-letters-collage.webp)
-
-![Cover Letter লেখার ৪-প্যারাগ্রাফ ফর্মুলা: চাকরির আবেদনের কার্যকর কাঠামো](/blog-assets/cover-letter/cover-letter-format-structure-bangladesh.webp)
+![Cover Letter, Job Application Email & Bangla Application Pack](/blog-assets/cover-letter/cover-letter-job-application-herewegrow.webp)
 
 না। দ্য ডেইলি স্টারের একটি প্রতিবেদন অনুযায়ী বেশিরভাগ ক্ষেত্রে এটি বাধ্যতামূলক নয়, তবে নিয়োগকর্তারা সিভির সঙ্গে একটি কভার লেটার জুড়ে দেওয়াকে ভালো অভ্যাস মনে করেন। প্রতিবেদনে একটি জরিপের কথা আছে যেখানে অধিকাংশ নিয়োগকর্তা কভার লেটারসহ আবেদনকারীদের তালিকায় এগিয়ে রেখেছেন; সেই জরিপের মূল তথ্য আমরা নিজে যাচাই করিনি, তাই সংখ্যাটি এখানে লিখলাম না।
 
@@ -1412,6 +1410,8 @@ Enhancv-সহ একাধিক সাইটের পরামর্শ: ২�
 > [Phone] | [Email]
 
 ## বাংলা নমুনা
+
+![Cover Letter লেখার ৪-প্যারাগ্রাফ ফর্মুলা: চাকরির আবেদনের কার্যকর কাঠামো](/blog-assets/cover-letter/cover-letter-format-structure-bangladesh.webp)
 
 > জনাব,
 >
@@ -1495,7 +1495,7 @@ Enhancv-সহ একাধিক সাইটের পরামর্শ: ২�
 - প্রতিটি পদের জন্য আলাদা চিঠি: [Application Letter, Resume.co](https://resume.co/blog/application-letter) (শেষ দেখা: ১১ নভেম্বর ২০২৬)।
 - নমুনা চিঠি, কাঠামোর ধাপ, টেবিল ও চেকলিস্ট আমাদের নিজস্ব পরামর্শ। নমুনা কাল্পনিক। কোনো নিয়োগের নিশ্চয়তা নেই।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P011' OR slug = 'cover-letter';
+', updated_at = 1797340613977 WHERE id = 'P011' OR slug = 'cover-letter';
 UPDATE blog_posts SET title = 'ইমেইলে চাকরির আবেদন: সাবজেক্ট লাইন, বডি ও ফাইলের নাম (নমুনাসহ)', meta_title = 'Job Application Email Format (2026) – 10 Copy-Paste Samples (BD)', meta_description = 'ইমেইলে চাকরির আবেদন করার নিয়ম ও কপি-পেস্ট নমুনা: সাবজেক্ট লাইন, ৪–৫ লাইনের বডি ও PDF ফাইলের নাম (বাংলা ও ইংরেজি ফরম্যাট)।', secondary_keywords = '["ইমেইলে চাকরির আবেদন", "job application email subject", "application email sample", "চাকরির আবেদনের ইমেইল", "সিভি পাঠানোর ইমেইল", "email এ সিভি পাঠানোর নিয়ম", "ইমেইলে সিভি পাঠানোর নিয়ম", "job application email bangladesh"]', body_md = '## ইমেইলে চাকরির আবেদন কীভাবে করবেন?
 
 ইমেইলে আবেদনে তিনটি জিনিস ঠিক রাখুন: সাবজেক্ট লাইনে আপনার নাম, পদের নাম ও "job application"; বডিতে ৪–৫ লাইন (কোন পদে, কোথায় বিজ্ঞপ্তি দেখেছেন, কেন মানান, কী সংযুক্ত); আর সংযুক্তিতে নাম-পদ লেখা একটি PDF সিভি। বিজ্ঞপ্তিতে আলাদা নির্দেশ থাকলে সেটাই মানুন।
@@ -1512,9 +1512,7 @@ PDF | পোস্টিং অন্য কিছু না বললে ডি
 
 *সূত্রগুলো মূলত ইংরেজিভাষী দেশের ক্যারিয়ার-সাইটের পরামর্শ। এগুলো রীতি, আইন নয়: বাংলাদেশে প্রতিষ্ঠানভেদে চাওয়া আলাদা হতে পারে, তাই বিজ্ঞপ্তির নির্দেশ সবার আগে।*
 
-![Job Application Email, Cover Letter & Bangla Application Pack](/blog-assets/cover-letter/og-letters-collage.webp)
-
-![ইমেইলে চাকরির আবেদন: Subject Line ও Email Body ফরম্যাট](/blog-assets/job-email/job-application-email-subject-body-format-bd.webp)
+![Job Application Email, Cover Letter & Bangla Application Pack](/blog-assets/cover-letter/cover-letter-job-application-herewegrow.webp)
 
 ## প্রথমে কী দেখবেন: বিজ্ঞপ্তিতে কী নির্দেশ আছে?
 
@@ -1603,6 +1601,8 @@ PDF | পোস্টিং অন্য কিছু না বললে ডি
 
 ## ফাইলের নাম ও ফরম্যাট কী হবে?
 
+![ইমেইলে চাকরির আবেদন: Subject Line ও Email Body ফরম্যাট](/blog-assets/job-email/job-application-email-subject-body-format-bd.webp)
+
 ফরম্যাট: নির্দেশ না থাকলে PDF। Resume Genius ও অন্যান্য সূত্র তা-ই বলে, কারণ PDF-এ লেআউট বদলায় না। ফাইলে নিজের নাম রাখুন: Resume Genius-এর নিয়ম নাম, পদ ও "resume" হাইফেনে জোড়া। ফাইলের নাম এলোমেলো থাকলে নিয়োগকারীর ফোল্ডারে আপনাকে খুঁজে পাওয়া কঠিন।
 
 | ধরন | ফাইলের নাম |
@@ -1688,7 +1688,7 @@ GetSmarter-এর পরামর্শ: ৭–১০ দিনে উত্ত�
 - হাদিস: [সহিহ মুসলিম ১৯৫৫a, sunnah.com](https://sunnah.com/muslim:1955a) (বর্ণনাকারী শাদ্দাদ ইবনে আউস; শেষ দেখা: ১০ নভেম্বর ২০২৬)।
 - নমুনা ইমেইল, বডির ৪–৫ লাইনের কাঠামো ও ফাইলনাম-সংক্রান্ত টিপ আমাদের নিজস্ব পরামর্শ। নামগুলো কাল্পনিক। এগুলো কোনো নিয়োগের নিশ্চয়তা দেয় না।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P005' OR slug = 'job-application-email';
+', updated_at = 1797340613977 WHERE id = 'P005' OR slug = 'job-application-email';
 UPDATE blog_posts SET title = 'চাকরির দরখাস্ত লেখার নিয়ম: বাংলা ও ইংরেজি নমুনাসহ (২০২৬)', meta_title = 'চাকরির দরখাস্ত লেখার নিয়ম: বাংলা ও ইংরেজি নমুনাসহ', meta_description = 'চাকরির দরখাস্তের কাঠামো ধাপে ধাপে: তারিখ, বরাবর, বিষয়, সম্বোধন, মূল অংশ ও সমাপ্তি। বাংলা ও ইংরেজি নমুনা, সাধারণ ভুল ও পাঠানোর আগের চেকলিস্ট।', secondary_keywords = '["দরখাস্ত লেখার নিয়ম", "চাকরির আবেদনপত্র", "job application letter", "application format", "application for job", "চাকরির দরখাস্তের নমুনা", "বেসরকারি চাকরির দরখাস্ত", "সরকারি চাকরির আবেদন"]', body_md = '## চাকরির দরখাস্ত কীভাবে লিখবেন?
 
 চাকরির দরখাস্তে সাতটি অংশ ক্রমানুসারে থাকে: তারিখ, বরাবর (প্রাপকের পদ ও প্রতিষ্ঠান), বিষয়, সম্বোধন, মূল বক্তব্য, উপসংহার এবং সমাপ্তি-সম্ভাষণসহ নাম ও যোগাযোগ। ভাষা সহজ ও মার্জিত রাখুন, পদের নাম বিজ্ঞপ্তির সঙ্গে হুবহু মেলান, আর সঙ্গে সিভি জুড়ে দিন। বিজ্ঞপ্তিতে আলাদা নির্দেশ থাকলে সেটাই মানুন।
@@ -1707,9 +1707,7 @@ UPDATE blog_posts SET title = 'চাকরির দরখাস্ত লে�
 
 ## দরখাস্তের কাঠামো কী?
 
-![Chakrir Dorkhasto, Cover Letter & Job Email Templates](/blog-assets/cover-letter/og-letters-collage.webp)
-
-![বাংলায় চাকরির দরখাস্ত লেখার সঠিক নিয়ম: তারিখ, বরাবর, বিষয় ও মূল অংশের কাঠামো](/blog-assets/chakrir-dorkhasto/bangla-chakrir-dorkhasto-format-sample.webp)
+![Chakrir Dorkhasto, Cover Letter & Job Email Templates](/blog-assets/cover-letter/cover-letter-job-application-herewegrow.webp)
 
 বাংলা আবেদনপত্রের প্রচলিত কাঠামো (শিক্ষামূলক ও সরকারি শিক্ষা-পোর্টালের ব্লগে একই ক্রম দেখা যায়): তারিখ, প্রাপকের পদ ও প্রতিষ্ঠান (বরাবর), বিষয়, সম্বোধন, মূল অংশ, উপসংহার, "বিনীত নিবেদক" লিখে নাম ও ঠিকানা।
 
@@ -1778,6 +1776,8 @@ UPDATE blog_posts SET title = 'চাকরির দরখাস্ত লে�
 সম্বোধনে সম্ভব হলে নিয়োগকারীর নাম ধরে লিখুন। Naukri-র পরামর্শও তা-ই: নাম জানা থাকলে নাম ধরে সম্বোধন ব্যক্তিগত ছোঁয়া দেয়। নাম না জানলে "Dear Hiring Manager" নিরাপদ।
 
 ## সদ্য স্নাতক বা অভিজ্ঞতা নেই: কী লিখবেন?
+
+![বাংলায় চাকরির দরখাস্ত লেখার সঠিক নিয়ম: তারিখ, বরাবর, বিষয় ও মূল অংশের কাঠামো](/blog-assets/chakrir-dorkhasto/bangla-chakrir-dorkhasto-format-sample.webp)
 
 অভিজ্ঞতা না থাকলে ইন্টার্নশিপ, ক্লাস-প্রজেক্ট, স্বেচ্ছাসেবা বা কম্পিউটার দক্ষতার একটি সত্যি উদাহরণ মূল অংশে লিখুন। এর বিস্তারিত কৌশল আছে [ফ্রেশারের সিভি](/blog/fresher-cv-niyom) পোস্টে। কখনো বানানো অভিজ্ঞতা লিখবেন না; সাক্ষাৎকারে ধরা পড়ে।
 
@@ -1849,4 +1849,4 @@ UPDATE blog_posts SET title = 'চাকরির দরখাস্ত লে�
 - ইংরেজি সূত্রগুলো মূলত ভারত ও পশ্চিমা ক্যারিয়ার-সাইট; বাংলাদেশে প্রতিষ্ঠানভেদে চাওয়া আলাদা হতে পারে, তাই বিজ্ঞপ্তির নির্দেশ সবার আগে।
 - নমুনা দরখাস্ত, কাঠামোর টেবিল ও চেকলিস্ট আমাদের নিজস্ব পরামর্শ। নমুনা কাল্পনিক। কোনো নিয়োগের নিশ্চয়তা নেই।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797340540793 WHERE id = 'P007' OR slug = 'chakrir-dorkhasto';
+', updated_at = 1797340613977 WHERE id = 'P007' OR slug = 'chakrir-dorkhasto';

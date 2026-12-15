@@ -34,9 +34,7 @@ cta: Builder
 
 ## বাংলা সিভির সেকশন (বাংলা ও ইংরেজি শিরোনাম)
 
-![Bangla & English CV Format (2026) — 8 Print-Editorial Templates](/blog-assets/bangla-cv/og-bangla-cv-collage.webp)
-
-![বাংলা সিভি ফরম্যাট (Bangla CV Format): ব্যক্তিগত তথ্য, শিক্ষাগত যোগ্যতা ও অভিজ্ঞতার সঠিক কাঠামো](/blog-assets/bangla-cv/bangla-cv-format-sample-diagram.webp)
+![Bangla & English CV Format (2026) — 8 Print-Editorial Templates](/blog-assets/bangla-cv/bangla-cv-format-templates-herewegrow.webp)
 
 | ইংরেজি শিরোনাম | বাংলা শিরোনাম | কী লিখবেন |
 |---|---|---|
@@ -103,6 +101,8 @@ cta: Builder
 যখন কোনো প্রতিষ্ঠান বিশেষভাবে বাংলা ভাষায় জীবনবৃত্তান্ত চায়, তখন ব্যবহারের জন্য ১ পাতার আধুনিক বাংলা ফরম্যাট।
 
 ## Bangla CV format Word: ফন্ট নিয়ে সমস্যা ও সমাধান
+
+![বাংলা সিভি ফরম্যাট (Bangla CV Format): ব্যক্তিগত তথ্য, শিক্ষাগত যোগ্যতা ও অভিজ্ঞতার সঠিক কাঠামো](/blog-assets/bangla-cv/bangla-cv-format-sample-diagram.webp)
 
 বাংলা ভাষায় সিভি বানানোর সবচেয়ে বড় ঝামেলা ফন্ট। অনেকের কম্পিউটারে লেখা ঠিক দেখায়, কিন্তু অন্যের ফোনে বা কম্পিউটারে যুক্তাক্ষর ভেঙে যায়। সহজ নিয়ম:
 

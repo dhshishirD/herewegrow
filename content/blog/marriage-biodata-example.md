@@ -23,9 +23,7 @@ cta: Biodata Maker
 
 ## দুটি নমুনারই মিল
 
-![Marriage Biodata Models (8 English & Bangla Luxury Formats)](/blog-assets/biodata/og-biodata-collage.webp)
-
-![বিয়ের বায়োডাটা ফরম্যাট (Bangla Marriage Biodata Format): ব্যক্তিগত, শিক্ষাগত ও পারিবারিক তথ্যের কাঠামো](/blog-assets/biodata/bangla-marriage-biodata-format-sections.webp)
+![Marriage Biodata Models (8 English & Bangla Luxury Formats)](/blog-assets/biodata/marriage-biodata-models-herewegrow.webp)
 
 একই ক্রম: মৌলিক তথ্য, নিজের সম্পর্কে, দ্বীন ও মূল্যবোধ, শিক্ষা, কাজ, পরিবার, কেমন পাত্র/পাত্রী খুঁজছেন, যোগাযোগ। লাইনগুলো ছোট, ভাষা সরল, কোনো দাবির তালিকা নেই, ব্যক্তিগত পরিচয়পত্রের তথ্য নেই, যোগাযোগের জন্য একজন অভিভাবক।
 
@@ -102,6 +100,8 @@ cta: Biodata Maker
 ছোট সংস্করণ আগ্রহ জাগায়, পূর্ণ PDF পরের ধাপে যায়।
 
 ## মেয়ের নমুনার ইংরেজি সংস্করণ (সংক্ষেপে)
+
+![বিয়ের বায়োডাটা ফরম্যাট (Bangla Marriage Biodata Format): ব্যক্তিগত, শিক্ষাগত ও পারিবারিক তথ্যের কাঠামো](/blog-assets/biodata/bangla-marriage-biodata-format-sections.webp)
 
 **Farzana Rahman**, 26 (born 14 Aug 2000), 5'3", unmarried. Pharmacist at a private hospital in Chattogram (B.Pharm, 2023). Practising Muslim. Father is a businessman, mother a homemaker; one older brother (engineer, married) and one younger sister (student). Seeking an educated, practising, respectful partner aged 27–34 with a steady job who supports a wife's career. Contact: guardian (father); phone number on request.
 

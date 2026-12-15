@@ -142,23 +142,17 @@ Career objective লিখতে হলে ছোট ও নির্দিষ�
 **ব্যাংক জবের জন্য Bangladesh Bank সিভি আলাদা হয় কি?**
 Bangladesh Bank বা যেকোনো ব্যাংকের আবেদনের ছক সংশ্লিষ্ট নিয়োগ বিজ্ঞপ্তিতে দেওয়া থাকে। সেই নির্দেশ মানুন। নিজের তৈরি সিভি আপনার প্রস্তুতি ও ইন্টারভিউয়ের জন্য ব্যবহার করুন, আর তথ্য সবখানে একই রাখুন।
 
+## ব্যাংক জবের প্রিন্ট-রেডি CV নমুনা ও ফ্রি Word (.docx) ডাউনলোড
+
+*(নিচের নাম ও তথ্য কাল্পনিক ডেমো। MTO / Probationary Officer বা General Banking পদের জন্য প্রিন্ট-রেডি ফরম্যাট।)*
+
+![Bank Job CV Format Sample Bangladesh MTO Officer](/blog-assets/bank-cv/bank-job-cv-sample.webp)
+
+- **ফ্রি Word ফাইল ডাউনলোড:** [ব্যাংক জব সিভি Word (.docx) টেমপ্লেট ডাউনলোড করুন](/blog-assets/bank-cv/docx/bank-job-cv-sample.docx)
+- **অনলাইন এডিটর:** [Bank templates দেখুন →](/templates/category/bank-job-cv) · [ফ্রি CV Builder →](/builder)
+
 ## সূত্র ও সীমা
 
 - এই গাইডের কাঠামো আমাদের নিজস্ব। ব্যাংকের নির্দিষ্ট শর্ত (বয়স, ফল, ফর্ম) ব্যাংকভেদে বদলায়; সংখ্যা আমরা ইচ্ছে করেই দিইনি।
 - সার্কুলার ও শর্তের জন্য সংশ্লিষ্ট ব্যাংকের অফিসিয়াল নিয়োগ বিজ্ঞপ্তি দেখুন।
-- শেষ হালনাগাদ: ২৪ নভেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-
-<!-- SEO + AI PACK (প্রকাশ-নোট, ছাপবেন না):
-- AI-প্রশ্নগুলো যা এই পোস্ট উত্তর দেয়: "bank job cv format কী", "ব্যাংক জবের সিভিতে কী লিখব", "ফ্রেশারের ব্যাংক সিভি কেমন", "ব্যাংকের সিভি কত পাতার", "bangladesh bank cv কীভাবে বানাব"। প্রতিটির সরাসরি উত্তর আছে সংক্ষেপে উত্তর বা FAQ-তে।
-- Schema: Article + BreadcrumbList (হোম > ব্লগ > ব্যাংক জবের CV) + Person লেখক।
-- Image: নমুনা সিভির প্রিভিউ, alt: "Bank job CV format sample for a fresher, A4 preview (ব্যাংক জবের সিভি নমুনা)"; OG 1200x630।
-- Anchor text: banking cv template → /templates/category/bank-job-cv; bank cv format → নিজের পেজে লিংক নয়।
-- প্রকাশের পর: Search Console-এ "Request indexing"; ২ সপ্তাহ পর "bank cv format", "bank job cv" query দেখুন।
--->
-
-<!-- OWNER CHECK:
-1) "আগে ও পরে" অংশটি আমার বানানো কাল্পনিক উদাহরণ (লেবেল আছে)। Career Solutions-এর একটি নামহীন আসল before/after পেলে সেটি দিয়ে বদলে দেব।
-2) /templates/category/bank-job-cv পেজ লাইভ কি না যাচাই করুন।
-3) "ব্যাংক সিভিতে সাধারণত এটি খোঁজা হয়" অংশে আপনার নিজের অভিজ্ঞতার এক লাইন যোগ করুন।
-4) প্রকাশের আগে বর্তমান কোনো ব্যাংক সার্কুলারে ছবি/পাতা-সংক্রান্ত নির্দেশ কেমন, একবার দেখে নিন।
--->
+- শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।

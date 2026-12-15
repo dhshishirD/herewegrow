@@ -172,6 +172,45 @@ cta: Templates
 ৬. **যাচাই করুন।** বানান, তারিখ, লিংক ও ফোন; [CV Checker](/tools/cv-checker)।
 ৭. **PDF করে পাঠান।** ফোনে খুলে শেষবার দেখুন।
 
+## ৪টি প্রিন্ট-রেডি ইংরেজি CV নমুনা ও ফ্রি Word (.docx) ডাউনলোড
+
+*(নিচের সকল নাম ও তথ্য কাল্পনিক ডেমো। প্রতিটি নমুনার ফ্রি **Word (.docx)** ফাইল নিচের টেবিল থেকে ডাউনলোড করতে পারবেন—আগে ছবিগুলো দেখে আপনার চাকরির ধরন অনুযায়ী সঠিক ফরম্যাটটি বেছে নিন।)*
+
+### ১. আধুনিক কর্পোরেট ও এক্সিকিউটিভ CV (ডার্ক সাইডবার — ১ পাতা)
+
+![Modern Corporate English CV Format Bangladesh Sample](/blog-assets/english-cv/english-cv-modern-corporate.webp)
+
+অপারেশনস, সাপ্লাই চেইন, প্রাইভেট কর্পোরেট ও মাল্টিন্যাশনাল পদের জন্য প্রিন্ট-এডিটোরিয়াল ১ পাতার আধুনিক সিভি।
+
+### ২. ATS-ফ্রেন্ডলি ক্লাসিক কালানুক্রমিক CV (ছবি ছাড়া — ১ পাতা)
+
+![ATS Friendly Classic Chronological English CV Format Sample](/blog-assets/english-cv/english-cv-ats-classic-chronological.webp)
+
+অনলাইন জব পোর্টাল (BDJobs, LinkedIn) ও ATS সফটওয়্যারের জন্য এক-কলাম, ছবি-মুক্ত, পরিচ্ছন্ন ফরম্যাট।
+
+### ৩. অভিজ্ঞ ম্যানেজার / সিনিয়র প্রফেশনাল CV (চারকোল-টিল ব্যান্ড — ২ পাতা)
+
+![Experienced Manager 2 Page English CV Format Bangladesh Sample](/blog-assets/english-cv/english-cv-experienced-manager-2page.webp)
+
+৫+ বছরের অভিজ্ঞতা, সেলস/বিজনেস ডেভেলপমেন্ট ও ম্যানেজারিয়াল পদের জন্য ২ পাতার বিস্তারিত সিভি।
+
+### ৪. ফ্রেশার ও স্নাতক চাকরির ইংরেজি CV (বার্গান্ডি গ্রিড — ১ পাতা)
+
+![Fresh Graduate English CV Format Bangladesh Sample](/blog-assets/english-cv/english-cv-fresher-graduate.webp)
+
+নতুন স্নাতকদের ইন্টার্নশিপ, ক্যাম্পাস লিডারশিপ ও ফলাফলসহ ১ পাতার প্রফেশনাল সিভি।
+
+### ফ্রি Word (.docx) টেমপ্লেট ডাউনলোড করুন
+
+| ক্রমিক | সিভির ধরন | ডিজাইন ও দৈর্ঘ্য | ফ্রি ডাউনলোড |
+|---|---|---|---|
+| ০১ | Modern Corporate / Executive CV | ডার্ক সাইডবার · ১ পাতা | [Word (.docx) ডাউনলোড](/blog-assets/english-cv/docx/01-modern-corporate-english-cv.docx) |
+| ০২ | ATS-Safe Classic Chronological CV | এক-কলাম (ছবি ছাড়া) · ১ পাতা | [Word (.docx) ডাউনলোড](/blog-assets/english-cv/docx/02-ats-classic-chronological-cv.docx) |
+| ০৩ | Senior / Experienced Manager CV | চারকোল-টিল ব্যান্ড · ২ পাতা | [Word (.docx) ডাউনলোড](/blog-assets/english-cv/docx/03-experienced-manager-2page-cv.docx) |
+| ০৪ | Fresh Graduate English CV | বার্গান্ডি সুইস গ্রিড · ১ পাতা | [Word (.docx) ডাউনলোড](/blog-assets/english-cv/docx/04-fresher-graduate-english-cv.docx) |
+
+*অনলাইনে নিজের তথ্য বসিয়ে সাথে সাথে PDF বা Word বানাতে [ফ্রি CV Builder](/builder) ব্যবহার করুন, অথবা প্রফেশনাল রাইটিং সাপোর্টের জন্য [WhatsApp-এ যোগাযোগ করুন](https://wa.me/8801981505761?text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AB%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%BF%E0%A6%AD%E0%A6%BF%20%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4)।*
+
 ## প্রশ্নোত্তর (FAQ)
 
 **Curriculum vitae format কেমন হওয়া উচিত?**
@@ -196,21 +235,4 @@ Word বা অনলাইন বিল্ডারে বানান, তা�
 
 - এই হাব-গাইডের কাঠামো সাধারণ CV-চর্চা ও আমাদের CV-পরামর্শের অভিজ্ঞতা ভিত্তিক; কোনো একক বাধ্যতামূলক ছক নয়। কোনো প্রতিষ্ঠান বা সার্কুলার নির্দিষ্ট ফরম্যাট চাইলে সেটাই চূড়ান্ত।
 - নমুনা কাল্পনিক। কোনো CV চাকরি, ভর্তি বা স্কলারশিপের নিশ্চয়তা দেয় না।
-- শেষ হালনাগাদ: ২৪ নভেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-
-<!-- SEO + AI PACK (প্রকাশ-নোট, ছাপবেন না):
-- AI-প্রশ্নগুলো যা এই পোস্ট উত্তর দেয়: "curriculum vitae format কেমন", "CV আর resume কি এক", "CV কত পাতার", "curriculum vitae format free download কোথায়", "CV Word না PDF"। প্রতিটির সরাসরি উত্তর সংক্ষেপে উত্তর বা FAQ-তে আছে।
-- Schema: Article + BreadcrumbList (হোম > ব্লগ > Curriculum Vitae Format) + Person লেখক। হাব হিসেবে ItemList ঐচ্ছিক।
-- Image: "Curriculum vitae format guide, hub overview (কারিকুলাম ভিটা ফরম্যাট গাইড)"; OG 1200x630।
-- অভ্যন্তরীণ লিংক: এই পোস্ট ১৯টি সহ-পোস্টে লিংক করে (ক্লাস্টারের হাব)। উল্টোদিকে, বাকি ১৯টি পোস্টের নিচে "আরও দেখুন: Curriculum Vitae Format পূর্ণ গাইড" লিংক বসান (অ্যাঙ্কর: "curriculum vitae format")।
-- Cannibalisation: /cv-format-bd পেজ "cv format bd / bangladesh cv format" ধরে; P017 "bangla cv format pdf" ধরে। এই হাব "format for curriculum vitae / curriculum vitae format" ধরে। পেজের কীওয়ার্ড অ্যাঙ্কর হিসেবে /cv-format-bd-তে লিংক আছে, কিন্তু প্রতিযোগিতা নয়।
-- প্রতিযোগিতা: এই কীওয়ার্ড বড় ও বৈশ্বিক সাইটে ভরা; দ্রুত র‍্যাঙ্কের আশা না করে ১–২ মাস পর দেখুন।
-- প্রকাশের পর: ২–৪ সপ্তাহ পর "format for curriculum vitae", "curriculum vitae format free download" query দেখুন।
--->
-
-<!-- OWNER CHECK:
-1) হাব-পোস্টে ১৯টি পোস্টের লিংকই আছে। প্রকাশ-ক্রমে বদল হলে কোনো লিংক ৪০৪ হতে পারে, তাই এটি ১৪ ডিসেম্বরেই রাখুন (শেষ)।
-2) "ফ্রি টেমপ্লেট" অংশে আমাদের /templates-এ কী কী সত্যিই ফ্রি তা নিশ্চিত করুন; যা ফ্রি নয়, তার জন্য "ফ্রি" কথাটি লিখবেন না। প্রয়োজনে আমি বাক্য বদলে দেব।
-3) বাকি ১৯ পোস্টে হাবের লিংক বসানোর কাজটি (উল্টো লিংক) আপনার ডেভের বা আমাদের পরের ধাপে; চাইলে প্রতিটির নিচে বসানোর এক লাইন তৈরি করে দেব।
-4) নমুনা ও আগে-পরে কাল্পনিক (লেবেল আছে)।
--->
+- শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।

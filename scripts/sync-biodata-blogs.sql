@@ -114,8 +114,18 @@ UPDATE blog_posts SET title = 'Marriage Biodata Example: মডেল ও নম
 
 ![Marriage Biodata Example for Bride English Print Editorial Sample](/blog-assets/biodata/bride-biodata-bangla-sample.webp)
 
-- **পাত্রের বায়োডাটা Word (.docx):** [পাত্রের বায়োডাটা ডাউনলোড করুন](/blog-assets/biodata/docx/groom-biodata-bangla-sample.docx)
-- **পাত্রীর বায়োডাটা Word (.docx):** [পাত্রীর বায়োডাটা ডাউনলোড করুন](/blog-assets/biodata/docx/bride-biodata-bangla-sample.docx)
+### ৩. ডক্টর / বিসিএস ক্যাডার পাত্রীর বায়োডাটা (Dr. Nusrat Jahan — Navy & Rose-Gold with Photo)
+
+![Doctor BCS Cadre Bride Marriage Biodata Sample English with Photo](/blog-assets/biodata/bride-doctor-biodata-sample.webp)
+
+### ৪. প্রবাসী / NRB পাত্রের বায়োডাটা (Tariqul Islam — Canada PR, Slate & Gold with Photo)
+
+![NRB Abroad Groom Marriage Biodata Sample English with Photo](/blog-assets/biodata/nrb-groom-biodata-sample.webp)
+
+- **পাত্রের বায়োডাটা (Imran Chowdhury) Word (.docx):** [ডাউনলোড করুন](/blog-assets/biodata/docx/groom-biodata-bangla-sample.docx)
+- **পাত্রীর বায়োডাটা (Farzana Rahman) Word (.docx):** [ডাউনলোড করুন](/blog-assets/biodata/docx/bride-biodata-bangla-sample.docx)
+- **ডক্টর/বিসিএস পাত্রীর বায়োডাটা (Dr. Nusrat) Word (.docx):** [ডাউনলোড করুন](/blog-assets/biodata/docx/bride-doctor-biodata-sample.docx)
+- **NRB/প্রবাসী পাত্রের বায়োডাটা (Tariqul Islam) Word (.docx):** [ডাউনলোড করুন](/blog-assets/biodata/docx/nrb-groom-biodata-sample.docx)
 - **অনলাইন মেকার ও প্রফেশনাল সাপোর্ট:** [১০টি বিয়ের বায়োডাটা ফরমেট দেখুন →](/marriage-biodata-format) · [ফ্রি Biodata Maker →](/marriage-biodata) · [আমাদের দিয়ে প্রফেশনাল বায়োডাটা/সিভি তৈরি করাতে WhatsApp-এ মেসেজ দিন →](https://wa.me/8801981505761?text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AB%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%8B%E0%A6%A1%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4)
 
 ## প্রশ্নোত্তর (FAQ)
@@ -142,7 +152,7 @@ UPDATE blog_posts SET title = 'Marriage Biodata Example: মডেল ও নম
 
 - নমুনা ও পরামর্শ আমাদের নিজস্ব; এগুলো ধর্মীয় বা আইনি নির্দেশনা নয়।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797336951604 WHERE id = 'P060' OR slug = 'marriage-biodata-example';
+', updated_at = 1797337178440 WHERE id = 'P060' OR slug = 'marriage-biodata-example';
 UPDATE blog_posts SET title = 'Muslim Marriage Biodata: মুসলিম বিয়ের বায়োডাটা ফরমেট', meta_title = 'Muslim Marriage Biodata: মুসলিম বিয়ের বায়োডাটা ফরমেট', meta_description = 'Muslim marriage biodata কী কী থাকবে? দ্বীনি অনুশীলন, পরিবার ও অভিভাবক অংশসহ ফরমেট ও কাল্পনিক নমুনা। ফ্রি Biodata Maker-এ বানান।', secondary_keywords = '["muslim marriage biodata template", "biodata format for marriage muslim"]', body_md = '<!-- H1 (পেজে দেখানোর সুপারিশ): মুসলিম বিয়ের বায়োডাটা (Muslim Marriage Biodata): কী কী থাকবে -->
 
 **সংক্ষেপে উত্তর:** Muslim marriage biodata হলো সাধারণ বিয়ের বায়োডাটার সঙ্গে দ্বীনি অনুশীলন ও পারিবারিক মূল্যবোধের অংশ যোগ করা একটি ছক। এতে থাকে মৌলিক তথ্য, নিজের সম্পর্কে, নামাজ-কুরআনের অভ্যাস, শিক্ষা, কাজ, পরিবার, কেমন সঙ্গী খুঁজছেন এবং অভিভাবকের মাধ্যমে যোগাযোগ।
@@ -249,9 +259,16 @@ UPDATE blog_posts SET title = 'Muslim Marriage Biodata: মুসলিম ব�
 
 *(নিচের নাম ও তথ্য কাল্পনিক ডেমো। Personal & Deen Profile, Family Background, Partner Expectations ও Guardian Contact-সহ ১ পাতার প্রিন্ট-রেডি ইংরেজি বায়োডাটা।)*
 
+### ১. মুসলিম পাত্রের বায়োডাটা (Sabbir Hossain — Midnight-Teal & Gold with Photo)
+
 ![Muslim Marriage Biodata Print Editorial Sample English](/blog-assets/muslim-biodata/muslim-marriage-biodata-sample.webp)
 
-- **ফ্রি Word (.docx) ডাউনলোড:** [মুসলিম বিয়ের বায়োডাটা Word (.docx) টেমপ্লেট ডাউনলোড করুন](/blog-assets/muslim-biodata/docx/muslim-marriage-biodata-sample.docx)
+### ২. মুসলিম পাত্রীর বায়োডাটা (Ayesha Siddika — Olive-Emerald & Gold with Photo)
+
+![Muslim Bride Marriage Biodata Print Editorial Sample English with Photo](/blog-assets/muslim-biodata/muslim-bride-biodata-sample.webp)
+
+- **মুসলিম পাত্রের বায়োডাটা Word (.docx):** [ডাউনলোড করুন](/blog-assets/muslim-biodata/docx/muslim-marriage-biodata-sample.docx)
+- **মুসলিম পাত্রীর বায়োডাটা Word (.docx):** [ডাউনলোড করুন](/blog-assets/muslim-biodata/docx/muslim-bride-biodata-sample.docx)
 - **অনলাইন মেকার ও প্রফেশনাল সাপোর্ট:** [Biodata Maker দিয়ে বানান →](/marriage-biodata) · [আমাদের দিয়ে প্রফেশনাল বায়োডাটা লিখিয়ে নিতে WhatsApp-এ যোগাযোগ করুন →](https://wa.me/8801981505761?text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AB%E0%A7%87%E0%A6%B6%E0%A6%A8%E0%A6%BE%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A6%B2%E0%A6%BF%E0%A6%AE%20%E0%A6%AC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%8B%E0%A6%A1%E0%A6%BE%E0%A6%9F%E0%A6%BE%20%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4)
 
 ## প্রশ্নোত্তর (FAQ)
@@ -279,4 +296,4 @@ UPDATE blog_posts SET title = 'Muslim Marriage Biodata: মুসলিম ব�
 - হাদিস: সহিহ বুখারি ৫০৯০, সহিহ মুসলিম ১৪৬৬ (প্রকাশের আগে হাতে মিলিয়ে নিন)।
 - ছক ও পরামর্শ আমাদের নিজস্ব; ধর্মীয় বা আইনি নির্দেশনা নয়।
 - শেষ হালনাগাদ: ১৫ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-', updated_at = 1797336951604 WHERE id = 'NEW-01' OR slug = 'muslim-marriage-biodata';
+', updated_at = 1797337178440 WHERE id = 'NEW-01' OR slug = 'muslim-marriage-biodata';

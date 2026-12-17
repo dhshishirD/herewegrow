@@ -24,6 +24,8 @@ main{max-width:760px;margin:0 auto;padding:28px 20px 64px}h1{font-size:2rem;line
 .card{background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 a{color:var(--blue)}.cta{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}
+.cta-quiet{display:inline-block;background:#fff;color:var(--blue);border:1px solid var(--line);text-decoration:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:.92rem}
+.cta-quiet:hover{border-color:var(--blue)}
 .note{font-size:.875rem;color:var(--muted)}
 .table-wrap{overflow-x:auto;margin:12px 0}.table-wrap table{min-width:480px}th{font-size:.875rem;color:var(--muted)}
 blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--blue);background:var(--mist);border-radius:0 12px 12px 0}blockquote p{margin:0}
@@ -69,14 +71,43 @@ ${courses}
 ${faq}
 ${renderRelatedTemplates(pack)}
 <p>Check your current CV first with the <a href="/tools/cv-checker">free CV checker</a>.</p>
-<div class="card"><strong>Go further with Pro</strong>
-<p>Get the full toolkit for this role: a role-specific CV template, cover letter, interview questions and a 1 to 3 year growth plan.</p>
-<a class="cta" href="/pro">See Pro</a> <a href="/builder">or build your CV free</a></div>
+<div class="card"><strong>Free Resources &amp; Live Circulars</strong>
+<p style="margin:6px 0 10px">Prepare your complete application with our free Bangladesh tools:</p>
+<div class="btn-row" style="margin:0">
+<a class="cta-quiet" href="/jobs">Active Job Circulars</a>
+<a class="cta-quiet" href="/job-circular-bangladesh#age-check">BCS / Govt Age Calculator</a>
+<a class="cta-quiet" href="/tools/passport-size-photo-maker">Passport Photo (35×45 mm)</a>
+<a class="cta-quiet" href="/blog/bangla-cv-format">Free CV Formats (Word)</a>
+</div></div>
+<div class="card"><strong>Need Custom CV Writing or Career Solutions Support?</strong>
+<p>Get a recruiter-ready CV, cover letter, and interview toolkit tailored for ${esc(pack.title_en)} roles in Bangladesh.</p>
+<div class="btn-row" style="margin:10px 0 0">
+<a class="cta" href="https://wa.me/8801981505761?text=${encodeURIComponent(`Hello, I need a professional CV for ${pack.title_en}.`)}" target="_blank" rel="noopener">WhatsApp for CV Writing</a>
+<a class="cta-quiet" href="/pro">See Pro Toolkit</a>
+<a class="cta-quiet" href="/builder">Build CV Free</a>
+</div></div>
+${renderCareerShareAndMetrics(pack.title_en, `/careers/${pack.slug}`)}
 ${buildButton('bottom', pack.title_en)}`;
 }
 
+function renderCareerShareAndMetrics(title: string, path: string): string {
+  const fullUrl = `${SITE}${path}`;
+  const waHref = `https://wa.me/?text=${encodeURIComponent(`${title}\n${fullUrl}`)}`;
+  const fbHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullUrl)}`;
+  return `<div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<strong style="margin-right:4px">Share:</strong>
+<a class="cta-quiet" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<a class="cta-quiet" href="${esc(fbHref)}" target="_blank" rel="noopener noreferrer">Facebook</a>
+<button type="button" class="cta-quiet" id="hwg-copy-link" style="cursor:pointer;font:inherit">Copy link</button>
+</div>
+<span id="hwg-views" style="font-size:.9rem;font-weight:600;color:#115e38"></span>
+</div>
+<script>(function(){try{var p=${JSON.stringify(path)};var u=${JSON.stringify(fullUrl)};var b=document.getElementById('hwg-copy-link');if(b){b.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy link';},2000);});}};}var k='hwg_vid';var v=localStorage.getItem(k);if(!v){v=(crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem(k,v);}var s=sessionStorage.getItem('hwg_sid');if(!s){s=String(Date.now());sessionStorage.setItem('hwg_sid',s);}var body=JSON.stringify({vid:v,sid:s,type:'pageview',path:p});if(navigator.sendBeacon){navigator.sendBeacon('/api/t',new Blob([body],{type:'application/json'}));}else{fetch('/api/t',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true});}fetch('/api/counters?keys='+encodeURIComponent('view:'+p)).then(function(r){return r.ok?r.json():null;}).then(function(d){var el=document.getElementById('hwg-views');if(el&&d&&d.counters&&d.counters['view:'+p]){el.textContent=Number(d.counters['view:'+p]).toLocaleString()+' views';}});}catch(e){}})();</script>`;
+}
+
 const buildButton = (where: 'top' | 'bottom', title?: string) =>
-  `<div class="btn-row" data-build="${where}">${where === 'bottom' && title ? `<strong>Ready to apply as ${esc(title)}?</strong>` : ''}<a class="cta" href="/builder">Build a CV for this role</a><span class="free">Free to build. Pay only if you want to download.</span></div>`;
+  `<div class="btn-row" data-build="${where}">${where === 'bottom' && title ? `<strong>Ready to apply as ${esc(title)}?</strong>` : ''}<a class="cta" href="/builder">Build a CV for this role</a><span class="free">Free PDF &amp; Word download. No sign-up needed.</span></div>`;
 
 /** Up to 3 CV formats that suit the role, with preview image, page count and price. */
 function renderRelatedTemplates(pack: RolePack): string {

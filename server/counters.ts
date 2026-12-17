@@ -9,11 +9,13 @@ export function counterKeysForTrack(input: TrackInput): string[] {
   const keys: string[] = [];
   if (input.type === 'pageview') {
     const p = input.path.split('?')[0].replace(/\/+$/, '') || '/';
-    if ((p.startsWith('/blog/') && p.length > 6) || (p.startsWith('/jobs/') && p.length > 6)) keys.push(`view:${p}`);
-    else if (
+    if ((p.startsWith('/blog/') && p.length > 6) || (p.startsWith('/jobs/') && p.length > 6) || (p.startsWith('/careers/') && p.length > 9)) {
+      keys.push(`view:${p}`);
+    } else if (
       p === '/free-cv-template' ||
       p === '/builder' ||
       p === '/jobs' ||
+      p === '/careers' ||
       p === '/job-circular-bangladesh' ||
       p === '/tools/passport-size-photo-maker' ||
       p === '/tools/photo-signature-resizer' ||

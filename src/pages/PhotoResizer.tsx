@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { PageHead, TOOLS_CRUMB } from '../components/PageHead';
 import { PhotoTool } from '../components/PhotoTool';
+import { ShareBar } from '../components/ShareBar';
+import { useCounters } from '../lib/counters';
 import { num, useLang } from '../lib/lang';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
@@ -11,6 +13,9 @@ import {
 export function PhotoResizer() {
   const { t, lang } = useLang();
   const [preset, setPreset] = useState('photo');
+  const counters = useCounters({ keys: ['view:/tools/photo-signature-resizer', 'photo:exports'] });
+  const views = counters['view:/tools/photo-signature-resizer'] ?? 0;
+  const exportsCount = counters['photo:exports'] ?? 0;
 
   useEffect(() => {
     const title = t({ en: 'Photo and signature resizer: job forms, passport size, KB', bn: 'ছবি ও স্বাক্ষর রিসাইজার: চাকরির ফর্ম, পাসপোর্ট সাইজ, KB' });
@@ -39,6 +44,16 @@ export function PhotoResizer() {
         title={t({ en: 'Photo and signature resizer', bn: 'ছবি ও স্বাক্ষর রিসাইজার' })}
         intro={t(PHOTO_INTRO)}
       />
+
+      <div className="border-b border-line bg-white">
+        <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+          <div className="flex flex-wrap items-center gap-4 font-medium text-leaf">
+            {views > 0 && <span>{t({ en: `${num(views, 'en')} views`, bn: `${num(views, 'bn')} জন দেখেছেন` })}</span>}
+            {exportsCount > 0 && <span>{t({ en: `${num(exportsCount, 'en')}+ photos made`, bn: `${num(exportsCount, 'bn')}+ টি ছবি তৈরি হয়েছে` })}</span>}
+          </div>
+          <ShareBar title={t({ en: 'Photo & Signature Resizer (300×300, 300×80) — HereWeGrow', bn: 'ছবি ও স্বাক্ষর রিসাইজার (৩০০×৩০০, ৩০০×৮০) — HereWeGrow' })} path="/tools/photo-signature-resizer" compact />
+        </div>
+      </div>
 
       <PhotoTool preset={preset} onPreset={setPreset} />
 

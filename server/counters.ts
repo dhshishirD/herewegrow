@@ -10,7 +10,17 @@ export function counterKeysForTrack(input: TrackInput): string[] {
   if (input.type === 'pageview') {
     const p = input.path.split('?')[0].replace(/\/+$/, '') || '/';
     if ((p.startsWith('/blog/') && p.length > 6) || (p.startsWith('/jobs/') && p.length > 6)) keys.push(`view:${p}`);
-    else if (p === '/free-cv-template' || p === '/builder' || p === '/jobs' || p === '/job-circular-bangladesh') keys.push(`view:${p}`);
+    else if (
+      p === '/free-cv-template' ||
+      p === '/builder' ||
+      p === '/jobs' ||
+      p === '/job-circular-bangladesh' ||
+      p === '/tools/passport-size-photo-maker' ||
+      p === '/tools/photo-signature-resizer' ||
+      p === '/tools/professional-cv-photo'
+    ) {
+      keys.push(`view:${p}`);
+    }
     if (p === '/builder') keys.push('cv:makers');
     return keys;
   }
@@ -37,6 +47,8 @@ export function counterKeysForTrack(input: TrackInput): string[] {
   } else if (name === 'cv_export') {
     keys.push('cv:exports');
     keys.push('cv:makers');
+  } else if (name === 'photo_export') {
+    keys.push('photo:exports');
   }
   return keys.filter((k) => SAFE_KEY.test(k));
 }

@@ -478,6 +478,14 @@ export function PhotoTool({ preset, onPreset }: { preset: PresetId; onPreset: (i
             )}
           </div>
           {!img && <p className="mt-4 text-center text-muted">{t({ en: 'Your image will appear here.', bn: 'আপনার ছবি এখানে দেখাবে।' })}</p>}
+          {!result && canPrintSheet && (
+            <p className="mt-3 rounded-lg bg-white/80 px-3 py-2 text-center text-xs font-medium text-leaf-dark ring-1 ring-line">
+              {t({
+                en: 'Includes 1-click Single JPG + 4×6" (6 photos) & A4 (30 photos) print sheets with cut lines.',
+                bn: 'এখানে একক JPG-এর সাথে পাচ্ছেন কাটিং দাগসহ ৪×৬" (৬ কপি) ও A4 (৩০ কপি) প্রিন্ট শিট।',
+              })}
+            </p>
+          )}
 
           {result && (
             <div className="mt-6 space-y-3 rounded-xl bg-white p-5 ring-1 ring-line">

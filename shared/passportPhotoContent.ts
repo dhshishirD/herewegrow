@@ -14,9 +14,28 @@ export const PASSPORT_UPDATED_LABEL: Bilingual = { en: '28 November 2026', bn: '
 export const PASSPORT_AUTHOR = { name: 'Daloyar Hassan Shishir', url: '/about' } as const;
 
 export const PASSPORT_INTRO: Bilingual = {
-  en: `A passport size photo is a printed size, most often ${mmOf('passport')}. At ${PRINT_DPI} DPI that is ${pxOf('passport')} pixels, which is what this tool makes. Sizes differ by country and form, so use the size your form or embassy names.`,
-  bn: `পাসপোর্ট সাইজ ছবি মানে ছাপা ছবির মাপ, সবচেয়ে প্রচলিত ${bnMm(mmOf('passport'))}। ${bnD(PRINT_DPI)} DPI-তে এটি ${bnD(pxOf('passport'))} পিক্সেল, এই টুল সেই মাপেই ফাইল বানায়। দেশ ও ফর্মভেদে মাপ আলাদা, তাই আপনার ফর্ম বা দূতাবাস যে মাপ বলে সেটাই নিন।`,
+  en: `Make a print-ready passport size photo (${mmOf('passport')}, ${pxOf('passport')} px at ${PRINT_DPI} DPI) in seconds — with a live face-alignment guide, 90° rotate, brightness control, and 1-click 4×6" (6 photos) & A4 (30 photos) printable sheets. Free, in your browser, nothing uploaded.`,
+  bn: `কয়েক সেকেন্ডেই প্রিন্ট-রেডি পাসপোর্ট সাইজ ছবি (${bnMm(mmOf('passport'))}, ${bnD(PRINT_DPI)} DPI-তে ${bnD(pxOf('passport'))} px) বানান — সাথে থাকছে মুখ সাজানোর লাইভ গাইড, ৯০° রোটেশন, উজ্জ্বলতা কন্ট্রোল এবং ১ ক্লিকে ৪×৬" (৬ কপি) ও A4 (৩০ কপি) প্রিন্ট শিট। সম্পূর্ণ ফ্রি, ব্রাউজারেই চলে, কোনো ছবি আপলোড হয় না।`,
 };
+
+export const PASSPORT_FEATURES: { title: Bilingual; body: Bilingual }[] = [
+  {
+    title: { en: '6-in-1 (4×6") & 30-in-1 (A4) Print Sheets', bn: '৬ কপি (৪×৬") ও ৩০ কপি (A4) প্রিন্ট শিট' },
+    body: { en: 'Download a single JPG or a ready-to-print 4R / A4 sheet with cut lines — just print at any studio.', bn: 'একক ছবির পাশাপাশি কাটিং দাগসহ রেডি ৪×৬" (৬ কপি) ও A4 (৩০ কপি) প্রিন্ট শিট ডাউনলোড করুন।' },
+  },
+  {
+    title: { en: 'Live Face-Alignment Guide', bn: 'মুখ সাজানোর লাইভ গাইড' },
+    body: { en: 'Built-in head, eye-line & shoulder overlay helps you zoom and frame a compliant photo easily.', bn: 'মাথা, চোখ ও কাঁধের গাইড দেখে সহজেই জুম করে সঠিক মাপে ছবি ফ্রেম করুন।' },
+  },
+  {
+    title: { en: '90° Rotate & Brightness', bn: '৯০° ঘোরানো ও উজ্জ্বলতা' },
+    body: { en: 'Fix sideways or slightly dark phone photos right in your browser before exporting at 300 DPI.', bn: 'মোবাইলে তোলা বাঁকা বা অন্ধকার ছবি ডাউনলোডের আগেই ঠিক করে ৩০০ DPI-তে সেভ করুন।' },
+  },
+  {
+    title: { en: '100% Private & Zero Upload', bn: '১০০% নিরাপদ, আপলোড ছাড়াই' },
+    body: { en: 'Everything runs on your device. No account, no watermark, and your photo never leaves your browser.', bn: 'সব কাজ আপনার ফোনে বা কম্পিউটারেই হয় — কোনো অ্যাকাউন্ট বা ওয়াটারমার্ক নেই।' },
+  },
+];
 
 export const PASSPORT_SIZE_TABLE: { name: Bilingual; mm: string; px: string }[] = ['passport', 'stamp', 'inch2', 'inch1'].map((id) => {
   const p = findPreset(id)!;
@@ -42,8 +61,8 @@ export const PASSPORT_STEPS: { title: Bilingual; body: Bilingual }[] = [
     body: { en: 'Choose your photo, then zoom and drag so your head and shoulders sit in the middle of the frame.', bn: 'ছবি বেছে নিয়ে জুম করুন ও টেনে মাথা-কাঁধ ফ্রেমের মাঝখানে আনুন।' },
   },
   {
-    title: { en: 'Download and print or upload', bn: 'ডাউনলোড করে প্রিন্ট বা আপলোড করুন' },
-    body: { en: `Press “Make my file” and download the JPG. To print, tell the print shop the size (${mmOf('passport')}) or set that print size in the print dialog, because the file stores pixels, not a print size.`, bn: `“ফাইল তৈরি করুন” চেপে JPG ডাউনলোড করুন। ছাপাতে হলে প্রিন্টের দোকানে মাপ (${bnMm(mmOf('passport'))}) বলুন বা প্রিন্ট ডায়ালগে সেই মাপ সেট করুন, কারণ ফাইলে পিক্সেল থাকে, প্রিন্টের মাপ নয়।` },
+    title: { en: 'Download Single JPG or 4R / A4 Print Sheet', bn: 'একক JPG বা ৪×৬" / A4 প্রিন্ট শিট ডাউনলোড করুন' },
+    body: { en: `Press “Make my file” to get the single ${mmOf('passport')} JPG plus 1-click 4×6" (6 photos) and A4 (30 photos) sheets with cut lines for any print shop.`, bn: `“ফাইল তৈরি করুন” চাপলেই পাবেন একক ${bnMm(mmOf('passport'))} JPG এবং প্রিন্টের দোকানের জন্য কাটিং দাগসহ ৪×৬" (৬ কপি) ও A4 (৩০ কপি) প্রিন্ট শিট।` },
   },
 ];
 
@@ -83,6 +102,10 @@ export const PASSPORT_FAQ: { q: Bilingual; a: Bilingual }[] = [
   {
     q: { en: 'Is my photo uploaded?', bn: 'আমার ছবি কি আপলোড হয়?' },
     a: { en: 'No. The photo is resized inside your browser and is not uploaded or saved.', bn: 'না। ছবি আপনার ব্রাউজারের ভেতরেই রিসাইজ হয়, আপলোড বা সেভ হয় না।' },
+  },
+  {
+    q: { en: 'Can I print multiple copies on 4×6 or A4 paper?', bn: 'একই পেজে ৬ কপি বা ৩০ কপি প্রিন্ট করার শিট কি পাওয়া যাবে?' },
+    a: { en: 'Yes. After clicking “Make my file”, you get instant download buttons for a 4×6 inch (4R) sheet with 6 passport photos and an A4 sheet with 30 passport photos, complete with light cut lines.', bn: 'হ্যাঁ। “ফাইল তৈরি করুন” চাপার সাথে সাথেই আপনি কাটিং দাগসহ ৪×৬ ইঞ্চি (4R) পেজে ৬ কপি এবং A4 পেজে ৩০ কপি পাসপোর্ট ছবির রেডি প্রিন্ট শিট ডাউনলোড করতে পারবেন।' },
   },
   {
     q: { en: 'Can I use this for a job application form?', bn: 'চাকরির আবেদনের ফর্মে কি এটা চলবে?' },

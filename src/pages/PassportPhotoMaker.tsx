@@ -7,7 +7,7 @@ import { num, useLang } from '../lib/lang';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
 import {
-  PASSPORT_AUTHOR, PASSPORT_FAQ, PASSPORT_INTRO, PASSPORT_MISTAKES, PASSPORT_PATH, PASSPORT_RELATED, PASSPORT_SIZE_NOTE, PASSPORT_SIZE_TABLE,
+  PASSPORT_AUTHOR, PASSPORT_FAQ, PASSPORT_FEATURES, PASSPORT_INTRO, PASSPORT_MISTAKES, PASSPORT_PATH, PASSPORT_RELATED, PASSPORT_SIZE_NOTE, PASSPORT_SIZE_TABLE,
   PASSPORT_SOURCES, PASSPORT_STEPS, PASSPORT_TAKE, PASSPORT_UPDATED_LABEL,
 } from '../../shared/passportPhotoContent';
 
@@ -43,6 +43,19 @@ export function PassportPhotoMaker() {
           <ShareBar title={t({ en: 'Free Passport Size Photo Maker (35×45 mm) — HereWeGrow', bn: 'ফ্রি পাসপোর্ট সাইজ ছবি মেকার (৩৫×৪৫ মিমি) — HereWeGrow' })} path={PASSPORT_PATH} compact />
         </div>
       </div>
+
+      <section aria-label={t({ en: 'What you get', bn: 'এই টুলে যা যা পাবেন' })} className="border-b border-line bg-mist/60">
+        <div className="wrap py-5">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {PASSPORT_FEATURES.map((f) => (
+              <li key={f.title.en} className="rounded-xl border border-line bg-white p-3.5">
+                <p className="font-display text-sm font-bold text-ink">{t(f.title)}</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted">{t(f.body)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <PhotoTool preset={preset} onPreset={setPreset} />
 

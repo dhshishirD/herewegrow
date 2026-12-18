@@ -17,7 +17,13 @@ cta: checker
 
 *লেখক: [দেলোয়ার হাসান শিশির](https://www.facebook.com/dhshishir883/), Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। ৫ বছরের CV কনসাল্টিংয়ে অনেক আবেদনকারীকে এই ঝামেলা পার হতে সাহায্য করেছেন। · সর্বশেষ হালনাগাদ: ১৮ ডিসেম্বর ২০২৬*
 
-> **ফ্রি অনলাইন টুল:** ১ ক্লিকে **৩০০×৩০০ ছবি ও ৩০০×৮০ স্বাক্ষর** রিসাইজ করতে [Photo & Signature Resizer](/tools/cv-photo-resizer) ব্যবহার করুন, অথবা প্রিন্ট-রেডি **4R / A4 পাসপোর্ট ছবি শিট** বানাতে [Passport Size Photo Maker](/tools/passport-size-photo-maker) খুলুন।
+> **ফ্রি অনলাইন টুল (১ ক্লিকে রিসাইজ করুন):**
+> - **৩০০×৩০০ ছবি (≤ ১০০ KB) ও ৩০০×৮০ স্বাক্ষর (≤ ৬০ KB) বানাতে:** [Photo & Signature Resizer খুলুন →](/tools/cv-photo-resizer)
+> - **প্রিন্ট-রেডি 4R (৬ কপি) বা A4 (৩০ কপি) পাসপোর্ট ছবি শিট বানাতে:** [Passport Size Photo Maker খুলুন →](/tools/passport-size-photo-maker)
+
+![আবেদনের ছবি (300×300) ও স্বাক্ষর (300×80) সঠিক মাপ গাইড | HereWeGrow](/blog-assets/photo-size/photo-signature-size-herewegrow.webp)
+
+![Teletalk, BCS, Bank ও University Admission ছবি ৩০০×৩০০ ও স্বাক্ষর ৩০০×৮০ পিক্সেল চার্ট](/blog-assets/photo-size/photo-signature-size-cheat-sheet.webp)
 
 :::stats
 ৩০০×৩০০ px | ছবির প্রচলিত মাপ (একাধিক বাংলাদেশি আবেদন-নির্দেশনায়)

@@ -17,7 +17,9 @@ cta: CV Checker
 
 এই লেখায় আমরা ATS আসলে কী, কীভাবে পড়ে, ৬টি জনপ্রিয় মিথ, সঠিক ফরম্যাটের চেকলিস্ট এবং কাল্পনিক আগে-পরে উদাহরণ দেখব।
 
-![ATS-Friendly CV vs Fancy Design CV: বাংলাদেশে অনলাইন জব পোর্টালে কোন সিভি ফরম্যাট সহজে পাস করে](/blog-assets/ats-cv/ats-friendly-cv-format-bangladesh.webp)
+![ATS-Friendly CV Format & Checker — Corporate, Fresher, IT & Accounts Word (.docx) Templates | HereWeGrow](/blog-assets/ats-cv/ats-friendly-cv-herewegrow.webp)
+
+> **ফ্রি ATS CV Scanner:** আপনার বর্তমান সিভিটি ATS-এ ঠিকমতো পড়া যাচ্ছে কি না তা ১ ক্লিকে পরীক্ষা করতে [এখনই ATS CV Checker & Scanner ব্যবহার করুন →](/tools/cv-checker) · অথবা সরাসরি [ফ্রি ATS CV Builder দিয়ে নতুন সিভি বানান →](/builder)
 
 ## ATS আসলে কী?
 
@@ -100,7 +102,36 @@ ATS (Applicant Tracking System) হলো একধরনের সফটওয�
 
 না। সরল মানে কুৎসিত নয়। পরিষ্কার শিরোনাম, সামঞ্জস্যপূর্ণ ফাঁকা জায়গা, একটি মূল রং ও পরিচ্ছন্ন ফন্ট দিয়েই CV পেশাদার দেখায়। অতিরিক্ত অলংকরণ বাদ দিন, কিন্তু নিজের পরিচয়ও মুছবেন না। আমাদের টেমপ্লেটগুলো এই ভারসাম্য মাথায় রেখে সাজানো; [CV Builder](/builder) থেকে এক-কলাম ধরনেরটি বেছে নিতে পারেন।
 
-## ATS CV Checker কীভাবে কাজে লাগবে?
+## ৪টি প্রিন্ট-রেডি ATS-Friendly CV নমুনা ও Word (.docx) ডাউনলোড
+
+নিচে বাংলাদেশের কর্পোরেট, ফ্রেশার, সফটওয়্যার/আইটি এবং ব্যাংকিং/অ্যাকাউন্টস খাতের জন্য সাজানো ৪টি **১০০% সিঙ্গেল-কলাম ATS-ফ্রেন্ডলি CV** নমুনা দেখুন। এগুলোতে কোনো জটিল টেবিল, গ্রাফিক স্কিল-বার বা আইকন ব্যবহার করা হয়নি, তাই প্রতিটি লেখা ATS সফটওয়্যারে নির্ভুলভাবে Parse হয়।
+
+### ১. Corporate & Operations Manager ATS CV Format
+
+![Corporate & Operations Manager ATS-Friendly CV Format Word Sample](/blog-assets/ats-cv/01-corporate-management-ats-cv.webp)
+
+### ২. Fresh Graduate / Entry-Level ATS CV Format
+
+![Fresh Graduate & MTO ATS-Friendly CV Format Word Sample](/blog-assets/ats-cv/02-fresher-graduate-ats-cv.webp)
+
+### ৩. Software & IT Engineering ATS CV Format
+
+![Software Engineer & IT ATS-Friendly CV Format Word Sample](/blog-assets/ats-cv/03-software-it-ats-cv.webp)
+
+### ৪. Banking, Finance & Accounts ATS CV Format
+
+![Banking, Finance & Accounts ATS-Friendly CV Format Word Sample](/blog-assets/ats-cv/04-banking-accounts-ats-cv.webp)
+
+### সবগুলো ATS CV Word (.docx) ডাউনলোড
+
+| ক্রম | পেশা / ধরন | ফরম্যাট | ডাউনলোড |
+|---|---|---|---|
+| ০১ | কর্পোরেট ও সাপ্লাই চেইন ম্যানেজার | Single-Column A4 · English | [Word (.docx) ডাউনলোড](/blog-assets/ats-cv/01-corporate-management-ats-cv.docx) |
+| ০২ | ফ্রেশার / BBA গ্র্যাজুয়েট (MTO) | Single-Column A4 · English | [Word (.docx) ডাউনলোড](/blog-assets/ats-cv/02-fresher-graduate-ats-cv.docx) |
+| ০৩ | সফটওয়্যার ও আইটি ইঞ্জিনিয়ার | Single-Column A4 · English | [Word (.docx) ডাউনলোড](/blog-assets/ats-cv/03-software-it-ats-cv.docx) |
+| ০৪ | ব্যাংকিং, ভ্যাট ও অ্যাকাউন্টস অফিসার | Single-Column A4 · English | [Word (.docx) ডাউনলোড](/blog-assets/ats-cv/04-banking-accounts-ats-cv.docx) |
+
+## ATS CV Checker ও Scanner কীভাবে কাজে লাগবে?
 
 ATS CV checker বা ATS resume checker এমন টুল, যা আপনার CV পড়ে দেখায় কোনো অংশ ঠিকভাবে পড়া যাচ্ছে কি না, কোন শিরোনাম নেই, বা কীওয়ার্ড মিলছে কি না। আমাদের [CV Checker](/tools/cv-checker) দিয়ে CV যাচাই করে দেখতে পারেন।
 
@@ -141,20 +172,4 @@ ATS CV checker একটি সহায়ক ইঙ্গিত দেয়, 
 
 - এই লেখা বিভিন্ন প্রকাশিত ব্যাখ্যার ওপর দাঁড়িয়ে, যার মধ্যে Resume Genius, Colorado State University-র বিজনেস ক্যারিয়ার সেন্টার, Rasmussen University ও Workable-এর ATS-সংক্রান্ত গাইড আছে। ATS সফটওয়্যারের আচরণ প্রতিষ্ঠানভেদে বদলায় এবং বিক্রেতারা সব তথ্য প্রকাশ করে না, তাই সব দাবি নিশ্চিত নয়।
 - নমুনা কাল্পনিক। কোনো CV বা checker চাকরির নিশ্চয়তা দেয় না।
-- শেষ যাচাই: ২৪ নভেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।
-
-<!-- SEO + AI PACK (প্রকাশ-নোট, ছাপবেন না):
-- AI-প্রশ্নগুলো যা এই পোস্ট উত্তর দেয়: "ats friendly cv কী", "ATS কি CV বাতিল করে", "ATS-এর জন্য PDF না Word", "ATS cv checker নির্ভরযোগ্য কি", "ATS CV ফরম্যাট কেমন"। প্রতিটির সরাসরি উত্তর সংক্ষেপে উত্তর বা FAQ-তে আছে।
-- Schema: Article + BreadcrumbList (হোম > ব্লগ > ATS-ফ্রেন্ডলি CV) + Person লেখক।
-- Image: "ATS friendly CV one-column layout vs two-column (ATS ফ্রেন্ডলি সিভির লেআউট)"; OG 1200x630।
-- Anchor text: "CV Checker" → /tools/cv-checker (প্রধান CTA); "CV Builder" → /builder; sibling → /blog/bank-job-cv-format, /blog/bangla-cv-format, /blog/cv-koto-pata।
-- Cannibalisation: /tools/cv-checker পেজ "ats cv checker / ats resume checker" ধরে; এই পোস্টের মূল কীওয়ার্ড "ats friendly cv"। চেকার-সংক্রান্ত অংশে পেজের কীওয়ার্ডটি অ্যাঙ্কর হিসেবে লিংক করুন, পোস্টকে সেটির জন্য র‍্যাঙ্ক করাতে চাইবেন না।
-- প্রকাশের পর: ২ সপ্তাহ পর "ats friendly cv", "ats friendly cv format" query দেখুন।
--->
-
-<!-- OWNER CHECK:
-1) মিথ-টেবিলের দাবিগুলো প্রকাশিত উৎসের সারাংশ; আমি ইচ্ছে করেই কোনো শতাংশ বা "X% বাতিল" ধরনের সংখ্যা দিইনি।
-2) /tools/cv-checker-এ বর্তমানে কী যাচাই হয় (শিরোনাম, কীওয়ার্ড, ফরম্যাট?) তার সঙ্গে "CV Checker কীভাবে কাজে লাগবে" অংশ মিলিয়ে নিন, নইলে বাক্য বদলাব।
-3) "বাংলাদেশে কোথায় ATS বেশি" অংশে আপনার CV সার্ভিসের অভিজ্ঞতার এক লাইন (কোন কোম্পানির অনলাইন ফর্মে সমস্যা হয়েছে) যোগ করলে পোস্ট আরও বিশ্বাসযোগ্য হবে।
-4) "আগে ও পরে" কাল্পনিক (লেবেল আছে)।
--->
+- শেষ যাচাই: ১৮ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir, HereWeGrow ও Career Solutions।

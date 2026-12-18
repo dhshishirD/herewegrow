@@ -64,9 +64,9 @@ const bn = (n: number) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬
 const N = bn(FREE_CV_FORMATS.length);
 
 export const FREE_CV_PAGE = {
-  title: 'Free CV Template Download: Word, PDF & Image | HWG',
-  description: `${FREE_CV_FORMATS.length} free CV formats to download in Word, PDF or image: simple CV, fresher, bank job, teacher, IT, driver and more. No login. ফ্রি সিভি ডাউনলোড।`,
-  h1: 'Free CV Template Download: Word, PDF ও Image ফরম্যাট',
+  title: 'সিভি ফরম্যাট ডাউনলোড PDF & Word (১৬টি ফ্রি চাকরির CV Template)',
+  description: `${FREE_CV_FORMATS.length}টি ফ্রি চাকরির সিভি ফরমেট ডাউনলোড করুন (Word, PDF ও Image): ফ্রেশার, ব্যাংক, এনজিও, শিক্ষক, ড্রাইভার ও Simple CV। লগইন ছাড়াই ফ্রি ডাউনলোড।`,
+  h1: 'Free CV Template Download: সিভি ফরম্যাট ডাউনলোড (Word, PDF ও Image)',
   answer: `নিচের ${N}টি CV template ফ্রি ডাউনলোড করুন: ছবিসহ রঙিন ডিজাইন এবং ছবি ছাড়া Simple CV। প্রতিটি পাবেন Word (DOCX), PDF ও ছবি (PNG) হিসেবে। CV format free download করতে লগইন বা পেমেন্ট লাগে না। নিজের তথ্য বসাতে Word ফাইলটি নিন।`,
   jumpHeading: 'কোন CV format আপনার জন্য?',
   note: 'নমুনার সব নাম, সংখ্যা ও অর্জন কাল্পনিক উদাহরণ। নিজের সত্য তথ্য বসান। বিজ্ঞপ্তিতে আলাদা নিয়ম থাকলে সেটিই মানুন।',

@@ -33,7 +33,7 @@ const ownPreviewHtml = () =>
   `<figure><img src="${EUROPASS_PREVIEW.src}" width="${EUROPASS_PREVIEW.w}" height="${EUROPASS_PREVIEW.h}" alt="${esc(EUROPASS_PREVIEW.alt)}" loading="eager" fetchpriority="high" /><figcaption>${esc(EUROPASS_PREVIEW.caption)}</figcaption></figure>`;
 
 const examplesHtml = () =>
-  `<section id="europass-examples"><h2>Standard &amp; Modern Europass-Style CV Examples (ইউরোপাস সিভি ফরমেট ও স্যাম্পল)</h2><ul>${EUROPASS_EXAMPLES.map((ex) => `<li><h3>${esc(ex.title)} (${esc(ex.badge)})</h3><p>${esc(ex.bestFor)} · ${esc(ex.formats)}</p><img src="${ex.src}" width="${ex.w}" height="${ex.h}" alt="${esc(ex.alt)}" loading="lazy" /></li>`).join('')}</ul></section>`;
+  `<section id="europass-examples"><h2>Standard &amp; Modern Europass-Style CV Examples (ইউরোপাস সিভি ফরমেট ও স্যাম্পল)</h2><ul>${EUROPASS_EXAMPLES.map((ex) => `<li><h3>${esc(ex.title)} (${esc(ex.badge)})</h3><p>${esc(ex.bestFor)} · ${esc(ex.formats)} · <a href="${ex.docx}" download>Download Word (.docx)</a></p><img src="${ex.src}" width="${ex.w}" height="${ex.h}" alt="${esc(ex.alt)}" loading="lazy" /></li>`).join('')}</ul></section>`;
 
 const faqHtml = (items: Faq[]) => faqHtmlG('Questions about the Europass-style CV', items);
 

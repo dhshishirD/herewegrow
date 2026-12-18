@@ -82,7 +82,7 @@ export function EuropassPillarPage() {
                     <p className="text-xs leading-relaxed text-muted">{ex.bestFor}</p>
                   </div>
                   <div className="flex items-center justify-between border-t border-line/70 pt-2.5 text-xs">
-                    <span className="font-medium text-muted">{ex.formats}</span>
+                    <a href={ex.docx} download onClick={() => track('abroad_cta_click', { kind: 'europass_docx', where: `example_${ex.id}` })} className="font-semibold text-ink hover:text-leaf hover:underline">Word (.docx) ↓</a>
                     <Link href={EUROPASS_BUILDER_HREF} onClick={() => track('abroad_cta_click', { kind: 'europass', where: `example_${ex.id}` })} className="font-semibold text-leaf hover:underline">Build free →</Link>
                   </div>
                 </div>

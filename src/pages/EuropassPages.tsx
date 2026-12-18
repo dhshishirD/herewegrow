@@ -69,7 +69,7 @@ export function EuropassPillarPage() {
             </div>
             <Link href={EUROPASS_HUB_PATH} className={A}>View all Word templates →</Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2">
             {EUROPASS_EXAMPLES.map((ex) => (
               <article key={ex.id} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-sm">
                 <div className="border-b border-line bg-mist/40 p-2">

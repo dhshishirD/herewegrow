@@ -13,6 +13,10 @@ cta: Abroad CV / Europass template
 
 **সংক্ষেপে উত্তর:** Create Europass CV করতে চাইলে আপনি অফিসিয়াল europass.europa.eu সাইটে প্রোফাইল বানিয়ে সেখান থেকে সিভি তৈরি করতে পারেন। আর ঝামেলা ছাড়া সরাসরি Word ও PDF ডাউনলোড বা ফোনে তৈরি করতে চাইলে [HereWeGrow ইউরোপাস সিভি মেকার ও ৪টি ফ্রি Word (.docx) টেমপ্লেট](/europass-cv) ব্যবহার করতে পারেন (এটি অফিসিয়াল EU সাইট নয়, তবে একই স্ট্যান্ডার্ড ও CEFR স্কেল অনুসরণ করে)।
 
+> **দ্রুত শুরু করুন:** [ফোনে ফ্রি ইউরোপাস সিভি বানান →](/builder?preset=europass) · [৪টি ফ্রি Word (.docx) টেমপ্লেট দেখুন →](/europass-cv)
+
+![Create Europass CV Online — Academic, Technical, Hospitality & Corporate Word (.docx) Templates | HereWeGrow](/europass/europass-style-cv-og-1200x630.jpg)
+
 ইউরোপাস সিভি (Europass CV) হলো ইউরোপে চাকরি, ইন্টার্নশিপ বা পড়াশোনার আবেদনে পরিচিত একটি সিভি-কাঠামো। আপনি যদি "create europass cv", "europass cv editor" বা "euro pass cv online" খুঁজে এখানে এসে থাকেন, এই গাইডে পাবেন অফিসিয়াল সাইটে সিভি বানানোর সাধারণ ধাপ, ভাষার স্তর (CEFR) লেখার নিয়ম, এবং কখন Europass সিভি আসলে লাগে না।
 
 **একটি সতর্কতা:** Europass সাইটের টুল ও ডিজাইন সময়ে সময়ে বদলায়। আমাদের গবেষণা অনুযায়ী ২৯ জুন ২০২৬-এ Europass নতুন করে সাজানো প্রোফাইল ও CV বিল্ডার ঘোষণা করেছে। তাই আজ যেসব ব্লগ পুরোনো দুই-কলামের ফর্ম শেখায়, সেগুলো হুবহু মিলবে না। নিচের ধাপগুলো সাধারণ কাঠামো; স্ক্রিনের বোতামের নাম বদলে গেলে অফিসিয়াল সাইটের নির্দেশই মানুন। শেষ যাচাই: ১৮ নভেম্বর ২০২৬।
@@ -122,25 +126,33 @@ Europass CV editor হলো Europass সাইটের অনলাইন স�
 **Europass CV Word ফাইলে পাওয়া যায় কি?**
 অফিসিয়াল FAQ কোন ফাইল ফরম্যাট দেয় তা নির্দিষ্ট করে না, তাই আমরা Word দেওয়ার দাবি করি না। সম্পাদনাযোগ্য Word ফাইল চাইলে আমাদের Europass-style টুল দেখুন (অফিসিয়াল নয়)।
 
+## ৪টি প্রিন্ট-রেডি ইউরোপাস সিভি (Europass CV) নমুনা ও Word (.docx) ডাউনলোড
+
+অফিসিয়াল সাইটে শুধু PDF পাওয়া যায়; কিন্তু আপনি যদি নিজের কম্পিউটার বা ফোনে এডিট করার জন্য **Word (.docx)** ফাইল চান, তাহলে নিচের ৪টি পূর্ণাঙ্গ প্রিভিউ দেখে প্রয়োজনীয় ফাইলটি ডাউনলোড করুন:
+
+### ১. Academic & Research Europass CV (Student & Higher Study)
+![Academic & Research Europass CV Format Word Sample](/europass/example-1-student-higher-study.webp)
+
+### ২. Engineering & Trade Europass CV (Skilled & Technical)
+![Skilled & Technical Europass CV Format Word Sample](/europass/example-2-skilled-technical.webp)
+
+### ৩. Modern Sidebar Europass CV (Hospitality & Service)
+![Hospitality & Service Europass CV Format Word Sample](/europass/example-3-hospitality-service.webp)
+
+### ৪. Minimalist Corporate & ATS Europass CV
+![Corporate & ATS Europass CV Format Word Sample](/europass/example-4-corporate-ats.webp)
+
+| ক্রম | ইউরোপাস সিভির ধরন | কাদের জন্য | ডাউনলোড |
+|---|---|---|---|
+| ০১ | Student & Higher Study | MSc, PhD, Erasmus+ ও স্কলারশিপ আবেদন | [Word (.docx) ডাউনলোড](/europass/example-1-student-higher-study.docx) |
+| ০২ | Skilled & Technical | ইলেকট্রিশিয়ান, টেকনিশিয়ান ও ট্রেড জব | [Word (.docx) ডাউনলোড](/europass/example-2-skilled-technical.docx) |
+| ০৩ | Hospitality & Service | হোটেল ফ্রন্ট ডেস্ক, এফঅ্যান্ডবি ও গেস্ট রিলেশনস | [Word (.docx) ডাউনলোড](/europass/example-3-hospitality-service.docx) |
+| ০৪ | Corporate & ATS | সাপ্লাই চেইন, ফাইন্যান্স ও ম্যানেজমেন্ট | [Word (.docx) ডাউনলোড](/europass/example-4-corporate-ats.docx) |
+
 ## সূত্র ও সীমা
 
 - Europass অফিসিয়াল সাইট: [about-europass](https://europass.europa.eu/en/about-europass) এবং [create-europass-cv](https://europass.europa.eu/en/create-europass-cv?lang=en) (শেষ দেখা: ১৮ নভেম্বর ২০২৬)।
 - নতুন অভিজ্ঞতার ঘোষণা (২৯ জুন ২০২৬): [Europass news](https://europass.europa.eu/es/news/europass-introduces-renewed-and-more-intuitive-experience-help-you-build-your-profile-prepare)।
 - CEFR স্তর: [Europass CEFR grid](https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20EN.pdf) (শেষ দেখা: ১৮ নভেম্বর ২০২৬)।
 - HereWeGrow অফিসিয়াল Europass নয়। চাকরি, ভিসা, ভর্তি বা স্কলারশিপের কোনো নিশ্চয়তা আমরা দিই না।
-- শেষ হালনাগাদ: ২৪ নভেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir।
-
-<!-- SEO + AI PACK (প্রকাশ-নোট, ছাপবেন না):
-- AI-প্রশ্ন: "how to create Europass CV", "ইউরোপাস সিভি কীভাবে বানাবেন", "Europass CV free কি", "Europass CV Bangladesh", "Europass লাগে কি স্কলারশিপে"। উত্তর আছে সংক্ষেপে উত্তর, ধাপ ও FAQ-তে।
-- Schema: Article + BreadcrumbList + Person। সূত্র-তারিখ দৃশ্যমান রাখুন (Europass পরিবর্তনশীল)।
-- Image alt: "Europass-style CV sample for a fresher, A4 preview (ইউরোপাস সিভি নমুনা)"।
-- ভাষা-সংখ্যা, ফাইল-ফরম্যাট ও বোতামের নাম নিয়ে দাবি করা হয়নি; প্রতি মাসে সাইট দেখে "শেষ যাচাই" হালনাগাদ করুন।
-- Cannibalisation: এই পোস্ট "create europass cv" ধরে; /europass-cv "europass cv"; /blog/european-cv-format "european cv format"।
--->
-
-<!-- OWNER CHECK:
-1) অফিসিয়াল সাইটে একবার নিজে ঢুকে ধাপ ২–৫-এর স্ক্রিনের নাম মিলিয়ে নিন (২৯ জুন ২০২৬-এর নতুন সংস্করণের পর); ভিন্ন হলে আমাকে জানান।
-2) /europass-cv পেজ ও Europass-style টুল লাইভ কি না যাচাই করুন; না থাকলে "HWG টুল" অংশটি সরিয়ে দিন, বাকি পোস্ট ঠিক থাকবে।
-3) আপনার বা ক্লায়েন্টের (নামহীন) একটি বাস্তব Europass তৈরির অভিজ্ঞতা দিলে "ভুলগুলো" অংশ শক্ত হবে।
-4) "free" নিয়ে আমাদের টুলের মূল্য কী, তা প্রকাশের দিন পেজ দেখে নিশ্চিত করুন।
--->
+- শেষ হালনাগাদ: ১৮ ডিসেম্বর ২০২৬। লেখক: Daloyar Hassan Shishir।

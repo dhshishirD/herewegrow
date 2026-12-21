@@ -49,6 +49,7 @@ export const JOB_FILTER_PILLS = [
   { id: 'govt', label: 'Govt & Teletalk', bn: 'সরকারি ও টেলিটক' },
   { id: 'bank', label: 'Bank', bn: 'ব্যাংক' },
   { id: 'ngo', label: 'NGO & UN', bn: 'এনজিও ও UN' },
+  { id: 'private', label: 'Private & Pharma', bn: 'প্রাইভেট ও ফার্মা' },
   { id: 'it', label: 'IT & Remote', bn: 'আইটি ও রিমোট' },
   { id: 'freshers', label: 'Freshers', bn: 'ফ্রেশার' },
   { id: 'dhaka', label: 'Dhaka', bn: 'ঢাকা' },
@@ -60,6 +61,7 @@ export function matchesJobFilter(c: CircularSummary, filterKey: string): boolean
   if (f === 'govt') return c.sector === 'govt' || c.sector === 'bcs' || c.sector === 'defense';
   if (f === 'bank') return c.sector === 'bank-govt' || c.sector === 'bank-private';
   if (f === 'ngo') return c.sector === 'ngo';
+  if (f === 'private') return c.sector === 'private' || c.sector === 'tech-corp' || c.sector === 'healthcare' || c.sector === 'pharma' || /square|pharma|hospital|group|ltd|plc/i.test(c.employer);
   if (f === 'it') return c.sector === 'tech-corp' || /\b(remote|software|developer|engineer|it|tech|data|devops|qa)\b/i.test(c.title_en);
   if (f === 'freshers') return /\b(fresher|intern|trainee|entry|mto|assistant|graduate)\b/i.test(`${c.title_en} ${c.experience ?? ''}`);
   if (f === 'dhaka') return /dhaka|ঢাকা/i.test(`${c.location ?? ''} ${c.title_en} ${c.title_bn}`);

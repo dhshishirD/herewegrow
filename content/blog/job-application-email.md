@@ -6,14 +6,16 @@ publishDate: 2026-11-13
 author: দেলোয়ার হাসান শিশির
 primaryKeyword: job application email
 secondaryKeywords: [ইমেইলে চাকরির আবেদন, job application email subject, application email sample, চাকরির আবেদনের ইমেইল, সিভি পাঠানোর ইমেইল, email এ সিভি পাঠানোর নিয়ম, ইমেইলে সিভি পাঠানোর নিয়ম, job application email bangladesh]
-metaTitle: "Job Application Email Format (2026) – 10 Copy-Paste Samples (BD)"
-metaDescription: "ইমেইলে চাকরির আবেদন করার নিয়ম ও কপি-পেস্ট নমুনা: সাবজেক্ট লাইন, ৪–৫ লাইনের বডি ও PDF ফাইলের নাম (বাংলা ও ইংরেজি ফরম্যাট)।"
+metaTitle: "ইমেইলে চাকরির আবেদন (Job Application Email): ১০টি কপি-পেস্ট নমুনা ২০২৬"
+metaDescription: "ইমেইলে চাকরির আবেদন করার নিয়ম ও কপি-পেস্ট নমুনা: সাবজেক্ট লাইন, ৪–৫ লাইনের বডি, PDF ফাইলের নাম ও ফ্রি Application Letter জেনারেটর (বাংলা ও ইংরেজি)।"
 cta: Builder
 ---
 
 ## ইমেইলে চাকরির আবেদন কীভাবে করবেন?
 
 ইমেইলে আবেদনে তিনটি জিনিস ঠিক রাখুন: সাবজেক্ট লাইনে আপনার নাম, পদের নাম ও "job application"; বডিতে ৪–৫ লাইন (কোন পদে, কোথায় বিজ্ঞপ্তি দেখেছেন, কেন মানান, কী সংযুক্ত); আর সংযুক্তিতে নাম-পদ লেখা একটি PDF সিভি। বিজ্ঞপ্তিতে আলাদা নির্দেশ থাকলে সেটাই মানুন।
+
+> **দ্রুত শুরু করুন:** [১ ক্লিকে Application Email ও Cover Letter তৈরি করুন →](/tools/application-letter) · [ফ্রি PDF CV বানান →](/builder)
 
 *লেখক: [দেলোয়ার হাসান শিশির](https://www.facebook.com/dhshishir883/), Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। ৫ বছরের CV কনসাল্টিংয়ে অনেক সিভি দেখেছেন। · সর্বশেষ হালনাগাদ: ১৩ নভেম্বর ২০২৬*
 

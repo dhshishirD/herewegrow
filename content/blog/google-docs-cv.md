@@ -5,14 +5,15 @@ slug: google-docs-cv
 publishDate: 2026-12-12
 author: দেলোয়ার হাসান শিশির
 primaryKeyword: google docs cv format
-secondaryKeywords: [cv google doc template, resume google docs template, resume format on google docs, resume format in google docs]
-metaTitle: "Google Docs-এ CV বানানোর নিয়ম (ফ্রি টেমপ্লেটসহ)"
-metaDescription: "Google Docs CV format কীভাবে বানাবেন? ফ্রি টেমপ্লেট বাছা, বাংলা ফন্ট, PDF ডাউনলোড ও শেয়ারের ধাপে ধাপে গাইড। কম্পিউটার ও ফোন, দুটোতেই।"
+secondaryKeywords: [cv google doc template, resume google docs template, resume format on google docs, resume format in google docs, google docs cv template]
+metaTitle: "Google Docs-এ CV বানানোর নিয়ম ২০২৬ (ফ্রি টেমপ্লেট, Word ও PDF)"
+metaDescription: "Google Docs CV format কীভাবে বানাবেন? ফ্রি টেমপ্লেট, Word (.docx) ইমপোর্ট, বাংলা ফন্ট, PDF ডাউনলোড ও শেয়ারের ধাপে ধাপে গাইড (ফোন ও কম্পিউটার)।"
 cta: Templates
 ---
-<!-- H1 (পেজে দেখানোর সুপারিশ): Google Docs-এ CV বানানোর নিয়ম: ফ্রি টেমপ্লেট, বাংলা ফন্ট ও PDF -->
 
-**সংক্ষেপে উত্তর:** Google Docs-এ CV বানাতে docs.google.com খুলে "Template gallery" থেকে একটি Resume টেমপ্লেট বেছে নিন, নিজের তথ্য বসান, ফন্ট ঠিক করুন, তারপর File > Download > PDF দিয়ে PDF নামিয়ে নিন। এতে খরচ নেই, শুধু Google অ্যাকাউন্ট লাগে, আর কাজটি ফোন ও কম্পিউটার দুটোতেই চলে। পাঠানোর আগে সবসময় PDF করে লেআউট দেখে নিন।
+**সংক্ষেপে উত্তর:** Google Docs-এ CV বানাতে docs.google.com খুলে "Template gallery" থেকে একটি Resume টেমপ্লেট বেছে নিন অথবা [এখান থেকে একটি ফ্রি Simple Word (.docx) CV](/free-cv-template#simple-cv) ডাউনলোড করে Google Docs-এ আপলোড করুন, নিজের তথ্য বসান এবং **File > Download > PDF** দিয়ে PDF নামিয়ে নিন।
+
+> **দ্রুত শুরু করুন:** [Google Docs-উপযোগী ফ্রি Simple Word CV ডাউনলোড করুন →](/free-cv-template#simple-cv) · [অথবা ফোনে সরাসরি PDF CV বানান →](/builder)
 
 অনেকের কাছে Microsoft Word নেই, অথচ CV বানাতে হবে। তাদের জন্য Google Docs একটি সহজ ও বিনামূল্যের পথ। তাছাড়া ফাইল Google Drive-এ থাকে বলে যেকোনো ডিভাইস থেকে খোলা ও ঠিক করা যায়।
 

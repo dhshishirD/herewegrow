@@ -451,12 +451,47 @@ ${!closed ? relatedHtml : ''}
 </html>`;
 }
 
-export function renderJobsIndex(active: CircularSummary[], closed: CircularSummary[], activeFilter = 'all'): string {
+const JOB_CATEGORY_SEO: Record<string, { title: string; description: string; h1: string; intro: string }> = {
+  all: {
+    title: 'BD Jobs Today & Verified Job Circular 2026 | HereWeGrow',
+    description: 'আজকের চাকরির খবর (BD Jobs Today 2026): যাচাইকৃত সরকারি (Teletalk), ব্যাংক, এনজিও (BRAC, UN), ফার্মা ও প্রাইভেট চাকরির বিজ্ঞপ্তি, আবেদন লিংক ও ফ্রি সিভি টেমপ্লেট।',
+    h1: 'BD Jobs Today: Verified Bangladesh Job Circulars (2026)',
+    intro: 'প্রতিটি চাকরির বিজ্ঞপ্তি অফিসিয়াল ওয়েবসাইট থেকে যাচাইকৃত—সাথে আবেদন পদ্ধতি, বেতন, প্রয়োজনীয় দক্ষতা ও সিভি গাইড।',
+  },
+  govt: {
+    title: 'Govt Job Circular 2026 & BD Govt Jobs (Teletalk) | HereWeGrow',
+    description: 'BD Govt Job & Govt Job Circular 2026: বিসিএস, প্রাইমারি শিক্ষক, টেলিটক (alljobs.teletalk.com.bd) ও সরকারি চাকরির যাচাইকৃত নিয়োগ বিজ্ঞপ্তি ও আবেদন নিয়ম।',
+    h1: 'Govt Job Circular 2026 (সরকারি ও টেলিটক চাকরির খবর)',
+    intro: 'বিসিএস, মন্ত্রণালয়, অধিদপ্তর ও টেলিটক পোর্টালের যাচাইকৃত সরকারি চাকরির বিজ্ঞপ্তি, বয়স গণনা ও ৩০০×৩০০ ছবি রিসাইজার।',
+  },
+  ngo: {
+    title: 'NGO Job Circular 2026 & BRAC / UN Careers BD | HereWeGrow',
+    description: 'NGO Job Circular 2026 in Bangladesh: BRAC Careers, UNICEF, UNDP ও শীর্ষ দেশীয় ও আন্তর্জাতিক এনজিও চাকরির বিজ্ঞপ্তি, বেতন ও NGO CV ফরম্যাট।',
+    h1: 'NGO Job Circular 2026 (BRAC, UN & Development Careers)',
+    intro: 'BRAC, UNICEF, UNDP ও বাংলাদেশের শীর্ষ এনজিওগুলোর যাচাইকৃত চাকরির বিজ্ঞপ্তি ও আবেদন গাইড।',
+  },
+  bank: {
+    title: 'Bank Job Circular 2026 in Bangladesh (Govt & Private) | HereWeGrow',
+    description: 'Bank Job Circular 2026: বাংলাদেশ ব্যাংক, সোনালী-অগ্রণী ও প্রাইভেট ব্যাংকের MTO, Officer ও Trainee পদের যাচাইকৃত নিয়োগ বিজ্ঞপ্তি ও Bank CV ফরম্যাট।',
+    h1: 'Bank Job Circular 2026 (সরকারি ও প্রাইভেট ব্যাংক নিয়োগ)',
+    intro: 'সরকারি ও বেসরকারি ব্যাংকের চলমান নিয়োগ বিজ্ঞপ্তি, MTO বেতন স্কেল ও ব্যাংক জবের উপযোগী CV টেমপ্লেট।',
+  },
+  private: {
+    title: 'Private & Pharma Job Circular 2026 (Square, Dhaka) | HereWeGrow',
+    description: 'Private Job Circular 2026: Square Pharmaceuticals, বহুজাতিক কোম্পানি, কর্পোরেট ও ঢাকা-ভিত্তিক প্রাইভেট চাকরির যাচাইকৃত বিজ্ঞপ্তি ও আবেদন গাইড।',
+    h1: 'Private & Corporate Job Circular 2026 (ফার্মা ও কর্পোরেট চাকরি)',
+    intro: 'স্কয়ার ফার্মা, কর্পোরেট ও প্রাইভেট খাতের যাচাইকৃত চাকরির বিজ্ঞপ্তি এবং ATS-ফ্রেন্ডলি সিভি গাইড।',
+  },
+};
+
+export function renderJobsIndex(active: CircularSummary[], closed: CircularSummary[], activeFilter = 'all', isCategoryRoute = false): string {
   const normFilter = JOB_FILTER_PILLS.some((p) => p.id === activeFilter) ? activeFilter : 'all';
   const filteredActive = normFilter === 'all' ? active : active.filter((c) => matchesJobFilter(c, normFilter));
+  const seo = (isCategoryRoute && JOB_CATEGORY_SEO[normFilter]) || JOB_CATEGORY_SEO.all;
+  const canonicalPath = isCategoryRoute && normFilter !== 'all' ? `/jobs/${normFilter}` : '/jobs';
 
   const pillsHtml = `<nav class="pills" aria-label="Job sector and location filters">${JOB_FILTER_PILLS.map((p) => {
-    const href = p.id === 'all' ? '/jobs' : `/jobs?filter=${p.id}`;
+    const href = p.id === 'all' ? '/jobs' : ['govt', 'ngo', 'bank', 'private'].includes(p.id) ? `/jobs/${p.id}` : `/jobs?filter=${p.id}`;
     const cls = p.id === normFilter ? 'pill pill-on' : 'pill';
     return `<a class="${cls}" href="${href}">${esc(p.label)} (${esc(p.bn)})</a>`;
   }).join('')}</nav>`;
@@ -483,9 +518,10 @@ export function renderJobsIndex(active: CircularSummary[], closed: CircularSumma
 <h2>সেক্টর অনুযায়ী চাকরির খবর ও ক্যারিয়ার গাইড (Related Jobs &amp; Guides)</h2>
 <p>আপনার পছন্দের সেক্টর ও পদের ধরন অনুযায়ী বাছাইকৃত সার্কুলার এবং আবেদন প্রস্তুতির গাইড:</p>
 <ul>
-<li><a href="/jobs?filter=govt">Govt &amp; Teletalk Job Circulars in Bangladesh (সরকারি ও টেলিটক নিয়োগ)</a></li>
-<li><a href="/jobs?filter=bank">Bank Job Circulars in Bangladesh (সরকারি ও প্রাইভেট ব্যাংক চাকরি)</a> · <a href="/templates/category/bank-job-cv">Bank Job CV Templates</a></li>
-<li><a href="/jobs?filter=ngo">NGO &amp; UN Development Jobs in Bangladesh (এনজিও ও আন্তর্জাতিক সংস্থা)</a></li>
+<li><a href="/jobs/govt">Govt &amp; Teletalk Job Circulars in Bangladesh (সরকারি ও টেলিটক নিয়োগ)</a></li>
+<li><a href="/jobs/bank">Bank Job Circulars in Bangladesh (সরকারি ও প্রাইভেট ব্যাংক চাকরি)</a> · <a href="/templates/category/bank-job-cv">Bank Job CV Templates</a></li>
+<li><a href="/jobs/ngo">NGO &amp; UN Development Jobs in Bangladesh (BRAC, UNICEF, UNDP)</a> · <a href="/blog/ngo-job-cv">NGO Job CV</a></li>
+<li><a href="/jobs/private">Private, Pharma &amp; Corporate Jobs (Square, Corporate BD)</a> · <a href="/free-cv-template">Free CV Templates</a></li>
 <li><a href="/jobs?filter=it">IT, Telecom &amp; Remote Jobs in Dhaka (আইটি, টেলিকম ও রিমোট চাকরি)</a> · <a href="/templates/category/it-engineering-cv">IT &amp; Engineering CV Templates</a></li>
 <li><a href="/jobs?filter=freshers">Freshers, Intern &amp; Trainee Job Circulars (ফ্রেশার ও স্নাতক চাকরি)</a> · <a href="/templates/category/fresher-cv">Fresher CV Format</a></li>
 <li><a href="/jobs?filter=dhaka">Latest Dhaka Job Circulars (ঢাকা ভিত্তিক চাকরির বিজ্ঞপ্তি)</a></li>
@@ -498,23 +534,23 @@ export function renderJobsIndex(active: CircularSummary[], closed: CircularSumma
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Verified Bangladesh Job Circulars (2026) | HereWeGrow</title>
-<meta name="description" content="যাচাইকৃত সরকারি, ব্যাংক, এনজিও, ফার্মা, হেলথকেয়ার ও প্রাইভেট চাকরির বিজ্ঞপ্তি, আবেদন গাইড ও ফ্রি সেক্টর অ্যালার্ট।" />
-<link rel="canonical" href="${SITE}/jobs" />
+<title>${esc(seo.title)}</title>
+<meta name="description" content="${esc(seo.description)}" />
+<link rel="canonical" href="${SITE}${canonicalPath}" />
 <style>${CSS}</style>
 </head>
 <body>
 ${SHELL_HEAD}
 <main>
-<nav class="crumbs"><a href="/">Home</a> / Jobs</nav>
-<h1>Verified Bangladesh Job Circulars (2026)</h1>
-<p>প্রতিটি চাকরির বিজ্ঞপ্তি অফিসিয়াল ওয়েবসাইট থেকে যাচাইকৃত—সাথে আবেদন পদ্ধতি, প্রয়োজনীয় দক্ষতা ও সিভি গাইড।</p>
+<nav class="crumbs"><a href="/">Home</a> / <a href="/jobs">Jobs</a>${isCategoryRoute && normFilter !== 'all' ? ` / ${esc(normFilter.toUpperCase())}` : ''}</nav>
+<h1>${esc(seo.h1)}</h1>
+<p>${esc(seo.intro)}</p>
 <div class="cta-row">
 <a class="cta" href="/account">প্রোফাইলে সাইন ইন করে জব অ্যালার্ট পান</a>
-<a class="cta-quiet" href="/job-circular-bangladesh#job-alerts">১১ সেক্টরের ফ্রি জব অ্যালার্ট</a>
-<a class="cta-quiet" href="/job-circular-bangladesh">অফিসিয়াল পোর্টাল ও বয়স ক্যালকুলেটর</a>
+<a class="cta-quiet" href="/free-cv-template">১৬টি ফ্রি চাকরির CV ডাউনলোড</a>
+<a class="cta-quiet" href="/tools/photo-signature-resizer">টেলিটক ৩০০×৩০০ ছবি রিসাইজার</a>
 </div>
-${renderJobShareAndMetrics('Verified Bangladesh Job Circulars (2026)', '/jobs')}
+${renderJobShareAndMetrics(seo.title, canonicalPath)}
 <h2>চলমান চাকরির বিজ্ঞপ্তি (Active Circulars)</h2>
 ${pillsHtml}
 ${activeHtml}
@@ -544,8 +580,10 @@ function renderJobShareAndMetrics(title: string, path: string): string {
 
 export function jobsSitemapXml(rows: Pick<CircularRow, 'slug' | 'updated_at'>[]): string {
   const last = rows.reduce((m, r) => (r.updated_at > m ? r.updated_at : m), Date.now());
+  const day = new Date(last).toISOString().slice(0, 10);
   const urls = [
-    `  <url><loc>${SITE}/jobs</loc><lastmod>${new Date(last).toISOString().slice(0, 10)}</lastmod><priority>0.9</priority></url>`,
+    `  <url><loc>${SITE}/jobs</loc><lastmod>${day}</lastmod><priority>0.9</priority></url>`,
+    ...['govt', 'ngo', 'bank', 'private'].map((c) => `  <url><loc>${SITE}/jobs/${c}</loc><lastmod>${day}</lastmod><priority>0.85</priority></url>`),
     ...rows.map((r) => `  <url><loc>${SITE}/jobs/${esc(r.slug)}</loc><lastmod>${new Date(r.updated_at).toISOString().slice(0, 10)}</lastmod><priority>0.8</priority></url>`),
   ].join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

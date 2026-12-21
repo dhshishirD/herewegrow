@@ -29,10 +29,12 @@ export async function handleLatestJobsApi(env: { DB?: D1Like }): Promise<Respons
   });
 }
 
-export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request): Promise<Response> {
+const HUB_CATEGORIES = new Set(['govt', 'ngo', 'bank', 'private']);
+
+export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request, categoryOverride?: string): Promise<Response> {
   if (!env.DB) return new Response('Service unavailable', { status: 503 });
   const today = bdTodayIso();
-  const filterKey = request ? (new URL(request.url).searchParams.get('filter') ?? 'all').trim() : 'all';
+  const filterKey = categoryOverride ?? (request ? (new URL(request.url).searchParams.get('filter') ?? 'all').trim() : 'all');
   const rows =
     (
       await env.DB.prepare(
@@ -43,7 +45,7 @@ export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request): P
 
   const active = rows.filter((r) => r.status === 'active' && (!r.deadline || r.deadline >= today));
   const closed = rows.filter((r) => r.status === 'closed' || (Boolean(r.deadline) && r.deadline < today)).slice(0, 24);
-  return new Response(renderJobsIndex(active, closed, filterKey), {
+  return new Response(renderJobsIndex(active, closed, filterKey, Boolean(categoryOverride)), {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   });
 }
@@ -51,6 +53,7 @@ export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request): P
 export async function serveCircularPage(env: { DB?: D1Like }, pathname: string): Promise<Response | null> {
   const slug = JOB_PATH.exec(pathname)?.[1];
   if (!slug || !env.DB) return null;
+  if (HUB_CATEGORIES.has(slug)) return serveJobsIndex(env, undefined, slug);
 
   const row = await env.DB.prepare(`SELECT * FROM circulars WHERE slug = ? AND status != 'draft'`).bind(slug).first<CircularRow>();
   if (!row) return null;

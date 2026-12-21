@@ -5,14 +5,15 @@ slug: career-objective-for-freshers
 publishDate: 2026-12-07
 author: দেলোয়ার হাসান শিশির
 primaryKeyword: career objective for cv for fresher
-secondaryKeywords: [career objective for resume for fresher, simple objective for resume for fresher, objective for resume, resume objective examples, cv objective examples, curriculum vitae objective example]
-metaTitle: "ফ্রেশারদের Career Objective: ২০টি নমুনা"
-metaDescription: "Career objective for CV for fresher কীভাবে লিখবেন? পদভেদে ২০টি নমুনা, লেখার সূত্র ও ভুলসহ ধাপে ধাপে গাইড। কপি না করে নিজের মতো সাজান।"
+secondaryKeywords: [career objective meaning in bengali, ক্যারিয়ার অবজেক্টিভ কি, career objective for resume for fresher, simple objective for resume for fresher, objective for resume, resume objective examples, cv objective examples]
+metaTitle: "Career Objective Meaning in Bengali & ২০টি নমুনা (ফ্রেশার CV ২০২৬)"
+metaDescription: "Career objective meaning in Bengali (ক্যারিয়ার অবজেক্টিভ কী) ও ফ্রেশারদের CV-র জন্য ২০টি কপি-রেডি নমুনা, ৩-অংশের সূত্র ও ফ্রি Fresher CV Word (.docx)।"
 cta: Builder
 ---
-<!-- H1 (পেজে দেখানোর সুপারিশ): ফ্রেশারদের Career Objective: CV-র জন্য ২০টি নমুনা ও লেখার সূত্র -->
 
-**সংক্ষেপে উত্তর:** ফ্রেশারের career objective হলো CV-র শুরুতে দুই-তিন লাইনের একটি ছোট লেখা, যেখানে আপনি বলেন আপনি কী পড়েছেন, কোন দক্ষতা আছে এবং কোন ধরনের কাজে আগ্রহী। ভালো objective নির্দিষ্ট হয়: পদের ধরন, একটি-দুটি দক্ষতা ও শেখার আগ্রহ, কিন্তু "একটি ভালো কোম্পানিতে চাকরি চাই" ধরনের ফাঁকা কথা নয়।
+**সংক্ষেপে উত্তর (Career Objective Meaning in Bengali):** **Career Objective (ক্যারিয়ার অবজেক্টিভ / কর্মলক্ষ্য)** হলো CV-র শুরুতে ২–৩ লাইনের একটি সংক্ষিপ্ত বিবৃতি, যেখানে আপনি বলেন আপনি কী পড়েছেন, আপনার কোন দক্ষতা আছে এবং কোন পদে কাজ করতে চান। ভালো objective নির্দিষ্ট হয়: পদের নাম, ১–২টি দক্ষতা ও শেখার আগ্রহ—"একটি ভালো কোম্পানিতে চাকরি চাই" ধরনের ফাঁকা কথা নয়।
+
+> **দ্রুত শুরু করুন:** [ফ্রেশারদের ফ্রি Word (.docx) CV ডাউনলোড করুন →](/free-cv-template#fresher-cv) · [ফোনে ফ্রি CV বানান →](/builder)
 
 ফ্রেশারদের সবচেয়ে বড় সমস্যা হলো অভিজ্ঞতার ঘরটা ফাঁকা। তখন career objective বা Profile ওই ফাঁক অনেকটা পূরণ করতে পারে, কারণ এটাই CV-র প্রথম লাইন, যা নিয়োগকারী পড়েন। এই লেখায় আপনি পাবেন লেখার একটি সহজ সূত্র, বিভিন্ন পদের জন্য ২০টি কাল্পনিক নমুনা এবং কোন ভুলগুলো এড়াবেন।
 

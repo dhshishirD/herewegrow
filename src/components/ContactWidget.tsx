@@ -6,7 +6,7 @@ import { CONTACT_DETAILS } from '../../shared/trustPages';
 import { useLang } from '../lib/lang';
 import { setPageMeta } from '../lib/seo';
 import { Link, usePath } from '../lib/router';
-import { track, tracker } from '../lib/track';
+import { gaEvent, track, tracker } from '../lib/track';
 import { whatsappLink } from '../lib/whatsapp';
 
 const FIELD_ERRORS: Record<string, { en: string; bn: string }> = {
@@ -44,6 +44,7 @@ export function ContactForm() {
       });
       if (res.ok) {
         track('contact_submit');
+        gaEvent('lead_or_order_submit', { kind: 'contact' });
         setResult({ kind: 'sent' });
       } else {
         const b = (await res.json().catch(() => ({}))) as { errors?: unknown };
@@ -118,7 +119,7 @@ export function ContactWidget() {
 
   return (
     <>
-      <button type="button" className={`no-print btn btn-primary fixed bottom-4 left-4 z-30 shadow-lg ${path.startsWith('/builder') ? 'max-md:!min-h-9 max-md:!px-3 max-md:bottom-3 max-md:left-3 max-md:text-sm' : ''}`} onClick={() => setOpen(true)}>
+      <button type="button" className="no-print btn btn-primary fixed bottom-4 left-4 z-30 shadow-lg max-md:!min-h-9 max-md:!px-3 max-md:bottom-2.5 max-md:left-2.5 max-md:rounded-full max-md:text-xs max-md:opacity-95" onClick={() => setOpen(true)}>
         {t({ en: 'Message us', bn: 'মেসেজ করুন' })}
       </button>
       {open && (

@@ -207,7 +207,7 @@ function Classic({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
   return (
     <div className="cv-page cv-pad" style={{ ...PAGE, padding: `${my(46)} ${mx(56)}` }}>
       <header className="cv-keep" style={{ textAlign: 'center' }}>
-        <h1 style={{ fontFamily: SERIF, fontSize: 27, fontWeight: 650, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h1>
+        <h2 style={{ fontFamily: SERIF, fontSize: 27, fontWeight: 650, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h2>
         {d.headline && <p style={{ margin: '2px 0 0', fontSize: 14, color: accent, fontWeight: 600 }}>{d.headline}</p>}
         <p style={{ margin: '6px 0 0', color: GREY }}>{contactLine(d).join('  |  ')}</p>
       </header>
@@ -259,12 +259,12 @@ function Modern({ d, accent, L, side }: { d: CvData; accent: string; L: Labels; 
           </p>
         ))}</>)}
       </aside>
-      <main className="cv-pad" style={{ padding: `${my(44)} ${mx(40)}` }}>
-        <h1 style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 700, margin: 0, color: '#111827', lineHeight: 1.1 }}>{d.name || 'Your Name'}</h1>
+      <div className="cv-pad" style={{ padding: `${my(44)} ${mx(40)}` }}>
+        <h2 style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 700, margin: 0, color: '#111827', lineHeight: 1.1 }}>{d.name || 'Your Name'}</h2>
         {d.headline && <p style={{ margin: '6px 0 0', fontSize: 15, color: accent, fontWeight: 600 }}>{d.headline}</p>}
         {!d.hidden.includes('summary') && d.summary && <p style={{ margin: '14px 0 0', color: '#374151' }}>{d.summary}</p>}
         {d.order.filter((k) => !['summary', 'skills', 'personal', 'references'].includes(k)).map((k) => <Section key={k} k={k} d={d} L={L} T={T} />)}
-      </main>
+      </div>
     </div>
   );
 }
@@ -286,7 +286,7 @@ function Executive({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
       <header className="cv-keep" style={{ borderTop: `10px solid ${accent}`, padding: `${my(34)} ${mx(56)} 18px`, display: 'flex', gap: 24, alignItems: 'center', borderBottom: '1px solid #e5e7eb' }}>
         {d.photo && <img src={d.photo} alt="" style={{ width: 96, height: 112, objectFit: 'cover', borderRadius: 6 }} />}
         <div style={{ flex: 1 }}>
-          <h1 style={{ fontFamily: SERIF, fontSize: 32, fontWeight: 600, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h1>
+          <h2 style={{ fontFamily: SERIF, fontSize: 32, fontWeight: 600, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h2>
           {d.headline && <p style={{ margin: '4px 0 0', fontSize: 14, color: '#374151', letterSpacing: '0.02em' }}>{d.headline}</p>}
           <p style={{ margin: '8px 0 0', color: GREY }}>{contactLine(d).join('   ·   ')}</p>
         </div>
@@ -323,7 +323,7 @@ function Elegant({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
     <div className="cv-page" style={PAGE}>
       <header className="cv-keep" style={{ background: accent, color: '#fff', padding: `${my(38)} ${mx(56)} 30px`, display: 'flex', gap: 26, alignItems: 'center' }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <h1 style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 600, margin: 0, lineHeight: 1.1, letterSpacing: '0.01em' }}>{d.name || 'Your Name'}</h1>
+          <h2 style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 600, margin: 0, lineHeight: 1.1, letterSpacing: '0.01em' }}>{d.name || 'Your Name'}</h2>
           {d.headline && <p style={{ margin: '6px 0 0', fontSize: 14.5, opacity: 0.92, letterSpacing: '0.04em' }}>{d.headline}</p>}
           <p style={{ margin: '12px 0 0', fontSize: 12, opacity: 0.88 }}>{contactLine(d).join('   ·   ')}</p>
         </div>
@@ -361,7 +361,7 @@ function Minimal({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
   return (
     <div className="cv-page cv-pad" style={{ ...PAGE, padding: `${my(56)} ${mx(60)} ${my(44)}` }}>
       <header className="cv-keep" style={{ marginBottom: 26 }}>
-        <h1 style={{ fontFamily: 'inherit', fontSize: 34, fontWeight: 300, letterSpacing: '-0.02em', margin: 0, color: '#111827', lineHeight: 1.05 }}>{d.name || 'Your Name'}</h1>
+        <h2 style={{ fontFamily: 'inherit', fontSize: 34, fontWeight: 300, letterSpacing: '-0.02em', margin: 0, color: '#111827', lineHeight: 1.05 }}>{d.name || 'Your Name'}</h2>
         {d.headline && <p style={{ margin: '8px 0 0', fontSize: 14, color: accent, fontWeight: 600, letterSpacing: '0.02em' }}>{d.headline}</p>}
         <p style={{ margin: '12px 0 0', color: GREY, fontSize: 12 }}>{contactLine(d).join('   /   ')}</p>
       </header>
@@ -412,7 +412,7 @@ function Timeline({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
       <header className="cv-keep" style={{ display: 'flex', gap: 22, alignItems: 'center', paddingBottom: 18, borderBottom: `3px solid ${accent}` }}>
         {d.photo && <img src={d.photo} alt="" style={{ width: 96, height: 96, borderRadius: 18, objectFit: 'cover' }} />}
         <div style={{ flex: 1, minWidth: 0 }}>
-          <h1 style={{ fontFamily: SERIF, fontSize: 32, fontWeight: 650, margin: 0, color: '#111827', lineHeight: 1.1 }}>{d.name || 'Your Name'}</h1>
+          <h2 style={{ fontFamily: SERIF, fontSize: 32, fontWeight: 650, margin: 0, color: '#111827', lineHeight: 1.1 }}>{d.name || 'Your Name'}</h2>
           {d.headline && <p style={{ margin: '5px 0 0', fontSize: 14.5, color: accent, fontWeight: 600 }}>{d.headline}</p>}
           <p style={{ margin: '8px 0 0', color: GREY }}>{contactLine(d).join('   ·   ')}</p>
         </div>
@@ -450,12 +450,12 @@ function Corporate({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
   return (
     <div className="cv-page" style={{ ...PAGE, display: 'grid', gridTemplateColumns: '1fr 236px' }}>
       <div className="cv-sidebar-bg cv-sidebar-right" style={{ background: tint, width: 236 }} />
-      <main className="cv-pad" style={{ padding: `${my(46)} ${mx(34)} ${my(40)} ${mx(52)}` }}>
-        <h1 style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 650, margin: 0, color: '#111827', lineHeight: 1.1 }}>{d.name || 'Your Name'}</h1>
+      <div className="cv-pad" style={{ padding: `${my(46)} ${mx(34)} ${my(40)} ${mx(52)}` }}>
+        <h2 style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 650, margin: 0, color: '#111827', lineHeight: 1.1 }}>{d.name || 'Your Name'}</h2>
         {d.headline && <p style={{ margin: '6px 0 0', fontSize: 14.5, color: accent, fontWeight: 600 }}>{d.headline}</p>}
         {!d.hidden.includes('summary') && d.summary && <p style={{ margin: '14px 0 0', color: '#374151' }}>{d.summary}</p>}
         {d.order.filter((k) => !['summary', 'skills', 'personal'].includes(k)).map((k) => <Section key={k} k={k} d={d} L={L} T={T} />)}
-      </main>
+      </div>
       <aside className="cv-pad" style={{ background: tint, padding: `${my(46)} 24px ${my(40)}`, position: 'relative', zIndex: 1 }}>
         {d.photo && <img src={d.photo} alt="" style={{ width: 120, height: 136, borderRadius: 8, objectFit: 'cover', display: 'block', margin: '0 auto 6px' }} />}
         <Side>{L.contact}</Side>
@@ -504,12 +504,12 @@ function Pulse({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
   const showRefs = !d.hidden.includes('references') && d.references.length > 0;
   return (
     <div className="cv-page" style={{ ...PAGE, display: 'grid', gridTemplateColumns: '1fr 236px' }}>
-      <main className="cv-pad" style={{ padding: `${my(40)} 30px ${my(40)} ${mx(44)}` }}>
-        <h1 style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 750, margin: 0, color: '#111827', lineHeight: 1.05 }}>{d.name || 'Your Name'}</h1>
+      <div className="cv-pad" style={{ padding: `${my(40)} 30px ${my(40)} ${mx(44)}` }}>
+        <h2 style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 750, margin: 0, color: '#111827', lineHeight: 1.05 }}>{d.name || 'Your Name'}</h2>
         {d.headline && <p style={{ margin: '6px 0 0', fontSize: 15, color: accent, fontWeight: 650 }}>{d.headline}</p>}
         {!d.hidden.includes('summary') && d.summary && <p style={{ margin: '14px 0 0', color: '#374151' }}>{d.summary}</p>}
         {d.order.filter((k) => !['summary', 'skills', 'personal', 'references'].includes(k)).map((k) => <Section key={k} k={k} d={d} L={L} T={T} />)}
-      </main>
+      </div>
       <aside className="cv-pad" style={{ background: `${accent}10`, borderLeft: `3px solid ${accent}`, padding: `${my(40)} 22px` }}>
         {d.photo && <img src={d.photo} alt="" style={{ width: 120, height: 120, borderRadius: 14, objectFit: 'cover', display: 'block', margin: '0 0 6px' }} />}
         <Side>{L.contact}</Side>
@@ -552,7 +552,7 @@ function Bold({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
     <div className="cv-page" style={{ ...PAGE, boxShadow: `inset 14px 0 0 ${accent}` }}>
       <header className="cv-keep" style={{ padding: `${my(40)} ${mx(48)} 6px ${mx(58)}`, display: 'flex', gap: 24, alignItems: 'center' }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <h1 style={{ fontFamily: SERIF, fontSize: 36, fontWeight: 800, margin: 0, color: '#111827', lineHeight: 1.05, letterSpacing: '0.02em', textTransform: 'uppercase' }}>{d.name || 'Your Name'}</h1>
+          <h2 style={{ fontFamily: SERIF, fontSize: 36, fontWeight: 800, margin: 0, color: '#111827', lineHeight: 1.05, letterSpacing: '0.02em', textTransform: 'uppercase' }}>{d.name || 'Your Name'}</h2>
           {d.headline && <p style={{ margin: '7px 0 0', fontSize: 15, color: accent, fontWeight: 700 }}>{d.headline}</p>}
           <p style={{ margin: '10px 0 0', color: GREY, fontSize: 12 }}>{contactLine(d).join('   |   ')}</p>
         </div>
@@ -590,7 +590,7 @@ function Fresher({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
     <div className="cv-page" style={PAGE}>
       <header className="cv-keep" style={{ padding: `${my(36)} ${mx(50)} 0`, textAlign: 'center' }}>
         {d.photo && <img src={d.photo} alt="" style={{ width: 96, height: 96, borderRadius: '50%', objectFit: 'cover', margin: '0 auto 8px', display: 'block' }} />}
-        <h1 style={{ fontFamily: SERIF, fontSize: 32, fontWeight: 700, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h1>
+        <h2 style={{ fontFamily: SERIF, fontSize: 32, fontWeight: 700, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h2>
         {d.headline && <p style={{ margin: '4px 0 0', fontSize: 14.5, color: accent, fontWeight: 650 }}>{d.headline}</p>}
         <p style={{ margin: '8px 0 0', color: GREY, fontSize: 12 }}>{contactLine(d).join('   ·   ')}</p>
         {showSkills && <div style={{ marginTop: 12, display: 'flex', justifyContent: 'center' }}><Pills items={list(d.skills).slice(0, 10)} accent={accent} solid /></div>}
@@ -627,7 +627,7 @@ function Banner({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
   return (
     <div className="cv-page" style={PAGE}>
       <header className="cv-keep" style={{ background: accent, color: '#fff', padding: `${my(40)} ${mx(40)} 34px 290px`, minHeight: 150, boxSizing: 'border-box' }}>
-        <h1 style={{ fontFamily: SERIF, fontSize: 36, fontWeight: 600, margin: 0, lineHeight: 1.1 }}>{d.name || 'Your Name'}</h1>
+        <h2 style={{ fontFamily: SERIF, fontSize: 36, fontWeight: 600, margin: 0, lineHeight: 1.1 }}>{d.name || 'Your Name'}</h2>
         {d.headline && <p style={{ margin: '8px 0 0', fontSize: 15, opacity: 0.92, letterSpacing: '0.03em' }}>{d.headline}</p>}
       </header>
       <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr' }}>
@@ -645,9 +645,9 @@ function Banner({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
             </p>
           ))}</>)}
         </aside>
-        <main className="cv-pad" style={{ padding: `${my(14)} ${mx(40)} 0 ${mx(20)}` }}>
+        <div className="cv-pad" style={{ padding: `${my(14)} ${mx(40)} 0 ${mx(20)}` }}>
           {d.order.filter((k) => !['skills', 'personal', 'references'].includes(k)).map((k) => <Section key={k} k={k} d={d} L={L} T={T} />)}
-        </main>
+        </div>
       </div>
     </div>
   );
@@ -677,7 +677,7 @@ function Bars({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 22, paddingBottom: 12, borderBottom: '3px solid #111827' }}>
           {d.photo && <img src={d.photo} alt="" style={{ width: 104, height: 104, borderRadius: '50%', objectFit: 'cover', border: `3px solid ${accent}` }} />}
           <div style={{ minWidth: 0 }}>
-            <h1 style={{ fontFamily: 'inherit', fontSize: 24, fontWeight: 700, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h1>
+            <h2 style={{ fontFamily: 'inherit', fontSize: 24, fontWeight: 700, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h2>
             <p style={{ margin: '4px 0 0', fontSize: 12 }}>{contactLine(d).join('   |   ')}</p>
           </div>
         </div>
@@ -739,7 +739,7 @@ function Ascent({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 22 }}>
           {d.photo && <img src={d.photo} alt="" style={{ width: 104, height: 104, borderRadius: '50%', objectFit: 'cover', border: `3px solid ${GOLD}`, flexShrink: 0, background: '#fff' }} />}
           <div style={{ minWidth: 0 }}>
-            <h1 style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 650, margin: 0, lineHeight: 1.1 }}>{d.name || 'Your Name'}</h1>
+            <h2 style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 650, margin: 0, lineHeight: 1.1 }}>{d.name || 'Your Name'}</h2>
             {d.headline && <p style={{ margin: '6px 0 0', fontSize: 13.5, letterSpacing: '0.04em', opacity: 0.92 }}>{d.headline}</p>}
             <p style={{ margin: '8px 0 0', fontSize: 11.5, opacity: 0.85 }}>{contactLine(d).join('   ·   ')}</p>
           </div>
@@ -795,18 +795,18 @@ function Care({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 22 }}>
           {d.photo && <img src={d.photo} alt="" style={{ width: 104, height: 104, borderRadius: '50%', objectFit: 'cover', border: '4px solid #fff', flexShrink: 0, background: '#fff' }} />}
           <div style={{ minWidth: 0 }}>
-            <h1 style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 650, margin: 0, lineHeight: 1.1 }}>{d.name || 'Your Name'}</h1>
+            <h2 style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 650, margin: 0, lineHeight: 1.1 }}>{d.name || 'Your Name'}</h2>
             {d.headline && <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.95, letterSpacing: '0.03em' }}>{d.headline}</p>}
             <p style={{ margin: '8px 0 0', fontSize: 11.5, opacity: 0.9 }}>{contactLine(d).join('   ·   ')}</p>
           </div>
         </div>
       </header>
       <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 232px' }}>
-        <main className="cv-pad" style={{ padding: `${my(8)} ${mx(30)} ${my(36)} ${mx(44)}` }}>
+        <div className="cv-pad" style={{ padding: `${my(8)} ${mx(30)} ${my(36)} ${mx(44)}` }}>
           {!d.hidden.includes('summary') && d.summary && <T.Title>{L.profile}</T.Title>}
           {!d.hidden.includes('summary') && d.summary && <p style={{ margin: 0 }}>{d.summary}</p>}
           {d.order.filter((k) => !['summary', 'skills', 'personal', 'references'].includes(k)).map((k) => <Section key={k} k={k} d={d} L={L} T={T} />)}
-        </main>
+        </div>
         <aside className="cv-pad" style={{ background: tint, padding: `${my(14)} 22px ${my(36)}` }}>
           {showSkills && d.skills && (<><Side>{L.skills}</Side><ul style={{ margin: 0, paddingLeft: 16, listStyle: 'disc' }}>{list(d.skills).map((s) => <li key={s} style={{ marginBottom: 3 }}>{s}</li>)}</ul></>)}
           {showSkills && d.languages && (<><Side>{L.languages}</Side><p style={{ margin: 0 }}>{d.languages}</p></>)}
@@ -855,7 +855,7 @@ function Journey({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 22 }}>
           {d.photo && <img src={d.photo} alt="" style={{ width: 104, height: 104, borderRadius: '50%', objectFit: 'cover', border: `4px solid ${GOLD}`, flexShrink: 0, background: '#fff' }} />}
           <div style={{ minWidth: 0 }}>
-            <h1 style={{ fontFamily: SERIF, fontSize: 32, fontWeight: 700, margin: 0, lineHeight: 1.1 }}>{d.name || 'Your Name'}</h1>
+            <h2 style={{ fontFamily: SERIF, fontSize: 32, fontWeight: 700, margin: 0, lineHeight: 1.1 }}>{d.name || 'Your Name'}</h2>
             {d.headline && <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.95 }}>{d.headline}</p>}
             <p style={{ margin: '8px 0 0', fontSize: 11.5, opacity: 0.9 }}>{contactLine(d).join('   ·   ')}</p>
           </div>
@@ -877,9 +877,9 @@ function Journey({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
         </div>
       )}
       <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 232px' }}>
-        <main className="cv-pad" style={{ padding: `${my(6)} ${mx(30)} ${my(36)} ${mx(44)}` }}>
+        <div className="cv-pad" style={{ padding: `${my(6)} ${mx(30)} ${my(36)} ${mx(44)}` }}>
           {d.order.filter((k) => !['skills', 'personal', 'references'].includes(k)).map((k) => <Section key={k} k={k} d={d} L={L} T={T} />)}
-        </main>
+        </div>
         <aside className="cv-pad" style={{ background: `${accent}10`, padding: `${my(10)} 22px ${my(36)}` }}>
           {showSkills && d.skills && (<><Side>{L.skills}</Side><Pills items={list(d.skills)} accent={accent} /></>)}
           {showSkills && d.languages && (<><Side>{L.languages}</Side><p style={{ margin: 0 }}>{d.languages}</p></>)}
@@ -928,7 +928,7 @@ function Terminal({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
             {d.photo && <img src={d.photo} alt="" style={{ width: 96, height: 96, borderRadius: '50%', objectFit: 'cover', border: `3px solid ${hi}`, boxShadow: `0 0 14px ${accent}`, flexShrink: 0, background: '#fff' }} />}
             <div style={{ minWidth: 0, fontFamily: MONO }}>
               <p style={{ margin: 0, fontSize: 11, color: hi }}>$ whoami</p>
-              <h1 style={{ fontFamily: MONO, fontSize: 28, fontWeight: 800, margin: '2px 0 0', color: '#fff', lineHeight: 1.1 }}>{d.name || 'Your Name'}</h1>
+              <h2 style={{ fontFamily: MONO, fontSize: 28, fontWeight: 800, margin: '2px 0 0', color: '#fff', lineHeight: 1.1 }}>{d.name || 'Your Name'}</h2>
               {d.headline && <p style={{ margin: '5px 0 0', fontSize: 12.5, color: hi }}>{'> '}{d.headline}</p>}
               <p style={{ margin: '8px 0 0', fontSize: 10.5, opacity: 0.85 }}>{contactLine(d).join('  |  ')}</p>
             </div>
@@ -936,11 +936,11 @@ function Terminal({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
         </div>
       </header>
       <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 224px', marginTop: 14 }}>
-        <main className="cv-pad" style={{ padding: `${my(2)} ${mx(26)} ${my(34)} ${mx(36)}` }}>
+        <div className="cv-pad" style={{ padding: `${my(2)} ${mx(26)} ${my(34)} ${mx(36)}` }}>
           {!d.hidden.includes('summary') && d.summary && <T.Title>{L.profile}</T.Title>}
           {!d.hidden.includes('summary') && d.summary && <p style={{ margin: 0 }}>{d.summary}</p>}
           {d.order.filter((k) => !['summary', 'skills', 'personal', 'references'].includes(k)).map((k) => <Section key={k} k={k} d={d} L={L} T={T} />)}
-        </main>
+        </div>
         <aside className="cv-pad" style={{ background: DARK, color: '#e5e7eb', borderRadius: '10px 0 0 10px', padding: `${my(8)} 20px ${my(34)}` }}>
           {showSkills && d.skills && (<><Side>{L.skills}</Side><div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px 6px' }}>{list(d.skills).map((s) => <span key={s} style={{ fontFamily: MONO, fontSize: 10.5, padding: '2px 8px', borderRadius: 4, border: `1px solid ${accent}`, color: hi, background: `${accent}22` }}>{s}</span>)}</div></>)}
           {showSkills && d.languages && (<><Side>{L.languages}</Side><p style={{ margin: 0 }}>{d.languages}</p></>)}
@@ -1056,7 +1056,7 @@ function Styled({ d, accent, L, look }: { d: CvData; accent: string; L: Labels; 
   ) : null;
   const text = (
     <div style={{ minWidth: 0, flex: 1 }}>
-      <h1 style={{ fontFamily: font, fontSize: 31, fontWeight: 700, margin: 0, lineHeight: 1.1, color: fg }}>{d.name || 'Your Name'}</h1>
+      <h2 style={{ fontFamily: font, fontSize: 31, fontWeight: 700, margin: 0, lineHeight: 1.1, color: fg }}>{d.name || 'Your Name'}</h2>
       {d.headline && <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.95, letterSpacing: '0.03em', color: k.fg ? accent : fg, fontWeight: k.fg ? 600 : 400 }}>{d.headline}</p>}
       <p style={{ margin: '8px 0 0', fontSize: 11.5, opacity: 0.9, color: k.fg ?? fg }}>{contactLine(d).join('   ·   ')}</p>
     </div>
@@ -1072,7 +1072,7 @@ function Styled({ d, accent, L, look }: { d: CvData; accent: string; L: Labels; 
         </div>
       </header>
       <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 232px' }}>
-        <main className="cv-pad" style={{ padding: `${my(8)} ${mx(30)} ${my(36)} ${mx(44)}` }}>
+        <div className="cv-pad" style={{ padding: `${my(8)} ${mx(30)} ${my(36)} ${mx(44)}` }}>
           {passport && (
     <div className="cv-keep" style={{ margin: '-34px 0 4px', position: 'relative', flexShrink: 0, background: '#fff', borderRadius: 10, boxShadow: '0 2px 12px rgba(30,41,59,0.18)', padding: '10px 18px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px 14px', border: '1px solid #e8e0c4' }}>
       {personal.map(([a, b]) => (
@@ -1081,7 +1081,7 @@ function Styled({ d, accent, L, look }: { d: CvData; accent: string; L: Labels; 
     </div>
   )}
           {d.order.filter((x) => !['skills', 'references', 'personal'].includes(x)).map((x) => <Section key={x} k={x} d={d} L={L} T={T} />)}
-        </main>
+        </div>
         <aside className="cv-pad" style={{ background: k.panel(accent), padding: `${my(12)} 22px ${my(36)}` }}>
           {showSkills && d.skills && (<><Side>{L.skills}</Side>{k.pills ? <Pills items={list(d.skills)} accent={accent} /> : <ul style={{ margin: 0, paddingLeft: 16, listStyle: 'disc' }}>{list(d.skills).map((s) => <li key={s}>{s}</li>)}</ul>}</>)}
           {showSkills && d.languages && (<><Side>{L.languages}</Side><p style={{ margin: 0 }}>{d.languages}</p></>)}
@@ -1168,7 +1168,7 @@ function Europass({ d, accent, L }: { d: CvData; accent: string; L: Labels }) {
       <header className="cv-keep" style={{ display: 'flex', gap: 18, alignItems: 'center', borderBottom: `3px solid ${accent}`, paddingBottom: 12 }}>
         {d.photo && <img src={d.photo} alt="" style={{ width: 84, height: 84, borderRadius: 4, objectFit: 'cover', flexShrink: 0 }} />}
         <div style={{ minWidth: 0, flex: 1 }}>
-          <h1 style={{ fontFamily: SERIF, fontSize: 27, fontWeight: 650, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h1>
+          <h2 style={{ fontFamily: SERIF, fontSize: 27, fontWeight: 650, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h2>
           {d.headline && <p style={{ margin: '2px 0 0', fontSize: 14, color: accent, fontWeight: 600 }}>{d.headline}</p>}
           <p style={{ margin: '6px 0 0', color: GREY }}>{contactLine(d).join('  |  ')}</p>
         </div>
@@ -1204,7 +1204,7 @@ function HigherStudy({ d, accent, L }: { d: CvData; accent: string; L: Labels })
       <header className="cv-keep" style={{ display: 'flex', gap: 16, alignItems: 'center', borderBottom: `2px solid ${accent}`, paddingBottom: 10 }}>
         {d.photo && <img src={d.photo} alt="" style={{ width: 80, height: 80, borderRadius: 3, objectFit: 'cover', flexShrink: 0 }} />}
         <div style={{ minWidth: 0, flex: 1 }}>
-          <h1 style={{ fontFamily: 'inherit', fontSize: 26, fontWeight: 700, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h1>
+          <h2 style={{ fontFamily: 'inherit', fontSize: 26, fontWeight: 700, margin: 0, color: '#111827' }}>{d.name || 'Your Name'}</h2>
           {d.headline && <p style={{ margin: '1px 0 0', color: accent, fontWeight: 600 }}>{d.headline}</p>}
           <p style={{ margin: '4px 0 0', color: GREY }}>{contactLine(d).join('  |  ')}</p>
         </div>

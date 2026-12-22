@@ -10,7 +10,7 @@ import { analyzeCv, type Analysis } from '../lib/cvAnalysis';
 import { num, taka, useLang } from '../lib/lang';
 import { navigate } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
-import { track } from '../lib/track';
+import { gaEvent, track } from '../lib/track';
 
 type Mode = 'pdf' | 'text';
 
@@ -61,6 +61,7 @@ export function CvChecker() {
       setCvText(text);
       setResult(r);
       track('checker_score', { score: r.score });
+      gaEvent('tool_complete', { tool: 'cv_checker', score: r.score });
     } catch {
       setError(t({ en: 'This PDF could not be read. It may be password-protected. Try pasting the text instead.', bn: 'PDF-টি পড়া যায়নি। হয়তো পাসওয়ার্ড দেওয়া। টেক্সট পেস্ট করে চেষ্টা করুন।' }));
     }
@@ -78,6 +79,7 @@ export function CvChecker() {
     setCvText(pasted);
     setResult(r);
     track('checker_score', { score: r.score });
+    gaEvent('tool_complete', { tool: 'cv_checker', score: r.score });
   };
 
   const runExample = () => {

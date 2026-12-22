@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BlockView, FaqView, Foot, LINK } from '../components/seo/Blocks';
 import { StickyBar } from '../components/seo/StickyBar';
 import { JobAlertCard } from '../components/JobAlertCard';
+import { CareerServiceCard } from '../components/CareerServiceCard';
 import { ShareBar } from '../components/ShareBar';
 import { useCounters } from '../lib/counters';
 import { Link } from '../lib/router';
@@ -206,6 +207,8 @@ export function JobCircularsPage() {
 
         {/* Job Alert Subscription */}
         <JobAlertCard defaultSector="all" />
+
+        <CareerServiceCard context="Bangladesh Job Circulars Hub" where="job_circulars" />
 
         {/* Sector Application Kits */}
         <section id="kits" className="space-y-4">

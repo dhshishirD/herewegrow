@@ -11,6 +11,10 @@ export function PageTracker() {
   const isAdmin = !!user?.isAdmin;
 
   useEffect(() => {
+    if (path.startsWith('/admin')) {
+      tracker.disable();
+      return;
+    }
     tracker.pageview(path);
   }, [path]);
 

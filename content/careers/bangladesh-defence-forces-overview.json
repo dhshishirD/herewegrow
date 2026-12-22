@@ -1,0 +1,262 @@
+{
+  "slug": "bangladesh-defence-forces-overview",
+  "title_en": "Bangladesh Defence & Security Forces: Career Overview",
+  "title_bn": "বাংলাদেশ সশস্ত্র বাহিনী ও নিরাপত্তা বাহিনী ক্যারিয়ার গাইড",
+  "field": "Defence & Security Forces",
+  "seo_title": "BD Defence & Security Careers: Army, Navy, Air, BGB, Police",
+  "seo_desc": "Compare Bangladesh Army, Navy, Air Force, BGB, Ansar, Coast Guard & BCS Police: equivalent ranks (ADC, SP, Major, DC), pay grades, height & portals.",
+  "summary": "Bangladesh's defence and internal security forces—Army, Navy, Air Force, Border Guard Bangladesh (BGB), Bangladesh Ansar & VDP, Coast Guard and BCS Police—recruit thousands of officers, soldiers, sailors and airmen every year. This hub compares every force side by side: commissioned officer (ISSB/BCS) vs non-commissioned routes, minimum height and education rules, training academies, pay scales, allowances and official portals.",
+  "salary": {
+    "entry": "BDT 21,400 - 46,200 basic per month (Sainik/Sepoy/Sailor entry vs 2nd Lt / Grade 9 officer), plus rations and allowances",
+    "mid": "BDT 58,000 - 1,00,000 basic per month (Captain / Major / Lt Commander / Squadron Leader / Additional SP)",
+    "senior": "BDT 1,32,000 - 1,72,000 basic per month (Brigadier General to Service Chiefs / IGP)",
+    "note": "Checked 22 Dec 2026. Figures reflect published Armed Forces & 9th National Pay Scale summaries; verify active gazettes and official circulars.",
+    "checked": "22 Dec 2026"
+  },
+  "benefits": [
+    "Structured national pay scale with automatic annual increments, rations, uniform and kit allowances",
+    "Full medical care at Combined Military Hospitals (CMH) or force hospitals for members and dependents",
+    "Government accommodation or house rent allowance, subsidized education and canteen facilities",
+    "Clear rank ladder from entry soldier/officer up to senior command and pension benefits",
+    "UN Peacekeeping mission opportunities (especially Army, Navy, Air Force and Police) with foreign allowances",
+    "National pride, discipline, leadership training and lifelong camaraderie"
+  ],
+  "companies": [
+    "Bangladesh Army (Ministry of Defence — BMA Bhatiary & Sainik centres)",
+    "Bangladesh Air Force (Ministry of Defence — BAF Academy Jashore & Recruits School)",
+    "Bangladesh Navy (Ministry of Defence — BNA Patenga & BNS Sher-e-Bangla)",
+    "Border Guard Bangladesh (BGB — Ministry of Home Affairs, Baitul Izzat Satkania)",
+    "Bangladesh Ansar & VDP (Ministry of Home Affairs — Safipur Academy, Gazipur)",
+    "Bangladesh Coast Guard (Ministry of Home Affairs — Maritime & Coastal Security)",
+    "Bangladesh Police & BCS Police / Ansar Cadres (BPSC & Ministry of Home Affairs)"
+  ],
+  "season": [
+    "Bangladesh Army BMA Long Course circulars usually open twice a year (spring and autumn); Sainik batches run annually",
+    "Bangladesh Air Force Officer Cadet (BAFA) and Airmen intakes open twice yearly on joinairforce.baf.mil.bd",
+    "Bangladesh Navy Officer Cadet (BNA) and Sailor (A/B batches) run twice a year on joinnavy.navy.mil.bd",
+    "BGB Sepoy (GD & Technical) circulars are announced periodically via official newspapers and Teletalk SMS",
+    "BCS Police and BCS Ansar officer posts follow the BPSC general BCS calendar (usually November)"
+  ],
+  "skills": [
+    {
+      "name": "Physical fitness, stamina and swimming",
+      "level": "Core",
+      "tag": "physical"
+    },
+    {
+      "name": "Medical fitness (vision, chest, BMI, flat-foot free)",
+      "level": "Core",
+      "tag": "medical"
+    },
+    {
+      "name": "Discipline, integrity and chain-of-command respect",
+      "level": "Core",
+      "tag": "ethics"
+    },
+    {
+      "name": "ISSB psychology, IQ and group leadership (Officer route)",
+      "level": "Core",
+      "tag": "issb"
+    },
+    {
+      "name": "English and Bangla communication (written and spoken)",
+      "level": "Important",
+      "tag": "communication"
+    },
+    {
+      "name": "General knowledge, Bangladesh affairs and current events",
+      "level": "Important",
+      "tag": "gk"
+    },
+    {
+      "name": "Mathematics, physics and technical aptitude",
+      "level": "Important",
+      "tag": "stem"
+    },
+    {
+      "name": "Crisis management and teamwork under pressure",
+      "level": "Important",
+      "tag": "leadership"
+    },
+    {
+      "name": "Digital literacy, cyber awareness and modern equipment",
+      "level": "Growing",
+      "tag": "digital"
+    }
+  ],
+  "gaps_checklist": [
+    "I know whether I am aiming for Commissioned Officer (ISSB/BCS) or Soldier/Sailor/Airman/Sepoy",
+    "I have checked my exact height, weight, chest expansion and eyesight against the official circular",
+    "I know my age on the circular cut-off date (affidavits for age are never accepted)",
+    "I can swim and run 1.6 km / 3.2 km without stopping",
+    "I have verified my SSC/HSC GPA and subject grades (Physics/Maths for Air Force and Navy)",
+    "I have all original certificates, NID/birth certificate and guardian consent ready",
+    "I have a written plan B (civilian degree, BCS or technical career) alongside defence prep"
+  ],
+  "courses": [
+    {
+      "title": "Bangladesh Army Official Recruitment Portal",
+      "provider": "Bangladesh Army",
+      "url": "https://join.army.mil.bd",
+      "is_affiliate": false,
+      "skill_tag": "issb"
+    },
+    {
+      "title": "Bangladesh Air Force Official Recruitment Portal",
+      "provider": "Bangladesh Air Force",
+      "url": "https://joinairforce.baf.mil.bd",
+      "is_affiliate": false,
+      "skill_tag": "stem"
+    },
+    {
+      "title": "Bangladesh Navy Official Recruitment Portal",
+      "provider": "Bangladesh Navy",
+      "url": "https://joinnavy.navy.mil.bd",
+      "is_affiliate": false,
+      "skill_tag": "physical"
+    },
+    {
+      "title": "ISSB Official Information & Selection Guide",
+      "provider": "Inter Services Selection Board (ISSB)",
+      "url": "https://www.issb-bd.org",
+      "is_affiliate": false,
+      "skill_tag": "issb"
+    },
+    {
+      "title": "Border Guard Bangladesh (BGB) Official Portal",
+      "provider": "Border Guard Bangladesh",
+      "url": "https://www.bgb.gov.bd",
+      "is_affiliate": false,
+      "skill_tag": "physical"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which defence force in Bangladesh is best for HSC Science students?",
+      "a": "HSC Science students with strong GPA (4.50 to 5.00) and Physics/Maths can apply for Officer Cadet in the Bangladesh Army (BMA Long Course), Bangladesh Air Force (GD(P), Engineering) and Bangladesh Navy (BNA). Those from Humanities or Commerce can also apply to Army BMA Long Course and Air Force Admin/Logistics."
+    },
+    {
+      "q": "What is ISSB and which forces require it?",
+      "a": "The Inter Services Selection Board (ISSB) is a 4-day psychological, physical, IQ and leadership assessment held in Dhaka Cantonment. All commissioned Officer Cadet candidates for the Bangladesh Army, Navy and Air Force must pass ISSB after clearing preliminary medical and written exams."
+    },
+    {
+      "q": "Can SSC-pass candidates join Bangladesh defence forces?",
+      "a": "Yes. SSC-pass candidates can apply for Bangladesh Army Sainik (minimum GPA 3.00), Bangladesh Navy Sailor (GPA 2.50-3.50 depending on trade), BAF Airmen, Border Guard Bangladesh (BGB) Sepoy, and Battalion Ansar."
+    },
+    {
+      "q": "What is the difference between Ministry of Defence and Ministry of Home Affairs forces?",
+      "a": "The Bangladesh Army, Navy and Air Force operate under the Ministry of Defence as the Armed Forces. BGB, Bangladesh Ansar & VDP, Bangladesh Coast Guard and Bangladesh Police operate under the Ministry of Home Affairs for border security, maritime law enforcement and internal public safety."
+    },
+    {
+      "q": "Are female candidates eligible for Army, Navy, Air Force, BGB and Ansar?",
+      "a": "Yes. Women serve as Commissioned Officers and Soldiers/Sailors/Airwomen across the Bangladesh Army, Navy and Air Force, as Sepoys in BGB, and across Battalion Ansar, General Ansar and BCS Ansar/Police cadres, with separate female height and weight standards."
+    },
+    {
+      "q": "What is the equivalent of Police Additional SP and SP in BCS Admin and Bangladesh Army?",
+      "a": "Under Bangladesh's National Pay Scale and field hierarchy, an Additional SP (Grade 6) aligns closely with Senior Assistant Secretary / UNO / Additional Deputy Commissioner (ADC, Grade 6-5) in BCS Admin and senior Captain / junior Major in the Army. A Superintendent of Police (SP, Grade 5) aligns with Major (Article 25 of the Warrant of Precedence) and Deputy Secretary."
+    },
+    {
+      "q": "How do BGB and Bangladesh Coast Guard officer ranks map to Army and Navy?",
+      "a": "BGB commissioned officers serve on deputation from the Bangladesh Army (holding Army ranks from Captain/Major up to Major General as DG BGB). Coast Guard officers serve on deputation from the Bangladesh Navy (holding Navy ranks from Sub-Lieutenant up to Rear Admiral as DG Coast Guard)."
+    },
+    {
+      "q": "How do I avoid job scams in defence and security recruitment?",
+      "a": "Never pay any broker or agent. Defence and security recruitment in Bangladesh is strictly merit-based through official portals (join.army.mil.bd, joinnavy.navy.mil.bd, joinairforce.baf.mil.bd, bgb.gov.bd, ansarvdp.gov.bd, coastguard.gov.bd, bpsc.gov.bd). Any promise of a guaranteed job or 'recommendation' for money is a scam."
+    }
+  ],
+  "body_md": "**By [Daloyar Hassan Shishir](https://www.dhshishir.com)** · Career consultant, founder of Career Solutions and HereWeGrow · Facts last checked: 22 December 2026 · Last updated: 22 December 2026\n\n> **Quick answer:** Bangladesh's defence and security sector offers two main career tiers: **Commissioned Officers** (entering via ISSB for Army, Navy, Air Force or via BPSC for BCS Police/Ansar) and **Soldiers, Sailors, Airmen, Sepoys and Ansars** (entering after SSC/HSC). Officer basic pay starts around **BDT 46,200** (2nd Lieutenant) or **BDT 44,000** (Grade 9 BCS), rising to **BDT 1,56,000–1,72,000** at senior command ranks, alongside free rations, CMH medical care, housing and UN peacekeeping prospects.\n\n## Side-by-side comparison of Bangladesh forces\n\n| Force | Ministry | Officer entry | Soldier / Enlisted entry | Training academy |\n|---|---|---|---|---|\n| [Bangladesh Army](/careers/bangladesh-army-officer) | Defence | BMA Long Course (ISSB) | Sainik (SSC GPA 3.00+) | BMA, Bhatiary (Chattogram) |\n| [Bangladesh Air Force](/careers/bangladesh-air-force) | Defence | BAF Academy (ISSB) | Airmen / MODC | BAF Academy, Jashore |\n| [Bangladesh Navy](/careers/bangladesh-navy) | Defence | BNA Officer Cadet (ISSB) | Sailor / Nabik | BNA, Patenga (Chattogram) |\n| [Border Guard Bangladesh (BGB)](/careers/border-guard-bangladesh-bgb) | Home Affairs | Army Officer Deputation | Sepoy (GD & Tech) | BGTCC, Baitul Izzat (Satkania) |\n| [Bangladesh Ansar & VDP](/careers/bangladesh-ansar-vdp) | Home Affairs | BCS Ansar Cadre (BPSC) | Battalion & General Ansar | Ansar Academy, Safipur (Gazipur) |\n| [Bangladesh Coast Guard](/careers/bangladesh-coast-guard) | Home Affairs | Navy Officer Deputation | Sailor & Technical | Coast Guard Base & Navy centres |\n| [BCS Police Cadre](/careers/bcs-police-cadre) | Home Affairs | BCS Exam (BPSC) | Constable / SI (Police) | Police Academy, Sardah |\n\n## Visual comparison: entry pay & physical height standards\n\n### Starting basic pay comparison (monthly BDT, before allowances)\n\n| Role & Tier | Starting basic (BDT) | Relative scale |\n|---|---|---|\n| Army / Navy / Air Force Officer (2nd Lt / equiv.) | 46,200 | ███████████████████████ 46.2k |\n| BCS Police / Ansar Cadre (ASP / AD, Grade 9) | 44,000 | ██████████████████████ 44k |\n| Army Sainik / Navy Sailor / BAF Airman / BGB Sepoy | 21,400+ | ███████████ 21.4k+ |\n| Battalion Ansar (Grade 17 entry, allowances extra) | 18,000+ | █████████ 18k+ |\n\n*Note: Armed Forces officers and enlisted personnel also receive free rations, housing/rent, kit allowance and CMH healthcare, which makes total compensation substantially higher than basic pay alone.*\n\n### Minimum male height requirement by force\n\n| Force & Role | Minimum height (Male) | Visual |\n|---|---|---|\n| Army Sainik / BGB Sepoy (General) | 5 ft 6 in (167.64 cm) | ████████████████████████ 5'6\" |\n| Navy Sailor (General branch) | 5 ft 6 in (167.64 cm) | ████████████████████████ 5'6\" |\n| Army Officer (BMA) / BAF Officer / BCS Police | 5 ft 4 in (162.56 cm) | ███████████████████ 5'4\" |\n| Navy Officer Cadet (BNA) | 5 ft 4 in (162.5 cm) | ███████████████████ 5'4\" |\n\n*Female candidates have separate height thresholds (typically 5 ft 1 in to 5 ft 4 in depending on force and branch; BAF GD(P) requires 5 ft 4 in for both men and women). Tribal/minority quotas apply in Sainik/Sepoy recruitment.*\n\n## Two entry pathways: Officer vs Soldier/Enlisted\n\n### 1. Commissioned Officer route (Leadership & Command)\n\n- **Armed Forces (Army, Navy, Air Force):** Apply after HSC (or A-Levels) at age **16.5 to 21/22 years** (unmarried). Pass preliminary medical/viva → written exam → **4-day ISSB** → final medical → 2–3 years of officer cadet training at BMA, BNA or BAFA.\n- **Special / Direct Short Service Commission (DSSC / DE):** Graduates (Engineers, Doctors via AFMC/AMC, IT, Education, Law) can apply up to age 28–30 when branch circulars open.\n- **BCS Uniformed Cadres (Police & Ansar):** Graduates up to age **32** sit the BPSC general BCS exam (200 MCQ + 900 Written + 100 Viva) and join at **Grade 9**.\n\n### 2. Enlisted / Soldier / Sepoy / Sailor / Airman route\n\n- **Target group:** Young men and women aged **17 to 22/23 years** with **SSC or HSC** (typically GPA 2.50 to 3.50+ depending on trade).\n- **Selection:** District-wise or centre-wise physical measurement, running/fitness, swimming, written MCQ (Bangla, English, Maths, GK), medical check and final viva.\n- **Career growth:** Hardworking soldiers and sailors can earn departmental promotion up to Junior Commissioned Officer (Warrant Officer / Senior Warrant Officer / Master Chief Petty Officer) and even apply for internal officer commissions.\n\n## Career progression: equivalent officer ranks\n\n| Bangladesh Army | Bangladesh Navy | Bangladesh Air Force | Basic pay range (BDT) |\n|---|---|---|---|\n| Second Lieutenant | Acting Sub-Lieutenant | Pilot Officer | 46,200 – 48,600 |\n| Lieutenant | Sub-Lieutenant / Lieutenant | Flying Officer / Flight Lt | 48,300 – 58,800 |\n| Captain | Lieutenant Commander | Squadron Leader | 58,000 – 90,000 |\n| Major | Commander | Wing Commander | 86,000 – 1,39,700 |\n| Lieutenant Colonel | Captain | Group Captain | 1,00,000 – 1,42,400 |\n| Colonel | Commodore | Air Commodore | 1,13,000 – 1,48,800 |\n| Brigadier General | Rear Admiral (LH) | Air Vice Marshal (LH) | 1,32,000 – 1,53,000 |\n| Major General | Rear Admiral | Air Vice Marshal | 1,56,000 (Fixed) |\n| Lieutenant General | Vice Admiral | Air Marshal | 1,64,000 (Fixed) |\n| General (Chief) | Admiral (Chief) | Air Chief Marshal (Chief) | 1,72,000 (Fixed) |\n\n## Master comparison: Civil Admin (BCS), Police, Army, Navy, Air Force, BGB & Ansar\n\nOne of the most searched career questions in Bangladesh is **who is equivalent to whom** across civil administration, police and defence forces. The table below aligns **National Pay Scale Grades (9 to 1)** alongside field and Warrant of Precedence roles:\n\n| Pay Grade | BCS Admin (Civil) | Bangladesh Police | Bangladesh Army (& BGB Deputation) | Bangladesh Navy (& Coast Guard) | Bangladesh Air Force | BCS Ansar & VDP |\n|---|---|---|---|---|---|---|\n| Grade 9 | Assistant Commissioner / Assistant Secretary | Assistant Superintendent of Police (ASP) | Second Lieutenant / Lieutenant | Acting Sub-Lt / Sub-Lieutenant | Pilot Officer / Flying Officer | Assistant Director (AD) |\n| Grade 6 | Senior Assistant Secretary / UNO / ADC (entry) | Additional SP (Addl. SP) | Captain (senior) | Lieutenant (Navy) | Flight Lieutenant | Deputy Director (DD) |\n| Grade 5 | Deputy Secretary / ADC (senior) | Superintendent of Police (SP) | Major | Lieutenant Commander | Squadron Leader | Senior Deputy Director / Director (entry) |\n| Grade 4 | Deputy Secretary (Senior) / Deputy Commissioner (DC, field) | Additional DIG | Lieutenant Colonel | Commander | Wing Commander | Director |\n| Grade 3 | Joint Secretary | DIG | Colonel | Captain (Navy) | Group Captain | Director (Senior) |\n| Grade 2 | Additional Secretary | Additional IGP | Brigadier General | Commodore | Air Commodore | Deputy Director General (DDG) |\n| Grade 1 / Fixed | Secretary / Senior Secretary | IGP (Inspector General of Police) | Major General / Lt General / General | Rear Admiral / Vice Admiral / Admiral | Air Vice Marshal / Air Marshal / Air Chief Marshal | Director General (Maj Gen on deputation) |\n\n### Warrant of Precedence vs Pay Grade: key field examples\n\n- **Additional SP vs ADC vs Army:** An **Additional SP (Grade 6)** in Bangladesh Police and an **Additional Deputy Commissioner (ADC, Grade 6–5)** or **UNO** in BCS Administration both sit in the senior-scale mid-tier, roughly parallel to a senior **Captain** or **Major** in the Army, **Lieutenant / Lt Commander** in the Navy, **Flight Lieutenant / Squadron Leader** in the Air Force, and **Deputy Director** in Ansar.\n- **SP vs DC vs Major / Lt Colonel:** Under the **Bangladesh Warrant of Precedence**, a **Superintendent of Police (SP)** *within their district charge* is placed under **Article 25** alongside a **Major** and **Deputy Secretary**, while a **Deputy Commissioner (DC)** *within their district charge* is placed under **Article 24** alongside a **Lieutenant Colonel** and **DIG (outside charge)**.\n- **BGB & Coast Guard Officer Ranks:** BGB officers hold **Bangladesh Army** ranks on deputation (e.g. BGB Sector/Battalion Commanders are Lt Colonels/Colonels; DG BGB is Major General). Coast Guard officers hold **Bangladesh Navy** ranks on deputation (DG Coast Guard is Rear Admiral).\n\n### Visual chart: officer hierarchy from entry (Grade 9) to top command (Grade 1+)\n\n| Command Tier | Civil / Police / Ansar | Defence Forces | Authority & scope |\n|---|---|---|---|\n| Top Command (Grade 1 / Fixed) | Secretary · IGP · DG | General / Admiral / Air Chief Marshal | █████████████████████████ National policy & force command |\n| Senior Command (Grades 2–3) | Addl. Sec / Joint Sec · Addl. IGP / DIG | Brig Gen / Maj Gen · Commodore / Rear Adm | ████████████████████ Range, division or brigade |\n| Field Command (Grades 4–5) | DC / Deputy Sec · SP / Addl. DIG | Lt Colonel / Major · Commander / Lt Cdr | ████████████████ District, battalion or warship |\n| Mid-Level Officer (Grade 6) | UNO / ADC / Sr. Asst Sec · Additional SP | Captain · Lieutenant (N) · Flight Lt | ████████████ Circle, sub-district or company |\n| Entry Commission (Grade 9) | Asst Commissioner · ASP · Ansar AD | 2nd Lt / Lt · Sub-Lt · Pilot Officer | ████████ Platoon, circle or probation |\n\n## Explore each force in detail\n\n1. **[Bangladesh Army (Officer & Sainik)](/careers/bangladesh-army-officer)** — BMA Long Course, ISSB stages, Sainik trades, physical standards and rank progression.\n2. **[Bangladesh Air Force (Officer & Airmen)](/careers/bangladesh-air-force)** — GD(P) pilot rules, Engineering/Admin branches, BAF Academy Jashore and Airmen trades.\n3. **[Bangladesh Navy (Officer & Sailor)](/careers/bangladesh-navy)** — BNA Patenga cadet training, Executive/Engineering branches and Nabik trades.\n4. **[Border Guard Bangladesh (BGB)](/careers/border-guard-bangladesh-bgb)** — Sepoy GD & Technical eligibility, Baitul Izzat training and border allowances.\n5. **[Bangladesh Ansar & VDP](/careers/bangladesh-ansar-vdp)** — BCS Ansar Cadre, Battalion Ansar, General Ansar and Safipur Academy.\n6. **[Bangladesh Coast Guard](/careers/bangladesh-coast-guard)** — Sailor/technical direct recruitment and Navy deputation career path.\n7. **[BCS Police Cadre](/careers/bcs-police-cadre)** — ASP entry, Sardah Police Academy and promotion ladder.\n8. **[Bangladesh Fire Service & Civil Defence](/careers/bangladesh-fire-service-civil-defence)** — Firefighter, BPSC Station Officer, Mirpur training and USAR rescue.\n9. **[Rapid Action Battalion (RAB)](/careers/rapid-action-battalion-rab)** — Multi-force deputation, unified rank equivalence and risk allowances.\n\n## Common mistakes that disqualify good candidates\n\n- **Ignoring eyesight, flat feet or knock-knees** until the final medical board.\n- **Not learning to swim** before Sainik, Sailor or BGB field tests.\n- **Falsifying age or submitting affidavits** — age is checked strictly against SSC certificates.\n- **Falling for brokers (dalal)** who claim they can arrange selection for money.\n- **Having no Plan B** — always continue university admission or civilian skill-building alongside defence applications.\n\n## Sources and method\n\nFacts were checked on 22 December 2026 against official recruitment portals and national pay scale summaries. Always verify active batch requirements in the latest official circular.\n\n- Bangladesh Army Recruitment: [join.army.mil.bd](https://join.army.mil.bd)\n- Bangladesh Air Force Recruitment: [joinairforce.baf.mil.bd](https://joinairforce.baf.mil.bd)\n- Bangladesh Navy Recruitment: [joinnavy.navy.mil.bd](https://joinnavy.navy.mil.bd)\n- Inter Services Selection Board (ISSB): [issb-bd.org](https://www.issb-bd.org)\n- Border Guard Bangladesh: [bgb.gov.bd](https://www.bgb.gov.bd)\n- Bangladesh Ansar & VDP: [ansarvdp.gov.bd](https://www.ansarvdp.gov.bd)\n- Bangladesh Coast Guard: [coastguard.gov.bd](https://www.coastguard.gov.bd)\n- Bangladesh Public Service Commission: [bpsc.gov.bd](https://www.bpsc.gov.bd)\n\n**How to cite this page:** Shishir, D. H. (2026, December 22). *Bangladesh Defence & Security Forces: Career Overview.* HereWeGrow Career Hub. https://herewegrow.pro/careers/bangladesh-defence-forces-overview\n\n*This guide provides general career information and does not guarantee selection or represent any government agency. Official recruitment circulars are the final authority.*\n",
+  "growth_plan": {
+    "y1": "Choose your target force and tier (Officer via ISSB/BCS or Enlisted via Sainik/Sailor/Airman/Sepoy), verify height/vision/age rules, build daily running and swimming habits, and continue your academic studies.",
+    "y2": "Clear preliminary written and physical screenings, practise ISSB psychology/GTO tasks or BPSC written papers, and keep backup university or civilian applications active.",
+    "y3": "Complete academy training (BMA, BNA, BAFA, Baitul Izzat, Safipur or Sardah) with strict discipline, or pivot smoothly to your Plan B career."
+  },
+  "goal_sheet": [
+    "Week 1: Measure exact height, weight, chest and eyesight against target force rules",
+    "Week 2: Start daily 2-3 km running, push-ups, sit-ups and swimming practice",
+    "Month 2: Master Bangla, English, Maths and Bangladesh Affairs MCQs",
+    "Month 3: Practise ISSB IQ, TAT/WAT/PPDT and extempore speaking (Officer candidates)",
+    "Month 4: Collect attested certificates, NID/birth registration and guardian consent",
+    "Month 5: Apply only through official .gov.bd or .mil.bd portals"
+  ],
+  "test": [
+    {
+      "q": "Which board conducts the 4-day officer selection test for Bangladesh Army, Navy and Air Force?",
+      "options": ["BPSC", "ISSB", "BMA", "BGTCC"],
+      "answer_idx": 1,
+      "explain": "The Inter Services Selection Board (ISSB) in Dhaka Cantonment conducts the 4-day officer selection.",
+      "skill_tag": "issb"
+    },
+    {
+      "q": "Where is the Border Guard Training Centre and College (BGTCC) located?",
+      "options": ["Sardah, Rajshahi", "Safipur, Gazipur", "Baitul Izzat, Satkania", "Patenga, Chattogram"],
+      "answer_idx": 2,
+      "explain": "BGB's primary training hub is BGTCC at Baitul Izzat in Satkania, Chattogram.",
+      "skill_tag": "physical"
+    },
+    {
+      "q": "Where is the Bangladesh Ansar & VDP Academy located?",
+      "options": ["Safipur, Gazipur", "Bhatiary, Chattogram", "Jashore", "Savar"],
+      "answer_idx": 0,
+      "explain": "The Bangladesh Ansar & VDP Academy is located at Safipur, Gazipur.",
+      "skill_tag": "ethics"
+    },
+    {
+      "q": "Which ministry oversees Border Guard Bangladesh (BGB) and Bangladesh Coast Guard?",
+      "options": ["Ministry of Defence", "Ministry of Home Affairs", "Ministry of Public Administration", "Ministry of Foreign Affairs"],
+      "answer_idx": 1,
+      "explain": "BGB, Ansar & VDP, Coast Guard and Police operate under the Ministry of Home Affairs.",
+      "skill_tag": "gk"
+    },
+    {
+      "q": "What is the minimum male height generally required for BAF GD(P) and Army BMA Officer Cadet?",
+      "options": ["5 ft 0 in", "5 ft 2 in", "5 ft 4 in (162.56 cm)", "5 ft 8 in"],
+      "answer_idx": 2,
+      "explain": "Officer Cadet entry for Army and Air Force generally requires at least 5 ft 4 in (162.56 cm).",
+      "skill_tag": "medical"
+    },
+    {
+      "q": "Which force recruits Commissioned Officers through the general BCS examination?",
+      "options": ["Bangladesh Army", "Bangladesh Navy", "Bangladesh Air Force", "Bangladesh Ansar (BCS Ansar Cadre) & Police"],
+      "answer_idx": 3,
+      "explain": "BCS Police and BCS Ansar cadres recruit Grade 9 officers through BPSC's general BCS exam.",
+      "skill_tag": "gk"
+    },
+    {
+      "q": "Where do Bangladesh Army Officer Cadets complete their long-course training?",
+      "options": ["Bangladesh Military Academy (BMA), Bhatiary", "BAF Academy, Jashore", "BNA, Patenga", "Safipur Academy"],
+      "answer_idx": 0,
+      "explain": "Army Officer Cadets train at BMA in Bhatiary, Chattogram.",
+      "skill_tag": "leadership"
+    },
+    {
+      "q": "Are age affidavits accepted in Bangladesh Armed Forces recruitment?",
+      "options": ["Yes, always", "Only with court stamp", "No, affidavits are not accepted", "Only for Sainik"],
+      "answer_idx": 2,
+      "explain": "Official circulars explicitly state that affidavits for age are not accepted.",
+      "skill_tag": "ethics"
+    },
+    {
+      "q": "Which subjects are critical in SSC and HSC for BAF GD(P) Pilot Officer applicants?",
+      "options": ["Accounting and Finance", "Physics and Mathematics", "History and Civics", "Biology only"],
+      "answer_idx": 1,
+      "explain": "BAF GD(P) requires Science background with strong grades in Physics and Mathematics.",
+      "skill_tag": "stem"
+    },
+    {
+      "q": "What should you do if someone asks for money promising a guaranteed Army or BGB job?",
+      "options": ["Pay a small advance", "Report it as a scam and apply only via official portals", "Send your NID to them", "Share bKash PIN"],
+      "answer_idx": 1,
+      "explain": "All defence and security recruitment is merit-based through official portals; paying brokers is a scam.",
+      "skill_tag": "ethics"
+    }
+  ],
+  "cv_template_notes": "Use a clean single-column formal CV when applying for Direct Short Service Commission (DSSC), civilian defence posts, or keeping a Plan B profile. Highlight verified leadership (BNCC, Rover Scouts, sports captaincy), exact GPA, and physical/extracurricular achievements.",
+  "cover_letter_md": "Dear Selection Board,\n\nI am writing to express my strong motivation to serve in the Bangladesh Defence & Security Forces. Having maintained a consistent academic record alongside disciplined physical training and campus leadership (BNCC/Rover Scouts), I am committed to upholding the integrity, teamwork, and service standards of the force.\n\nSincerely,\n[Your Name]",
+  "interview_qs": [
+    "Why do you want to join the Bangladesh Armed Forces / Security Forces instead of a corporate job?",
+    "Tell me about a time you led a team under pressure or resolved a conflict.",
+    "What are your biggest strengths and one weakness you are actively improving?",
+    "What do you know about Bangladesh's role in UN Peacekeeping missions?",
+    "What is your Plan B if you are not selected in this batch?"
+  ]
+}

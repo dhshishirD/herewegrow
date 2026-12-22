@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/favicon-192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <title>HereWeGrow | CV writing, CV templates and free job tools in Bangladesh</title>
     <meta name="description" content="Expert CV writing and review, editable CV templates and free tools for Bangladeshi job seekers. Pay with bKash, Nagad or Rocket." />
     <meta property="og:type" content="website" />
@@ -18,13 +19,20 @@
     <meta name="theme-color" content="#0b1f3f" />
     <link rel="canonical" href="https://herewegrow.pro/" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNRFDGWDBF"></script>
+    <!-- Google tag (gtag.js) — excluded on /admin* -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-PNRFDGWDBF');
+      if (!location.pathname.startsWith('/admin')) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PNRFDGWDBF';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-PNRFDGWDBF');
+      } else {
+        window['ga-disable-G-PNRFDGWDBF'] = true;
+      }
     </script>
 
     <!-- Ahrefs Web Analytics -->

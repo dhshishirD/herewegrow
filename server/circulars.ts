@@ -1,9 +1,19 @@
 // Public handlers for /jobs, /jobs/<slug>, and /sitemap-jobs.xml backed by D1 `circulars`.
 
-import { jobsSitemapXml, renderCircularPage, renderJobsIndex, resolveEmployerLogo, type CircularRow, type CircularSummary } from '../shared/circularPage';
+import {
+  jobsSitemapXml,
+  renderCircularPage,
+  renderEmployerHubPage,
+  renderJobsIndex,
+  resolveEmployerLogo,
+  type CircularRow,
+  type CircularSummary,
+} from '../shared/circularPage';
+import { findEmployerHub, findEmployerHubForCircular } from '../shared/employerHubs';
 import type { D1Like } from './cf';
 
 const JOB_PATH = /^\/jobs\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
+const COMPANY_PATH = /^\/jobs\/company\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
 
 /** Current Bangladesh date (UTC+6) in YYYY-MM-DD. */
 export const bdTodayIso = (now = Date.now()) => new Date(now + 6 * 3600_000).toISOString().slice(0, 10);
@@ -35,24 +45,61 @@ export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request, ca
   if (!env.DB) return new Response('Service unavailable', { status: 503 });
   const today = bdTodayIso();
   const filterKey = categoryOverride ?? (request ? (new URL(request.url).searchParams.get('filter') ?? 'all').trim() : 'all');
-  const rows =
+  const active =
     (
       await env.DB.prepare(
         `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url
-         FROM circulars WHERE status != 'draft' ORDER BY deadline DESC LIMIT 100`,
-      ).all<CircularSummary>()
+         FROM circulars
+         WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
+         ORDER BY updated_at DESC LIMIT 120`,
+      )
+        .bind(today)
+        .all<CircularSummary>()
     ).results ?? [];
-
-  const active = rows.filter((r) => r.status === 'active' && (!r.deadline || r.deadline >= today));
-  const closed = rows.filter((r) => r.status === 'closed' || (Boolean(r.deadline) && r.deadline < today)).slice(0, 24);
+  const closed =
+    (
+      await env.DB.prepare(
+        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url
+         FROM circulars
+         WHERE status = 'closed' OR (status = 'active' AND deadline != '' AND deadline < ?)
+         ORDER BY deadline DESC, updated_at DESC LIMIT 24`,
+      )
+        .bind(today)
+        .all<CircularSummary>()
+    ).results ?? [];
   return new Response(renderJobsIndex(active, closed, filterKey, Boolean(categoryOverride)), {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   });
 }
 
 export async function serveCircularPage(env: { DB?: D1Like }, pathname: string): Promise<Response | null> {
+  if (!env.DB) return null;
+
+  const companySlug = COMPANY_PATH.exec(pathname)?.[1];
+  if (companySlug) {
+    const hub = findEmployerHub(companySlug);
+    if (!hub) return null;
+    const today = bdTodayIso();
+    const allNonDraft =
+      (
+        await env.DB.prepare(
+          `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at, logo_url, official_url
+           FROM circulars WHERE status != 'draft' ORDER BY updated_at DESC LIMIT 250`,
+        ).all<CircularSummary>()
+      ).results ?? [];
+    const matching = allNonDraft.filter((c) => findEmployerHubForCircular(c.employer, c.official_url)?.slug === hub.slug);
+    const active = matching.filter((c) => c.status === 'active' && (!c.deadline || c.deadline >= today));
+    const closed = matching.filter((c) => c.status === 'closed' || (Boolean(c.deadline) && c.deadline < today)).slice(0, 12);
+    const related = allNonDraft
+      .filter((c) => c.status === 'active' && (!c.deadline || c.deadline >= today) && c.sector === hub.sector && findEmployerHubForCircular(c.employer, c.official_url)?.slug !== hub.slug)
+      .slice(0, 6);
+    return new Response(renderEmployerHubPage(hub, active, closed, related), {
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
+    });
+  }
+
   const slug = JOB_PATH.exec(pathname)?.[1];
-  if (!slug || !env.DB) return null;
+  if (!slug) return null;
   if (HUB_CATEGORIES.has(slug)) return serveJobsIndex(env, undefined, slug);
 
   const row = await env.DB.prepare(`SELECT * FROM circulars WHERE slug = ? AND status != 'draft'`).bind(slug).first<CircularRow>();

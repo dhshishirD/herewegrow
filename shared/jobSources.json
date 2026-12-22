@@ -210,6 +210,18 @@
     "freq": "2x/Week"
   },
   {
+    "sector": "ngo",
+    "name": "BURO Bangladesh",
+    "url": "https://www.burobd.org/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "ngo",
+    "name": "JAAGO Foundation",
+    "url": "https://jaago.com.bd/careers",
+    "freq": "2x/Week"
+  },
+  {
     "sector": "pharma",
     "name": "Square Pharmaceuticals PLC",
     "url": "http://career.squarepharma.com.bd/",
@@ -330,6 +342,12 @@
     "freq": "2x/Week"
   },
   {
+    "sector": "healthcare",
+    "name": "Arogga",
+    "url": "https://www.arogga.com/career/jobs",
+    "freq": "Daily (3 PM)"
+  },
+  {
     "sector": "rmg",
     "name": "DBL Group",
     "url": "https://www.dbl-group.com/career",
@@ -439,6 +457,12 @@
   },
   {
     "sector": "defense",
+    "name": "Air Astra",
+    "url": "https://airastra.com/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "defense",
     "name": "Civil Aviation Authority (CAAB)",
     "url": "https://caab.gov.bd",
     "freq": "2x/Week"
@@ -525,6 +549,90 @@
     "sector": "tech-corp",
     "name": "Meghna Group of Industries (MGI)",
     "url": "https://www.mgi.org/career",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Cefalo Bangladesh",
+    "url": "https://career.cefalo.com/",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Therap (BD) Ltd.",
+    "url": "https://therapbd.hire.trakstar.com/",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Ollyo",
+    "url": "https://ollyo.com/careers/roles/",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Optimizely (Dhaka)",
+    "url": "https://careers.smartrecruiters.com/Optimizely?location=Dhaka",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Foodpanda Bangladesh",
+    "url": "https://careers.smartrecruiters.com/DeliveryHero?location=Dhaka",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "ShopUp",
+    "url": "https://careers.smartrecruiters.com/ShopUp",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "ReliSource",
+    "url": "https://www.relisource.com/careers/",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Volksbyte",
+    "url": "https://careers.smartrecruiters.com/Volksbyte",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Flyte Solutions Ltd",
+    "url": "https://careers.smartrecruiters.com/FlyteSolutionsLtd",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Nifty Coders Pvt. Ltd.",
+    "url": "https://careers.smartrecruiters.com/NiftyCodersPvtLtd",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Bohubrihi",
+    "url": "https://careers.smartrecruiters.com/Bohubrihi",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "PriyoShop",
+    "url": "https://priyoshopretail.com/career/",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Sheba Platform Limited",
+    "url": "https://careers.smartrecruiters.com/ShebaPlatformLimited",
+    "freq": "2x/Week"
+  },
+  {
+    "sector": "tech-corp",
+    "name": "Bolstar Career",
+    "url": "https://careers.smartrecruiters.com/BolstarCareer",
     "freq": "2x/Week"
   }
 ]

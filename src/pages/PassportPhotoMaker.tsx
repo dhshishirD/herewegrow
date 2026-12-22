@@ -34,7 +34,9 @@ export function PassportPhotoMaker() {
         intro={t(PASSPORT_INTRO)}
       />
 
-      <div className="border-b border-line bg-white">
+      <PhotoTool preset={preset} onPreset={setPreset} printFirst />
+
+      <div className="border-y border-line bg-white">
         <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
           <div className="flex flex-wrap items-center gap-4 font-medium text-leaf">
             {views > 0 && <span>{t({ en: `${num(views, 'en')} views`, bn: `${num(views, 'bn')} জন দেখেছেন` })}</span>}
@@ -56,8 +58,6 @@ export function PassportPhotoMaker() {
           </ul>
         </div>
       </section>
-
-      <PhotoTool preset={preset} onPreset={setPreset} />
 
       <div className="border-t border-line bg-mist">
         <div className="wrap grid gap-12 py-12">

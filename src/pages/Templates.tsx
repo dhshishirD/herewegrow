@@ -7,6 +7,7 @@ import { CATEGORIES, SECTORS, SINGLE_TEMPLATE_PRICE, TEMPLATES, findTemplate, hu
 import { PackGrid } from '../components/Catalog';
 import { useCheckout } from '../components/Checkout';
 import { PageHead } from '../components/PageHead';
+import { CareerServiceCard } from '../components/CareerServiceCard';
 import { LatestJobsBanner } from '../components/LatestJobsBanner';
 import { ShareBar } from '../components/ShareBar';
 import { DiscountLadder } from '../components/CartDrawer';
@@ -293,12 +294,8 @@ export function TemplatesPage() {
         <div className="mt-6"><PackGrid /></div>
       </section>
 
-      <section className="wrap pb-6">
-        <p className="max-w-2xl text-muted">
-          {t({ en: 'Want an expert to write it for you? CV writing starts at ', bn: 'বিশেষজ্ঞকে দিয়ে লেখাতে চান? সিভি রাইটিং শুরু ' })}
-          <Link href="/services" className="font-semibold text-leaf underline underline-offset-4">{taka(499, lang)}</Link>
-          {t({ en: '.', bn: ' থেকে।' })}
-        </p>
+      <section className="wrap pb-8">
+        <CareerServiceCard context="CV Templates & Packs" where="templates" />
       </section>
       <LatestJobsBanner limit={3} />
     </>

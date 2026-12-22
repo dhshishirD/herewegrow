@@ -1,0 +1,239 @@
+{
+  "slug": "bangladesh-army-officer",
+  "title_en": "Bangladesh Army: Officer (ISSB/BMA) & Sainik Career",
+  "title_bn": "বাংলাদেশ সেনাবাহিনী: অফিসার (বিএমএ) ও সৈনিক ক্যারিয়ার",
+  "field": "Defence & Security Forces",
+  "seo_title": "Bangladesh Army Career: BMA Officer, Sainik, Salary (2026)",
+  "seo_desc": "Complete guide to Bangladesh Army careers: BMA Long Course (ISSB), Sainik recruitment, height & GPA rules, pay scale, rank ladder, CMH benefits and quiz.",
+  "summary": "The Bangladesh Army is the largest branch of the Bangladesh Armed Forces, offering prestigious careers as Commissioned Officers (via BMA Long Course and ISSB) and Soldiers/Sainik (General & Technical trades). This guide covers entry qualifications, physical and medical standards, the 4-day ISSB selection stages, BMA Bhatiary training, rank progression from Second Lieutenant to General, updated pay scales, and official resources.",
+  "salary": {
+    "entry": "BDT 46,200 basic (2nd Lt) / BDT 21,400 basic (Sainik), plus free rations, CMH medical and housing",
+    "mid": "BDT 58,000 - 1,39,700 basic per month (Captain, Major, Lieutenant Colonel)",
+    "senior": "BDT 1,32,000 - 1,72,000 basic per month (Brigadier General up to General / Army Chief)",
+    "note": "Checked 22 Dec 2026. Figures reflect published Armed Forces pay scale summaries; verify active official circulars and gazettes.",
+    "checked": "22 Dec 2026"
+  },
+  "benefits": [
+    "Free or subsidized rations, uniform/kit allowances and government housing / house rent allowance",
+    "Comprehensive medical treatment at Combined Military Hospitals (CMH) for self and dependents",
+    "B.Sc. / BBA Honours degree awarded during BMA Long Course officer cadet training",
+    "Opportunity to serve in UN Peacekeeping missions abroad with international allowances",
+    "Subsidized schooling (Cantonment Public Schools & Colleges, BUP, MIST) and CSD canteen access",
+    "Lifetime pension, gratuity and post-retirement welfare support"
+  ],
+  "companies": [
+    "Bangladesh Military Academy (BMA), Bhatiary, Chattogram (Officer Cadet training)",
+    "Infantry, Armoured Corps, Artillery and Army Aviation",
+    "Corps of Engineers, Signals and Electrical & Mechanical Engineers (EME)",
+    "Army Medical Corps (AMC), Army Education Corps (AEC) and Judge Advocate General (JAG)",
+    "Army Service Corps (ASC), Ordnance Corps and Military Police (CMP)",
+    "UN Peacekeeping Missions (MINUSCA, MONUSCO, UNMISS, UNIFIL)"
+  ],
+  "season": [
+    "BMA Long Course circulars open twice a year (typically Feb-Mar and Aug-Sep) on join.army.mil.bd",
+    "DSSC (Engineers, Medical, AEC, JAG) and AFMC/AMC intakes open separately each year",
+    "Sainik (General, Technical & Driver) recruitment circulars open annually across all districts",
+    "Check join.army.mil.bd regularly and never trust third-party rumour dates"
+  ],
+  "skills": [
+    {
+      "name": "Physical stamina, obstacle crossing and swimming",
+      "level": "Core",
+      "tag": "physical"
+    },
+    {
+      "name": "ISSB Officer-Like Qualities (OLQ): initiative, courage, teamwork",
+      "level": "Core",
+      "tag": "issb"
+    },
+    {
+      "name": "Medical fitness (6/6 or correctable vision, chest, flat-foot free)",
+      "level": "Core",
+      "tag": "medical"
+    },
+    {
+      "name": "Integrity, discipline and rapid decision-making",
+      "level": "Core",
+      "tag": "ethics"
+    },
+    {
+      "name": "English & Bangla speaking and extempore presentation",
+      "level": "Important",
+      "tag": "communication"
+    },
+    {
+      "name": "IQ, verbal/non-verbal reasoning and psychological clarity",
+      "level": "Important",
+      "tag": "aptitude"
+    },
+    {
+      "name": "Bangladesh affairs, liberation war history and geopolitics",
+      "level": "Important",
+      "tag": "gk"
+    },
+    {
+      "name": "Technical / mechanical / driving skills (for Sainik & Tech corps)",
+      "level": "Growing",
+      "tag": "technical"
+    }
+  ],
+  "gaps_checklist": [
+    "I meet the age limit (16.5-21 yrs for BMA Long Course; 17-20/22 yrs for Sainik) without any affidavit",
+    "I meet the minimum height (5 ft 4 in male / 5 ft 1-3 in female for BMA; 5 ft 6 in male / 5 ft 3 in female for Sainik)",
+    "My SSC and HSC GPA meet the circular threshold (GPA 5.00 + 4.50 for BMA; GPA 3.00+ for Sainik)",
+    "I can swim and run 1.6 km comfortably within target timing",
+    "I have prepared for ISSB Day 1 IQ/PPDT, Day 2 GTO/Psychological tests, Day 3 Command Task & Interview",
+    "I have original SSC/HSC certificates, NID/birth certificate and guardian consent"
+  ],
+  "courses": [
+    {
+      "title": "Bangladesh Army Official Recruitment Portal",
+      "provider": "Bangladesh Army",
+      "url": "https://join.army.mil.bd",
+      "is_affiliate": false,
+      "skill_tag": "issb"
+    },
+    {
+      "title": "Bangladesh Army Official Website",
+      "provider": "Bangladesh Army",
+      "url": "https://www.army.mil.bd",
+      "is_affiliate": false,
+      "skill_tag": "gk"
+    },
+    {
+      "title": "Inter Services Selection Board (ISSB) Official Site",
+      "provider": "ISSB Bangladesh",
+      "url": "https://www.issb-bd.org",
+      "is_affiliate": false,
+      "skill_tag": "issb"
+    },
+    {
+      "title": "Bangladesh Military Academy (BMA) Information",
+      "provider": "Bangladesh Army",
+      "url": "https://bma.army.mil.bd",
+      "is_affiliate": false,
+      "skill_tag": "ethics"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What GPA is required for Bangladesh Army BMA Long Course?",
+      "a": "Under standard BMA Long Course rules, candidates need a minimum GPA of 5.00 in one of SSC or HSC and at least GPA 4.50 in the other (any group: Science, Commerce or Humanities). English medium candidates need specific O-Level and A-Level grade combinations."
+    },
+    {
+      "q": "What is the minimum height and weight for Bangladesh Army Officer vs Sainik?",
+      "a": "For BMA Officer Cadet, men need at least 1.63 m (5 ft 4 in) and 54 kg, and women need 1.55-1.60 m (5 ft 1-3 in) and 46-47 kg. For Sainik (Soldier), general male candidates need 1.68 m (5 ft 6 in) and 49.90 kg, and female candidates need 1.60 m (5 ft 3 in) and 47 kg."
+    },
+    {
+      "q": "What happens during the 4-day ISSB test?",
+      "a": "Day 1 covers IQ tests and Picture Perception & Discussion Test (PPDT) — candidates who fail Day 1 are screened out. Day 2-3 include psychological tests (TAT, WAT, SCT), Group Testing Officer (GTO) outdoor obstacles, group discussions, command tasks and Deputy President interview. Day 4 announces the Green Card (selected) or Red Card."
+    },
+    {
+      "q": "How long is BMA Long Course training?",
+      "a": "BMA Long Course training at Bangladesh Military Academy (BMA), Bhatiary, Chattogram lasts 3 years (with an academic B.Sc./BBA Honours degree from BUP alongside military training), after which cadets are commissioned as Second Lieutenants or Lieutenants."
+    },
+    {
+      "q": "What is the starting salary of a Bangladesh Army Officer and Sainik?",
+      "a": "Under published Armed Forces pay scale summaries, a Second Lieutenant starts around BDT 46,200 basic per month and a Sainik starts around BDT 21,400 basic per month, plus free rations, uniform, CMH medical care and housing/allowances."
+    },
+    {
+      "q": "Can married candidates apply for BMA Long Course or Sainik?",
+      "a": "No. Both BMA Long Course Officer Cadets and Sainik recruits must be strictly unmarried at the time of application and during basic training."
+    }
+  ],
+  "body_md": "**By [Daloyar Hassan Shishir](https://www.dhshishir.com)** · Career consultant, founder of Career Solutions and HereWeGrow · Facts last checked: 22 December 2026 · Last updated: 22 December 2026\n\n> **Quick answer:** You can join the Bangladesh Army either as a **Commissioned Officer** through the **BMA Long Course** (after HSC, age 16.5–21, GPA 5.00 + 4.50, passing written exam and 4-day ISSB) or as a **Sainik / Soldier** (after SSC, age 17–20/22, GPA 3.00+). Officer basic pay runs from **BDT 46,200** (2nd Lt) up to **BDT 1,72,000** (General), while Sainik basic pay scales from **BDT 21,400 to 51,900**, plus free rations, CMH medical care and housing.\n\n## Key facts at a glance\n\n| Detail | BMA Long Course (Officer) | Sainik (Soldier) | Source |\n|---|---|---|---|\n| Age limit | 16.5 – 21 years (18–23 for serving soldiers) | 17 – 20/22 years | join.army.mil.bd |\n| Education | SSC & HSC: GPA 5.00 in one, 4.50 in other | SSC GPA 3.00+ (GD / Tech / Driver) | army.mil.bd |\n| Male height | 5 ft 4 in (1.63 m), Chest 30\"–32\" | 5 ft 6 in (1.68 m), Tribal 5 ft 4 in | army.mil.bd |\n| Female height | 5 ft 1 in – 5 ft 3 in (batch dependent) | 5 ft 3 in (1.60 m), Tribal 5 ft 1 in | army.mil.bd |\n| Selection | Prelim Medical/Viva → Written → 4-day ISSB → Final Medical | Physical, Swimming, Written, Medical, Viva | ISSB / Army |\n| Training | 3 years at BMA, Bhatiary (BUP degree) | Recruit Training Centres (approx. 6–9 months) | BMA / Army |\n| Entry basic pay | BDT 46,200 – 48,600 (2nd Lt) | BDT 21,400 – 51,900 scale | Defence pay summary |\n\n## Visual chart: BMA Officer selection funnel & survival\n\nGetting a Green Card at ISSB requires clearing four consecutive gates:\n\n| Selection stage | What is tested | Difficulty / Filter |\n|---|---|---|\n| 1. Preliminary Medical & Viva | Height, weight, vision, posture, basic English/GK | ████████████████████ Gate 1 |\n| 2. Written Exam | Bangla, English, Maths, General Knowledge | ███████████████ Gate 2 |\n| 3. ISSB Day 1 (IQ + PPDT) | Intelligence speed, story writing, group discussion | ███████████ Major filter |\n| 4. ISSB Days 2–4 (Psych + GTO + Viva) | Leadership, honesty, obstacle tasks, DP interview | ██████ Final Green Card |\n\n## Officer rank ladder & basic pay progression\n\n| Rank | Basic pay range (BDT/month) | Typical command / role |\n|---|---|---|\n| Second Lieutenant | 46,200 – 48,600 | Platoon commander / probationer |\n| Lieutenant | 48,300 – 58,800 | Platoon / troop leader |\n| Captain | 58,000 – 90,000 | Company second-in-command / Adjutant |\n| Major | 86,000 – 1,39,700 | Company / Battery commander, Staff officer |\n| Lieutenant Colonel | 1,00,000 – 1,42,400 | Commanding Officer (CO) of a Battalion |\n| Colonel | 1,13,000 – 1,48,800 | Senior Staff / Colonel Admin |\n| Brigadier General | 1,32,000 – 1,53,000 | Brigade Commander |\n| Major General | 1,56,000 (Fixed) | Division Commander (GOC) |\n| Lieutenant General | 1,64,000 (Fixed) | Corps / Principal Staff Officer |\n| General | 1,72,000 (Fixed) | Chief of Army Staff |\n\n### Enlisted (Sainik to MWO) ladder\n\n- **Sainik → Lance Corporal → Corporal → Sergeant** (Non-Commissioned Officers)\n- **Warrant Officer (WO) → Senior Warrant Officer (SWO) → Master Warrant Officer (MWO)** (Junior Commissioned Officers — JCOs)\n\n## Equivalent ranks: Army vs Police, BCS Admin, Navy & Air Force\n\n| Bangladesh Army | Bangladesh Police | BCS Admin (Civil) | Navy / Air Force Equivalent |\n|---|---|---|---|\n| Second Lieutenant / Lieutenant | ASP (Grade 9) | Assistant Commissioner | Sub-Lt / Flying Officer |\n| Captain | Additional SP (Grade 6) | UNO / ADC (entry) / Sr. Asst Sec | Lieutenant (N) / Flight Lt |\n| Major | Superintendent of Police (SP, Article 25) | Deputy Secretary / ADC (senior) | Lt Commander / Squadron Leader |\n| Lieutenant Colonel | Additional DIG | Deputy Commissioner (DC, Article 24) | Commander / Wing Commander |\n| Colonel | DIG | Joint Secretary | Captain (N) / Group Captain |\n| Brigadier General | Additional IGP | Additional Secretary | Commodore / Air Commodore |\n| Major General / Lt Gen / General | IGP | Secretary / Senior Secretary | Rear Admiral+ / Air Vice Marshal+ |\n\nSee the [full 7-force rank & pay grade comparison](/careers/bangladesh-defence-forces-overview).\n\n## Physical & medical standards checklist\n\n- **Swimming:** Mandatory for both Officer and Sainik tracks; practise 50–100m freestyle before reporting.\n- **Eyesight & colour vision:** Colour blindness, squint, or severe myopia disqualifies combat arms candidates.\n- **Orthopaedic check:** Flat feet, knock-knees, bow legs, or varicose veins are checked closely in the medical board.\n- **Dental & ENT:** Cavities, perforated eardrums, or deviated septum should be checked by a doctor early.\n\n## Inside ISSB: what selectors actually look for\n\nISSB does not look for memorized coaching-centre answers. Assessors evaluate **15 Officer-Like Qualities (OLQs)** grouped under four domains:\n\n| OLQ Domain | Core traits observed | Weight in GTO & Psych |\n|---|---|---|\n| Planning & Organising | Effective intelligence, reasoning, organising ability | ████████████████████ High |\n| Social Adjustment | Cooperation, sense of responsibility, tact | ████████████████████ High |\n| Social Effectiveness | Initiative, self-confidence, speed of decision, influencing | ████████████████████ High |\n| Dynamic | Determination, courage, stamina | ███████████████████ High |\n\n**Practical tip:** In Group Discussion and Progressive Group Task (PGT), speak clearly, build on teammates' ideas, and help the group move forward rather than shouting over others.\n\n## Direct Short Service Commission (DSSC) for graduates\n\nIf you missed BMA Long Course after HSC, you can still join as a commissioned officer after graduation through DSSC circulars:\n\n- **Corps of Engineers / Signals / EME:** B.Sc. in Civil, EEE, CSE, Mechanical, or Naval/Telecom Engineering.\n- **Army Medical Corps (AMC) & Dental Corps:** MBBS / BDS graduates.\n- **Army Education Corps (AEC):** Master's degree in English, Bangla, Maths, Physics, Psychology or Islamic Studies.\n- **Judge Advocate General (JAG):** LLB / LLM graduates.\n\n## Common mistakes to avoid\n\n- Relying on coaching-centre memorised TAT stories (ISSB psychologists spot rehearsed templates immediately).\n- Neglecting running and chin-ups until 2 weeks before the physical test.\n- Submitting incorrect GPA or age details (strictly verified against SSC board records).\n- Paying any middleman — Army recruitment is 100% transparent and free of bribes.\n\n## Sources and method\n\nFacts were checked on 22 December 2026. Always verify batch-specific dates, height and GPA rules in the official circular.\n\n- Bangladesh Army Official Recruitment: [join.army.mil.bd](https://join.army.mil.bd)\n- Bangladesh Army Official Portal: [army.mil.bd](https://www.army.mil.bd)\n- Inter Services Selection Board: [issb-bd.org](https://www.issb-bd.org)\n- Bangladesh Military Academy: [bma.army.mil.bd](https://bma.army.mil.bd)\n- UN Peacekeeping (Bangladesh): [peacekeeping.un.org](https://peacekeeping.un.org)\n- Compare with other forces: [Bangladesh Defence Forces Overview](/careers/bangladesh-defence-forces-overview) · [Bangladesh Air Force](/careers/bangladesh-air-force) · [Bangladesh Navy](/careers/bangladesh-navy)\n\n**How to cite this page:** Shishir, D. H. (2026, December 22). *Bangladesh Army: Officer (ISSB/BMA) & Sainik Career.* HereWeGrow Career Hub. https://herewegrow.pro/careers/bangladesh-army-officer\n\n*This guide provides general career information. The official Bangladesh Army recruitment circular is the final authority.*\n",
+  "growth_plan": {
+    "y1": "Verify height, vision and GPA rules, build daily 3 km running, push-ups, chin-ups and swimming, and apply on join.army.mil.bd when the circular opens.",
+    "y2": "Clear preliminary medical/viva and written exam; prepare authentically for ISSB IQ, psychological tests, GTO tasks and interview.",
+    "y3": "Complete BMA Bhatiary or Sainik recruit training with discipline and strong physical/academic scores."
+  },
+  "goal_sheet": [
+    "Week 1: Get a preliminary doctor check for vision, colour blindness, flat feet and ENT",
+    "Week 2: Start 3 km run, 20+ push-ups, chin-ups and swimming practice",
+    "Month 2: Practise non-verbal/verbal IQ and timed Bangla/English/Maths papers",
+    "Month 3: Practise PPDT story writing and English extempore speaking",
+    "Month 4: Gather original SSC/HSC marksheets, NID and guardian consent",
+    "Month 5: Apply online at join.army.mil.bd"
+  ],
+  "test": [
+    {
+      "q": "Where is the Bangladesh Military Academy (BMA) located?",
+      "options": ["Sardah, Rajshahi", "Bhatiary, Chattogram", "Patenga, Chattogram", "Safipur, Gazipur"],
+      "answer_idx": 1,
+      "explain": "BMA is located at Bhatiary in Chattogram.",
+      "skill_tag": "gk"
+    },
+    {
+      "q": "What is the minimum SSC/HSC GPA rule for BMA Long Course?",
+      "options": ["GPA 3.00 in both", "GPA 5.00 in one and at least 4.50 in the other", "GPA 4.00 in both", "Only SSC GPA matters"],
+      "answer_idx": 1,
+      "explain": "BMA Long Course requires GPA 5.00 in one exam (SSC or HSC) and at least GPA 4.50 in the other.",
+      "skill_tag": "issb"
+    },
+    {
+      "q": "What is the minimum male height for Bangladesh Army Sainik (General)?",
+      "options": ["5 ft 2 in", "5 ft 4 in", "5 ft 6 in (1.68 m)", "5 ft 9 in"],
+      "answer_idx": 2,
+      "explain": "General male Sainik candidates require at least 5 ft 6 in (1.68 m); tribal candidates require 5 ft 4 in.",
+      "skill_tag": "physical"
+    },
+    {
+      "q": "What happens on Day 1 of ISSB?",
+      "options": ["Command task only", "IQ tests and PPDT screening", "Medical board", "Final Green Card ceremony"],
+      "answer_idx": 1,
+      "explain": "Day 1 of ISSB consists of IQ tests and Picture Perception & Discussion Test (PPDT) to screen candidates.",
+      "skill_tag": "issb"
+    },
+    {
+      "q": "What is the entry commissioned rank after completing BMA Long Course?",
+      "options": ["Sergeant", "Second Lieutenant / Lieutenant", "Captain", "Major"],
+      "answer_idx": 1,
+      "explain": "Graduates of BMA Long Course are commissioned as Second Lieutenants (or Lieutenants under revised terms).",
+      "skill_tag": "gk"
+    },
+    {
+      "q": "Which rank is the highest in the Bangladesh Army?",
+      "options": ["Major General", "Lieutenant General", "General", "Brigadier General"],
+      "answer_idx": 2,
+      "explain": "General is the highest 4-star rank, held by the Chief of Army Staff.",
+      "skill_tag": "gk"
+    },
+    {
+      "q": "Which healthcare facility serves Bangladesh Army personnel and their families?",
+      "options": ["Combined Military Hospital (CMH)", "Police Hospital only", "Upazila Health Complex only", "Private clinics only"],
+      "answer_idx": 0,
+      "explain": "Army personnel and dependents receive free care at Combined Military Hospitals (CMH).",
+      "skill_tag": "medical"
+    },
+    {
+      "q": "What is the minimum SSC GPA required for general Sainik recruitment?",
+      "options": ["GPA 2.00", "GPA 2.50", "GPA 3.00", "GPA 4.50"],
+      "answer_idx": 2,
+      "explain": "Sainik General Trade requires SSC or equivalent with at least GPA 3.00.",
+      "skill_tag": "gk"
+    },
+    {
+      "q": "Can graduate engineers join the Bangladesh Army as officers?",
+      "options": ["No, only HSC candidates", "Yes, via Direct Short Service Commission (DSSC) in Engineers/Signals/EME", "Only as Sainik", "Only after age 35"],
+      "answer_idx": 1,
+      "explain": "B.Sc. Engineering graduates can apply for DSSC in Corps of Engineers, Signals and EME.",
+      "skill_tag": "technical"
+    },
+    {
+      "q": "Why should candidates avoid memorizing coaching-centre TAT stories for ISSB?",
+      "options": ["It is illegal", "Psychologists detect rehearsed templates and value authentic thinking", "TAT is not part of ISSB", "It lowers physical score"],
+      "answer_idx": 1,
+      "explain": "ISSB assessors look for genuine personality and Officer-Like Qualities, not memorized scripts.",
+      "skill_tag": "ethics"
+    }
+  ],
+  "cv_template_notes": "For DSSC graduate officer applications or civilian defence/security backup CVs, use a structured 1-2 page ATS format highlighting B.Sc./Master's GPA, BNCC/Rover Scout leadership, sports achievements and technical certifications.",
+  "cover_letter_md": "Dear Selection Board,\n\nI am applying for the Bangladesh Army Direct Short Service Commission. With a B.Sc. degree, active BNCC leadership experience, and consistent physical fitness, I am eager to contribute my technical and organisational skills to the Corps.\n\nSincerely,\n[Your Name]",
+  "interview_qs": [
+    "Why do you want to become an officer in the Bangladesh Army?",
+    "Describe a situation where you showed courage or took responsibility for a team failure.",
+    "How do you handle physical exhaustion and homesickness during training?",
+    "What do you know about the Bangladesh Army's disaster response and peacekeeping roles?",
+    "Why should we select you over other candidates with the same GPA?"
+  ]
+}

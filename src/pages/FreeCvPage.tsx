@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { PageHead } from '../components/PageHead';
+import { CareerServiceCard } from '../components/CareerServiceCard';
 import { ShareBar } from '../components/ShareBar';
 import { BlockView, FaqView, Foot, LINK } from '../components/seo/Blocks';
 import { useCounters } from '../lib/counters';
@@ -79,6 +80,8 @@ export function FreeCvPage() {
             </ul>
           </section>
         ))}
+
+        <CareerServiceCard context="Free CV Templates (16 Formats)" where="free_cv" />
 
         <div className="max-w-3xl space-y-10">
           {FREE_CV_BLOCKS.map((b) => <BlockView key={b.id} b={b} />)}

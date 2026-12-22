@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { num, useLang } from '../lib/lang';
 import { Link } from '../lib/router';
-import { tracker } from '../lib/track';
+import { gaEvent, tracker } from '../lib/track';
 import {
   HEIC_MESSAGE,
   PRESETS,
@@ -91,7 +91,7 @@ function buildPrintSheet(
   });
 }
 
-export function PhotoTool({ preset, onPreset }: { preset: PresetId; onPreset: (id: PresetId) => void }) {
+export function PhotoTool({ preset, onPreset, printFirst = false }: { preset: PresetId; onPreset: (id: PresetId) => void; printFirst?: boolean }) {
   const { t, lang } = useLang();
   const [custom, setCustom] = useState({ w: 300, h: 300, kb: 100 });
   const [img, setImg] = useState<HTMLImageElement | null>(null);
@@ -103,8 +103,12 @@ export function PhotoTool({ preset, onPreset }: { preset: PresetId; onPreset: (i
   const [whiten, setWhiten] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [draggingFile, setDraggingFile] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const groups = printFirst ? [GROUPS[1], GROUPS[0], GROUPS[2]] : GROUPS;
+  const toolId = printFirst ? 'passport_photo_maker' : 'photo_resizer';
 
   const def: PresetDef | undefined = PRESETS.find((p) => p.id === preset);
   const base: Spec = def ? { w: def.w, h: def.h, kb: def.kb, keepRatio: !!def.keepRatio } : { ...custom, keepRatio: false };
@@ -282,6 +286,7 @@ export function PhotoTool({ preset, onPreset }: { preset: PresetId; onPreset: (i
         sheetA4Count,
       });
       tracker.event('photo_export', { preset, kind: 'single' });
+      gaEvent('tool_complete', { tool: toolId, preset, kind: 'single' });
     };
 
     if (spec.kb === null) {
@@ -349,7 +354,7 @@ export function PhotoTool({ preset, onPreset }: { preset: PresetId; onPreset: (i
         <div>
           <p className="label">{t({ en: '1. What are you making?', bn: '১. কী বানাবেন?' })}</p>
           <div className="space-y-4">
-            {GROUPS.map((g) => (
+            {groups.map((g) => (
               <div key={g.id}>
                 <p className="mb-2 text-sm font-semibold text-muted">{t(g.title)}</p>
                 <div className="grid grid-cols-2 gap-3">
@@ -389,8 +394,21 @@ export function PhotoTool({ preset, onPreset }: { preset: PresetId; onPreset: (i
 
         <div>
           <label className="label" htmlFor="photo-file">{t({ en: '2. Choose your image', bn: '২. ছবি বেছে নিন' })}</label>
-          <input id="photo-file" type="file" accept="image/*,.heic,.heif" onChange={(e) => onFile(e.target.files?.[0])}
-            className="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-leaf file:px-4 file:py-2.5 file:font-semibold file:text-white hover:file:bg-leaf-dark" />
+          <label
+            htmlFor="photo-file"
+            onDragOver={(e) => { e.preventDefault(); setDraggingFile(true); }}
+            onDragLeave={() => setDraggingFile(false)}
+            onDrop={(e) => { e.preventDefault(); setDraggingFile(false); const f = e.dataTransfer.files?.[0]; if (f) void onFile(f); }}
+            className={`flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed px-4 py-5 text-center transition-colors ${draggingFile ? 'border-leaf bg-leaf-soft' : 'border-leaf/40 bg-leaf-soft/40 hover:border-leaf hover:bg-leaf-soft/70'}`}
+          >
+            <span className="inline-flex items-center gap-2 rounded-lg bg-leaf px-4 py-2 text-sm font-semibold text-white">
+              {img ? t({ en: 'Change photo', bn: 'অন্য ছবি বেছে নিন' }) : t({ en: 'Tap or drop photo here', bn: 'ছবি বেছে নিন বা এখানে টেনে ছাড়ুন' })}
+            </span>
+            <span className="text-xs text-muted">
+              {t({ en: 'JPG, PNG or HEIC — stays on your device, never uploaded', bn: 'JPG, PNG বা HEIC — ছবি আপনার ডিভাইসেই থাকে, আপলোড হয় না' })}
+            </span>
+            <input ref={fileInputRef} id="photo-file" type="file" accept="image/*,.heic,.heif" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
+          </label>
           <p className="mt-2 text-sm text-muted">
             {preset === 'signature'
               ? t({ en: 'Sign on white paper with a black or blue pen, then take a clear photo in good light.', bn: 'সাদা কাগজে কালো বা নীল কলমে স্বাক্ষর করে ভালো আলোয় পরিষ্কার ছবি তুলুন।' })
@@ -456,14 +474,24 @@ export function PhotoTool({ preset, onPreset }: { preset: PresetId; onPreset: (i
           <div className="relative mx-auto" style={{ maxWidth: spec.w >= spec.h ? '100%' : `${(spec.w / spec.h) * 100}%` }}>
             <canvas
               ref={canvasRef}
+              onClick={() => { if (!img) fileInputRef.current?.click(); }}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
               onPointerCancel={onPointerUp}
-              className={`block w-full touch-none bg-white ring-1 ring-line ${img && !spec.keepRatio ? 'cursor-grab active:cursor-grabbing' : ''}`}
+              className={`block w-full touch-none bg-white ring-1 ring-line ${img && !spec.keepRatio ? 'cursor-grab active:cursor-grabbing' : !img ? 'cursor-pointer' : ''}`}
               style={{ aspectRatio: `${spec.w} / ${spec.h}` }}
-              aria-label={t({ en: 'Image preview. Drag to move the image.', bn: 'ছবির প্রিভিউ। সরাতে টেনে নিন।' })}
+              aria-label={img ? t({ en: 'Image preview. Drag to move the image.', bn: 'ছবির প্রিভিউ। সরাতে টেনে নিন।' }) : t({ en: 'Click to choose a photo', bn: 'ছবি বেছে নিতে ক্লিক করুন' })}
             />
+            {!img && (
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-3 text-center text-sm font-semibold text-leaf hover:bg-leaf-soft/30"
+              >
+                <span>{t({ en: 'Tap to choose photo', bn: 'ছবি দিতে এখানে ট্যাপ করুন' })}</span>
+              </button>
+            )}
             {img && isPortraitCrop && showGuide && (
               <svg
                 viewBox="0 0 100 120"
@@ -507,7 +535,7 @@ export function PhotoTool({ preset, onPreset }: { preset: PresetId; onPreset: (i
                     <a
                       href={result.sheet4rUrl}
                       download={`print-4R-4x6-${result.sheet4rCount}pcs.jpg`}
-                      onClick={() => tracker.event('photo_export', { preset, kind: 'sheet_4r' })}
+                      onClick={() => { tracker.event('photo_export', { preset, kind: 'sheet_4r' }); gaEvent('tool_complete', { tool: toolId, preset, kind: 'sheet_4r' }); }}
                       className="btn border border-leaf bg-leaf-soft/60 text-sm font-semibold text-leaf-dark hover:bg-leaf-soft"
                     >
                       {t({
@@ -520,7 +548,7 @@ export function PhotoTool({ preset, onPreset }: { preset: PresetId; onPreset: (i
                     <a
                       href={result.sheetA4Url}
                       download={`print-A4-${result.sheetA4Count}pcs.jpg`}
-                      onClick={() => tracker.event('photo_export', { preset, kind: 'sheet_a4' })}
+                      onClick={() => { tracker.event('photo_export', { preset, kind: 'sheet_a4' }); gaEvent('tool_complete', { tool: toolId, preset, kind: 'sheet_a4' }); }}
                       className="btn border border-line bg-mist text-sm font-semibold text-ink hover:border-leaf"
                     >
                       {t({

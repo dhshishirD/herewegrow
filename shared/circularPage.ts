@@ -3,6 +3,8 @@
 //   - Active (status='active' and deadline >= today): 200 OK + JobPosting JSON-LD + Apply CTA
 //   - Closed (status='closed' or deadline < today): 200 OK + NO JobPosting JSON-LD + Closed banner + Active Related Jobs
 
+import { SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_DISPLAY } from './catalog';
+import { EMPLOYER_HUBS, findEmployerHubForCircular, type EmployerHub } from './employerHubs';
 import { JOB_ALERT_SECTORS } from './jobAlerts';
 import { esc } from './pageHtml';
 
@@ -95,6 +97,10 @@ export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string, empl
   for (const [pattern, path] of KNOWN_EMPLOYER_LOGOS) {
     if (pattern.test(hay)) return path;
   }
+  const hub = findEmployerHubForCircular(employer ?? '', officialUrl ?? '');
+  if (hub?.logoDomain) {
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hub.logoDomain)}&sz=128`;
+  }
   const custom = (logoUrl ?? '').trim();
   if (/^https?:\/\//i.test(custom) || custom.startsWith('/')) return custom;
   try {
@@ -177,6 +183,22 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;ove
 .pill:hover{border-color:var(--blue);color:var(--blue)}
 .pill-on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pill-on:hover{color:#fff}
+.ctr-card{background:linear-gradient(135deg,#0b1f3f 0%,#123769 100%);color:#fff;border-radius:14px;padding:20px 22px;margin:20px 0}
+.ctr-card h2,.ctr-card h3{color:#fff;margin-top:0}
+.ctr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.ctr-box{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px 16px}
+.ctr-box strong{display:block;font-size:1rem;color:#fcd34d;margin-bottom:4px}
+.ctr-box p{margin:0 0 10px;font-size:.9rem;color:rgba(255,255,255,.9)}
+.ctr-wa{display:inline-block;background:#22c55e;color:#052e16;font-weight:700;text-decoration:none;padding:9px 15px;border-radius:8px;font-size:.9rem}
+.ctr-sub{display:inline-block;background:#fff;color:#0b1f3f;font-weight:700;text-decoration:none;padding:9px 15px;border-radius:8px;font-size:.9rem}
+.hero-thumb{display:block;width:100%;max-width:760px;height:auto;aspect-ratio:1200/630;object-fit:cover;margin:22px auto;border-radius:16px;box-shadow:0 12px 30px rgba(11,26,51,.10);border:1px solid var(--line)}
+.hero-card{max-width:760px;margin:22px auto;border-radius:18px;padding:28px 24px;text-align:center;color:#0b1a33;border:1.5px solid #e2e8f0;box-shadow:0 14px 34px rgba(11,26,51,.08)}
+.hero-card-logo{width:68px;height:68px;border-radius:16px;background:#fff;padding:8px;object-fit:contain;margin:0 auto 12px;display:block;border:1px solid #e2e8f0;box-shadow:0 6px 16px rgba(15,23,42,.08)}
+.hero-card-pill{display:inline-block;background:#dcfce7;border:1px solid #bbf7d0;color:#166534;padding:4px 14px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.hero-card h2{color:#0b1a33;margin:4px 0 8px;font-size:1.45rem;line-height:1.25}
+.hero-card p{margin:0 auto 14px;max-width:580px;color:#475569;font-size:.94rem}
+.hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hero-chip{background:#fff;border:1px solid #cbd5e1;color:#0b1f3f;padding:5px 13px;border-radius:999px;font-size:.8rem;font-weight:700}
 footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);font-size:.875rem;max-width:1120px;margin:0 auto}
 `;
 
@@ -286,6 +308,7 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
       datePublished: new Date(c.created_at).toISOString(),
       dateModified: new Date(c.updated_at).toISOString(),
       mainEntityOfPage: url,
+      image: { '@type': 'ImageObject', url: `${SITE}${sectorThumbPath(c.sector)}`, width: 1200, height: 630 },
       author: { '@type': 'Person', name: 'Daloyar Hassan Shishir', url: `${SITE}/about` },
       publisher: { '@id': `${SITE}/#org` },
     },
@@ -369,11 +392,15 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
     .map((l) => l.trim())
     .filter(Boolean);
 
+  const empHub = findEmployerHubForCircular(c.employer, c.official_url);
+  const empLinkHtml = empHub ? `<a href="/jobs/company/${esc(empHub.slug)}">${esc(c.employer)}</a>` : esc(c.employer);
+
   return `<!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${url}" />
@@ -381,19 +408,34 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(description)}" />
 <meta property="og:url" content="${url}" />
-<meta property="og:image" content="${SITE}/og.jpg" />
+<meta property="og:image" content="${SITE}${sectorThumbPath(c.sector)}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="${SITE}${sectorThumbPath(c.sector)}" />
 <style>${CSS}</style>
 ${jsonLd.map((d) => `<script type="application/ld+json">${ldJson(d)}</script>`).join('\n')}
 </head>
 <body>
 ${SHELL_HEAD}
 <main>
-<nav class="crumbs"><a href="/">Home</a> / <a href="/jobs">Jobs</a> / ${esc(c.employer)}</nav>
+<nav class="crumbs"><a href="/">Home</a> / <a href="/jobs">Jobs</a> / ${empLinkHtml}</nav>
 <p style="margin-top:12px"><span class="badge ${closed ? 'badge-closed' : 'badge-open'}">${closed ? `Closed (${esc(c.deadline || 'Closed')})` : `Open · শেষ তারিখ: ${deadlineLabel}`}</span> <span class="crumbs"> · ${esc(sec.bn)}</span></p>
 <div class="co-head">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'lg')}<div><div class="crumbs">${esc(c.employer)} · ${esc(shortLocation)}</div><h1 style="margin:2px 0 0">${esc(c.title_bn)} — ${esc(c.employer)} নিয়োগ বিজ্ঞপ্তি (${esc(c.title_en)})</h1></div></div>
 <p>${esc(c.employer)} Job Circular (${esc(c.title_en)} · ${esc(shortLocation)}). নিচে অফিসিয়াল নিয়োগ বিজ্ঞপ্তির বিস্তারিত, শিক্ষাগত যোগ্যতা, আবেদন পদ্ধতি, সিভি গাইড ও প্রয়োজনীয় কাগজপত্র দেওয়া হলো।</p>
 ${closedBanner}
 ${applyCta}
+${renderCenteredHeroCard({
+  sector: c.sector,
+  pill: `${sec.en} · ${closed ? 'Closed Archive' : 'Verified Open Circular'}`,
+  title: `${c.employer} — ${c.title_en}`,
+  subtitle: `${c.title_bn} · ${shortLocation}`,
+  logoUrl: resolvedLogo,
+  employer: c.employer,
+  chips: [
+    c.deadline ? `Deadline: ${c.deadline}` : 'Ongoing Recruitment',
+    c.vacancies && !/not stated/i.test(c.vacancies) ? `Vacancies: ${c.vacancies}` : 'Official Portal Verified',
+    'ATS CV & Guide Ready',
+  ],
+})}
 ${closed ? relatedHtml : ''}
 ${overviewHtml}
 
@@ -439,6 +481,8 @@ ${cvTipsHtml}
 <p style="margin:12px 0 0;font-size:.92rem">🔔 <strong>নতুন চাকরির খবর ও সম্পর্কিত নিয়োগ বিজ্ঞপ্তি পেতে চান?</strong> <a href="/account">HereWeGrow প্রোফাইলে সাইন ইন করুন</a> বা <a href="/job-circular-bangladesh#job-alerts">সেক্টর অ্যালার্ট চালু করুন</a> — নতুন সার্কুলার প্রকাশ হলেই আপনার প্রোফাইলে আপডেট পাবেন।</p>
 </div>
 
+${renderCareerCtaCard(`${c.employer} — ${c.title_en}`)}
+
 ${renderJobShareAndMetrics(c.title_bn, `/jobs/${c.slug}`)}
 
 <h2>সাধারণ প্রশ্নোত্তর (FAQ)</h2>
@@ -461,22 +505,22 @@ const JOB_CATEGORY_SEO: Record<string, { title: string; description: string; h1:
     intro: 'প্রতিটি চাকরির বিজ্ঞপ্তি অফিসিয়াল ওয়েবসাইট থেকে যাচাইকৃত—সাথে আবেদন পদ্ধতি, বেতন, প্রয়োজনীয় দক্ষতা ও সিভি গাইড।',
   },
   govt: {
-    title: 'Govt Job Circular 2026 & BD Govt Jobs (Teletalk) | HereWeGrow',
-    description: 'BD Govt Job & Govt Job Circular 2026: বিসিএস, প্রাইমারি শিক্ষক, টেলিটক (alljobs.teletalk.com.bd) ও সরকারি চাকরির যাচাইকৃত নিয়োগ বিজ্ঞপ্তি ও আবেদন নিয়ম।',
-    h1: 'Govt Job Circular 2026 (সরকারি ও টেলিটক চাকরির খবর)',
+    title: 'সরকারি চাকরির খবর ২০২৬ | Govt Job Circular 2026 (Teletalk) | HereWeGrow',
+    description: 'সরকারি চাকরির খবর ২০২৬ (Govt Job Circular 2026): বিসিএস, প্রাইমারি শিক্ষক, NTRCA, BPDB, BOESL ও টেলিটক (alljobs.teletalk.com.bd) যাচাইকৃত নিয়োগ বিজ্ঞপ্তি ও আবেদন নিয়ম।',
+    h1: 'সরকারি চাকরির খবর ২০২৬ — Govt Job Circular (Teletalk)',
     intro: 'বিসিএস, মন্ত্রণালয়, অধিদপ্তর ও টেলিটক পোর্টালের যাচাইকৃত সরকারি চাকরির বিজ্ঞপ্তি, বয়স গণনা ও ৩০০×৩০০ ছবি রিসাইজার।',
   },
   ngo: {
-    title: 'NGO Job Circular 2026 & BRAC / UN Careers BD | HereWeGrow',
-    description: 'NGO Job Circular 2026 in Bangladesh: BRAC Careers, UNICEF, UNDP ও শীর্ষ দেশীয় ও আন্তর্জাতিক এনজিও চাকরির বিজ্ঞপ্তি, বেতন ও NGO CV ফরম্যাট।',
-    h1: 'NGO Job Circular 2026 (BRAC, UN & Development Careers)',
-    intro: 'BRAC, UNICEF, UNDP ও বাংলাদেশের শীর্ষ এনজিওগুলোর যাচাইকৃত চাকরির বিজ্ঞপ্তি ও আবেদন গাইড।',
+    title: 'NGO Job Circular 2026 & BRAC / icddr,b / UN Careers BD | HereWeGrow',
+    description: 'NGO Job Circular 2026 in Bangladesh: BRAC Careers, icddr,b, BURO Bangladesh, TMSS, JAAGO, UNICEF ও শীর্ষ এনজিও চাকরির বিজ্ঞপ্তি ও NGO CV ফরম্যাট।',
+    h1: 'NGO Job Circular 2026 (BRAC, icddr,b, BURO & UN Careers)',
+    intro: 'BRAC, icddr,b, TMSS, BURO Bangladesh ও বাংলাদেশের শীর্ষ এনজিওগুলোর যাচাইকৃত চাকরির বিজ্ঞপ্তি ও আবেদন গাইড।',
   },
   bank: {
-    title: 'Bank Job Circular 2026 in Bangladesh (Govt & Private) | HereWeGrow',
-    description: 'Bank Job Circular 2026: বাংলাদেশ ব্যাংক, সোনালী-অগ্রণী ও প্রাইভেট ব্যাংকের MTO, Officer ও Trainee পদের যাচাইকৃত নিয়োগ বিজ্ঞপ্তি ও Bank CV ফরম্যাট।',
-    h1: 'Bank Job Circular 2026 (সরকারি ও প্রাইভেট ব্যাংক নিয়োগ)',
-    intro: 'সরকারি ও বেসরকারি ব্যাংকের চলমান নিয়োগ বিজ্ঞপ্তি, MTO বেতন স্কেল ও ব্যাংক জবের উপযোগী CV টেমপ্লেট।',
+    title: 'ব্যাংক জব সার্কুলার ২০২৬ | Bank Job Circular 2026 Bangladesh | HereWeGrow',
+    description: 'ব্যাংক জব সার্কুলার ২০২৬ (Bank Job Circular 2026): বাংলাদেশ ব্যাংক (AD/BSCS), BRAC Bank, Eastern Bank (EBL), সোনালী-অগ্রণী ও প্রাইভেট ব্যাংকের নিয়োগ বিজ্ঞপ্তি ও Bank CV।',
+    h1: 'ব্যাংক জব সার্কুলার ২০২৬ — Bank Job Circular (Govt & Private)',
+    intro: 'বাংলাদেশ ব্যাংক, সরকারি ও বেসরকারি ব্যাংকের চলমান নিয়োগ বিজ্ঞপ্তি, MTO বেতন স্কেল ও ব্যাংক জবের উপযোগী CV টেমপ্লেট।',
   },
   private: {
     title: 'Private & Pharma Job Circular 2026 (Square, Dhaka) | HereWeGrow',
@@ -531,14 +575,28 @@ export function renderJobsIndex(active: CircularSummary[], closed: CircularSumma
 </ul>
 </section>`;
 
+  const topEmployersHtml = `<section class="card">
+<h2>শীর্ষ প্রতিষ্ঠান অনুযায়ী চাকরির খবর (Top Employers Hiring in 2026)</h2>
+<p>বাংলাদেশের সবচেয়ে বেশি খোঁজা সরকারি, ব্যাংক, এনজিও, ফার্মা ও টেক প্রতিষ্ঠানের অফিসিয়াল ক্যারিয়ার হাব:</p>
+<div class="pills">${EMPLOYER_HUBS.map((h) => `<a class="pill" href="/jobs/company/${esc(h.slug)}">${esc(h.name)}</a>`).join('')}</div>
+</section>`;
+
   return `<!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <title>${esc(seo.title)}</title>
 <meta name="description" content="${esc(seo.description)}" />
 <link rel="canonical" href="${SITE}${canonicalPath}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="${esc(seo.title)}" />
+<meta property="og:description" content="${esc(seo.description)}" />
+<meta property="og:url" content="${SITE}${canonicalPath}" />
+<meta property="og:image" content="${SITE}${sectorThumbPath(normFilter)}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="${SITE}${sectorThumbPath(normFilter)}" />
 <style>${CSS}</style>
 </head>
 <body>
@@ -553,15 +611,210 @@ ${SHELL_HEAD}
 <a class="cta-quiet" href="/tools/photo-signature-resizer">টেলিটক ৩০০×৩০০ ছবি রিসাইজার</a>
 </div>
 ${renderJobShareAndMetrics(seo.title, canonicalPath)}
+<img class="hero-thumb" src="${esc(sectorThumbPath(normFilter))}" alt="${esc(seo.h1)}" width="1200" height="630" loading="eager" />
 <h2>চলমান চাকরির বিজ্ঞপ্তি (Active Circulars)</h2>
 ${pillsHtml}
 ${activeHtml}
 ${closedHtml}
+${renderCareerCtaCard(seo.h1)}
+${topEmployersHtml}
 ${seoGuidesHtml}
 </main>
 <footer><p>HereWeGrow — Bangladesh Career &amp; CV Platform (<a href="/">herewegrow.pro</a>)</p></footer>
 </body>
 </html>`;
+}
+
+export function renderEmployerHubPage(
+  hub: EmployerHub,
+  activeCirculars: CircularSummary[],
+  closedCirculars: CircularSummary[],
+  relatedActive: CircularSummary[],
+): string {
+  const path = `/jobs/company/${hub.slug}`;
+  const url = `${SITE}${path}`;
+  const peerHubs = EMPLOYER_HUBS.filter((h) => h.categoryHub === hub.categoryHub && h.slug !== hub.slug).slice(0, 6);
+
+  const hubLogo = resolveEmployerLogo('', hub.officialUrl, hub.name);
+  const jsonLd: unknown[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: hub.h1,
+      description: hub.seoDescription,
+      url,
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${sectorThumbPath(hub.sector)}`, width: 1200, height: 630 },
+      isPartOf: { '@type': 'WebSite', name: 'HereWeGrow', url: SITE },
+      about: {
+        '@type': 'Organization',
+        name: hub.name,
+        url: hub.officialUrl,
+        ...(hubLogo ? { logo: hubLogo } : {}),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'HereWeGrow', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Jobs', item: `${SITE}/jobs` },
+        { '@type': 'ListItem', position: 3, name: hub.categoryLabel, item: `${SITE}${hub.categoryHub}` },
+        { '@type': 'ListItem', position: 4, name: hub.name, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: hub.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ];
+
+  const cardHtml = (c: CircularSummary, isClosed: boolean) =>
+    `<a class="rel" href="/jobs/${esc(c.slug)}"><div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div><span class="badge ${isClosed ? 'badge-closed' : 'badge-open'}">${isClosed ? `Closed · ${esc(c.deadline || 'Closed')}` : `Open · ${c.deadline ? esc(c.deadline) : 'Ongoing'}`}</span><strong style="margin-top:4px">${esc(c.title_bn)}</strong><span>${esc(c.employer)} · ${esc(sectorLabel(c.sector).bn)}</span></div></div></a>`;
+
+  const openHtml = activeCirculars.length
+    ? `<div class="grid">${activeCirculars.map((c) => cardHtml(c, false)).join('')}</div>`
+    : `<div class="card"><p>এই মুহূর্তে HereWeGrow-তে <strong>${esc(hub.name)}</strong>-এর নতুন কোনো সক্রিয় সার্কুলার যোগ হয়নি। সরাসরি অফিসিয়াল ক্যারিয়ার পোর্টাল দেখুন অথবা ফ্রি জব অ্যালার্ট চালু রাখুন:</p><div class="cta-row"><a class="cta" href="${esc(hub.officialUrl)}" target="_blank" rel="nofollow noopener">${esc(hub.name)} Official Career Portal ↗</a><a class="cta-quiet" href="/job-circular-bangladesh#job-alerts">ফ্রি জব অ্যালার্ট চালু করুন</a></div></div>`;
+
+  const archiveHtml = closedCirculars.length
+    ? `<h2>পূর্ববর্তী নিয়োগ বিজ্ঞপ্তি (Past Circulars Archive)</h2><div class="grid">${closedCirculars.map((c) => cardHtml(c, true)).join('')}</div>`
+    : '';
+
+  const relatedHtml = relatedActive.length
+    ? `<h2>একই খাতের চলমান চাকরি (${esc(hub.categoryLabel)})</h2><div class="grid">${relatedActive.map((c) => cardHtml(c, false)).join('')}</div>`
+    : '';
+
+  const peersHtml = peerHubs.length
+    ? `<section class="card"><h2>এই সেক্টরের আরও শীর্ষ প্রতিষ্ঠান</h2><div class="pills">${peerHubs.map((p) => `<a class="pill" href="/jobs/company/${esc(p.slug)}">${esc(p.name)}</a>`).join('')}</div></section>`
+    : '';
+
+  return `<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<title>${esc(hub.seoTitle)}</title>
+<meta name="description" content="${esc(hub.seoDescription)}" />
+<link rel="canonical" href="${url}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="${esc(hub.seoTitle)}" />
+<meta property="og:description" content="${esc(hub.seoDescription)}" />
+<meta property="og:url" content="${url}" />
+<meta property="og:image" content="${SITE}${sectorThumbPath(hub.sector)}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="${SITE}${sectorThumbPath(hub.sector)}" />
+<style>${CSS}</style>
+${jsonLd.map((d) => `<script type="application/ld+json">${ldJson(d)}</script>`).join('\n')}
+</head>
+<body>
+${SHELL_HEAD}
+<main>
+<nav class="crumbs"><a href="/">Home</a> / <a href="/jobs">Jobs</a> / <a href="${esc(hub.categoryHub)}">${esc(hub.categoryLabel)}</a> / ${esc(hub.name)}</nav>
+<div class="co-head">${logoBadgeHtml(hub.name, '', hub.officialUrl, 'lg')}<div><div class="crumbs">${esc(hub.nameBn)} · ${esc(hub.categoryLabel)}</div><h1 style="margin:2px 0 0">${esc(hub.h1)}</h1></div></div>
+<p>${esc(hub.overviewBn)}</p>
+<div class="cta-row">
+<a class="cta" href="${esc(hub.officialUrl)}" target="_blank" rel="nofollow noopener">অফিসিয়াল ক্যারিয়ার পোর্টাল ↗</a>
+<a class="cta-quiet" href="/builder">এই প্রতিষ্ঠানের জন্য ATS CV বানান</a>
+<a class="cta-quiet" href="${esc(hub.cvTemplateHref)}">${esc(hub.cvTemplateLabel)}</a>
+<a class="cta-quiet" href="/job-circular-bangladesh#job-alerts">ফ্রি সেক্টর অ্যালার্ট</a>
+</div>
+${renderJobShareAndMetrics(hub.seoTitle, path)}
+${renderCenteredHeroCard({
+  sector: hub.sector,
+  pill: `${hub.categoryLabel} · Official Career Hub`,
+  title: `${hub.name} — Careers & Job Circular 2026–27`,
+  subtitle: `${hub.nameBn} · ${activeCirculars.length > 0 ? `${activeCirculars.length} Open Circular(s)` : 'Direct Official Portal & CV Guide'}`,
+  logoUrl: hubLogo,
+  employer: hub.name,
+  chips: ['Verified Official Portal', 'Position-Wise CV Guide', 'Free Sector Alerts'],
+})}
+
+<h2>${esc(hub.name)} চলমান নিয়োগ বিজ্ঞপ্তি (Open Circulars)</h2>
+${openHtml}
+${archiveHtml}
+
+<section class="card">
+<h2>${esc(hub.name)}-এ সাধারণত কোন পদে নিয়োগ হয় ও প্রস্তুতি টিপস</h2>
+${hub.roleTracks?.length ? `<table><tr><th>পদ (Position)</th><th>ট্র্যাক (Level)</th><th>কেন আকর্ষণীয় (Career Value)</th><th>সিভি ফোকাস (CV Focus)</th></tr>${hub.roleTracks.map((rt) => `<tr><td><strong>${esc(rt.role)}</strong></td><td>${esc(rt.track)}</td><td>${esc(rt.whyLucrative)}</td><td>${esc(rt.cvFocus)}</td></tr>`).join('')}</table>` : `<ul>${hub.typicalRoles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`}
+<p style="margin-top:12px"><strong>সিভি ও পরীক্ষা প্রস্তুতি:</strong> ${esc(hub.selectionTipsBn)}</p>
+<div class="cta-row">
+<a class="cta-quiet" href="/tools/photo-signature-resizer">৩০০×৩০০ ছবি ও স্বাক্ষর রিসাইজার</a>
+<a class="cta-quiet" href="/tools/job-match">CV বনাম সার্কুলার ম্যাচ চেকার</a>
+<a class="cta-quiet" href="/tools/scam-shield">ভুয়া সার্কুলার যাচাই</a>
+<a class="cta-quiet" href="/top-companies-salary-bangladesh">বেতন গাইড (২০২৬)</a>
+</div>
+</section>
+
+${renderCareerCtaCard(hub.name)}
+
+<h2>সাধারণ প্রশ্নোত্তর (${esc(hub.name)} FAQ)</h2>
+${hub.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}
+
+${relatedHtml}
+${peersHtml}
+</main>
+<footer><p>সতর্কতা: HereWeGrow নিয়োগকারী সংস্থা নয়। ${esc(hub.name)}-এ আবেদনের আগে অফিসিয়াল পোর্টাল (${esc(hub.officialUrl)}) যাচাই করুন—কোনো ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাবেন না।</p></footer>
+</body>
+</html>`;
+}
+
+function sectorThumbPath(sectorOrFilter: string): string {
+  const s = sectorOrFilter.toLowerCase();
+  if (s === 'govt' || s === 'bcs' || s === 'overseas') return '/thumbs/jobs-govt.jpg';
+  if (s === 'bank' || s === 'bank-govt' || s === 'bank-private') return '/thumbs/jobs-bank.jpg';
+  if (s === 'ngo') return '/thumbs/jobs-ngo.jpg';
+  if (s === 'private' || s === 'tech-corp' || s === 'pharma' || s === 'healthcare' || s === 'rmg' || s === 'defense') return '/thumbs/jobs-private.jpg';
+  return '/thumbs/jobs-all.jpg';
+}
+
+function sectorGradient(sector: string): string {
+  const s = sector.toLowerCase();
+  if (s === 'govt' || s === 'bcs' || s === 'overseas') return 'radial-gradient(circle at 15% 15%,#dcfce7 0%,#f8fafc 55%,#fef3c7 100%)';
+  if (s === 'bank' || s === 'bank-govt' || s === 'bank-private') return 'radial-gradient(circle at 15% 15%,#dbeafe 0%,#f8fafc 55%,#fef3c7 100%)';
+  if (s === 'ngo') return 'radial-gradient(circle at 15% 15%,#ccfbf1 0%,#f8fafc 55%,#e0f2fe 100%)';
+  return 'radial-gradient(circle at 15% 15%,#e0e7ff 0%,#f8fafc 55%,#cffafe 100%)';
+}
+
+function renderCenteredHeroCard(opts: {
+  sector: string;
+  pill: string;
+  title: string;
+  subtitle: string;
+  logoUrl: string;
+  employer: string;
+  chips: string[];
+}): string {
+  const logoHtml = opts.logoUrl
+    ? `<img class="hero-card-logo" src="${esc(opts.logoUrl)}" alt="${esc(opts.employer)} logo" loading="eager" />`
+    : '';
+  return `<div class="hero-card" style="background:${sectorGradient(opts.sector)}">
+${logoHtml}
+<span class="hero-card-pill">${esc(opts.pill)}</span>
+<h2>${esc(opts.title)}</h2>
+<p>${esc(opts.subtitle)}</p>
+<div class="hero-chips">${opts.chips.map((c) => `<span class="hero-chip">${esc(c)}</span>`).join('')}</div>
+</div>`;
+}
+
+function renderCareerCtaCard(context: string): string {
+  const waText = `Hello HereWeGrow, I saw "${context}" and want personal help with my CV, career service, or matching jobs.`;
+  const waHref = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+  return `<section class="ctr-card" aria-label="Career Solutions & Free Job Alerts">
+<h3>আপনার সিভি, চাকরি খোঁজা ও ক্যারিয়ার প্রস্তুতি — একসাথে</h3>
+<div class="ctr-grid">
+<div class="ctr-box">
+<strong>ফ্রি জব অ্যালার্ট ও গাইড (Subscriptions)</strong>
+<p>পছন্দের সেক্টরে নতুন ভেরিফায়েড সার্কুলার, আবেদন গাইড ও প্রোফাইল আপডেট একদম ফ্রিতে পান।</p>
+<a class="ctr-sub" href="/job-circular-bangladesh#job-alerts">ফ্রি অ্যালার্ট চালু করুন →</a>
+</div>
+<div class="ctr-box">
+<strong>পার্সোনাল সিভি ও জব সার্ভিস (Paid · WhatsApp)</strong>
+<p>এক্সপার্টের হাতে ATS CV, কভার লেটার, প্রোফাইল সেটআপ এবং আপনার জন্য সঠিক চাকরি খুঁজে দেওয়ার পার্সোনাল সার্ভিস।</p>
+<a class="ctr-wa" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp-এ কথা বলুন (${esc(SUPPORT_WHATSAPP_DISPLAY)}) ↗</a>
+</div>
+</div>
+</section>`;
 }
 
 function renderJobShareAndMetrics(title: string, path: string): string {
@@ -586,6 +839,7 @@ export function jobsSitemapXml(rows: Pick<CircularRow, 'slug' | 'updated_at'>[])
   const urls = [
     `  <url><loc>${SITE}/jobs</loc><lastmod>${day}</lastmod><priority>0.9</priority></url>`,
     ...['govt', 'ngo', 'bank', 'private'].map((c) => `  <url><loc>${SITE}/jobs/${c}</loc><lastmod>${day}</lastmod><priority>0.85</priority></url>`),
+    ...EMPLOYER_HUBS.map((h) => `  <url><loc>${SITE}/jobs/company/${esc(h.slug)}</loc><lastmod>${day}</lastmod><priority>0.85</priority></url>`),
     ...rows.map((r) => `  <url><loc>${SITE}/jobs/${esc(r.slug)}</loc><lastmod>${new Date(r.updated_at).toISOString().slice(0, 10)}</lastmod><priority>0.8</priority></url>`),
   ].join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

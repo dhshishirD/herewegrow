@@ -194,8 +194,9 @@ export function applyOptOutParam(search: string, storage: Store & Partial<Pick<S
     return false;
   }
 }
+const isAdminPath = browser && window.location.pathname.startsWith('/admin');
 const optedOut = browser ? applyOptOutParam(window.location.search, safe(() => window.localStorage)) : false;
-if (browser && optedOut) (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = true;
+if (browser && (optedOut || isAdminPath)) (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = true;
 
 export const tracker = createTracker({
   storage: browser ? safe(() => window.localStorage) : null,
@@ -206,11 +207,21 @@ export const tracker = createTracker({
   now: () => Date.now(),
   referrer: browser ? document.referrer : '',
   search: browser ? window.location.search : '',
-  noTrack: optedOut,
-  gtag: browser ? (...a) => (window as unknown as { gtag?: (...x: unknown[]) => void }).gtag?.(...a) : undefined,
+  noTrack: optedOut || isAdminPath,
+  gtag: browser && !isAdminPath ? (...a) => (window as unknown as { gtag?: (...x: unknown[]) => void }).gtag?.(...a) : undefined,
 });
+
+export const gaEvent = (name: string, meta?: Meta) => {
+  if (!browser || tracker.isDisabled() || window.location.pathname.startsWith('/admin')) return;
+  try {
+    (window as unknown as { gtag?: (...x: unknown[]) => void }).gtag?.('event', name, meta);
+  } catch {
+    /* ignore */
+  }
+};
 
 export const track = (name: string, meta?: Meta) => {
   tracker.event(name, meta);
   pixelEvent(name, meta);
+  if (name === 'cta_whatsapp_click') gaEvent('lead_or_order_submit', { kind: 'whatsapp', ...meta });
 };

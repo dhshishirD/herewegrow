@@ -1,8 +1,18 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { AdminShell } from '../components/AdminShell';
 import { useAuth } from '../lib/auth';
 import { JOB_ALERT_SECTORS } from '../../shared/jobAlerts';
 import type { CircularRow } from '../../shared/circularPage';
+
+interface SourceScanResult {
+  name: string;
+  sector: string;
+  url: string;
+  httpStatus: number | 'ERR';
+  found: number;
+  inserted: number;
+  error?: string;
+}
 
 interface RadarLead {
   id: string;
@@ -57,6 +67,12 @@ export function AdminCircularsPage() {
   const [aiBusy, setAiBusy] = useState(false);
   const [batchProgress, setBatchProgress] = useState('');
   const [publishIfDeadline, setPublishIfDeadline] = useState(true);
+  const [scanBusy, setScanBusy] = useState(false);
+  const [scanStatus, setScanStatus] = useState('');
+  const [scanResults, setScanResults] = useState<SourceScanResult[]>([]);
+  const [scanTab, setScanTab] = useState<'missed' | 'found'>('missed');
+  const scanStopRef = useRef(false);
+  const rawTextRef = useRef<HTMLTextAreaElement | null>(null);
   const [msg, setMsg] = useState('');
   const [notifyInfo, setNotifyInfo] = useState<{
     sector: string;
@@ -162,6 +178,70 @@ export function AdminCircularsPage() {
       body: JSON.stringify({ id }),
     });
     void load();
+  };
+
+  const runLiveScan = async () => {
+    scanStopRef.current = false;
+    setScanBusy(true);
+    setScanResults([]);
+    setScanStatus('Starting live scan across verified portals...');
+    let offset = 0;
+    const limit = 10;
+    let totalSources = 0;
+    let totalFound = 0;
+    let totalInserted = 0;
+    try {
+      while (!scanStopRef.current) {
+        const res = await fetch('/api/admin/circulars/radar-scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ offset, limit }),
+        });
+        const data = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          totalSources?: number;
+          scanned?: number;
+          found?: number;
+          inserted?: number;
+          results?: SourceScanResult[];
+          error?: string;
+        } | null;
+        if (!res.ok || !data?.ok) {
+          setScanStatus(`Scan stopped: ${data?.error ?? `HTTP ${res.status}`}`);
+          break;
+        }
+        totalSources = data.totalSources ?? totalSources;
+        totalFound += data.found ?? 0;
+        totalInserted += data.inserted ?? 0;
+        if (Array.isArray(data.results)) {
+          setScanResults((prev) => [...prev, ...data.results!]);
+        }
+        offset += data.scanned ?? 0;
+        setScanStatus(
+          `Scanned ${offset} / ${totalSources} portals · Found ${totalFound} links (${totalInserted} new leads saved)`,
+        );
+        if (!data.scanned || offset >= totalSources) break;
+      }
+      if (scanStopRef.current) {
+        setScanStatus((prev) => `${prev} (Stopped by admin)`);
+      }
+      await load();
+    } finally {
+      setScanBusy(false);
+    }
+  };
+
+  const prefillMissedSource = (s: SourceScanResult) => {
+    setForm({
+      ...EMPTY_FORM,
+      employer: s.name,
+      sector: s.sector === 'all' ? 'govt' : s.sector,
+      official_url: s.url,
+      apply_url: s.url,
+    });
+    setMsg(`Ready for ${s.name}: paste the circular text below and click "AI Auto-Fill from URL / Text".`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => rawTextRef.current?.focus(), 350);
   };
 
   const fillFromLead = (l: RadarLead) => {
@@ -478,6 +558,7 @@ export function AdminCircularsPage() {
               </button>
             </div>
             <textarea
+              ref={rawTextRef}
               rows={2}
               className="field !min-h-[3.2rem] text-xs"
               value={rawText}
@@ -558,6 +639,92 @@ export function AdminCircularsPage() {
             )}
           </div>
         )}
+
+        {/* Real-Time Radar Scanner */}
+        <div className="rounded-2xl border border-line bg-white p-6 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-bold">Real-Time Radar Scanner</h2>
+              <p className="text-xs text-muted">
+                Scan all verified employer portals live in chunks of 10, save new leads, and manually check any blocked or 0-link sites.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={scanBusy}
+                onClick={() => void runLiveScan()}
+                className="btn btn-primary min-h-[34px] !px-3 !py-1 text-xs"
+              >
+                {scanBusy ? 'Scanning...' : 'Scan All Portals Now'}
+              </button>
+              {scanBusy && (
+                <button
+                  type="button"
+                  onClick={() => { scanStopRef.current = true; }}
+                  className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs text-alert"
+                >
+                  Stop
+                </button>
+              )}
+            </div>
+          </div>
+
+          {scanStatus && (
+            <p className="rounded-lg bg-leaf-soft/50 px-3 py-2 text-xs font-semibold text-ink">{scanStatus}</p>
+          )}
+
+          {scanResults.length > 0 && (() => {
+            const foundList = scanResults.filter((r) => r.found > 0);
+            const missedList = scanResults.filter((r) => r.found === 0);
+            const shown = scanTab === 'missed' ? missedList : foundList;
+            return (
+              <div className="space-y-3">
+                <div className="flex flex-wrap gap-2 border-b border-line pb-2">
+                  <button
+                    type="button"
+                    onClick={() => setScanTab('missed')}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${scanTab === 'missed' ? 'bg-ink text-white' : 'bg-mist text-muted hover:text-ink'}`}
+                  >
+                    Missed / Blocked / 0 Links ({missedList.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setScanTab('found')}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${scanTab === 'found' ? 'bg-leaf text-white' : 'bg-mist text-muted hover:text-ink'}`}
+                  >
+                    Portals With Jobs ({foundList.length})
+                  </button>
+                </div>
+                <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
+                  {shown.map((r) => (
+                    <div key={`${r.name}-${r.url}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line p-2.5 text-xs">
+                      <div className="min-w-0 flex-1">
+                        <span className={`inline-block rounded px-1.5 py-0.5 font-bold ${r.found > 0 ? 'bg-leaf-soft text-leaf' : 'bg-mist text-alert'}`}>
+                          {r.httpStatus === 'ERR' ? (r.error || 'ERR') : r.httpStatus} · {r.found} links{r.inserted > 0 ? ` (${r.inserted} new)` : ''}
+                        </span>{' '}
+                        <span className="font-semibold text-ink">{r.name}</span>{' '}
+                        <span className="text-muted">({r.sector})</span>
+                      </div>
+                      <div className="flex gap-2">
+                        <a href={r.url} target="_blank" rel="noreferrer" className="btn btn-quiet min-h-[28px] !px-2.5 !py-0.5 text-xs">
+                          Open Site ↗
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => prefillMissedSource(r)}
+                          className="btn btn-primary min-h-[28px] !px-2.5 !py-0.5 text-xs"
+                        >
+                          Paste &amp; AI Draft
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
+        </div>
 
         {/* Radar Leads */}
         {leads.length > 0 && (

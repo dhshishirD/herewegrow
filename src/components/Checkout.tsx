@@ -5,7 +5,7 @@ import { markCartPending } from '../lib/cart';
 import { findPlan, templatePrice, type PlanId } from '../../shared/plans';
 import { useAuth } from '../lib/auth';
 import { goToPayment } from '../lib/paymentStart';
-import { track, tracker } from '../lib/track';
+import { gaEvent, track, tracker } from '../lib/track';
 import { taka, useLang } from '../lib/lang';
 import { checkPromo, PROMO_ERRORS, savedPromo, type PromoCheck } from '../lib/promo';
 import { DownloadButtons } from './Downloads';
@@ -118,7 +118,9 @@ function CheckoutDialog({ product, templateIds, onClose }: { product: Product; t
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    track('checkout_click', { product: templateIds ? CART_PRODUCT_ID : product.id });
+    const productId = templateIds ? CART_PRODUCT_ID : product.id;
+    track('checkout_click', { product: productId });
+    gaEvent('lead_or_order_submit', { kind: 'checkout', product: productId });
     const form = new FormData(e.currentTarget);
     setBusy(true);
     setError(null);

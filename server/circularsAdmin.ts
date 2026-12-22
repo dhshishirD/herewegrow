@@ -9,6 +9,7 @@ import type { D1Like } from './cf';
 import { generateCircularDraft, isGenericOrNonJobLead, type AiBinding } from './circularAi';
 import { bdTodayIso } from './circulars';
 import { dispatchCircularAlerts, type DispatchEnv } from './jobDispatch';
+import { scanSourcesChunk } from './radarScan';
 import { isAllowedOrigin, json } from './paymently';
 
 export interface RadarEnv extends AuthEnv, DispatchEnv {
@@ -326,6 +327,14 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
     if (!body?.id) return json({ ok: false, error: 'invalid' }, 400);
     await env.DB.prepare(`DELETE FROM circulars WHERE id = ?`).bind(body.id).run();
     return json({ ok: true });
+  }
+
+  if (pathname === '/api/admin/circulars/radar-scan' && request.method === 'POST') {
+    const body = (await request.json().catch(() => null)) as { offset?: unknown; limit?: unknown } | null;
+    const offset = typeof body?.offset === 'number' && Number.isFinite(body.offset) ? Math.floor(body.offset) : 0;
+    const limit = typeof body?.limit === 'number' && Number.isFinite(body.limit) ? Math.floor(body.limit) : 10;
+    const result = await scanSourcesChunk(env.DB, offset, limit);
+    return json({ ok: true, ...result });
   }
 
   if (pathname === '/api/admin/circulars/radar-ignore' && request.method === 'POST') {

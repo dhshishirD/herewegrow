@@ -56,6 +56,20 @@ const crumbs = (items: [string, string][]) => ({
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}` })),
 });
 
+/** Extracts Q&A pairs from a markdown FAQ section (`## ...FAQ...` / `## প্রশ্নোত্তর...`) for FAQPage JSON-LD. */
+export function extractFaqFromMarkdown(body: string): { q: string; a: string }[] {
+  const m = /(?:^|\n)##\s+[^\n]*(?:FAQ|প্রশ্নোত্তর)[^\n]*\n([\s\S]*?)(?=\n##\s+|$)/.exec(body);
+  if (!m) return [];
+  const out: { q: string; a: string }[] = [];
+  const qa = /\*\*([^*]+)\*\*\s*\n+([^\n*][^\n]*(?:\n(?!\*\*|##)[^\n]+)*)/g;
+  for (const match of m[1].matchAll(qa)) {
+    const q = match[1].trim();
+    const a = match[2].replace(/\s+/g, ' ').trim();
+    if (q && a) out.push({ q, a });
+  }
+  return out;
+}
+
 export function blogListPage(posts: PublicPost[]): HeadPage {
   const seo = routeSeo('/blog')!;
   return {
@@ -70,6 +84,7 @@ export function blogPostPage(post: PublicPost, liveSlugs: ReadonlySet<string>): 
   const url = `${SITE}/blog/${post.slug}`;
   const box = freeCvCallout(post.slug);
   const imageUrls = (post.images ?? []).map((i) => fullImageUrl(i.src));
+  const faqs = extractFaqFromMarkdown(post.body ?? '');
   return {
     path: `/blog/${post.slug}`,
     title: post.metaTitle.includes('HereWeGrow') ? post.metaTitle : `${post.metaTitle} | HereWeGrow`,
@@ -90,6 +105,7 @@ export function blogPostPage(post: PublicPost, liveSlugs: ReadonlySet<string>): 
         author: { '@type': 'Person', name: 'Daloyar Hassan Shishir', url: `${SITE}/about` },
         publisher: { '@id': `${SITE}/#org` },
       },
+      ...(faqs.length ? [{ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
       crumbs([['HereWeGrow', '/'], ['Blog', '/blog'], [post.title, `/blog/${post.slug}`]]),
     ],
   };

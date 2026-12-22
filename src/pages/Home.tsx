@@ -15,6 +15,7 @@ import { FAQ, STEPS } from '../content/faq';
 import { FaqList } from './CatalogPages';
 import { ExpertSection, ReviewsSection } from '../components/Expert';
 import { BuilderHero } from '../components/BuilderHero';
+import { CareerServiceCard } from '../components/CareerServiceCard';
 import { Showcase } from '../components/Showcase';
 
 const FEATURED = ['ats-banking-standard-bd', 'creative-modern-executive-2page', 'ats-graduate-standard-single-page', 'creative-finance-accountant-2page'];
@@ -473,6 +474,11 @@ export function Home() {
             </a>
           </div>
         </div>
+      </section>
+
+      {/* Personal CV & Job Service + Free Alerts */}
+      <section className="wrap pb-16">
+        <CareerServiceCard context="HereWeGrow Home Page" where="home" />
       </section>
 
       {/* FAQ */}

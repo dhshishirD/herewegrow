@@ -41,7 +41,21 @@ export function renderMarkdown(md: string): string {
   const flushTable = () => {
     if (table) {
       const [head, ...rows] = table;
-      const tr = (r: string[], tag: 'th' | 'td') => `<tr>${head.map((_h, i) => `<${tag}>${inline(escapeHtml(r[i] ?? ''))}</${tag}>`).join('')}</tr>`;
+      const barRe = /^(█+)(?:\s+(.*))?$/;
+      const maxBlocks = rows.reduce(
+        (mx, r) => r.reduce((m, c) => Math.max(m, barRe.exec(c)?.[1].length ?? 0), mx),
+        0,
+      );
+      const scale = maxBlocks > 5 ? Math.max(maxBlocks, 10) : 5;
+      const cellHtml = (raw: string) => {
+        const m = barRe.exec(raw);
+        if (!m) return inline(escapeHtml(raw));
+        const pct = Math.min(100, Math.round((m[1].length / scale) * 100));
+        const label = m[2] ? `<span class="hwg-bar-lbl">${inline(escapeHtml(m[2]))}</span>` : '';
+        return `<div class="hwg-bar-wrap" aria-label="${pct}%"><span class="hwg-bar"><span class="hwg-bar-fill" style="width:${pct}%"></span></span>${label}</div>`;
+      };
+      const tr = (r: string[], tag: 'th' | 'td') =>
+        `<tr>${head.map((_h, i) => `<${tag}>${tag === 'th' ? inline(escapeHtml(r[i] ?? '')) : cellHtml(r[i] ?? '')}</${tag}>`).join('')}</tr>`;
       out.push(`<div class="table-wrap"><table><thead>${tr(head, 'th')}</thead><tbody>${rows.map((r) => tr(r, 'td')).join('')}</tbody></table></div>`);
     }
     table = null;

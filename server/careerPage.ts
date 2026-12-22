@@ -34,7 +34,95 @@ blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--blue);bac
 .tpl{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:var(--ink)}
 .tpl:hover{border-color:var(--blue)}.tpl img{display:block;width:100%;height:auto;aspect-ratio:210/297;object-fit:cover;object-position:top;background:var(--mist);border-radius:6px}
 .tpl strong{display:block;margin-top:8px;font-size:.95rem;line-height:1.3}.tpl span{font-size:.85rem;color:var(--muted)}
+.hwg-bar-wrap{display:flex;align-items:center;gap:8px;min-width:120px}
+.hwg-bar{flex:1;height:10px;background:#e2e8f2;border-radius:999px;overflow:hidden;min-width:72px}
+.hwg-bar-fill{display:block;height:100%;background:linear-gradient(90deg,#1d5bd8,#0e9f6e);border-radius:999px}
+.hwg-bar-lbl{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.sal-chart{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.sal-col{display:flex;flex-direction:column;gap:4px}
+.sal-col-top{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;color:var(--muted)}
+.sal-col-track{height:12px;background:#e8eef8;border-radius:999px;overflow:hidden}
+.sal-col-fill{height:100%;border-radius:999px;background:var(--blue)}
+.sal-col-fill.mid{background:#0f766e}
+.sal-col-fill.sr{background:#0b1f3f}
+.sal-col-val{font-size:.84rem;font-weight:700;color:var(--ink)}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:0;list-style:none;margin:12px 0}
+.skill-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.skill-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.92rem;font-weight:600}
+.skill-lvl{font-size:.76rem;color:var(--blue);background:#eef4ff;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.skill-meter{height:7px;background:#e8eef8;border-radius:999px;overflow:hidden;margin-top:7px}
+.skill-meter span{display:block;height:100%;background:linear-gradient(90deg,#1d5bd8,#3b82f6);border-radius:999px}
+.career-flow{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.career-flow svg{display:block;width:100%;height:auto}
+@media(max-width:560px){.sal-chart{grid-template-columns:1fr}}
 ` + SHELL_CSS;
+
+function parseFirstBdt(text: string): number | null {
+  const m = /(?:BDT|Tk\.?|৳)\s*([0-9][0-9,]{2,})|([0-9][0-9,]{3,})\s*(?:BDT|Tk|taka|per month)/i.exec(text);
+  const raw = (m?.[1] ?? m?.[2] ?? '').replace(/,/g, '');
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+function renderSalaryChart(s: RolePack['salary']): string {
+  const e = parseFirstBdt(s.entry);
+  const m = parseFirstBdt(s.mid);
+  const sr = parseFirstBdt(s.senior);
+  if (!e && !m && !sr) return '';
+  const max = Math.max(e ?? 0, m ?? 0, sr ?? 0, 1);
+  const pct = (v: number | null, fallback: number) => (v ? Math.max(18, Math.round((v / max) * 100)) : fallback);
+  const fmt = (v: number | null) => (v ? `BDT ${v.toLocaleString('en-IN')}+` : 'Varies');
+  return `<div class="sal-chart" role="img" aria-label="Salary progression chart from entry to senior level">
+<div class="sal-col"><div class="sal-col-top"><span>Entry</span><span>${pct(e, 30)}%</span></div><div class="sal-col-track"><div class="sal-col-fill" style="width:${pct(e, 30)}%"></div></div><div class="sal-col-val">${esc(fmt(e))}</div></div>
+<div class="sal-col"><div class="sal-col-top"><span>Mid</span><span>${pct(m, 60)}%</span></div><div class="sal-col-track"><div class="sal-col-fill mid" style="width:${pct(m, 60)}%"></div></div><div class="sal-col-val">${esc(fmt(m))}</div></div>
+<div class="sal-col"><div class="sal-col-top"><span>Senior</span><span>${pct(sr, 95)}%</span></div><div class="sal-col-track"><div class="sal-col-fill sr" style="width:${pct(sr, 95)}%"></div></div><div class="sal-col-val">${esc(fmt(sr))}</div></div>
+</div>`;
+}
+
+function skillPct(level: string): number {
+  const l = level.toLowerCase();
+  if (l.includes('core') || l.includes('essential') || l.includes('high')) return 95;
+  if (l.includes('important') || l.includes('medium')) return 78;
+  return 64;
+}
+
+function renderCareerIllustration(pack: RolePack): string {
+  const isDefence = /defence|defense|security|police|army|navy|air|border|ansar|coast/i.test(`${pack.field} ${pack.title_en}`);
+  const steps = isDefence
+    ? [
+        ['1. Circular & Apply', 'Check age, height & GPA'],
+        ['2. Medical & Written', 'Physical test & MCQ/Written'],
+        ['3. ISSB / Viva', '4-day selection or board'],
+        ['4. Academy & Rank', 'Training, pay & progression'],
+      ]
+    : [
+        ['1. Eligibility', 'Degree, skills & checklist'],
+        ['2. CV & Apply', 'ATS-ready CV & circulars'],
+        ['3. Assessment', 'Written test & interview'],
+        ['4. Growth Track', 'Entry to senior pay scale'],
+      ];
+  return `<div class="career-flow" aria-label="Career pathway illustration">
+<svg viewBox="0 0 720 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(pack.title_en)} career pathway steps">
+  <rect x="0" y="0" width="720" height="112" rx="10" fill="#f8fafd"/>
+  ${steps
+    .map(([title, sub], i) => {
+      const x = 14 + i * 176;
+      const fill = i === 0 ? '#1d5bd8' : i === 1 ? '#0f766e' : i === 2 ? '#1e3a8a' : '#0b1f3f';
+      const arrow =
+        i < 3
+          ? `<path d="M${x + 162} 56 L${x + 174} 56 M${x + 169} 51 L${x + 174} 56 L${x + 169} 61" stroke="#64748b" stroke-width="2" fill="none" stroke-linecap="round"/>`
+          : '';
+      return `<rect x="${x}" y="14" width="160" height="84" rx="10" fill="#ffffff" stroke="#dbe4f3"/>
+  <rect x="${x}" y="14" width="160" height="8" rx="4" fill="${fill}"/>
+  <circle cx="${x + 22}" cy="44" r="11" fill="${fill}"/>
+  <text x="${x + 22}" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="system-ui,sans-serif">${i + 1}</text>
+  <text x="${x + 40}" y="47" font-size="12" font-weight="700" fill="#0b1a33" font-family="system-ui,sans-serif">${esc(title.replace(/^\d+\.\s*/, ''))}</text>
+  <text x="${x + 12}" y="76" font-size="10.5" fill="#51607a" font-family="system-ui,sans-serif">${esc(sub)}</text>${arrow}`;
+    })
+    .join('\n  ')}
+</svg>
+</div>`;
+}
 
 /** Everything inside <main>: the same HTML for the public page and the admin preview. All text is escaped. */
 export function renderRoleBody(pack: RolePack): string {
@@ -48,7 +136,12 @@ export function renderRoleBody(pack: RolePack): string {
         .join('')}</ul>${pack.courses.some((c) => c.is_affiliate) ? '<p class="note">Some course links are affiliate links. They cost you nothing extra.</p>' : ''}`
     : '';
   const skills = pack.skills.length
-    ? `<h2>Skills employers look for</h2><ul>${pack.skills.map((k) => `<li>${esc(k.name)} <span class="note">(${esc(k.level)})</span></li>`).join('')}</ul>`
+    ? `<h2>Skills employers look for</h2><ul class="skill-grid">${pack.skills
+        .map(
+          (k) =>
+            `<li class="skill-item"><div class="skill-head"><span>${esc(k.name)}</span><span class="skill-lvl">${esc(k.level)}</span></div><div class="skill-meter" aria-hidden="true"><span style="width:${skillPct(k.level)}%"></span></div></li>`,
+        )
+        .join('')}</ul>`
     : '';
   const faq = pack.faq.length
     ? `<h2>Frequently asked questions</h2>${pack.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}`
@@ -58,8 +151,10 @@ export function renderRoleBody(pack: RolePack): string {
 <h1>${esc(pack.title_en)}</h1>
 ${pack.title_bn ? `<p class="sub">${esc(pack.title_bn)} · ${esc(pack.field)}</p>` : `<p class="sub">${esc(pack.field)}</p>`}
 <p>${esc(pack.summary)}</p>
+${renderCareerIllustration(pack)}
 ${buildButton('top')}
 <div class="card"><strong>Salary range (BDT per month)</strong>
+${renderSalaryChart(s)}
 <table><tr><th>Entry</th><th>Mid</th><th>Senior</th></tr><tr><td>${esc(s.entry)}</td><td>${esc(s.mid)}</td><td>${esc(s.senior)}</td></tr></table>
 <p class="note">${esc(s.note)} Last checked ${esc(s.checked)}.</p></div>
 <h2>Benefits</h2>${list(pack.benefits)}
@@ -165,6 +260,7 @@ export function renderRolePage(pack: RolePack, updatedAt: number): string {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
 <link rel="canonical" href="${url}" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="HereWeGrow" />

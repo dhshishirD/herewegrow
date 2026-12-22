@@ -106,7 +106,7 @@ export function Header() {
 
   const langBtn = !onBuilder && (
     <button type="button" onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-      className={`whitespace-nowrap rounded-md border border-line px-2.5 py-1.5 text-sm font-semibold hover:border-leaf hover:text-leaf ${FOCUS}`}
+      className={`whitespace-nowrap rounded-md border border-line px-2 py-1 text-xs font-semibold hover:border-leaf hover:text-leaf sm:px-2.5 sm:py-1.5 sm:text-sm ${FOCUS}`}
       aria-label={lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}>
       {lang === 'bn' ? 'English' : 'বাংলা'}
     </button>
@@ -130,9 +130,9 @@ export function Header() {
   return (
     <header className="site-header sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-md">
       <div className="wrap flex h-[var(--hdr-row)] items-center gap-2 sm:gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="HereWeGrow home">
-          <img src="/logo-mark.svg" alt="" width={34} height={34} className="h-8 w-8 lg:h-[2.125rem] lg:w-[2.125rem]" />
-          <span className="font-display text-[1.25rem] font-semibold tracking-[-0.02em] text-leaf-dark lg:text-[1.35rem]">HereWeGrow</span>
+        <Link href="/" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2" aria-label="HereWeGrow home">
+          <img src="/logo-mark.svg" alt="" width={34} height={34} className="h-7 w-7 sm:h-8 sm:w-8 lg:h-[2.125rem] lg:w-[2.125rem]" />
+          <span className="font-display text-[1.05rem] font-semibold tracking-[-0.02em] text-leaf-dark sm:text-[1.25rem] lg:text-[1.35rem]">HereWeGrow</span>
         </Link>
 
         <nav className="ml-6 hidden items-center gap-0.5 lg:flex" aria-label={t({ en: 'Main', bn: 'প্রধান মেনু' })}>
@@ -148,7 +148,7 @@ export function Header() {
           <ResourcesMenu path={path} />
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div className="hidden items-center gap-2 lg:flex">
             {langBtn}
             {user ? (
@@ -162,10 +162,10 @@ export function Header() {
             <span className="xl:hidden">{t({ en: 'Build CV', bn: 'সিভি বানান' })}</span>
             <span className="hidden xl:inline">{t({ en: 'Build your CV free', bn: 'ফ্রি সিভি বানান' })}</span>
           </Link>
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
             {langBtn}
             <button type="button" aria-expanded={menu} aria-controls="phone-menu" onClick={() => setMenu((m) => !m)}
-              className={`inline-flex h-10 items-center gap-1.5 rounded-md border border-line px-2.5 text-sm font-semibold ${FOCUS} ${menu ? 'bg-leaf text-white' : ''}`}>
+              className={`inline-flex h-9 items-center gap-1.5 rounded-md border border-line px-2 text-sm font-semibold sm:h-10 sm:px-2.5 ${FOCUS} ${menu ? 'bg-leaf text-white' : ''}`}>
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">{menu ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
               <span className="max-sm:sr-only">{t({ en: 'Menu', bn: 'মেনু' })}</span>
             </button>
@@ -175,14 +175,14 @@ export function Header() {
 
       {/* Phone: the four things people reach for most; everything else is behind Menu */}
       <nav className="border-t border-line lg:hidden" aria-label={t({ en: 'Main', bn: 'প্রধান মেনু' })}>
-        <div className="wrap flex h-11 items-center gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="wrap flex h-11 items-center justify-between gap-0.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link href={BUILDER_LINK.href} aria-current={onBuilder ? 'page' : undefined}
-            className="shrink-0 rounded-full bg-leaf px-3.5 py-1 text-center font-display text-[0.95rem] font-semibold text-white">{t(BUILDER_LINK.label)}</Link>
+            className="shrink-0 rounded-full bg-leaf px-2.5 py-1 text-center font-display text-xs font-semibold text-white sm:px-3.5 sm:text-[0.95rem]">{t(BUILDER_LINK.label)}</Link>
           {PRIMARY_LINKS.map((item) => {
             const active = path.startsWith(item.href);
             return (
               <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}
-                className={`shrink-0 border-b-2 px-3 py-2.5 text-center font-display text-[0.95rem] font-medium ${active ? 'border-leaf text-leaf' : 'border-transparent text-ink'}`}>
+                className={`shrink-0 border-b-2 px-1.5 py-2.5 text-center font-display text-xs font-medium sm:px-3 sm:text-[0.95rem] ${active ? 'border-leaf text-leaf' : 'border-transparent text-ink'}`}>
                 {t(item.label)}
               </Link>
             );

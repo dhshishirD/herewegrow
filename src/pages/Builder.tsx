@@ -41,7 +41,6 @@ import { DESIGN_GROUPS, templateForDesign } from '../../shared/builderContent';
 import { SINGLE_TEMPLATE_PRICE, TEMPLATES } from '../../shared/templates';
 import { JobTailor, type CopyResult } from '../builder/JobTailor';
 import { addSkill } from '../builder/tailor';
-import { PageHead } from '../components/PageHead';
 import { ProGate } from '../components/ProGate';
 import { ShareBar } from '../components/ShareBar';
 import { useAuth } from '../lib/auth';
@@ -57,7 +56,7 @@ import { cloudId, createCv, cvTitle, deleteCv, listCvs, loadCv, updateCv, type C
 import { num, useLang } from '../lib/lang';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
-import { track } from '../lib/track';
+import { gaEvent, track } from '../lib/track';
 
 type T = (x: { en: string; bn: string }) => string;
 
@@ -450,11 +449,14 @@ export function BuilderPage() {
   useEffect(() => {
     const el = previewBox.current;
     if (!el) return;
-    const fit = () => setScale(Math.min(1, el.clientWidth / 794));
+    const fit = () => {
+      if (el.clientWidth > 0) setScale(Math.min(1, el.clientWidth / 794));
+    };
     fit();
+    const raf = requestAnimationFrame(fit);
     const ro = new ResizeObserver(fit);
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, [view]);
 
   // How many A4 pages the CV fills, so the preview shows every page and where each one ends.
@@ -517,6 +519,7 @@ export function BuilderPage() {
     if (!startedRef.current && JSON.stringify(state.data) !== initialData.current) {
       startedRef.current = true;
       track('builder_start');
+      gaEvent('cv_builder_start');
     }
   }, [state.data]);
   const toggle = (id: string) => setOpen((cur) => (cur === id ? '' : id));
@@ -638,8 +641,10 @@ export function BuilderPage() {
       a.download = `${(d.name || 'My').replace(/\s+/g, '_')}_CV${asAts ? '_ATS' : ''}.docx`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      track('cv_export', { format: asAts ? 'docx_ats' : 'docx' });
-      offerClean(asAts ? 'docx_ats' : 'docx');
+      const exportFormat = asAts ? 'docx_ats' : 'docx';
+      track('cv_export', { format: exportFormat });
+      gaEvent('cv_export_complete', { format: exportFormat });
+      offerClean(exportFormat);
     } catch (err) {
       console.error(err);
       window.alert(t({ en: 'The Word file could not be made. Try again, or use Download PDF.', bn: 'Word ফাইল তৈরি করা যায়নি। আবার চেষ্টা করুন, অথবা PDF ডাউনলোড করুন।' }));
@@ -712,6 +717,7 @@ export function BuilderPage() {
   /** Prints, and after the print step has finished offers the clean PDF (unless offer is false, e.g. after the user just declined the Pro upsell). */
   const printNow = (opts: { offer?: boolean } = {}) => {
     track('cv_export', { format: 'pdf' });
+    gaEvent('cv_export_complete', { format: 'pdf' });
     const prev = document.title;
     const title = `${(d.name || 'My').replace(/\s+/g, '_')}_CV`;
     const html = document.getElementById('cv-print')?.innerHTML;
@@ -745,28 +751,41 @@ export function BuilderPage() {
     setDeliverMsg({ ok: true, text: r.value.counted ? `Counted as delivered. ${r.value.delivered} this month.${lv}` : 'Exported again (already counted this month).' });
   };
 
+  const builderCounters = useCounters({ keys: ['cv:makers', 'cv:exports'] });
+  const cvMakers = builderCounters['cv:makers'] ?? 0;
+
   if (clientId && !client?.ready) {
     return <div className="wrap py-24 text-muted">{client?.error ? <>{partnerErrorText(client.error, t)} <Link href="/partner" className="underline">Partner home</Link></> : '…'}</div>;
   }
 
   const isEmpty = !d.name && d.experience.length === 0 && d.education.length === 0;
   const failing = score.checks.filter((c) => !c.pass).sort((a, b) => b.weight - a.weight).slice(0, 3);
-  const builderCounters = useCounters({ keys: ['cv:makers', 'cv:exports'] });
-  const cvMakers = builderCounters['cv:makers'] ?? 0;
 
   return (
     <>
       <div className="no-print">
-        <div className="md:hidden border-b border-line bg-mist">
-          <div className="wrap py-3">
-            <p className="font-display text-2xl font-semibold">{title}</p>
+        <div className="relative overflow-hidden border-b border-line bg-mist">
+          <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 max-md:hidden" />
+          <div className="wrap relative py-2.5 md:py-14">
+            <nav aria-label={t({ en: 'Breadcrumb', bn: 'অবস্থান' })} className="text-sm text-muted max-md:hidden">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li><Link href="/" className="hover:text-leaf hover:underline">{t({ en: 'Home', bn: 'হোম' })}</Link></li>
+                <li className="flex items-center gap-1.5">
+                  <span aria-hidden="true">/</span>
+                  <Link href="/tools" className="hover:text-leaf hover:underline">{t({ en: 'Free tools', bn: 'ফ্রি টুলস' })}</Link>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span aria-hidden="true">/</span>
+                  <Link href="/builder" className="hover:text-leaf hover:underline">{t({ en: 'CV builder', bn: 'সিভি বিল্ডার' })}</Link>
+                </li>
+              </ol>
+            </nav>
+            <h1 className="text-xl font-semibold md:mt-4 md:text-4xl md:font-bold sm:text-5xl">{title}</h1>
+            <div className="mt-4 max-w-2xl text-lg text-muted max-md:hidden">{intro}</div>
           </div>
         </div>
-        <div className="max-md:hidden">
-        <PageHead crumbs={[{ href: '/tools', label: { en: 'Free tools', bn: 'ফ্রি টুলস' } }, { href: '/builder', label: { en: 'CV builder', bn: 'সিভি বিল্ডার' } }]} title={title} intro={intro} />
-        </div>
         {!clientId && (
-          <div className="border-b border-line bg-white">
+          <div className="border-b border-line bg-white max-md:hidden">
             <div className="wrap flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm">
               {cvMakers > 0 ? (
                 <span className="font-medium text-leaf">
@@ -800,17 +819,17 @@ export function BuilderPage() {
         <div className="sticky top-[var(--hdr)] z-20 border-b border-line bg-paper/95 backdrop-blur">
           {/* Phone: three steps, one at a time */}
           <div className="wrap md:hidden" role="tablist" aria-label={t({ en: 'Steps', bn: 'ধাপ' })}>
-            <div className="grid grid-cols-3 gap-1.5 py-2">
+            <div className="grid grid-cols-3 gap-1.5 py-1.5">
               {([['edit', { en: 'Fill form', bn: 'ফর্ম ফিলআপ' }], ['design', { en: 'Design', bn: 'ডিজাইন' }], ['download', { en: 'Download', bn: 'ডাউনলোড' }]] as const).map(([v, label], i) => (
                 <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => goStep(v)}
-                  className={`flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-semibold ${view === v ? 'bg-leaf text-white' : 'bg-leaf-soft text-leaf-dark'}`}>
-                  <span className={`grid h-5 w-5 place-items-center rounded-full text-xs ${view === v ? 'bg-white text-leaf' : 'bg-white'}`}>{i + 1}</span>
-                  {t(label)}
+                  className={`flex min-h-10 items-center justify-center gap-1 whitespace-nowrap rounded-full px-1.5 text-xs font-semibold sm:text-sm ${view === v ? 'bg-leaf text-white' : 'bg-leaf-soft text-leaf-dark'}`}>
+                  <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold ${view === v ? 'bg-white text-leaf' : 'bg-white'}`}>{i + 1}</span>
+                  <span className="truncate">{t(label)}</span>
                 </button>
               ))}
             </div>
-            {view !== 'download' && (
-              <div className="flex justify-end pb-2">
+            {view !== 'download' && (hist.canUndo || hist.canRedo) && (
+              <div className="flex justify-end pb-1.5">
                 <UndoRedo canUndo={hist.canUndo} canRedo={hist.canRedo} onUndo={hist.undo} onRedo={hist.redo} t={t} />
               </div>
             )}
@@ -891,14 +910,14 @@ export function BuilderPage() {
               </section>
             )}
             {/* Saved CVs */}
-            <section className="rounded-2xl bg-white p-5 ring-1 ring-line max-md:p-4">
+            <section className="rounded-2xl bg-white p-5 ring-1 ring-line max-md:p-3">
               {!user ? (
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-display text-lg font-semibold">{t({ en: 'Save your CV online', bn: 'সিভি অনলাইনে সেভ করুন' })}</p>
+                    <p className="font-display text-sm font-semibold md:text-lg">{t({ en: 'Save your CV online', bn: 'সিভি অনলাইনে সেভ করুন' })}</p>
                     <p className="mt-1 text-sm text-muted max-md:hidden">{t({ en: 'Log in with your phone number to keep your CV safe and open it on any device.', bn: 'ফোন নম্বর দিয়ে লগইন করুন: সিভি নিরাপদ থাকবে, যেকোনো ডিভাইসে খুলতে পারবেন।' })}</p>
                   </div>
-                  <button type="button" className="btn btn-quiet bg-white !min-h-10" onClick={openLogin}>{t({ en: 'Log in', bn: 'লগইন' })}</button>
+                  <button type="button" className="btn btn-quiet shrink-0 bg-white !min-h-9 !px-3 text-sm md:!min-h-10 md:!px-4" onClick={openLogin}>{t({ en: 'Log in', bn: 'লগইন' })}</button>
                 </div>
               ) : (
                 <>
@@ -939,7 +958,7 @@ export function BuilderPage() {
                 </>
               )}
               {!pro && (
-                <p className="mt-3 border-t border-line pt-3 text-sm text-muted">
+                <p className="mt-3 border-t border-line pt-3 text-sm text-muted max-md:hidden">
                   {t({ en: 'Free downloads carry a small “Made with HereWeGrow.pro” footer. Pro removes it and unlocks premium designs.', bn: 'ফ্রি ডাউনলোডে ছোট একটি “Made with HereWeGrow.pro” লেখা থাকে। Pro নিলে এটি থাকে না, প্রিমিয়াম ডিজাইনও খুলে যায়।' })}{' '}
                   <Link href="/pro" className="font-semibold text-leaf underline">{t({ en: 'See Pro', bn: 'Pro দেখুন' })}</Link>
                 </p>
@@ -947,17 +966,17 @@ export function BuilderPage() {
             </section>
 
             {/* Import */}
-            <section className="rounded-2xl border-2 border-dashed border-leaf/40 bg-leaf-soft/50 p-5">
-              <p className="font-display text-lg font-semibold">{t({ en: 'Already have a CV?', bn: 'আগের সিভি আছে?' })}</p>
-              <p className="mt-1 text-muted">{t({ en: 'Upload it as PDF or Word (.docx) and we fill the form for you. The file is read on your device and never uploaded.', bn: 'PDF বা Word (.docx) আপলোড করুন, ফর্ম আমরাই পূরণ করে দেব। ফাইলটি আপনার ডিভাইসেই পড়া হয়, কোথাও আপলোড হয় না।' })}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <label className={`btn btn-primary cursor-pointer ${importing ? 'pointer-events-none opacity-60' : ''}`}>
+            <section className="rounded-2xl border-2 border-dashed border-leaf/40 bg-leaf-soft/50 p-5 max-md:p-3">
+              <p className="font-display text-sm font-semibold md:text-lg">{t({ en: 'Already have a CV?', bn: 'আগের সিভি আছে?' })}</p>
+              <p className="mt-1 text-muted max-md:hidden">{t({ en: 'Upload it as PDF or Word (.docx) and we fill the form for you. The file is read on your device and never uploaded.', bn: 'PDF বা Word (.docx) আপলোড করুন, ফর্ম আমরাই পূরণ করে দেব। ফাইলটি আপনার ডিভাইসেই পড়া হয়, কোথাও আপলোড হয় না।' })}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2 md:mt-3 md:gap-3">
+                <label className={`btn btn-primary cursor-pointer max-md:!min-h-9 max-md:!px-3 max-md:text-xs ${importing ? 'pointer-events-none opacity-60' : ''}`}>
                   {importing ? t({ en: 'Reading your CV…', bn: 'সিভি পড়া হচ্ছে…' }) : t({ en: 'Upload my CV', bn: 'আমার সিভি আপলোড করুন' })}
                   <input type="file" accept=".pdf,.docx,.doc,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only"
                     onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void onImport(f); }} />
                 </label>
-                {isEmpty && <button type="button" className="btn btn-quiet bg-white" onClick={() => { set(fresherCv()); setOpen('education'); track('fresher_start'); }}>{t({ en: 'I have no job experience yet', bn: 'এখনও চাকরির অভিজ্ঞতা নেই' })}</button>}
-                {isEmpty && <button type="button" className="btn btn-quiet bg-white" onClick={() => set(sampleCv())}>{t({ en: 'Or see an example', bn: 'অথবা উদাহরণ দেখুন' })}</button>}
+                {isEmpty && <button type="button" className="btn btn-quiet bg-white max-md:!min-h-9 max-md:!px-3 max-md:text-xs" onClick={() => { set(fresherCv()); setOpen('education'); track('fresher_start'); }}>{t({ en: 'I have no job experience yet', bn: 'এখনও চাকরির অভিজ্ঞতা নেই' })}</button>}
+                {isEmpty && <button type="button" className="btn btn-quiet bg-white max-md:!min-h-9 max-md:!px-3 max-md:text-xs" onClick={() => set(sampleCv())}>{t({ en: 'Or see an example', bn: 'অথবা উদাহরণ দেখুন' })}</button>}
               </div>
               {importMsg && <p role="status" className={`mt-3 rounded-lg px-4 py-3 text-sm ${importMsg.ok ? 'bg-white text-ink' : 'bg-alert/10 text-alert'}`}>{importMsg.text}</p>}
             </section>
@@ -1216,8 +1235,8 @@ export function BuilderPage() {
           </div>
 
           {/* Preview */}
-          <div className={`min-w-0 ${view === 'edit' ? 'max-md:hidden' : ''}`}>
-            <div className="md:sticky md:top-36">
+          <div className={`min-w-0 w-full ${view === 'edit' ? 'max-md:hidden' : ''}`}>
+            <div className="w-full min-w-0 md:sticky md:top-36">
               <div className={view === 'download' ? 'max-md:hidden' : ''}>
               {/* Phone only: colour, font and margins live here, next to the design, not in the toolbar */}
               <div className="mb-4 space-y-3 rounded-2xl bg-white p-4 ring-1 ring-line md:hidden">
@@ -1268,9 +1287,9 @@ export function BuilderPage() {
                   {t({ en: `${pages} pages. Dashed lines show where each A4 page ends.`, bn: `${num(String(pages), 'bn')} পৃষ্ঠা। ড্যাশ লাইনে প্রতিটি A4 পৃষ্ঠার শেষ দেখানো হয়েছে।` })}
                 </p>
               )}
-              <div ref={previewBox} className="overflow-hidden rounded-xl bg-mist ring-1 ring-line">
-                <div style={{ height: pages * A4_PX * scale }}>
-                  <div style={{ width: 794, transform: `scale(${scale})`, transformOrigin: 'top left', position: 'relative' }} className="shadow-lg">
+              <div ref={previewBox} className="w-full max-w-full overflow-hidden rounded-xl bg-mist ring-1 ring-line">
+                <div className="relative w-full overflow-hidden" style={{ height: pages * A4_PX * scale }}>
+                  <div style={{ width: 794, transform: `scale(${scale})`, transformOrigin: 'top left', position: 'absolute', top: 0, left: 0 }} className="shadow-lg">
                     <div ref={docBox}>
                       <CvDocument d={d} design={state.design} accent={state.accent} headings={state.headings} margins={state.margins} font={state.font} layout={state.layout} />
                     </div>

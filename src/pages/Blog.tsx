@@ -450,7 +450,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
           </div>
         </nav>
       )}
-      {post.slug === 'bangla-cv-format' && (
+      {['bangla-cv-format', 'bank-job-cv-format', 'political-cv-format-bangla', 'ngo-job-cv', 'experience-certificate-format'].includes(post.slug) && (
         <div className="wrap max-w-3xl pt-6">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-leaf/30 bg-leaf-soft/60 px-4 py-3.5 text-sm">
             <div>

@@ -17,6 +17,8 @@ cta: Word download + Pro
 
 *লেখক: [দেলোয়ার হাসান শিশির](https://www.facebook.com/dhshishir883/), Career Solutions-এর প্রতিষ্ঠাতা ও HereWeGrow-এর নির্মাতা। · সর্বশেষ হালনাগাদ: ১৮ ডিসেম্বর ২০২৬*
 
+> **দ্রুত শুরু করুন:** [অভিজ্ঞতা যোগ করে ফ্রি ATS সিভি বানান →](/builder) · [সব সিভি টেমপ্লেট দেখুন](/templates)
+
 ![Experience Certificate Format (Word) — Corporate, Bangla, Construction & Internship Templates | HereWeGrow](/blog-assets/exp-cert/experience-certificate-format-herewegrow.webp)
 
 :::stats

@@ -86,7 +86,7 @@
   {
     "sector": "bank-govt",
     "name": "Sonali Bank PLC",
-    "url": "https://www.sonalibank.com.bd",
+    "url": "https://www.sonalibank.com.bd/feedback/index.php/all_notices/notice_results",
     "freq": "2x/Week"
   },
   {
@@ -128,13 +128,13 @@
   {
     "sector": "bank-private",
     "name": "City Bank PLC",
-    "url": "https://www.thecitybank.com/career",
+    "url": "https://www.citybankplc.com/p/careers",
     "freq": "Daily (3 PM)"
   },
   {
     "sector": "bank-private",
     "name": "Eastern Bank PLC (EBL)",
-    "url": "https://www.ebl.com.bd/career",
+    "url": "https://ebl.bdjobs.com/Default.asp?Section=Job",
     "freq": "Daily (3 PM)"
   },
   {
@@ -158,7 +158,7 @@
   {
     "sector": "bank-private",
     "name": "IDLC Finance PLC",
-    "url": "https://www.idlc.com/careers",
+    "url": "https://apps.idlc.com/career#/jobs",
     "freq": "2x/Week"
   },
   {

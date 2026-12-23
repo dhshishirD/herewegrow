@@ -3,6 +3,7 @@
 
 import jobSources from '../shared/jobSources.json';
 import { VALID_ALERT_SECTORS } from '../shared/jobAlerts';
+import { scanSourceLeads } from '../shared/radarCore.mjs';
 import type { D1Like } from './cf';
 import { isGenericOrNonJobLead } from './circularAi';
 
@@ -23,49 +24,6 @@ export interface SourceScanResult {
   error?: string;
 }
 
-const JOB_HINT = /career|circular|recruit|vacanc|notice|job|apply|নিয়োগ|নিয়োগ|বিজ্ঞপ্তি|সার্কুলার/i;
-
-function decodeEntities(s: string): string {
-  return s
-    .replace(/&amp;/gi, '&')
-    .replace(/&#0*38;/g, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#0*39;|&apos;/gi, "'")
-    .replace(/&ndash;/gi, '–')
-    .replace(/&mdash;/gi, '—')
-    .replace(/&nbsp;/gi, ' ');
-}
-
-function extractCandidateLinks(html: string, baseUrl: string): { link_url: string; link_title: string }[] {
-  const found: { link_url: string; link_title: string }[] = [];
-  const seen = new Set<string>();
-  const re = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(html)) !== null) {
-    const rawHref = decodeEntities(m[1].trim());
-    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
-      continue;
-    }
-    const text = decodeEntities(m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
-    if (!JOB_HINT.test(rawHref) && !JOB_HINT.test(text)) continue;
-    let abs: string;
-    try {
-      abs = new URL(rawHref, baseUrl).toString();
-    } catch {
-      continue;
-    }
-    if (abs.endsWith('#')) abs = abs.slice(0, -1);
-    if (isGenericOrNonJobLead(text, abs)) continue;
-    if (seen.has(abs)) continue;
-    seen.add(abs);
-    found.push({ link_url: abs.slice(0, 400), link_title: text.slice(0, 220) });
-    if (found.length >= 8) break;
-  }
-  return found;
-}
-
 async function sha256Hex32(input: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
   return Array.from(new Uint8Array(buf))
@@ -74,51 +32,29 @@ async function sha256Hex32(input: string): Promise<string> {
     .slice(0, 32);
 }
 
-async function scanOneSource(
+export async function scanOneSource(
   src: RadarSource,
-  fetchFn: typeof fetch,
+  fetchFn: typeof fetch = fetch,
 ): Promise<{ result: SourceScanResult; leads: { link_url: string; link_title: string; link_hash: string }[] }> {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 7000);
-  try {
-    const res = await fetchFn(src.url, {
-      signal: ctrl.signal,
-      headers: { 'User-Agent': 'HereWeGrowJobRadar/1.0 (+https://herewegrow.pro/job-circular-bangladesh)' },
-    });
-    if (!res.ok) {
-      return {
-        result: { name: src.name, sector: src.sector, url: src.url, httpStatus: res.status, found: 0, inserted: 0 },
-        leads: [],
-      };
-    }
-    const html = await res.text();
-    const rawLeads = extractCandidateLinks(html, res.url || src.url);
-    const leads = await Promise.all(
-      rawLeads.map(async (l) => ({
-        ...l,
-        link_hash: await sha256Hex32(`${l.link_url}|${l.link_title}`),
-      })),
-    );
-    return {
-      result: { name: src.name, sector: src.sector, url: src.url, httpStatus: res.status, found: leads.length, inserted: 0 },
-      leads,
-    };
-  } catch (e) {
-    return {
-      result: {
-        name: src.name,
-        sector: src.sector,
-        url: src.url,
-        httpStatus: 'ERR',
-        found: 0,
-        inserted: 0,
-        error: e instanceof Error ? e.name : 'FetchError',
-      },
-      leads: [],
-    };
-  } finally {
-    clearTimeout(timer);
-  }
+  const scanned = await scanSourceLeads(src, fetchFn, isGenericOrNonJobLead);
+  const leads = await Promise.all(
+    scanned.leads.map(async (l) => ({
+      ...l,
+      link_hash: await sha256Hex32(`${l.link_url}|${l.link_title}`),
+    })),
+  );
+  return {
+    result: {
+      name: src.name,
+      sector: src.sector,
+      url: src.url,
+      httpStatus: scanned.httpStatus,
+      found: leads.length,
+      inserted: 0,
+      ...(scanned.error ? { error: scanned.error } : {}),
+    },
+    leads,
+  };
 }
 
 export async function scanSourcesChunk(

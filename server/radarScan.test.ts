@@ -1,0 +1,188 @@
+import { describe, expect, it } from 'vitest';
+import { fakeD1 } from './testkit';
+import { scanOneSource, scanSourcesChunk } from './radarScan';
+import { extractCandidateLinks, detectSoftBlock } from '../shared/radarCore.mjs';
+
+describe('Real-Time Radar Scanner adapters & extractors', () => {
+  it('fetches paginated Teletalk AllJobs JSON API and emits canonical job URLs', async () => {
+    const calls: string[] = [];
+    const mockFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      calls.push(url);
+      if (url.includes('page=1')) {
+        return new Response(
+          JSON.stringify({
+            status: 'success',
+            count: 25,
+            govtOrgJobs: [
+              {
+                id: 1065,
+                name: 'Zila Parishad, Naogaon',
+                short_name: 'ZPNGN',
+                govt_jobs: [{ id: 15867, job_title: 'Office Assistant', organization_id: 1065 }],
+              },
+            ],
+          }),
+          { status: 200 },
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          status: 'success',
+          count: 25,
+          govtOrgJobs: [
+            {
+              id: 728,
+              name: 'DC Office Sylhet',
+              short_name: 'DCSYLHET',
+              govt_jobs: [{ id: 15866, job_title: 'Accountant cum Computer Operator', organization_id: 728 }],
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+    };
+
+    const { result, leads } = await scanOneSource(
+      { sector: 'govt', name: 'Teletalk AllJobs Portal', url: 'https://alljobs.teletalk.com.bd' },
+      mockFetch,
+    );
+
+    expect(calls).toEqual([
+      'https://alljobs.teletalk.com.bd/api/v1/govt-jobs/org-list?page=1&limit=20',
+      'https://alljobs.teletalk.com.bd/api/v1/govt-jobs/org-list?page=2&limit=20',
+    ]);
+    expect(result.httpStatus).toBe(200);
+    expect(result.found).toBe(2);
+    expect(leads[0]).toMatchObject({
+      link_url: 'https://alljobs.teletalk.com.bd/jobs/government/1065?jobId=15867',
+      link_title: 'Office Assistant — Zila Parishad, Naogaon (ZPNGN)',
+    });
+    expect(leads[1]).toMatchObject({
+      link_url: 'https://alljobs.teletalk.com.bd/jobs/government/728?jobId=15866',
+      link_title: 'Accountant cum Computer Operator — DC Office Sylhet (DCSYLHET)',
+    });
+  });
+
+  it('fetches IDLC Finance and Oracle Cloud HCM JSON APIs', async () => {
+    const mockFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      if (url.includes('apps.idlc.com/career/api/v1/JobList')) {
+        return new Response(
+          JSON.stringify({
+            status: 'success',
+            data: [{ id: 2216, title: 'Product Manager, Consumer Division', location: 'Dhaka, Bangladesh.' }],
+          }),
+          { status: 200 },
+        );
+      }
+      if (url.includes('hcmRestApi/resources/latest/recruitingCEJobRequisitions')) {
+        return new Response(
+          JSON.stringify({
+            items: [
+              {
+                TotalJobsCount: 1,
+                requisitionList: [{ Id: '11956', Title: 'Internet Product Manager', PrimaryLocation: 'Dhaka, Bangladesh' }],
+              },
+            ],
+          }),
+          { status: 200 },
+        );
+      }
+      return new Response('not found', { status: 404 });
+    };
+
+    const idlc = await scanOneSource(
+      { sector: 'bank-private', name: 'IDLC Finance PLC', url: 'https://apps.idlc.com/career#/jobs' },
+      mockFetch,
+    );
+    expect(idlc.result.found).toBe(1);
+    expect(idlc.leads[0]?.link_url).toBe('https://apps.idlc.com/career#/jobsDetails/2216');
+    expect(idlc.leads[0]?.link_title).toBe('Product Manager, Consumer Division (Dhaka, Bangladesh)');
+
+    const bl = await scanOneSource(
+      {
+        sector: 'tech-corp',
+        name: 'Banglalink',
+        url: 'https://fa-esth-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/',
+      },
+      mockFetch,
+    );
+    expect(bl.result.found).toBe(1);
+    expect(bl.leads[0]?.link_url).toBe(
+      'https://fa-esth-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11956',
+    );
+    expect(bl.leads[0]?.link_title).toBe('Internet Product Manager (Dhaka, Bangladesh)');
+  });
+
+  it('extracts National Portal table-row recruitment notices and ignores tenders/comments', () => {
+    const html = `
+      <table>
+        <tr class="table-tr">
+          <!-- <td class="table-td">commented out notice বিজ্ঞপ্তি</td> -->
+          <td class="table-td" data-column="title">জনপ্রশাসন মন্ত্রণালয়ের রাজস্ব খাতভুক্ত 'অফিস সহায়ক' পদে নিয়োগ বিজ্ঞপ্তি</td>
+          <td class="table-td"><a href="/pages/notices/mopa-office-helper">দেখুন</a></td>
+        </tr>
+        <tr class="table-tr">
+          <td class="table-td" data-column="title">উন্মুক্ত দরপ্রস্তাব দাখিল সংক্রান্ত বিজ্ঞপ্তি</td>
+          <td class="table-td"><a href="/pages/notices/tender-1">দেখুন</a></td>
+        </tr>
+      </table>
+    `;
+    const leads = extractCandidateLinks(html, 'https://mopa.gov.bd/site/view/notices');
+    expect(leads).toHaveLength(1);
+    expect(leads[0]).toEqual({
+      link_url: 'https://mopa.gov.bd/pages/notices/mopa-office-helper',
+      link_title: "জনপ্রশাসন মন্ত্রণালয়ের রাজস্ব খাতভুক্ত 'অফিস সহায়ক' পদে নিয়োগ বিজ্ঞপ্তি",
+    });
+  });
+
+  it('extracts relative circular links from *.teletalk.com.bd subdomains', () => {
+    const html = `
+      <form id="recruitment">
+        <fieldset>
+          <a target="_blank" href="zpngn2026/">Circular Ref: 46.00.6400.001.01.57.03.2025-494, Dated: 20 December 2026</a>
+        </fieldset>
+      </form>
+    `;
+    const leads = extractCandidateLinks(html, 'https://zpngn.teletalk.com.bd/');
+    expect(leads).toHaveLength(1);
+    expect(leads[0]?.link_url).toBe('https://zpngn.teletalk.com.bd/zpngn2026/');
+  });
+
+  it('flags WAF soft-blocks and empty SPA shells when 0 links are extracted', () => {
+    expect(
+      detectSoftBlock('<html><head><title>Request Rejected</title></head><body>The requested URL was rejected.</body></html>', 0),
+    ).toBe('WAF/BotBlock');
+    expect(
+      detectSoftBlock('<!doctype html><html><body><div id="root"></div><script src="/assets/index.js"></script></body></html>', 0),
+    ).toBe('SPA/JS-rendered');
+    expect(detectSoftBlock('<html><body><a href="/about">About</a></body></html>', 0)).toBeUndefined();
+  });
+
+  it('inserts Teletalk AllJobs leads via scanSourcesChunk into D1', async () => {
+    const db = fakeD1();
+    const mockFetch: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          status: 'success',
+          count: 1,
+          govtOrgJobs: [
+            {
+              id: 1195,
+              name: 'Forest Department',
+              short_name: 'CCFFD',
+              govt_jobs: [{ id: 15870, job_title: 'Draftsman (Non-Diploma Holder)', organization_id: 1195 }],
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+
+    const chunk = await scanSourcesChunk(db, 0, 1, mockFetch);
+    expect(chunk.scanned).toBe(1);
+    expect(chunk.found).toBe(1);
+    expect(chunk.inserted).toBe(1);
+    expect(chunk.results[0]?.name).toBe('Teletalk AllJobs Portal');
+  });
+});

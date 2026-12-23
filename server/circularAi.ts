@@ -2,6 +2,9 @@
 // Never invents deadlines, salaries, or vacancies: missing facts default to "Not stated in circular" / "".
 
 import { resolveEmployerLogo } from '../shared/circularPage';
+import { isGenericOrNonJobLead, JOB_HINT_RE, NON_JOB_RE } from '../shared/radarCore.mjs';
+
+export { isGenericOrNonJobLead };
 
 export interface AiBinding {
   run: (
@@ -120,40 +123,6 @@ const strArr = (v: unknown, fallback: string[]) =>
         .filter(Boolean)
         .slice(0, 10)
     : fallback;
-
-const NON_JOB_RE = /\b(election|ballot|voter|tender|rfq|eoi|privacy|terms|cookie|about us|contact us|login|sign in|sign up|forgot your password|forgot username|annual report|annual procurement|procurement plan|audit|procurement notice|deposit account|legal notice|capital market|press release|bill payment|agm|egm|general meeting|zero coupon bond|dividend|shareholders|credit card|apply for loans|loan application|important circulars of bangladesh bank|infectious disease surveillance|recover reg|uav\/?\s*drone|illegal forex|code of conduct|send a feedback|skill gap tool|united kingdom|united states|español|français|português)\b|নির্বাচন|খসড়া|খসড়া|মতামত|দরপত্র|টেন্ডার|বিধিমালা|আদালত আইন|সচরাচর জিজ্ঞাসা|সতর্কীকরণ|পুঁজিবাজার|বিনিয়োগকারী|বিনিয়োগকারী|এভসেক|এরোড্রাম/i;
-const JOB_HINT_RE = /\b(job|jobs|career|careers|recruit|recruitment|vacancy|vacancies|hiring|apply|officer|engineer|manager|assistant|trainee|intern|nurse|doctor|pharmacist|instructor|teacher|circular)\b|নিয়োগ|নিয়োগ|চাকরি|সার্কুলার|পদ/i;
-
-const GENERIC_NAV_WORDS = new Set([
-  'a', 'an', 'the', 'and', 'or', 'of', 'for', 'to', 'in', 'on', 'at', 'by', 'with',
-  'career', 'careers', 'circular', 'circulars', 'circuler', 'notice', 'notices', 'recruitment', 'recruitments',
-  'vacancy', 'vacancies', 'job', 'jobs', 'apply', 'now', 'here', 'how', 'view', 'details',
-  'more', 'read', 'learn', 'see', 'show', 'current', 'available', 'opening', 'openings',
-  'opportunities', 'opportunity', 'archived', 'archive', 'office', 'order', 'posting', 'other',
-  'all', 'find', 'search', 'explore', 'portal', 'external', 'internal', 'online', 'download',
-  'pdf', 'ongoing', 'browse', 'home', 'page', 'login', 'admin', 'register', 'registration', 'new',
-  'sign', 'up', 'forgot', 'password', 'username', 'verify', 'refund', 'payment', 'faq', 'faqs',
-  'frequently', 'asked', 'questions', 'about', 'us', 'contact', 'privacy', 'policy', 'terms',
-  'use', 'legal', 'tender', 'un', 'plan', 'your', 'profile', 'trends', 'skill', 'skills',
-  'employment', 'reporting', 'appointment', 'guidance', 'application', 'erecruitment', 'status',
-  'result', 'results', 'admit', 'card', 'applicants', 'copy', 'recover', 'reg', 'no', 'growth',
-  'special', 'bank', 'sales',
-  'সার্কুলার', 'বিজ্ঞপ্তি', 'নিয়োগ', 'নিয়োগের', 'বিধি', 'সংক্রান্ত', 'সচরাচর', 'জিজ্ঞাসা', 'বিস্তারিত', 'আবেদন', 'করুন', 'দেখুন', 'অন্যান্য', 'এসিআর', 'নোটিশ', 'বোর্ড',
-]);
-
-export function isGenericOrNonJobLead(title: string, url = ''): boolean {
-  const cleanTitle = title.replace(/&amp;/gi, '&').replace(/&#0*38;/g, '&').trim();
-  if (!cleanTitle || cleanTitle.length < 8) return true;
-  if (/[{};]/.test(cleanTitle) || cleanTitle.startsWith('.')) return true;
-  if (/^https?:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url)) return true;
-  const norm = cleanTitle.normalize('NFC').toLowerCase().replace(/[\s|–—/\\,&+?:()[\]*"'’]+/g, ' ').trim();
-  const words = norm.split(/\s+/).filter(Boolean);
-  if (words.length <= 1) return true;
-  if (words.every((w) => GENERIC_NAV_WORDS.has(w))) return true;
-  if (/^(about |why join us|career advice|unicef careers home|europass |careers at |download .+ job application|bangladesh bank\s*bb|banker'?s selection committee)/i.test(norm)) return true;
-  if (NON_JOB_RE.test(cleanTitle) && !/\b(officer|engineer|manager|assistant|trainee|intern|specialist|analyst|coordinator|consultant)\b/i.test(cleanTitle)) return true;
-  return false;
-}
 
 export async function generateCircularDraft(
   ai: AiBinding | undefined,

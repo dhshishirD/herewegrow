@@ -701,7 +701,7 @@ export function AdminCircularsPage() {
                     <div key={`${r.name}-${r.url}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line p-2.5 text-xs">
                       <div className="min-w-0 flex-1">
                         <span className={`inline-block rounded px-1.5 py-0.5 font-bold ${r.found > 0 ? 'bg-leaf-soft text-leaf' : 'bg-mist text-alert'}`}>
-                          {r.httpStatus === 'ERR' ? (r.error || 'ERR') : r.httpStatus} · {r.found} links{r.inserted > 0 ? ` (${r.inserted} new)` : ''}
+                          {r.httpStatus === 'ERR' ? (r.error || 'ERR') : r.error ? `${r.httpStatus} (${r.error})` : r.httpStatus} · {r.found} links{r.inserted > 0 ? ` (${r.inserted} new)` : ''}
                         </span>{' '}
                         <span className="font-semibold text-ink">{r.name}</span>{' '}
                         <span className="text-muted">({r.sector})</span>

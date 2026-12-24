@@ -156,4 +156,57 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     expect(calls.length).toBe(1);
     expect(calls[0]).toBe('https://api.resend.com/emails');
   });
+
+  it('supports /jobs search (?q=), deadline sort (?sort=deadline), pagination (?page=2), and SVG icons', async () => {
+    const env = makeEnv();
+    const now = Date.now();
+    for (let i = 1; i <= 26; i++) {
+      const slug = `job-${String(i).padStart(2, '0')}`;
+      const deadline = i === 1 ? '2099-01-05' : i === 2 ? '2099-01-02' : '2099-12-31';
+      await env.DB!.prepare(
+        `INSERT INTO circulars (id, slug, title_bn, title_en, employer, sector, location, vacancies, education, deadline, official_url, apply_url, how_to_apply, status, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+        .bind(
+          `id-${i}`,
+          slug,
+          i === 2 ? 'সিনিয়র ব্যাংক অফিসার' : `অফিসার পদ ${i}`,
+          i === 2 ? 'Senior Bank Officer' : `Officer Role ${i}`,
+          i === 2 ? 'Sonali Bank' : `Employer ${i}`,
+          i === 2 ? 'bank-govt' : 'govt',
+          'Dhaka',
+          '5 posts',
+          'Bachelor',
+          deadline,
+          'https://example.com',
+          'https://example.com',
+          'Apply online',
+          'active',
+          now + i,
+          now + i,
+        )
+        .run();
+    }
+
+    const page1 = await worker.fetch(new Request('https://herewegrow.pro/jobs'), env as Parameters<typeof worker.fetch>[1]);
+    expect(page1.status).toBe(200);
+    const p1Html = await page1.text();
+    expect(p1Html).toContain('Showing <strong>1–24</strong> of <strong>26</strong> active circulars');
+    expect(p1Html).toContain('Page 1 of 2');
+    expect(p1Html).toContain('<svg class="ic');
+
+    const page2 = await worker.fetch(new Request('https://herewegrow.pro/jobs?page=2'), env as Parameters<typeof worker.fetch>[1]);
+    const p2Html = await page2.text();
+    expect(p2Html).toContain('Showing <strong>25–26</strong> of <strong>26</strong> active circulars');
+    expect(p2Html).toContain('/jobs/job-01');
+
+    const searched = await worker.fetch(
+      new Request('https://herewegrow.pro/jobs?q=Sonali&sort=deadline'),
+      env as Parameters<typeof worker.fetch>[1],
+    );
+    const sHtml = await searched.text();
+    expect(sHtml).toContain('Showing <strong>1–1</strong> of <strong>1</strong> active circulars');
+    expect(sHtml).toContain('/jobs/job-02');
+    expect(sHtml).not.toContain('/jobs/job-03');
+  });
 });

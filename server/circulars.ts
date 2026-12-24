@@ -44,14 +44,18 @@ const HUB_CATEGORIES = new Set(['govt', 'ngo', 'bank', 'private']);
 export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request, categoryOverride?: string): Promise<Response> {
   if (!env.DB) return new Response('Service unavailable', { status: 503 });
   const today = bdTodayIso();
-  const filterKey = categoryOverride ?? (request ? (new URL(request.url).searchParams.get('filter') ?? 'all').trim() : 'all');
+  const url = request ? new URL(request.url) : null;
+  const filterKey = categoryOverride ?? (url ? (url.searchParams.get('filter') ?? 'all').trim() : 'all');
+  const query = url ? (url.searchParams.get('q') ?? '').trim() : '';
+  const sort = url?.searchParams.get('sort') === 'deadline' ? 'deadline' : 'latest';
+  const page = Math.max(1, Number.parseInt(url?.searchParams.get('page') ?? '1', 10) || 1);
   const active =
     (
       await env.DB.prepare(
         `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url
          FROM circulars
          WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
-         ORDER BY updated_at DESC LIMIT 120`,
+         ORDER BY updated_at DESC LIMIT 1000`,
       )
         .bind(today)
         .all<CircularSummary>()
@@ -67,9 +71,12 @@ export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request, ca
         .bind(today)
         .all<CircularSummary>()
     ).results ?? [];
-  return new Response(renderJobsIndex(active, closed, filterKey, Boolean(categoryOverride)), {
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
-  });
+  return new Response(
+    renderJobsIndex(active, closed, filterKey, Boolean(categoryOverride), { query, sort, page, pageSize: 24, today }),
+    {
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
+    },
+  );
 }
 
 export async function serveCircularPage(env: { DB?: D1Like }, pathname: string): Promise<Response | null> {

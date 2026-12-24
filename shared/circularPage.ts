@@ -161,8 +161,40 @@ header a{color:#fff;text-decoration:none;font-weight:700}header nav a{font-weigh
 main{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
 h1{font-size:1.9rem;line-height:1.22;margin:.35em 0}h2{font-size:1.35rem;margin:1.8em 0 .5em}
 .crumbs{font-size:.875rem;color:var(--muted)}.crumbs a{color:var(--blue)}
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
-.badge-open{background:var(--teal-bg);color:var(--teal)}.badge-closed{background:var(--alert-bg);color:var(--alert)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;line-height:1.3}
+.badge-open{background:var(--teal-bg);color:var(--teal)}.badge-urgent{background:#fef3c7;color:#92400e}.badge-new{background:#e0e7ff;color:#1e40af}.badge-closed{background:var(--alert-bg);color:var(--alert)}
+.ic{width:14px;height:14px;flex-shrink:0;display:inline-block;vertical-align:middle}
+.ic-sm{width:12px;height:12px;flex-shrink:0;display:inline-block;vertical-align:middle}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:14px 0 12px;box-shadow:0 2px 10px rgba(11,26,51,.04)}
+.search-box{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:40px}
+.search-box:focus-within{border-color:var(--blue);background:#fff}
+.search-box input{border:0;background:transparent;width:100%;font:inherit;font-size:.93rem;color:var(--ink);outline:none;min-width:0}
+.sort-sel{border:1px solid var(--line);background:var(--mist);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:.88rem;font-weight:600;min-height:40px;cursor:pointer}
+.btn-find{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;min-height:40px}
+.btn-find:hover{background:var(--blue)}
+.btn-saved{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 13px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;min-height:40px}
+.btn-saved[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.jobs-meta-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);margin:8px 0 12px}
+.pill-cnt{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;font-size:.74rem;font-weight:700;background:var(--mist);color:var(--muted)}
+.pill-on .pill-cnt{background:rgba(255,255,255,.18);color:#fff}
+.job-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.job-card:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(29,91,216,.08)}
+.job-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-right:30px}
+.job-title{display:block;font-size:1rem;line-height:1.35;font-weight:700;color:var(--ink);margin-top:6px}
+.job-emp{display:block;font-size:.85rem;color:var(--muted);margin-top:2px;font-weight:500}
+.job-chips{display:flex;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--muted);padding-top:8px;border-top:1px solid var(--mist)}
+.job-chip{display:inline-flex;align-items:center;gap:4px}
+.save-btn{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;padding:0}
+.save-btn:hover{border-color:var(--blue);color:var(--blue)}
+.save-btn.saved{background:#eff6ff;border-color:var(--blue);color:var(--blue)}
+.save-btn.saved svg{fill:currentColor}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:22px 0 8px}
+.pg{display:inline-flex;align-items:center;gap:4px;min-width:36px;height:36px;padding:0 11px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:600;justify-content:center}
+.pg:hover{border-color:var(--blue);color:var(--blue)}
+.pg-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pg-on:hover{color:#fff}
+.pg-dis{opacity:.42;pointer-events:none}
+.cta-inline{display:inline-flex;align-items:center;gap:6px}
 .banner-closed{background:var(--alert-bg);border:1px solid #fecaca;border-radius:12px;padding:16px 18px;margin:16px 0}
 .card{background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
 table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden}th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{width:34%;color:var(--muted);font-weight:600}
@@ -530,32 +562,181 @@ const JOB_CATEGORY_SEO: Record<string, { title: string; description: string; h1:
   },
 };
 
-export function renderJobsIndex(active: CircularSummary[], closed: CircularSummary[], activeFilter = 'all', isCategoryRoute = false): string {
+export interface JobsIndexOptions {
+  query?: string;
+  sort?: 'latest' | 'deadline';
+  page?: number;
+  pageSize?: number;
+  today?: string;
+}
+
+const SVG_ICONS = {
+  search: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  mapPin: `<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>`,
+  users: `<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  briefcase: `<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>`,
+  clock: `<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  sparkles: `<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>`,
+  bookmark: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+  bell: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+  fileText: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`,
+  image: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`,
+  chevronLeft: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+  chevronRight: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
+} as const;
+
+function deadlineDaysLeft(deadline: string, todayIso: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(deadline) || !/^\d{4}-\d{2}-\d{2}$/.test(todayIso)) return null;
+  const d1 = Date.parse(`${todayIso}T00:00:00Z`);
+  const d2 = Date.parse(`${deadline}T00:00:00Z`);
+  if (Number.isNaN(d1) || Number.isNaN(d2)) return null;
+  return Math.round((d2 - d1) / 86_400_000);
+}
+
+function buildJobsUrl(
+  basePath: string,
+  normFilter: string,
+  isCategoryRoute: boolean,
+  params: { q?: string; sort?: string; page?: number },
+): string {
+  const qs = new URLSearchParams();
+  if (!isCategoryRoute && normFilter !== 'all' && !['govt', 'ngo', 'bank', 'private'].includes(normFilter)) {
+    qs.set('filter', normFilter);
+  }
+  if (params.q) qs.set('q', params.q);
+  if (params.sort && params.sort !== 'latest') qs.set('sort', params.sort);
+  if (params.page && params.page > 1) qs.set('page', String(params.page));
+  const s = qs.toString();
+  return s ? `${basePath}?${s}` : basePath;
+}
+
+export function renderJobsIndex(
+  active: CircularSummary[],
+  closed: CircularSummary[],
+  activeFilter = 'all',
+  isCategoryRoute = false,
+  options: JobsIndexOptions = {},
+): string {
   const normFilter = JOB_FILTER_PILLS.some((p) => p.id === activeFilter) ? activeFilter : 'all';
-  const filteredActive = normFilter === 'all' ? active : active.filter((c) => matchesJobFilter(c, normFilter));
+  const query = (options.query ?? '').trim();
+  const sort = options.sort === 'deadline' ? 'deadline' : 'latest';
+  const pageSize = Math.max(1, Math.min(options.pageSize ?? 24, 60));
+  const todayIso = options.today ?? new Date(Date.now() + 6 * 3600_000).toISOString().slice(0, 10);
+  const recentCutoff = Date.now() - 48 * 3600_000;
+
+  const pillCounts = Object.fromEntries(
+    JOB_FILTER_PILLS.map((p) => [p.id, p.id === 'all' ? active.length : active.filter((c) => matchesJobFilter(c, p.id)).length]),
+  );
+
+  let filteredActive = normFilter === 'all' ? [...active] : active.filter((c) => matchesJobFilter(c, normFilter));
+  if (query) {
+    const qLow = query.toLowerCase();
+    filteredActive = filteredActive.filter((c) =>
+      `${c.title_bn} ${c.title_en} ${c.employer} ${c.location ?? ''} ${c.sector}`.toLowerCase().includes(qLow),
+    );
+  }
+  if (sort === 'deadline') {
+    filteredActive.sort((a, b) => {
+      if (!a.deadline && !b.deadline) return b.updated_at - a.updated_at;
+      if (!a.deadline) return 1;
+      if (!b.deadline) return -1;
+      return a.deadline.localeCompare(b.deadline) || b.updated_at - a.updated_at;
+    });
+  }
+
+  const totalMatches = filteredActive.length;
+  const totalPages = Math.max(1, Math.ceil(totalMatches / pageSize));
+  const currentPage = Math.max(1, Math.min(options.page ?? 1, totalPages));
+  const startIdx = (currentPage - 1) * pageSize;
+  const pagedActive = filteredActive.slice(startIdx, startIdx + pageSize);
+
   const seo = (isCategoryRoute && JOB_CATEGORY_SEO[normFilter]) || JOB_CATEGORY_SEO.all;
   const canonicalPath = isCategoryRoute && normFilter !== 'all' ? `/jobs/${normFilter}` : '/jobs';
+  const baseRoute =
+    normFilter === 'all' ? '/jobs' : ['govt', 'ngo', 'bank', 'private'].includes(normFilter) ? `/jobs/${normFilter}` : '/jobs';
 
   const pillsHtml = `<nav class="pills" aria-label="Job sector and location filters">${JOB_FILTER_PILLS.map((p) => {
-    const href = p.id === 'all' ? '/jobs' : ['govt', 'ngo', 'bank', 'private'].includes(p.id) ? `/jobs/${p.id}` : `/jobs?filter=${p.id}`;
+    const pBase = p.id === 'all' ? '/jobs' : ['govt', 'ngo', 'bank', 'private'].includes(p.id) ? `/jobs/${p.id}` : '/jobs';
+    const qs = new URLSearchParams();
+    if (pBase === '/jobs' && p.id !== 'all') qs.set('filter', p.id);
+    if (query) qs.set('q', query);
+    if (sort !== 'latest') qs.set('sort', sort);
+    const href = qs.toString() ? `${pBase}?${qs.toString()}` : pBase;
     const cls = p.id === normFilter ? 'pill pill-on' : 'pill';
-    return `<a class="${cls}" href="${href}">${esc(p.label)} (${esc(p.bn)})</a>`;
+    return `<a class="${cls}" href="${href}">${esc(p.label)} (${esc(p.bn)})<span class="pill-cnt">${pillCounts[p.id] ?? 0}</span></a>`;
   }).join('')}</nav>`;
 
-  const activeHtml = filteredActive.length
-    ? `<div class="grid">${filteredActive
-        .map(
-          (c) =>
-            `<a class="rel" href="/jobs/${esc(c.slug)}"><div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div><span class="badge badge-open">Open · ${c.deadline ? esc(c.deadline) : 'Ongoing'}</span><strong style="margin-top:4px">${esc(c.title_bn)}</strong><span>${esc(c.employer)} · ${esc(sectorLabel(c.sector).bn)}</span></div></div></a>`,
-        )
+  const toolbarHtml = `<form class="toolbar" method="get" action="${esc(baseRoute)}" role="search" aria-label="Search and sort job circulars">
+${!isCategoryRoute && normFilter !== 'all' && !['govt', 'ngo', 'bank', 'private'].includes(normFilter) ? `<input type="hidden" name="filter" value="${esc(normFilter)}" />` : ''}
+<label class="search-box">${SVG_ICONS.search}<input type="search" name="q" value="${esc(query)}" placeholder="Search job title, bank, NGO, Dhaka..." aria-label="Search job circulars" /></label>
+<select class="sort-sel" name="sort" aria-label="Sort job circulars" onchange="this.form.submit()">
+<option value="latest"${sort === 'latest' ? ' selected' : ''}>Latest First</option>
+<option value="deadline"${sort === 'deadline' ? ' selected' : ''}>Closing Soon</option>
+</select>
+<button class="btn-find" type="submit">${SVG_ICONS.search}<span>Search</span></button>
+<button class="btn-saved" type="button" id="hwg-saved-toggle" aria-pressed="false">${SVG_ICONS.bookmark}<span>Saved (<span id="hwg-saved-cnt">0</span>)</span></button>
+</form>`;
+
+  const metaBarHtml = `<div class="jobs-meta-bar">
+<span>${
+    totalMatches > 0
+      ? `Showing <strong>${startIdx + 1}–${Math.min(startIdx + pagedActive.length, totalMatches)}</strong> of <strong>${totalMatches}</strong> active circulars`
+      : '0 matching active circulars'
+  }${query ? ` for “<strong>${esc(query)}</strong>” · <a href="${esc(buildJobsUrl(baseRoute, normFilter, isCategoryRoute, { sort }))}">Clear</a>` : ''}</span>
+<span>Page ${currentPage} of ${totalPages}</span>
+</div>`;
+
+  const activeHtml = pagedActive.length
+    ? `<div class="grid" id="hwg-jobs-grid">${pagedActive
+        .map((c) => {
+          const daysLeft = deadlineDaysLeft(c.deadline, todayIso);
+          const isNew = c.updated_at >= recentCutoff;
+          let deadlineBadge = `${SVG_ICONS.clock}<span>${c.deadline ? `Open · ${esc(c.deadline)}` : 'Ongoing'}</span>`;
+          let badgeCls = 'badge badge-open';
+          if (daysLeft === 0) {
+            badgeCls = 'badge badge-urgent';
+            deadlineBadge = `${SVG_ICONS.clock}<span>Closing Today</span>`;
+          } else if (daysLeft !== null && daysLeft > 0 && daysLeft <= 5) {
+            badgeCls = 'badge badge-urgent';
+            deadlineBadge = `${SVG_ICONS.clock}<span>${daysLeft}d left · ${esc(c.deadline)}</span>`;
+          }
+          const newBadge = isNew ? `<span class="badge badge-new">${SVG_ICONS.sparkles}<span>New</span></span>` : '';
+          const locChip = c.location ? `<span class="job-chip">${SVG_ICONS.mapPin}<span>${esc(c.location)}</span></span>` : '';
+          const vacChip = c.vacancies ? `<span class="job-chip">${SVG_ICONS.users}<span>${esc(c.vacancies)}</span></span>` : '';
+          const secChip = `<span class="job-chip">${SVG_ICONS.briefcase}<span>${esc(sectorLabel(c.sector).bn)}</span></span>`;
+
+          return `<a class="job-card" data-slug="${esc(c.slug)}" href="/jobs/${esc(c.slug)}">
+<button type="button" class="save-btn" data-save-slug="${esc(c.slug)}" aria-label="Save ${esc(c.title_en || c.title_bn)}" aria-pressed="false" title="Save job">${SVG_ICONS.bookmark}</button>
+<div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div style="min-width:0;flex:1">
+<div class="job-badges"><span class="${badgeCls}">${deadlineBadge}</span>${newBadge}</div>
+<strong class="job-title">${esc(c.title_bn)}</strong>
+<span class="job-emp">${esc(c.employer)}</span>
+</div></div>
+<div class="job-chips">${locChip}${vacChip}${secChip}</div>
+</a>`;
+        })
         .join('')}</div>`
-    : `<p class="card">${normFilter === 'all' ? 'নতুন ভেরিফায়েড সার্কুলার শীঘ্রই যুক্ত হচ্ছে।' : 'এই ক্যাটাগরিতে বর্তমানে কোনো চলমান সার্কুলার নেই —'} <a href="/jobs">সব চলমান চাকরি দেখুন</a> অথবা <a href="/job-circular-bangladesh#job-alerts">ফ্রি সেক্টর অ্যালার্ট চালু করুন</a>।</p>`;
+    : `<p class="card">${normFilter === 'all' && !query ? 'নতুন ভেরিফায়েড সার্কুলার শীঘ্রই যুক্ত হচ্ছে।' : 'এই ফিল্টার বা সার্চে কোনো চলমান সার্কুলার পাওয়া যায়নি —'} <a href="/jobs">সব চলমান চাকরি দেখুন</a> অথবা <a href="/job-circular-bangladesh#job-alerts">ফ্রি সেক্টর অ্যালার্ট চালু করুন</a>।</p>`;
+
+  const pageWindowStart = Math.max(1, currentPage - 2);
+  const pageWindowEnd = Math.min(totalPages, currentPage + 2);
+  const pageNums = Array.from({ length: pageWindowEnd - pageWindowStart + 1 }, (_, i) => pageWindowStart + i);
+  const pagerHtml =
+    totalPages > 1
+      ? `<nav class="pager" aria-label="Pagination">
+<a class="pg${currentPage <= 1 ? ' pg-dis' : ''}" href="${esc(buildJobsUrl(baseRoute, normFilter, isCategoryRoute, { q: query, sort, page: currentPage - 1 }))}" aria-label="Previous page">${SVG_ICONS.chevronLeft}<span>Prev</span></a>
+${pageWindowStart > 1 ? `<a class="pg" href="${esc(buildJobsUrl(baseRoute, normFilter, isCategoryRoute, { q: query, sort, page: 1 }))}">1</a>${pageWindowStart > 2 ? '<span class="pg pg-dis">…</span>' : ''}` : ''}
+${pageNums.map((n) => `<a class="pg${n === currentPage ? ' pg-on' : ''}" href="${esc(buildJobsUrl(baseRoute, normFilter, isCategoryRoute, { q: query, sort, page: n }))}"${n === currentPage ? ' aria-current="page"' : ''}>${n}</a>`).join('')}
+${pageWindowEnd < totalPages ? `${pageWindowEnd < totalPages - 1 ? '<span class="pg pg-dis">…</span>' : ''}<a class="pg" href="${esc(buildJobsUrl(baseRoute, normFilter, isCategoryRoute, { q: query, sort, page: totalPages }))}">${totalPages}</a>` : ''}
+<a class="pg${currentPage >= totalPages ? ' pg-dis' : ''}" href="${esc(buildJobsUrl(baseRoute, normFilter, isCategoryRoute, { q: query, sort, page: currentPage + 1 }))}" aria-label="Next page"><span>Next</span>${SVG_ICONS.chevronRight}</a>
+</nav>`
+      : '';
 
   const closedHtml = closed.length
     ? `<h2>সাম্প্রতিক শেষ হওয়া সার্কুলার (Archive &amp; CV Guides)</h2><div class="grid">${closed
         .map(
           (c) =>
-            `<a class="rel" href="/jobs/${esc(c.slug)}"><div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div><span class="badge badge-closed">Closed · ${esc(c.deadline)}</span><strong style="margin-top:4px">${esc(c.title_bn)}</strong><span>${esc(c.employer)}</span></div></div></a>`,
+            `<a class="rel" href="/jobs/${esc(c.slug)}"><div class="co-row">${logoBadgeHtml(c.employer, c.logo_url, c.official_url, 'sm')}<div><span class="badge badge-closed">${SVG_ICONS.clock}<span>Closed · ${esc(c.deadline)}</span></span><strong style="margin-top:4px">${esc(c.title_bn)}</strong><span>${esc(c.employer)}</span></div></div></a>`,
         )
         .join('')}</div>`
     : '';
@@ -606,21 +787,66 @@ ${SHELL_HEAD}
 <h1>${esc(seo.h1)}</h1>
 <p>${esc(seo.intro)}</p>
 <div class="cta-row">
-<a class="cta" href="/account">প্রোফাইলে সাইন ইন করে জব অ্যালার্ট পান</a>
-<a class="cta-quiet" href="/free-cv-template">১৬টি ফ্রি চাকরির CV ডাউনলোড</a>
-<a class="cta-quiet" href="/tools/photo-signature-resizer">টেলিটক ৩০০×৩০০ ছবি রিসাইজার</a>
+<a class="cta cta-inline" href="/account">${SVG_ICONS.bell}<span>প্রোফাইলে জব অ্যালার্ট পান</span></a>
+<a class="cta-quiet cta-inline" href="/free-cv-template">${SVG_ICONS.fileText}<span>১৬টি ফ্রি চাকরির CV</span></a>
+<a class="cta-quiet cta-inline" href="/tools/photo-signature-resizer">${SVG_ICONS.image}<span>টেলিটক ৩০০×৩০০ ছবি</span></a>
 </div>
 ${renderJobShareAndMetrics(seo.title, canonicalPath)}
-<img class="hero-thumb" src="${esc(sectorThumbPath(normFilter))}" alt="${esc(seo.h1)}" width="1200" height="630" loading="eager" />
 <h2>চলমান চাকরির বিজ্ঞপ্তি (Active Circulars)</h2>
+${toolbarHtml}
 ${pillsHtml}
+${metaBarHtml}
 ${activeHtml}
+${pagerHtml}
 ${closedHtml}
+<img class="hero-thumb" src="${esc(sectorThumbPath(normFilter))}" alt="${esc(seo.h1)}" width="1200" height="630" loading="lazy" />
 ${renderCareerCtaCard(seo.h1)}
 ${topEmployersHtml}
 ${seoGuidesHtml}
 </main>
 <footer><p>HereWeGrow — Bangladesh Career &amp; CV Platform (<a href="/">herewegrow.pro</a>)</p></footer>
+<script>
+(function(){
+  var KEY='hwg_saved_jobs';
+  var load=function(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+  var save=function(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+  var toggleBtn=document.getElementById('hwg-saved-toggle');
+  var cntEl=document.getElementById('hwg-saved-cnt');
+  var grid=document.getElementById('hwg-jobs-grid');
+  var onlySaved=false;
+  var sync=function(){
+    var s=load();
+    if(cntEl)cntEl.textContent=String(s.length);
+    document.querySelectorAll('[data-save-slug]').forEach(function(b){
+      var on=s.indexOf(b.getAttribute('data-save-slug'))!==-1;
+      b.classList.toggle('saved',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    if(grid){
+      grid.querySelectorAll('[data-slug]').forEach(function(card){
+        card.style.display=(!onlySaved||s.indexOf(card.getAttribute('data-slug'))!==-1)?'':'none';
+      });
+    }
+  };
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('[data-save-slug]'):null;
+    if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    var slug=b.getAttribute('data-save-slug');
+    var s=load();var idx=s.indexOf(slug);
+    if(idx===-1)s.push(slug);else s.splice(idx,1);
+    save(s);sync();
+  });
+  if(toggleBtn){
+    toggleBtn.addEventListener('click',function(){
+      onlySaved=!onlySaved;
+      toggleBtn.setAttribute('aria-pressed',onlySaved?'true':'false');
+      sync();
+    });
+  }
+  sync();
+})();
+</script>
 </body>
 </html>`;
 }

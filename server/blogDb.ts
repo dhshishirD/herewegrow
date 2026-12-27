@@ -121,6 +121,10 @@ export async function audit(db: D1Like, actor: string | null, postId: string | n
 }
 
 const norm = (s: string) => s.replace(/\r\n/g, '\n');
+const nextStamp = (prev: unknown, now: number) => {
+  const n = Number(prev);
+  return Number.isFinite(n) ? Math.max(now, n + 1) : now;
+};
 
 /** Runs statements in small D1 batches so payload size and per-request query limits are never exceeded. */
 async function runBatched(db: D1Like, stmts: D1Statement[], size = 6): Promise<void> {
@@ -149,7 +153,7 @@ export async function syncImages(db: D1Like, posts: Post[], now: number, actor: 
       continue;
     }
     stmts.push(
-      db.prepare('UPDATE blog_posts SET body_md = ?, updated_at = ? WHERE id = ? AND updated_at = ?').bind(r.body, Math.max(now, before.updatedAt + 1), p.id, before.updatedAt),
+      db.prepare('UPDATE blog_posts SET body_md = ?, updated_at = ? WHERE id = ?').bind(r.body, nextStamp(before.updatedAt, now), p.id),
       db.prepare('INSERT INTO blog_revisions (post_id, saved_at, actor, note, snapshot) VALUES (?, ?, ?, ?, ?)').bind(p.id, now, actor, 'sync-images', JSON.stringify({ title: before.title, slug: before.slug, metaTitle: before.metaTitle, metaDescription: before.metaDescription, primaryKeyword: before.primaryKeyword, secondaryKeywords: before.secondaryKeywords, author: before.author, cta: before.cta, body: before.body, status: before.status, publishAt: before.publishAt })),
       db.prepare('INSERT INTO blog_audit (at, actor, post_id, action, detail) VALUES (?, ?, ?, ?, ?)').bind(now, actor, p.id, 'sync-images', `added ${r.added.length} image(s)`),
     );
@@ -196,8 +200,8 @@ export async function syncUpdatedPosts(db: D1Like, posts: Post[], now: number, a
     }
     stmts.push(
       db
-        .prepare('UPDATE blog_posts SET title = ?, meta_title = ?, meta_description = ?, primary_keyword = ?, secondary_keywords = ?, author = ?, cta = ?, body_md = ?, updated_at = ? WHERE id = ? AND updated_at = ?')
-        .bind(title, metaTitle, metaDescription, primaryKeyword, JSON.stringify(secondary), author, cta, body, Math.max(now, before.updatedAt + 1), p.id, before.updatedAt),
+        .prepare('UPDATE blog_posts SET title = ?, meta_title = ?, meta_description = ?, primary_keyword = ?, secondary_keywords = ?, author = ?, cta = ?, body_md = ?, updated_at = ? WHERE id = ?')
+        .bind(title, metaTitle, metaDescription, primaryKeyword, JSON.stringify(secondary), author, cta, body, nextStamp(before.updatedAt, now), p.id),
       db
         .prepare('INSERT INTO blog_revisions (post_id, saved_at, actor, note, snapshot) VALUES (?, ?, ?, ?, ?)')
         .bind(p.id, now, actor, 'sync-files', JSON.stringify({ title: before.title, slug: before.slug, metaTitle: before.metaTitle, metaDescription: before.metaDescription, primaryKeyword: before.primaryKeyword, secondaryKeywords: before.secondaryKeywords, author: before.author, cta: before.cta, body: before.body, status: before.status, publishAt: before.publishAt })),

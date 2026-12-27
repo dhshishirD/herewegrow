@@ -102,4 +102,19 @@ describe('/api/admin/blog', () => {
     expect(second.updated).toEqual([]);
     expect(second.unchanged).toBe(2);
   });
+
+  it('sync-files coerces legacy non-numeric updated_at rows safely without hitting NOT NULL / NaN constraints', async () => {
+    const { admin, call, db, setFiles } = await setup(true);
+    await call(admin, '/api/admin/blog/seed', 'POST');
+    await db.prepare("UPDATE blog_posts SET updated_at = '2026-11-24' WHERE id = 'P001'").run();
+    setFiles(seedFile.map((p) => (p.id === 'P001' ? { ...p, metaTitle: 'ঠিক করা মেটা' } : p)));
+    const res = await call(admin, '/api/admin/blog/sync-files', 'POST');
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { ok: boolean; updated: string[] };
+    expect(body.ok).toBe(true);
+    expect(body.updated).toEqual(['P001']);
+    const row = await db.prepare('SELECT meta_title, updated_at FROM blog_posts WHERE id = ?').bind('P001').first<{ meta_title: string; updated_at: number }>();
+    expect(row!.meta_title).toBe('ঠিক করা মেটা');
+    expect(typeof row!.updated_at).toBe('number');
+  });
 });

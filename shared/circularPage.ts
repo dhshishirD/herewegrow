@@ -90,7 +90,48 @@ const KNOWN_EMPLOYER_LOGOS: Array<[RegExp, string]> = [
   [/square\s*pharma|squarepharma\.com\.bd/i, '/logos/square-pharma.png'],
   [/bangladesh\s*air\s*force|baf\.mil\.bd/i, '/logos/bangladesh-air-force.png'],
   [/unicef/i, '/logos/unicef.png'],
+  // Banks & NBFIs (more specific patterns first)
+  [/bangladesh\s*bank|erecruitment\.bb\.org\.bd|bb\.org\.bd/i, '/logos/banks/bangladesh-bank.svg'],
+  [/brac\s*bank|bracbank\.com/i, '/logos/banks/brac-bank.png'],
+  [/dutch[\s-]*bangla|dbbl|dutchbanglabank\.com/i, '/logos/banks/dutch-bangla-bank.svg'],
+  [/mutual\s*trust\s*bank|mutualtrustbank\.com|mtb\s*plc/i, '/logos/banks/mutual-trust-bank.png'],
+  [/trust\s*bank|tblbd\.com/i, '/logos/banks/trust-bank.png'],
+  [/united\s*commercial\s*bank|ucb\.com\.bd|\bucbl?\b/i, '/logos/banks/ucb.jpg'],
+  [/prime\s*bank|primebank\.com\.bd/i, '/logos/banks/prime-bank.png'],
+  [/premier\s*bank|premierbankltd\.com/i, '/logos/banks/premier-bank.png'],
+  [/the\s*city\s*bank|city\s*bank|citybankplc\.com/i, '/logos/banks/city-bank.png'],
+  [/eastern\s*bank|ebl\.com\.bd|ebl\.bdjobs\.com/i, '/logos/banks/ebl.png'],
+  [/bank\s*asia|bankasia-bd\.com/i, '/logos/banks/bank-asia.png'],
+  [/dhaka\s*bank|dhakabankltd\.com/i, '/logos/banks/dhaka-bank.png'],
+  [/southeast\s*bank|southeastbank\.com\.bd/i, '/logos/banks/southeast-bank.png'],
+  [/ncc\s*bank|national\s*credit\s*and\s*commerce|nccbank\.com\.bd/i, '/logos/banks/ncc-bank.png'],
+  [/al[\s-]*arafah|aibl\.com\.bd/i, '/logos/banks/al-arafah-islami-bank.png'],
+  [/shahjalal\s*islami|sjibl/i, '/logos/banks/shahjalal-islami-bank.png'],
+  [/social\s*islami|siblbd\.com|\bsibl\b/i, '/logos/banks/social-islami-bank.png'],
+  [/islami\s*bank\s*bangladesh|islamibankbd\.com|\bibbl\b/i, '/logos/banks/islami-bank.png'],
+  [/sonali\s*bank|sonalibank\.com\.bd/i, '/logos/banks/sonali-bank.svg'],
+  [/janata\s*bank|jb\.com\.bd/i, '/logos/banks/janata-bank.svg'],
+  [/agrani\s*bank|agranibank\.org/i, '/logos/banks/agrani-bank.png'],
+  [/rupali\s*bank|rupalibank\.org/i, '/logos/banks/rupali-bank.svg'],
+  [/pubali\s*bank|pubalibangla\.com/i, '/logos/banks/pubali-bank.png'],
+  [/ific\s*bank|ificbank\.com\.bd/i, '/logos/banks/ific-bank.png'],
+  [/uttara\s*bank|uttarabank-bd\.com/i, '/logos/banks/uttara-bank.svg'],
+  [/jamuna\s*bank|jamunabank/i, '/logos/banks/jamuna-bank.png'],
+  [/modhumoti\s*bank|modhumotibank\.net/i, '/logos/banks/modhumoti-bank.svg'],
+  [/nrbc\s*bank|nrb\s*commercial|nrbcommercialbank\.com/i, '/logos/banks/nrbc-bank.png'],
+  [/nrb\s*bank|nrbbankbd\.com/i, '/logos/banks/nrb-bank.png'],
+  [/shimanto\s*bank|shimantobank\.com/i, '/logos/banks/shimanto-bank.png'],
+  [/one\s*bank|onebank\.com\.bd/i, '/logos/banks/one-bank.svg'],
+  [/midland\s*bank|midlandbankbd\.net/i, '/logos/banks/midland-bank.svg'],
+  [/standard\s*bank|standardbankbd\.com/i, '/logos/banks/standard-bank.svg'],
+  [/\bidlc\b|idlc\.com/i, '/logos/banks/idlc-finance.svg'],
+  [/\bipdc\b|ipdcbd\.com/i, '/logos/banks/ipdc-finance.png'],
+  [/\bdbh\b|delta\s*brac\s*housing|dbhfinance\.com/i, '/logos/banks/dbh-finance.png'],
+  [/lankabangla|lanka\s*bangla/i, '/logos/banks/lankabangla-finance.png'],
+  [/\bbkash\b|bkash\.com/i, '/logos/banks/bkash.png'],
 ];
+
+const AGGREGATOR_LOGO_HOSTS_RE = /(?:^|\.)(bdjobs\.com|teletalk\.com\.bd|smartrecruiters\.com|oraclecloud\.com|workable\.com|bamboohr\.com)$/i;
 
 export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string, employer?: string): string {
   const hay = `${employer ?? ''} ${officialUrl ?? ''}`;
@@ -106,7 +147,9 @@ export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string, empl
   try {
     if (officialUrl) {
       const host = new URL(officialUrl).hostname.replace(/^www\./, '');
-      if (host) return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
+      if (host && !AGGREGATOR_LOGO_HOSTS_RE.test(host)) {
+        return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`;
+      }
     }
   } catch {
     // ignore malformed URL
@@ -426,6 +469,18 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
 
   const empHub = findEmployerHubForCircular(c.employer, c.official_url);
   const empLinkHtml = empHub ? `<a href="/jobs/company/${esc(empHub.slug)}">${esc(c.employer)}</a>` : esc(c.employer);
+  const sectorHubCategory =
+    c.sector === 'bank-govt' || c.sector === 'bank-private'
+      ? '/jobs/bank'
+      : c.sector === 'govt' || c.sector === 'bcs' || c.sector === 'defense'
+        ? '/jobs/govt'
+        : c.sector === 'ngo'
+          ? '/jobs/ngo'
+          : '/jobs/private';
+  const sectorPeers = EMPLOYER_HUBS.filter((h) => h.categoryHub === sectorHubCategory);
+  const sectorPeersHtml = sectorPeers.length
+    ? `<section class="card"><h2>এই সেক্টরের আরও প্রতিষ্ঠান ও ক্যারিয়ার হাব (Related Employers)</h2><div class="pills">${sectorPeers.map((h) => `<a class="pill" href="/jobs/company/${esc(h.slug)}">${esc(h.name)}</a>`).join('')}</div></section>`
+    : '';
 
   return `<!doctype html>
 <html lang="bn">
@@ -521,6 +576,7 @@ ${renderJobShareAndMetrics(c.title_bn, `/jobs/${c.slug}`)}
 ${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}
 
 ${!closed ? relatedHtml : ''}
+${sectorPeersHtml}
 </main>
 <footer>
 <p>সর্বশেষ হালনাগাদ: ${esc(new Date(c.updated_at).toISOString().slice(0, 10))} · HereWeGrow সরকারি বা বেসরকারি নিয়োগকারী সংস্থা নয়; আবেদনের আগে মূল অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন। কোনো ব্যক্তিগত নম্বরে টাকা পাঠাবেন না।</p>
@@ -859,7 +915,7 @@ export function renderEmployerHubPage(
 ): string {
   const path = `/jobs/company/${hub.slug}`;
   const url = `${SITE}${path}`;
-  const peerHubs = EMPLOYER_HUBS.filter((h) => h.categoryHub === hub.categoryHub && h.slug !== hub.slug).slice(0, 6);
+  const peerHubs = EMPLOYER_HUBS.filter((h) => h.categoryHub === hub.categoryHub && h.slug !== hub.slug).slice(0, 40);
 
   const hubLogo = resolveEmployerLogo('', hub.officialUrl, hub.name);
   const jsonLd: unknown[] = [

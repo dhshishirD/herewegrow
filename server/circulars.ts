@@ -2,6 +2,7 @@
 
 import {
   jobsSitemapXml,
+  matchesJobFilter,
   renderCircularPage,
   renderEmployerHubPage,
   renderJobsIndex,
@@ -18,22 +19,27 @@ const COMPANY_PATH = /^\/jobs\/company\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
 /** Current Bangladesh date (UTC+6) in YYYY-MM-DD. */
 export const bdTodayIso = (now = Date.now()) => new Date(now + 6 * 3600_000).toISOString().slice(0, 10);
 
-export async function handleLatestJobsApi(env: { DB?: D1Like }): Promise<Response> {
+export async function handleLatestJobsApi(env: { DB?: D1Like }, request?: Request): Promise<Response> {
   if (!env.DB) return new Response(JSON.stringify({ ok: false, jobs: [] }), { status: 503, headers: { 'Content-Type': 'application/json' } });
   const today = bdTodayIso();
+  const url = request ? new URL(request.url) : null;
+  const filterKey = (url?.searchParams.get('filter') ?? 'all').trim().toLowerCase() || 'all';
+  const limit = Math.max(1, Math.min(24, Number.parseInt(url?.searchParams.get('limit') ?? '6', 10) || 6));
+  const queryLimit = filterKey === 'all' ? limit : 200;
   const rows =
     (
       await env.DB.prepare(
         `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url
          FROM circulars
          WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
-         ORDER BY updated_at DESC LIMIT 6`,
+         ORDER BY updated_at DESC LIMIT ?`,
       )
-        .bind(today)
+        .bind(today, queryLimit)
         .all<CircularSummary>()
     ).results ?? [];
 
-  const jobs = rows.map((r) => ({ ...r, logo_url: resolveEmployerLogo(r.logo_url, r.official_url) }));
+  const filtered = filterKey === 'all' ? rows : rows.filter((r) => matchesJobFilter(r, filterKey));
+  const jobs = filtered.slice(0, limit).map((r) => ({ ...r, logo_url: resolveEmployerLogo(r.logo_url, r.official_url, r.employer) }));
   return new Response(JSON.stringify({ ok: true, jobs }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   });
@@ -91,15 +97,21 @@ export async function serveCircularPage(env: { DB?: D1Like }, pathname: string):
       (
         await env.DB.prepare(
           `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at, logo_url, official_url
-           FROM circulars WHERE status != 'draft' ORDER BY updated_at DESC LIMIT 250`,
+           FROM circulars WHERE status != 'draft' ORDER BY updated_at DESC LIMIT 1000`,
         ).all<CircularSummary>()
       ).results ?? [];
     const matching = allNonDraft.filter((c) => findEmployerHubForCircular(c.employer, c.official_url)?.slug === hub.slug);
     const active = matching.filter((c) => c.status === 'active' && (!c.deadline || c.deadline >= today));
     const closed = matching.filter((c) => c.status === 'closed' || (Boolean(c.deadline) && c.deadline < today)).slice(0, 12);
+    const sameCategorySector = (sec: string) =>
+      hub.categoryHub === '/jobs/bank'
+        ? sec === 'bank-govt' || sec === 'bank-private'
+        : hub.categoryHub === '/jobs/govt'
+          ? sec === 'govt' || sec === 'bcs' || sec === 'defense'
+          : sec === hub.sector;
     const related = allNonDraft
-      .filter((c) => c.status === 'active' && (!c.deadline || c.deadline >= today) && c.sector === hub.sector && findEmployerHubForCircular(c.employer, c.official_url)?.slug !== hub.slug)
-      .slice(0, 6);
+      .filter((c) => c.status === 'active' && (!c.deadline || c.deadline >= today) && sameCategorySector(c.sector) && findEmployerHubForCircular(c.employer, c.official_url)?.slug !== hub.slug)
+      .slice(0, 12);
     return new Response(renderEmployerHubPage(hub, active, closed, related), {
       headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
     });

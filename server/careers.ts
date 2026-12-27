@@ -42,7 +42,7 @@ export async function serveCareerPage(env: CareersEnv, pathname: string): Promis
   const slug = ROLE_PATH.exec(pathname)?.[1];
   if (!slug || !env.KV) return null;
   let html = await env.KV.get(snapshotKey(slug));
-  if ((!html || !html.includes('hwg-career-v2')) && env.DB) {
+  if ((!html || !html.includes('hwg-career-v3')) && env.DB) {
     const row = await env.DB.prepare("SELECT pack_json, updated_at FROM roles WHERE slug = ? AND status = 'published'")
       .bind(slug)
       .first<{ pack_json: string; updated_at: number }>();

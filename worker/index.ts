@@ -50,7 +50,7 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
       if (pathname === '/api/cvs' || pathname.startsWith('/api/cvs/')) return handleCvs(request, env, pathname);
       if (pathname.startsWith('/api/account/')) return handleAccount(request, env, pathname);
       if (pathname.startsWith('/api/partner/')) return handlePartner(request, env, pathname);
-      if (pathname === '/api/jobs/latest' && request.method === 'GET') return handleLatestJobsApi(env);
+      if (pathname === '/api/jobs/latest' && request.method === 'GET') return handleLatestJobsApi(env, request);
       if (pathname === '/api/download' && request.method === 'GET') return handleDownload(request, env);
       if (pathname === '/api/job-alerts/unsubscribe' && request.method === 'GET') return handleJobAlertUnsubscribe(request, env);
       if (pathname === '/api/t' && request.method === 'POST') return handleTrack(request, env);

@@ -70,6 +70,12 @@ blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--blue);bac
 .hub-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .hub-pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.83rem;font-weight:600;text-decoration:none;color:var(--ink)}
 .hub-pill:hover{border-color:var(--blue);color:var(--blue)}
+.live-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0 6px}
+.live-job{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.live-job:hover{border-color:var(--blue)}
+.live-job img{width:36px;height:36px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:3px;flex-shrink:0}
+.live-job strong{display:block;font-size:.88rem;line-height:1.3;color:var(--ink)}
+.live-job span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
 @media(max-width:640px){.snap-grid{grid-template-columns:repeat(2,1fr)}.story-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.sal-chart{grid-template-columns:1fr}}
 ` + SHELL_CSS;
@@ -221,23 +227,24 @@ function renderCareerStory(pack: RolePack): string {
 </div>`;
 }
 
-function matchJobCategoryForRole(pack: RolePack): { href: string; label: string; hubCategory: string } {
+function matchJobCategoryForRole(pack: RolePack): { href: string; label: string; hubCategory: string; apiFilter: string } {
   const hay = `${pack.slug} ${pack.field} ${pack.title_en}`.toLowerCase();
-  if (/bank|finance|account/.test(hay)) return { href: '/jobs/bank', label: 'Browse Bank & Finance Circulars', hubCategory: '/jobs/bank' };
+  if (/bank|finance|account/.test(hay)) return { href: '/jobs/bank', label: 'Browse Bank & Finance Circulars', hubCategory: '/jobs/bank', apiFilter: 'bank' };
   if (/bcs|govt|defence|defense|army|navy|air-force|police|ansar|border|fire|coast|teacher/.test(hay)) {
-    return { href: '/jobs/govt', label: 'Browse Govt, BCS & Defence Circulars', hubCategory: '/jobs/govt' };
+    return { href: '/jobs/govt', label: 'Browse Govt, BCS & Defence Circulars', hubCategory: '/jobs/govt', apiFilter: 'govt' };
   }
-  if (/nurse|doctor|ngo/.test(hay)) return { href: '/jobs/ngo', label: 'Browse NGO & Healthcare Circulars', hubCategory: '/jobs/ngo' };
-  if (/software|engineer|it|tech/.test(hay)) return { href: '/jobs?filter=it', label: 'Browse IT & Engineering Jobs', hubCategory: '/jobs/private' };
-  return { href: '/jobs/private', label: 'Browse Private & Corporate Circulars', hubCategory: '/jobs/private' };
+  if (/nurse|doctor|ngo/.test(hay)) return { href: '/jobs/ngo', label: 'Browse NGO & Healthcare Circulars', hubCategory: '/jobs/ngo', apiFilter: 'ngo' };
+  if (/software|engineer|it|tech/.test(hay)) return { href: '/jobs?filter=it', label: 'Browse IT & Engineering Jobs', hubCategory: '/jobs/private', apiFilter: 'it' };
+  return { href: '/jobs/private', label: 'Browse Private & Corporate Circulars', hubCategory: '/jobs/private', apiFilter: 'private' };
 }
 
 function renderOpportunitiesBox(pack: RolePack): string {
   const cat = matchJobCategoryForRole(pack);
-  const matchingHubs = EMPLOYER_HUBS.filter((h) => h.categoryHub === cat.hubCategory).slice(0, 6);
+  const matchingHubs = EMPLOYER_HUBS.filter((h) => h.categoryHub === cat.hubCategory).slice(0, 36);
   return `<div class="card"><strong>Live Job Opportunities &amp; Top Employers</strong>
 <p style="margin:6px 0 10px">Explore active verified circulars and employer hubs hiring for ${esc(pack.title_en)} and related roles:</p>
-<div class="btn-row" style="margin:0 0 8px">
+<div id="hwg-live-jobs" class="live-jobs" data-filter="${esc(cat.apiFilter)}" hidden></div>
+<div class="btn-row" style="margin:8px 0">
 <a class="cta" href="${esc(cat.href)}">${esc(cat.label)}</a>
 <a class="cta-quiet" href="/jobs">All Live Circulars</a>
 <a class="cta-quiet" href="/job-circular-bangladesh#job-alerts">Set Free Job Alert</a>
@@ -346,7 +353,7 @@ function renderCareerShareAndMetrics(title: string, path: string): string {
 </div>
 <span id="hwg-views" style="font-size:.9rem;font-weight:600;color:#115e38"></span>
 </div>
-<script>(function(){try{var p=${JSON.stringify(path)};var u=${JSON.stringify(fullUrl)};var b=document.getElementById('hwg-copy-link');if(b){b.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy link';},2000);});}};}var k='hwg_vid';var v=localStorage.getItem(k);if(!v){v=(crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem(k,v);}var s=sessionStorage.getItem('hwg_sid');if(!s){s=String(Date.now());sessionStorage.setItem('hwg_sid',s);}var body=JSON.stringify({vid:v,sid:s,type:'pageview',path:p});if(navigator.sendBeacon){navigator.sendBeacon('/api/t',new Blob([body],{type:'application/json'}));}else{fetch('/api/t',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true});}fetch('/api/counters?keys='+encodeURIComponent('view:'+p)).then(function(r){return r.ok?r.json():null;}).then(function(d){var el=document.getElementById('hwg-views');if(el&&d&&d.counters&&d.counters['view:'+p]){el.textContent=Number(d.counters['view:'+p]).toLocaleString()+' views';}});}catch(e){}})();</script>`;
+<script>(function(){try{var p=${JSON.stringify(path)};var u=${JSON.stringify(fullUrl)};var b=document.getElementById('hwg-copy-link');if(b){b.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy link';},2000);});}};}var k='hwg_vid';var v=localStorage.getItem(k);if(!v){v=(crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem(k,v);}var s=sessionStorage.getItem('hwg_sid');if(!s){s=String(Date.now());sessionStorage.setItem('hwg_sid',s);}var body=JSON.stringify({vid:v,sid:s,type:'pageview',path:p});if(navigator.sendBeacon){navigator.sendBeacon('/api/t',new Blob([body],{type:'application/json'}));}else{fetch('/api/t',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true});}fetch('/api/counters?keys='+encodeURIComponent('view:'+p)).then(function(r){return r.ok?r.json():null;}).then(function(d){var el=document.getElementById('hwg-views');if(el&&d&&d.counters&&d.counters['view:'+p]){el.textContent=Number(d.counters['view:'+p]).toLocaleString()+' views';}});var box=document.getElementById('hwg-live-jobs');if(box){var flt=box.getAttribute('data-filter')||'all';fetch('/api/jobs/latest?filter='+encodeURIComponent(flt)+'&limit=8').then(function(r){return r.ok?r.json():null;}).then(function(d){var jobs=d&&Array.isArray(d.jobs)?d.jobs:[];if(!jobs.length)return;jobs.forEach(function(j){var a=document.createElement('a');a.className='live-job';a.href='/jobs/'+j.slug;if(j.logo_url){var img=document.createElement('img');img.src=j.logo_url;img.alt=j.employer||'';img.loading='lazy';img.onerror=function(){this.style.display='none';};a.appendChild(img);}var info=document.createElement('div');var t=document.createElement('strong');t.textContent=j.title_bn||j.title_en||j.slug;var meta=document.createElement('span');meta.textContent=(j.employer||'')+(j.deadline?' · Deadline: '+j.deadline:' · Ongoing');info.appendChild(t);info.appendChild(meta);a.appendChild(info);box.appendChild(a);});box.hidden=false;});}}catch(e){}})();</script>`;
 }
 
 const buildButton = (where: 'top' | 'bottom', title?: string) =>
@@ -449,7 +456,7 @@ ${renderSiteHeader("/careers")}
 ${renderRoleBody(pack)}
 </main>
 ${renderSiteFooter()}
-<!-- hwg-career-v2 -->
+<!-- hwg-career-v3 -->
 </body>
 </html>
 `;

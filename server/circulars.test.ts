@@ -3,6 +3,8 @@ import { fakeD1, fakeKV } from './testkit';
 import worker from '../worker/index';
 import type { RadarEnv } from './circularsAdmin';
 import { dispatchCircularAlerts } from './jobDispatch';
+import { resolveEmployerLogo } from '../shared/circularPage';
+import { findEmployerHubForCircular } from '../shared/employerHubs';
 
 function makeEnv(): RadarEnv {
   return { DB: fakeD1(), KV: fakeKV(), SESSION_SECRET: 'test-secret', RADAR_SECRET: 'test-radar-secret' } as unknown as RadarEnv;
@@ -208,5 +210,55 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     expect(sHtml).toContain('Showing <strong>1–1</strong> of <strong>1</strong> active circulars');
     expect(sHtml).toContain('/jobs/job-02');
     expect(sHtml).not.toContain('/jobs/job-03');
+  });
+
+  it('resolves high-res bank logos even for bdjobs URLs, matches exact bank hubs, and filters /api/jobs/latest', async () => {
+    expect(resolveEmployerLogo('', 'https://bdjobs.com/h/details/1567058?ln=1', 'BRAC Bank PLC')).toBe('/logos/banks/brac-bank.png');
+    expect(resolveEmployerLogo('', 'https://bdjobs.com/h/details/1?ln=1', 'United Commercial Bank PLC')).toBe('/logos/banks/ucb.jpg');
+    expect(resolveEmployerLogo('', 'https://bdjobs.com/h/details/2?ln=1', 'Mutual Trust Bank PLC')).toBe('/logos/banks/mutual-trust-bank.png');
+    expect(resolveEmployerLogo('', 'https://bdjobs.com/h/details/3?ln=1', 'The Premier Bank PLC')).toBe('/logos/banks/premier-bank.png');
+    expect(resolveEmployerLogo('', 'https://bdjobs.com/h/details/4?ln=1', 'Prime Bank PLC.')).toBe('/logos/banks/prime-bank.png');
+    expect(resolveEmployerLogo('', 'https://bdjobs.com/h/details/5?ln=1', 'Trust Bank PLC.')).toBe('/logos/banks/trust-bank.png');
+
+    expect(findEmployerHubForCircular('BRAC Bank PLC', 'https://bdjobs.com/h/details/1567058?ln=1')?.slug).toBe('brac-bank');
+    expect(findEmployerHubForCircular('Mutual Trust Bank PLC', 'https://bdjobs.com/h/details/2?ln=1')?.slug).toBe('mutual-trust-bank');
+    expect(findEmployerHubForCircular('United Commercial Bank PLC', 'https://bdjobs.com/h/details/1?ln=1')?.slug).toBe('united-commercial-bank');
+
+    const env = makeEnv();
+    const now = Date.now();
+    await env.DB!.prepare(
+      `INSERT INTO circulars (id, slug, title_bn, title_en, employer, sector, education, deadline, official_url, apply_url, how_to_apply, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind('b1', 'ucb-home-loan', 'বিক্রয় ব্যবস্থাপক', 'Sales Manager - Home Loan', 'United Commercial Bank PLC', 'bank-private', 'Bachelor', '2099-12-31', 'https://bdjobs.com/h/details/1?ln=1', 'https://bdjobs.com/h/details/1?ln=1', 'Apply on Bdjobs', 'active', now, now)
+      .run();
+
+    await env.DB!.prepare(
+      `INSERT INTO circulars (id, slug, title_bn, title_en, employer, sector, education, deadline, official_url, apply_url, how_to_apply, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind('n1', 'ngo-role', 'প্রোগ্রাম অফিসার', 'Program Officer', 'BRAC', 'ngo', 'Bachelor', '2099-12-31', 'https://careers.brac.net', 'https://careers.brac.net', 'Apply online', 'active', now, now)
+      .run();
+
+    const apiRes = await worker.fetch(
+      new Request('https://herewegrow.pro/api/jobs/latest?filter=bank&limit=8'),
+      env as Parameters<typeof worker.fetch>[1],
+    );
+    expect(apiRes.status).toBe(200);
+    const apiData = (await apiRes.json()) as { ok: boolean; jobs: Array<{ slug: string; logo_url: string }> };
+    expect(apiData.ok).toBe(true);
+    expect(apiData.jobs).toHaveLength(1);
+    expect(apiData.jobs[0]?.slug).toBe('ucb-home-loan');
+    expect(apiData.jobs[0]?.logo_url).toBe('/logos/banks/ucb.jpg');
+
+    const ucbHub = await worker.fetch(
+      new Request('https://herewegrow.pro/jobs/company/united-commercial-bank'),
+      env as Parameters<typeof worker.fetch>[1],
+    );
+    expect(ucbHub.status).toBe(200);
+    const ucbHtml = await ucbHub.text();
+    expect(ucbHtml).toContain('/jobs/ucb-home-loan');
+    expect(ucbHtml).toContain('/logos/banks/ucb.jpg');
+    expect(ucbHtml).toContain('/jobs/company/mutual-trust-bank');
   });
 });

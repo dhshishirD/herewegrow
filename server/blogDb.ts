@@ -6,7 +6,7 @@
 import { readMinutes, type Post } from '../shared/blogParse';
 import { addMissingImages } from '../shared/blogImages';
 import { draftMarkers, toIndexEntry, type BlogIndexEntry, type BlogStatus } from '../shared/blogAdmin';
-import type { D1Like } from './cf';
+import type { D1Like, D1Statement } from './cf';
 
 export const BLOG_SCHEMA = [
   "CREATE TABLE IF NOT EXISTS blog_posts (id TEXT PRIMARY KEY, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL, meta_title TEXT NOT NULL, meta_description TEXT NOT NULL, primary_keyword TEXT NOT NULL DEFAULT '', secondary_keywords TEXT NOT NULL DEFAULT '[]', author TEXT NOT NULL DEFAULT '', cta TEXT NOT NULL DEFAULT '', body_md TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','ready','scheduled','unpublished')), publish_at INTEGER, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)",
@@ -120,16 +120,25 @@ export async function audit(db: D1Like, actor: string | null, postId: string | n
   await db.prepare('INSERT INTO blog_audit (at, actor, post_id, action, detail) VALUES (?, ?, ?, ?, ?)').bind(now, actor, postId, action, detail).run();
 }
 
+/** Runs statements in D1 batches so syncing 60+ posts never hits per-request query limits. */
+async function runBatched(db: D1Like, stmts: D1Statement[], size = 45): Promise<void> {
+  for (let i = 0; i < stmts.length; i += size) {
+    await db.batch(stmts.slice(i, i + size));
+  }
+}
+
 /**
  * Adds image lines that a post file has and the stored post lacks (nothing else is changed). The previous text is
  * saved as a revision first, so each change can be undone from the post's history.
  */
 export async function syncImages(db: D1Like, posts: Post[], now: number, actor: string | null): Promise<{ updated: string[]; unchanged: number; skipped: string[] }> {
+  const existing = new Map((await listAll(db)).map((r) => [r.id, r]));
   const updated: string[] = [];
   const skipped: string[] = [];
+  const stmts: D1Statement[] = [];
   let unchanged = 0;
   for (const p of posts) {
-    const before = await getAny(db, p.id);
+    const before = existing.get(p.id);
     if (!before) continue;
     const r = addMissingImages(before.body, p.body);
     if (r.skipped.length) skipped.push(...r.skipped.map((s) => `${p.id}:${s}`));
@@ -137,18 +146,14 @@ export async function syncImages(db: D1Like, posts: Post[], now: number, actor: 
       unchanged++;
       continue;
     }
-    const res = await db.prepare('UPDATE blog_posts SET body_md = ?, updated_at = ? WHERE id = ? AND updated_at = ?').bind(r.body, Math.max(now, before.updatedAt + 1), p.id, before.updatedAt).run();
-    if ((res.meta?.changes ?? 0) === 0) {
-      skipped.push(`${p.id}:changed-meanwhile`);
-      continue;
-    }
-    await db
-      .prepare('INSERT INTO blog_revisions (post_id, saved_at, actor, note, snapshot) VALUES (?, ?, ?, ?, ?)')
-      .bind(p.id, now, actor, 'sync-images', JSON.stringify({ title: before.title, slug: before.slug, metaTitle: before.metaTitle, metaDescription: before.metaDescription, primaryKeyword: before.primaryKeyword, secondaryKeywords: before.secondaryKeywords, author: before.author, cta: before.cta, body: before.body, status: before.status, publishAt: before.publishAt }))
-      .run();
-    await audit(db, actor, p.id, 'sync-images', `added ${r.added.length} image(s)`, now);
+    stmts.push(
+      db.prepare('UPDATE blog_posts SET body_md = ?, updated_at = ? WHERE id = ? AND updated_at = ?').bind(r.body, Math.max(now, before.updatedAt + 1), p.id, before.updatedAt),
+      db.prepare('INSERT INTO blog_revisions (post_id, saved_at, actor, note, snapshot) VALUES (?, ?, ?, ?, ?)').bind(p.id, now, actor, 'sync-images', JSON.stringify({ title: before.title, slug: before.slug, metaTitle: before.metaTitle, metaDescription: before.metaDescription, primaryKeyword: before.primaryKeyword, secondaryKeywords: before.secondaryKeywords, author: before.author, cta: before.cta, body: before.body, status: before.status, publishAt: before.publishAt })),
+      db.prepare('INSERT INTO blog_audit (at, actor, post_id, action, detail) VALUES (?, ?, ?, ?, ?)').bind(now, actor, p.id, 'sync-images', `added ${r.added.length} image(s)`),
+    );
     updated.push(p.id);
   }
+  await runBatched(db, stmts);
   return { updated, unchanged, skipped };
 }
 
@@ -157,41 +162,50 @@ export async function syncImages(db: D1Like, posts: Post[], now: number, actor: 
  * Preserves each post's stored status, slug and scheduled publish time, and saves a full revision snapshot first so any sync is reversible.
  */
 export async function syncUpdatedPosts(db: D1Like, posts: Post[], now: number, actor: string | null): Promise<{ updated: string[]; unchanged: number; skipped: string[] }> {
+  const existing = new Map((await listAll(db)).map((r) => [r.id, r]));
   const updated: string[] = [];
   const skipped: string[] = [];
+  const stmts: D1Statement[] = [];
   let unchanged = 0;
   for (const p of posts) {
-    const before = await getAny(db, p.id);
+    const before = existing.get(p.id);
     if (!before) continue;
-    const secChanged = JSON.stringify(before.secondaryKeywords) !== JSON.stringify(p.secondaryKeywords);
+    const title = p.title ?? '';
+    const metaTitle = p.metaTitle ?? '';
+    const metaDescription = p.metaDescription ?? '';
+    const primaryKeyword = p.primaryKeyword ?? '';
+    const secondary = p.secondaryKeywords ?? [];
+    const author = p.author ?? '';
+    const cta = p.cta ?? '';
+    const body = p.body ?? '';
+    const secChanged = JSON.stringify(before.secondaryKeywords) !== JSON.stringify(secondary);
     const same =
-      before.title === p.title &&
-      before.metaTitle === p.metaTitle &&
-      before.metaDescription === p.metaDescription &&
-      before.primaryKeyword === p.primaryKeyword &&
+      before.title === title &&
+      before.metaTitle === metaTitle &&
+      before.metaDescription === metaDescription &&
+      before.primaryKeyword === primaryKeyword &&
       !secChanged &&
-      before.author === p.author &&
-      before.cta === p.cta &&
-      before.body === p.body;
+      before.author === author &&
+      before.cta === cta &&
+      before.body === body;
     if (same) {
       unchanged++;
       continue;
     }
-    const res = await db
-      .prepare('UPDATE blog_posts SET title = ?, meta_title = ?, meta_description = ?, primary_keyword = ?, secondary_keywords = ?, author = ?, cta = ?, body_md = ?, updated_at = ? WHERE id = ? AND updated_at = ?')
-      .bind(p.title, p.metaTitle, p.metaDescription, p.primaryKeyword, JSON.stringify(p.secondaryKeywords), p.author, p.cta, p.body, Math.max(now, before.updatedAt + 1), p.id, before.updatedAt)
-      .run();
-    if ((res.meta?.changes ?? 0) === 0) {
-      skipped.push(`${p.id}:changed-meanwhile`);
-      continue;
-    }
-    await db
-      .prepare('INSERT INTO blog_revisions (post_id, saved_at, actor, note, snapshot) VALUES (?, ?, ?, ?, ?)')
-      .bind(p.id, now, actor, 'sync-files', JSON.stringify({ title: before.title, slug: before.slug, metaTitle: before.metaTitle, metaDescription: before.metaDescription, primaryKeyword: before.primaryKeyword, secondaryKeywords: before.secondaryKeywords, author: before.author, cta: before.cta, body: before.body, status: before.status, publishAt: before.publishAt }))
-      .run();
-    await audit(db, actor, p.id, 'sync-files', 'updated post content/meta from seed file', now);
+    stmts.push(
+      db
+        .prepare('UPDATE blog_posts SET title = ?, meta_title = ?, meta_description = ?, primary_keyword = ?, secondary_keywords = ?, author = ?, cta = ?, body_md = ?, updated_at = ? WHERE id = ? AND updated_at = ?')
+        .bind(title, metaTitle, metaDescription, primaryKeyword, JSON.stringify(secondary), author, cta, body, Math.max(now, before.updatedAt + 1), p.id, before.updatedAt),
+      db
+        .prepare('INSERT INTO blog_revisions (post_id, saved_at, actor, note, snapshot) VALUES (?, ?, ?, ?, ?)')
+        .bind(p.id, now, actor, 'sync-files', JSON.stringify({ title: before.title, slug: before.slug, metaTitle: before.metaTitle, metaDescription: before.metaDescription, primaryKeyword: before.primaryKeyword, secondaryKeywords: before.secondaryKeywords, author: before.author, cta: before.cta, body: before.body, status: before.status, publishAt: before.publishAt })),
+      db
+        .prepare('INSERT INTO blog_audit (at, actor, post_id, action, detail) VALUES (?, ?, ?, ?, ?)')
+        .bind(now, actor, p.id, 'sync-files', 'updated post content/meta from seed file'),
+    );
     updated.push(p.id);
   }
+  await runBatched(db, stmts);
   return { updated, unchanged, skipped };
 }
 
@@ -201,21 +215,28 @@ export async function syncUpdatedPosts(db: D1Like, posts: Post[], now: number, a
  * a file that still has draft markers becomes a "draft".
  */
 export async function seedPosts(db: D1Like, posts: Post[], now: number, actor: string | null): Promise<{ added: string[]; skipped: string[] }> {
+  const existing = await listAll(db);
+  const byId = new Set(existing.map((r) => r.id));
+  const bySlug = new Set(existing.map((r) => r.slug));
   const added: string[] = [];
   const skipped: string[] = [];
+  const stmts: D1Statement[] = [];
   for (const p of posts) {
-    const exists = await db.prepare('SELECT 1 AS x FROM blog_posts WHERE slug = ? OR id = ?').bind(p.slug, p.id).first();
-    if (exists) {
+    if (byId.has(p.id) || bySlug.has(p.slug)) {
       skipped.push(p.id);
       continue;
     }
     const draft = draftMarkers(p.body).length > 0;
-    await db
-      .prepare(`INSERT INTO blog_posts (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-      .bind(p.id, p.slug, p.title, p.metaTitle, p.metaDescription, p.primaryKeyword, JSON.stringify(p.secondaryKeywords), p.author, p.cta, p.body, draft ? 'draft' : 'scheduled', dhakaAt(p.publishDate), now, now)
-      .run();
-    await audit(db, actor, p.id, 'seed', draft ? 'imported as draft (draft markers)' : `imported, scheduled for ${p.publishDate} 09:00`, now);
+    stmts.push(
+      db
+        .prepare(`INSERT INTO blog_posts (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(p.id, p.slug, p.title, p.metaTitle, p.metaDescription, p.primaryKeyword ?? '', JSON.stringify(p.secondaryKeywords ?? []), p.author ?? '', p.cta ?? '', p.body, draft ? 'draft' : 'scheduled', dhakaAt(p.publishDate), now, now),
+      db
+        .prepare('INSERT INTO blog_audit (at, actor, post_id, action, detail) VALUES (?, ?, ?, ?, ?)')
+        .bind(now, actor, p.id, 'seed', draft ? 'imported as draft (draft markers)' : `imported, scheduled for ${p.publishDate} 09:00`),
+    );
     added.push(p.id);
   }
+  await runBatched(db, stmts);
   return { added, skipped };
 }

@@ -115,6 +115,12 @@
   },
   {
     "sector": "bank-private",
+    "name": "Bdjobs — Bank & Financial Institutions",
+    "url": "https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&Keyword=Bank&pg=1",
+    "freq": "Daily (3 PM)"
+  },
+  {
+    "sector": "bank-private",
     "name": "BRAC Bank PLC",
     "url": "https://www.bracbank.com/en/career",
     "freq": "Daily (3 PM)"

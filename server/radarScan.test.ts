@@ -185,4 +185,72 @@ describe('Real-Time Radar Scanner adapters & extractors', () => {
     expect(chunk.inserted).toBe(1);
     expect(chunk.results[0]?.name).toBe('Teletalk AllJobs Portal');
   });
+
+  it('fetches Bdjobs Bank API and filters to bank/NBFI roles', async () => {
+    const mockFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      if (url.includes('pg=1')) {
+        return new Response(
+          JSON.stringify({
+            data: [
+              { Jobid: '1567058', jobTitle: 'Associate Manager, Regulatory Relations', companyName: 'BRAC Bank PLC' },
+              { Jobid: '9999999', jobTitle: 'Driver', companyName: 'ABC Logistics' },
+            ],
+          }),
+          { status: 200 },
+        );
+      }
+      return new Response(JSON.stringify({ data: [] }), { status: 200 });
+    };
+
+    const { result, leads } = await scanOneSource(
+      {
+        sector: 'bank-private',
+        name: 'Bdjobs — Bank & Financial Institutions',
+        url: 'https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&Keyword=Bank&pg=1',
+      },
+      mockFetch,
+    );
+
+    expect(result.httpStatus).toBe(200);
+    expect(result.found).toBe(1);
+    expect(leads[0]).toMatchObject({
+      link_url: 'https://bdjobs.com/h/details/1567058?ln=1',
+      link_title: 'Associate Manager, Regulatory Relations — BRAC Bank PLC',
+    });
+  });
+
+  it('flags WAF/BotBlock on Bangladesh Bank eRecruitment when TSPD challenge is returned and parses data-pdf buttons otherwise', async () => {
+    const wafFetch: typeof fetch = async () =>
+      new Response('<html><script>window["bobcmn"]="/TSPD/";</script></html>', { status: 200 });
+    const wafRes = await scanOneSource(
+      {
+        sector: 'bank-govt',
+        name: 'Bangladesh Bank eRecruitment (BSC)',
+        url: 'https://erecruitment.bb.org.bd/onlineapp/joblist.php',
+      },
+      wafFetch,
+    );
+    expect(wafRes.result.error).toBe('WAF/BotBlock');
+    expect(wafRes.result.found).toBe(0);
+
+    const okFetch: typeof fetch = async () =>
+      new Response(
+        '<div><h4 class="job-title">Assistant Director (Research) of Bangladesh Bank</h4><button data-pdf="../career/20261217_bb_97.pdf">View Circular</button></div>',
+        { status: 200 },
+      );
+    const okRes = await scanOneSource(
+      {
+        sector: 'bank-govt',
+        name: 'Bangladesh Bank eRecruitment (BSC)',
+        url: 'https://erecruitment.bb.org.bd/onlineapp/joblist.php',
+      },
+      okFetch,
+    );
+    expect(okRes.result.found).toBe(1);
+    expect(okRes.leads[0]).toMatchObject({
+      link_url: 'https://erecruitment.bb.org.bd/career/20261217_bb_97.pdf',
+      link_title: 'Assistant Director (Research) of Bangladesh Bank',
+    });
+  });
 });

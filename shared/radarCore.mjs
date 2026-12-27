@@ -5,7 +5,7 @@ export const JOB_HINT =
   /career|circular|recruit|vacanc|notice|job|apply|নিয়োগ|নিয়োগ|বিজ্ঞপ্তি|সার্কুলার/i;
 
 export const NON_JOB_RE =
-  /\b(election|ballot|voter|tender|rfq|eoi|pre-bid|privacy|terms|cookie|about us|contact us|login|sign in|sign up|forgot your password|forgot username|annual report|annual procurement|procurement plan|audit|procurement notice|deposit account|legal notice|capital market|press release|bill payment|agm|egm|general meeting|zero coupon bond|dividend|shareholders|credit card|apply for loans|loan application|important circulars of bangladesh bank|infectious disease surveillance|recover reg|uav\/?\s*drone|illegal forex|code of conduct|send a feedback|skill gap tool|united kingdom|united states|español|français|português)\b|নির্বাচন|খসড়া|খসড়া|মতামত|দরপত্র|দরপ্রস্তাব|সভার নোটিশ|টেন্ডার|বিধিমালা|আদালত আইন|সচরাচর জিজ্ঞাসা|সতর্কীকরণ|পুঁজিবাজার|বিনিয়োগকারী|বিনিয়োগকারী|এভসেক|এরোড্রাম/i;
+  /\b(election|ballot|voter|tender|rfq|eoi|pre-bid|privacy|terms|cookie|about us|contact us|login|sign in|sign up|forgot your password|forgot username|annual report|annual procurement|procurement plan|audit|procurement notice|deposit account|special notice deposit|legal notice|capital market|press release|bill payment|agm|egm|general meeting|zero coupon bond|dividend|shareholders|credit card|apply for loans|loan application|important circulars of bangladesh bank|infectious disease surveillance|recover reg|uav\/?\s*drone|illegal forex|code of conduct|send a feedback|skill gap tool|united kingdom|united states|español|français|português)\b|নির্বাচন|খসড়া|খসড়া|মতামত|দরপত্র|দরপ্রস্তাব|সভার নোটিশ|টেন্ডার|বিধিমালা|আদালত আইন|সচরাচর জিজ্ঞাসা|সতর্কীকরণ|পুঁজিবাজার|বিনিয়োগকারী|বিনিয়োগকারী|এভসেক|এরোড্রাম/i;
 
 export const JOB_HINT_RE =
   /\b(job|jobs|career|careers|recruit|recruitment|vacancy|vacancies|hiring|apply|officer|engineer|manager|assistant|trainee|intern|nurse|doctor|pharmacist|instructor|teacher|circular)\b|নিয়োগ|নিয়োগ|চাকরি|সার্কুলার|পদ/i;
@@ -313,10 +313,87 @@ async function scanOracleHcmJobs(src, fetchFn, isIgnored) {
   return { httpStatus: 200, leads: found };
 }
 
+async function scanBdjobsBankJobs(src, fetchFn, isIgnored) {
+  const baseApi = 'https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&Keyword=Bank';
+  const [p1, p2] = await Promise.all([
+    fetchJson(`${baseApi}&pg=1`, fetchFn),
+    fetchJson(`${baseApi}&pg=2`, fetchFn),
+  ]);
+  if (!p1.ok && !p2.ok) {
+    return { httpStatus: p1.status, error: p1.error, leads: [] };
+  }
+  const rows = [
+    ...(Array.isArray(p1.data?.data) ? p1.data.data : []),
+    ...(Array.isArray(p2.data?.data) ? p2.data.data : []),
+  ];
+  const found = [];
+  const seen = new Set();
+  const bankOrgRe = /bank|finance|leasing|capital|insurance|bkash|nagad|microfinance|credit|securities/i;
+  const bankRoleRe = /\b(bank|banking|teller|probationary|cash|treasury|credit|relationship manager|loan)\b/i;
+
+  for (const item of rows) {
+    const id = String(item?.Jobid ?? item?.jobId ?? '').trim();
+    const jobTitle = String(item?.jobTitle ?? '').trim();
+    const companyName = String(item?.companyName ?? '').trim();
+    if (!id || !jobTitle) continue;
+    if (!bankOrgRe.test(companyName) && !bankRoleRe.test(jobTitle)) continue;
+
+    const title = companyName ? `${jobTitle} — ${companyName}` : jobTitle;
+    addLead(found, seen, `https://bdjobs.com/h/details/${id}?ln=1`, title, isIgnored, 45);
+  }
+  return { httpStatus: 200, leads: found, sourceUrl: src.url };
+}
+
+async function scanBangladeshBankPortal(src, fetchFn, isIgnored) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const res = await fetchFn(src.url, { signal: ctrl.signal, headers: DEFAULT_HEADERS });
+    if (!res.ok) {
+      return { httpStatus: res.status, leads: [] };
+    }
+    const html = await res.text();
+    if (SOFT_WAF_RE.test(html)) {
+      return { httpStatus: res.status, error: 'WAF/BotBlock', leads: [] };
+    }
+    const found = [];
+    const seen = new Set();
+    const baseUrl = res.url || src.url;
+    const btnRe = /<button\b[^>]*data-pdf=["']([^"']+)["'][^>]*>([\s\S]*?)<\/button>/gi;
+    let m;
+    while ((m = btnRe.exec(html)) !== null && found.length < 20) {
+      const abs = resolveHref(decodeEntities(m[1].trim()), baseUrl);
+      if (!abs) continue;
+      const before = html.slice(Math.max(0, m.index - 800), m.index);
+      const heading = /<(?:h[1-6]|td|div)[^>]*class=["'][^"']*(?:title|post|job)[^"']*["'][^>]*>([\s\S]*?)<\/(?:h[1-6]|td|div)>/i.exec(before);
+      const fallbackTitle = stripTags(m[2]);
+      const title = heading ? stripTags(heading[1]) : fallbackTitle;
+      addLead(found, seen, abs, title || 'Bangladesh Bank Circular', isIgnored, 20);
+    }
+    return { httpStatus: res.status, leads: found };
+  } catch (e) {
+    return {
+      httpStatus: 'ERR',
+      error: e instanceof Error ? e.name : 'FetchError',
+      leads: [],
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 const SOURCE_ADAPTERS = [
   {
     match: (url) => /(?:^|\.)alljobs\.teletalk\.com\.bd$/i.test(url.hostname),
     run: scanTeletalkAllJobs,
+  },
+  {
+    match: (url) => /(?:^|\.)api\.bdjobs\.com$/i.test(url.hostname),
+    run: scanBdjobsBankJobs,
+  },
+  {
+    match: (url) => /(?:^|\.)erecruitment\.bb\.org\.bd$/i.test(url.hostname),
+    run: scanBangladeshBankPortal,
   },
   {
     match: (url) =>

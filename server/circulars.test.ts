@@ -264,4 +264,22 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     expect(ucbHtml).toContain('/logos/banks/ucb.jpg');
     expect(ucbHtml).toContain('/jobs/company/mutual-trust-bank');
   });
+
+  it('301-redirects legacy 404 CV/biodata/tool URLs to their canonical destinations', async () => {
+    const env = makeEnv();
+    const cases: Array<[string, string]> = [
+      ['/cv-checker', 'https://herewegrow.pro/tools/cv-checker'],
+      ['/cv-keyword-match', 'https://herewegrow.pro/tools/job-match'],
+      ['/tools/cv-photo-resizer', 'https://herewegrow.pro/tools/photo-signature-resizer'],
+      ['/marriage-biodata', 'https://herewegrow.pro/biodata'],
+      ['/muslim-marriage-biodata', 'https://herewegrow.pro/blog/muslim-marriage-biodata'],
+      ['/marriage-biodata-format', 'https://herewegrow.pro/templates/category/marriage-biodata'],
+      ['/abroad-cv', 'https://herewegrow.pro/europass-cv'],
+    ];
+    for (const [from, to] of cases) {
+      const res = await worker.fetch(new Request(`https://herewegrow.pro${from}`), env as Parameters<typeof worker.fetch>[1]);
+      expect(res.status, from).toBe(301);
+      expect(res.headers.get('location'), from).toBe(to);
+    }
+  });
 });

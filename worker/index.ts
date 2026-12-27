@@ -78,14 +78,21 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
       return new Response('Gone', { status: 410 });
     }
 
+    const LEGACY_REDIRECTS: Record<string, string> = {
+      '/cv-checker': '/tools/cv-checker',
+      '/cv-keyword-match': '/tools/job-match',
+      '/tools/cv-photo-resizer': '/tools/photo-signature-resizer',
+      '/marriage-biodata': '/biodata',
+      '/muslim-marriage-biodata': '/blog/muslim-marriage-biodata',
+      '/marriage-biodata-format': '/templates/category/marriage-biodata',
+      '/abroad-cv': '/europass-cv',
+    };
+
     // Career Hub: saved role pages and their sitemap; anything else under /careers/ falls through to the app.
     if (request.method === 'GET' || request.method === 'HEAD') {
-      if (pathname === '/cv-checker' || pathname === '/cv-checker/') {
-        return Response.redirect(new URL('/tools/cv-checker', request.url).toString(), 301);
-      }
-      if (pathname === '/cv-keyword-match' || pathname === '/cv-keyword-match/') {
-        return Response.redirect(new URL('/tools/job-match', request.url).toString(), 301);
-      }
+      const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+      const legacyTarget = LEGACY_REDIRECTS[normalizedPath];
+      if (legacyTarget) return Response.redirect(new URL(legacyTarget, request.url).toString(), 301);
       // A retired template page moves for good: 301 to its category (or the template list). The Word file and old orders are untouched.
       const moved = redirectForPath(pathname);
       if (moved) return Response.redirect(new URL(moved, request.url).toString(), 301);

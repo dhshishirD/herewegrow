@@ -67,6 +67,136 @@ export function htmlToPlainText(html: string): string {
     .trim();
 }
 
+interface StructuredLeadFacts {
+  text: string;
+  employer?: string;
+  title_en?: string;
+  title_bn?: string;
+  vacancies?: string;
+  salary_text?: string;
+  experience?: string;
+  age_cutoff?: string;
+  deadline?: string;
+  location?: string;
+}
+
+export async function fetchStructuredLeadFacts(
+  input: CircularDraftInput,
+  fetchFn: typeof fetch = fetch,
+): Promise<StructuredLeadFacts | null> {
+  try {
+    const parsed = new URL(input.link_url);
+    if (/(?:^|\.)alljobs\.teletalk\.com\.bd$/i.test(parsed.hostname)) {
+      const jobId = parsed.searchParams.get('jobId') || '';
+      if (!/^\d+$/.test(jobId)) return null;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const res = await fetchFn(`https://alljobs.teletalk.com.bd/api/v1/govt-jobs/public-details?id=${jobId}`, {
+          signal: ctrl.signal,
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) return null;
+        const json = (await res.json()) as { details?: Record<string, unknown> };
+        const d = json?.details;
+        if (!d || typeof d !== 'object') return null;
+        const org = (d.job_utilities_govtorganization as Record<string, unknown> | undefined) ?? {};
+        const deadlineRaw = typeof d.deadline_date === 'string' ? d.deadline_date.slice(0, 10) : '';
+        const deadline = /^\d{4}-\d{2}-\d{2}$/.test(deadlineRaw) ? deadlineRaw : '';
+        const vac = typeof d.vacancy === 'string' || typeof d.vacancy === 'number' ? String(d.vacancy).trim() : '';
+        const minAge = typeof d.min_age === 'number' ? d.min_age : null;
+        const maxAge = typeof d.max_age === 'number' ? d.max_age : null;
+        const ageCutoff = minAge && maxAge ? `${minAge}–${maxAge} years` : '';
+        const orgName = typeof org.name === 'string' && org.name.trim() ? org.name.trim() : input.source_name;
+        const titleEn = typeof d.job_title === 'string' ? d.job_title.trim() : '';
+        const titleBn = typeof d.job_title_bn === 'string' ? d.job_title_bn.trim() : '';
+        const applySite = typeof d.application_site === 'string' ? d.application_site.trim() : '';
+        const adNo = typeof d.advertisement_no === 'string' ? d.advertisement_no.trim() : '';
+        const lines = [
+          `Organization: ${orgName}`,
+          titleEn ? `Post: ${titleEn}` : '',
+          titleBn ? `Bangla Post: ${titleBn}` : '',
+          vac ? `Vacancies: ${vac}` : '',
+          ageCutoff ? `Age Limit: ${ageCutoff}` : '',
+          deadline ? `Application Deadline: ${deadline}` : '',
+          adNo ? `Circular Ref: ${adNo}` : '',
+          applySite ? `Official Apply Portal: ${applySite}` : '',
+        ].filter(Boolean);
+        return {
+          text: lines.join('\n'),
+          employer: orgName,
+          title_en: titleEn || undefined,
+          title_bn: titleBn || undefined,
+          vacancies: vac ? `${vac} post(s)` : undefined,
+          age_cutoff: ageCutoff || undefined,
+          deadline: deadline || undefined,
+          location: 'Bangladesh',
+        };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    if (/(?:^|\.)bdjobs\.com$/i.test(parsed.hostname)) {
+      const m = /\/details\/(\d+)/i.exec(parsed.pathname);
+      const jobId = m?.[1] || '';
+      if (!jobId) return null;
+      const searchTitle = input.link_title.split(' — ')[0].trim().slice(0, 80);
+      if (!searchTitle) return null;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const res = await fetchFn(
+          `https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&Keyword=${encodeURIComponent(searchTitle)}&pg=1`,
+          { signal: ctrl.signal, headers: { Accept: 'application/json' } },
+        );
+        if (!res.ok) return null;
+        const json = (await res.json()) as { data?: Record<string, unknown>[] };
+        const item = Array.isArray(json?.data) ? json.data.find((x) => String(x?.Jobid ?? '') === jobId) : undefined;
+        if (!item) return null;
+        const deadlineRaw = typeof item.deadlineDB === 'string' ? item.deadlineDB.slice(0, 10) : '';
+        const deadline = /^\d{4}-\d{2}-\d{2}$/.test(deadlineRaw) ? deadlineRaw : '';
+        const rawSalary = typeof item.Salary === 'string' ? item.Salary.trim() : '';
+        const salary = rawSalary && rawSalary !== '--' && !/^negotiable$/i.test(rawSalary) ? rawSalary : '';
+        const vacNum = typeof item.Vacancies === 'number' ? item.Vacancies : Number(item.Vacancies);
+        const vacancies = Number.isFinite(vacNum) && vacNum > 0 ? String(vacNum) : '';
+        const employer = typeof item.companyName === 'string' ? item.companyName.trim() : '';
+        const titleEn = typeof item.jobTitle === 'string' ? item.jobTitle.trim() : '';
+        const experience = typeof item.experience === 'string' ? item.experience.trim() : '';
+        const location = typeof item.location === 'string' ? item.location.trim() : '';
+        const desc = htmlToPlainText(
+          `${typeof item.eduRec === 'string' ? item.eduRec : ''}\n${typeof item.jobDescription === 'string' ? item.jobDescription : ''}`,
+        );
+        const lines = [
+          employer ? `Employer: ${employer}` : '',
+          titleEn ? `Job Title: ${titleEn}` : '',
+          deadline ? `Application Deadline: ${deadline}` : '',
+          salary ? `Salary: ${salary}` : '',
+          vacancies ? `Vacancies: ${vacancies}` : '',
+          experience ? `Experience: ${experience}` : '',
+          location ? `Location: ${location}` : '',
+          desc ? `Details:\n${desc}` : '',
+        ].filter(Boolean);
+        return {
+          text: lines.join('\n').slice(0, 12000),
+          employer: employer || undefined,
+          title_en: titleEn || undefined,
+          vacancies: vacancies || undefined,
+          salary_text: salary || undefined,
+          experience: experience || undefined,
+          deadline: deadline || undefined,
+          location: location || undefined,
+        };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  } catch {
+    // ignore malformed URL or network error
+  }
+  return null;
+}
+
 async function fetchCircularText(url: string): Promise<{ text: string; fetched: boolean }> {
   const candidates = url.startsWith('http://') ? [url.replace(/^http:\/\//i, 'https://'), url] : [url];
   for (const target of candidates) {
@@ -157,23 +287,29 @@ export async function generateCircularDraft(
   }
 
   const manualText = (input.raw_text ?? '').trim().slice(0, 12000);
-  const fetched = manualText ? { text: manualText, fetched: true } : await fetchCircularText(input.link_url);
-  const logoUrl = resolveEmployerLogo('', input.source_url || input.link_url);
+  const structured = manualText ? null : await fetchStructuredLeadFacts(input);
+  const fetched = manualText
+    ? { text: manualText, fetched: true }
+    : structured?.text
+      ? { text: structured.text, fetched: true }
+      : await fetchCircularText(input.link_url);
+  const effectiveEmployer = structured?.employer || input.source_name;
+  const logoUrl = resolveEmployerLogo('', input.link_url, effectiveEmployer);
 
   const fallbackDraft: CircularDraftResult = {
     is_job_circular: true,
-    employer: input.source_name,
-    title_en: input.link_title,
-    title_bn: `${input.source_name} নিয়োগ বিজ্ঞপ্তি — ${input.link_title}`,
-    vacancies: 'Not stated in circular',
-    salary_text: 'Not stated in circular',
+    employer: effectiveEmployer,
+    title_en: structured?.title_en || input.link_title,
+    title_bn: structured?.title_bn || `${effectiveEmployer} নিয়োগ বিজ্ঞপ্তি — ${structured?.title_en || input.link_title}`,
+    vacancies: structured?.vacancies || 'Not stated in circular',
+    salary_text: structured?.salary_text || 'Not stated in circular',
     education: 'See official circular',
-    experience: 'See official circular',
-    age_cutoff: 'Not stated in circular',
-    deadline: '',
-    location: 'Bangladesh',
+    experience: structured?.experience || 'See official circular',
+    age_cutoff: structured?.age_cutoff || 'Not stated in circular',
+    deadline: structured?.deadline || '',
+    location: structured?.location || 'Bangladesh',
     logo_url: logoUrl,
-    overview: `${input.source_name} (${input.sector}) সম্প্রতি "${input.link_title}" সংক্রান্ত বিজ্ঞপ্তি প্রকাশ করেছে। আগ্রহী ও যোগ্য প্রার্থীদের অফিসিয়াল ওয়েবসাইট থেকে মূল বিজ্ঞপ্তি যাচাই করে নির্ধারিত সময়ের মধ্যে আবেদন করার পরামর্শ দেওয়া হচ্ছে।`,
+    overview: `${effectiveEmployer} (${input.sector}) সম্প্রতি "${structured?.title_en || input.link_title}" সংক্রান্ত বিজ্ঞপ্তি প্রকাশ করেছে। আগ্রহী ও যোগ্য প্রার্থীদের অফিসিয়াল ওয়েবসাইট থেকে মূল বিজ্ঞপ্তি যাচাই করে নির্ধারিত সময়ের মধ্যে আবেদন করার পরামর্শ দেওয়া হচ্ছে।`,
     selection_process: `প্রতিষ্ঠানের নীতিমালা অনুযায়ী লিখিত/MCQ পরীক্ষা অথবা সরাসরি সাক্ষাৎকারের (Viva) মাধ্যমে যোগ্য প্রার্থী নির্বাচন করা হতে পারে। সঠিক তারিখ ও সিলেবাসের জন্য অফিসিয়াল পোর্টাল নিয়মিত দেখুন।`,
     cv_tips: `আবেদনের আগে আপনার সিভিতে পদের সাথে প্রাসঙ্গিক শিক্ষাগত যোগ্যতা, অভিজ্ঞতা এবং মূল দক্ষতাগুলো বুলেট পয়েন্টে পরিষ্কারভাবে সাজান। অনলাইন ফর্মের ক্ষেত্রে ৩০০×৩০০ পিক্সেল ছবি ও ৩০০×৮০ পিক্সেল স্বাক্ষর প্রস্তুত রাখুন।`,
     how_to_apply: `1. অফিসিয়াল সার্কুলার লিংক (${input.link_url}) ভিজিট করুন।\n2. মূল বিজ্ঞপ্তির যোগ্যতা, বয়সসীমা ও প্রয়োজনীয় কাগজপত্র মিলিয়ে দেখুন।\n3. আপনার ATS-ফ্রেন্ডলি সিভি এবং ৩০০×৩০০ ছবি প্রস্তুত করে শেষ তারিখের আগেই আবেদন সম্পন্ন করুন।`,
@@ -260,7 +396,7 @@ ${fetched.text || '(No text extracted — use only employer, sector, and link ti
       }
 
       const rawDeadline = str(parsed.deadline, '');
-      const validDeadline = /^\d{4}-\d{2}-\d{2}$/.test(rawDeadline) ? rawDeadline : '';
+      const validDeadline = /^\d{4}-\d{2}-\d{2}$/.test(rawDeadline) ? rawDeadline : (fallbackDraft.deadline || '');
       const faqs = Array.isArray(parsed.faqs)
         ? parsed.faqs
             .filter((f): f is { q: string; a: string } => {

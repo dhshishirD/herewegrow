@@ -64,8 +64,8 @@ export function AdminBlogPage() {
     setNotice(null);
     try {
       const res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      const d = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; added?: string[]; skipped?: string[]; updated?: string[]; unchanged?: number };
-      setNotice(d.ok ? done(d) : `ব্যর্থ (${d.error ?? res.status}).`);
+      const d = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; detail?: string; added?: string[]; skipped?: string[]; updated?: string[]; unchanged?: number };
+      setNotice(d.ok ? done(d) : `ব্যর্থ (${d.error ?? res.status}${d.detail ? `: ${d.detail}` : ''}).`);
       if (d.ok) await load();
     } finally {
       setBusy(false);

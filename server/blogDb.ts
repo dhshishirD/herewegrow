@@ -120,8 +120,10 @@ export async function audit(db: D1Like, actor: string | null, postId: string | n
   await db.prepare('INSERT INTO blog_audit (at, actor, post_id, action, detail) VALUES (?, ?, ?, ?, ?)').bind(now, actor, postId, action, detail).run();
 }
 
-/** Runs statements in D1 batches so syncing 60+ posts never hits per-request query limits. */
-async function runBatched(db: D1Like, stmts: D1Statement[], size = 45): Promise<void> {
+const norm = (s: string) => s.replace(/\r\n/g, '\n');
+
+/** Runs statements in small D1 batches so payload size and per-request query limits are never exceeded. */
+async function runBatched(db: D1Like, stmts: D1Statement[], size = 6): Promise<void> {
   for (let i = 0; i < stmts.length; i += size) {
     await db.batch(stmts.slice(i, i + size));
   }
@@ -180,14 +182,14 @@ export async function syncUpdatedPosts(db: D1Like, posts: Post[], now: number, a
     const body = p.body ?? '';
     const secChanged = JSON.stringify(before.secondaryKeywords) !== JSON.stringify(secondary);
     const same =
-      before.title === title &&
-      before.metaTitle === metaTitle &&
-      before.metaDescription === metaDescription &&
-      before.primaryKeyword === primaryKeyword &&
+      norm(before.title) === norm(title) &&
+      norm(before.metaTitle) === norm(metaTitle) &&
+      norm(before.metaDescription) === norm(metaDescription) &&
+      norm(before.primaryKeyword) === norm(primaryKeyword) &&
       !secChanged &&
-      before.author === author &&
-      before.cta === cta &&
-      before.body === body;
+      norm(before.author) === norm(author) &&
+      norm(before.cta) === norm(cta) &&
+      norm(before.body) === norm(body);
     if (same) {
       unchanged++;
       continue;

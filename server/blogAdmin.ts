@@ -87,7 +87,8 @@ export async function handleAdminBlog(request: Request, env: BlogAdminEnv, pathn
     }
     return json({ ok: false, error: 'not_found' }, 404);
   } catch (e) {
-    console.error('admin blog failed', pathname, e);
-    return json({ ok: false, error: 'db' }, 500);
+    const detail = e instanceof Error ? e.message : String(e);
+    console.error('admin blog failed', pathname, detail);
+    return json({ ok: false, error: 'db', detail }, 500);
   }
 }

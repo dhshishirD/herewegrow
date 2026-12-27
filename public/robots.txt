@@ -5,6 +5,8 @@ Disallow: /api/
 Disallow: /admin
 Disallow: /order
 Disallow: /account
+Disallow: /*.docx$
+Disallow: /*.zip$
 
 Sitemap: https://herewegrow.pro/sitemap.xml
 Sitemap: https://herewegrow.pro/sitemap-careers.xml

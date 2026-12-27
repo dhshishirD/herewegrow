@@ -76,6 +76,14 @@ describe('renderMarkdown', () => {
   it('keeps inline code and drops comments', () => {
     expect(r('ফাইল `Name_Role.pdf` <!-- নোট -->')).toBe('<p>ফাইল <code>Name_Role.pdf</code></p>');
   });
+  it('renders :::steps and :::copy blocks safely', () => {
+    const html = r(':::steps\ntitle: ধাপ\nধাপ ১ | বিস্তারিত\n:::\n\n:::copy\ntitle: ইমেইল\nDear Sir,\nTest\n:::');
+    expect(html).toContain('class="viz viz-steps"');
+    expect(html).toContain('ধাপ ১');
+    expect(html).toContain('class="viz viz-copy"');
+    expect(html).toContain('data-copy-btn="1"');
+    expect(html).toContain('Dear Sir,\nTest');
+  });
 });
 
 describe('renderMarkdown visual blocks', () => {

@@ -5,9 +5,11 @@
 // Supported markdown: ## and ### headings, paragraphs, - and 1. lists, - [ ] checklists, tables,
 // > quotes, ---, **bold**, *italic*, `code`, [links](/path or https://...). A line that is only
 // **bold** becomes its own paragraph (used for FAQ questions). HTML comments are dropped.
-// Two safe visual blocks, written between ":::bar" / ":::stats" and ":::" lines (see vizBlock below):
+// Two safe visual blocks, written between ":::bar" / ":::stats" / ":::steps" / ":::copy" and ":::" lines (see vizBlock below):
 //   :::bar          title: ...   note: ...   unit: %   then one "label | number" row per line
 //   :::stats        one "big text | small text" row per line
+//   :::steps        title: ...   then one "Step Title | Step details" row per line
+//   :::copy         title: ...   then plain template lines with a 1-click Copy button
 
 export interface PostMeta {
   /** Plan id, e.g. P001. */
@@ -118,8 +120,47 @@ function inline(text: string, opts: RenderOptions): string {
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 const bn = (s: string) => s.replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
 
-/** Builds a bar chart or a row of stat tiles from the lines of a ":::bar" / ":::stats" block. Text is escaped; widths are numbers. */
-function vizBlock(kind: 'bar' | 'stats', body: string[], opts: RenderOptions): string {
+const COPY_ICON = `<svg class="viz-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+
+/** Builds a bar chart, stat tiles, step cards, or copyable template box. Text is escaped; widths are numbers. */
+function vizBlock(kind: 'bar' | 'stats' | 'steps' | 'copy', body: string[], opts: RenderOptions): string {
+  if (kind === 'steps') {
+    let title = '';
+    const items: { head: string; desc: string }[] = [];
+    for (const l of body) {
+      const meta = l.match(/^title:\s*(.*)$/);
+      if (meta) {
+        title = meta[1].trim();
+        continue;
+      }
+      const parts = l.split('|').map((x) => x.trim());
+      if (parts.length >= 2 && parts[0] && parts[1]) {
+        items.push({ head: parts[0], desc: parts.slice(1).join(' | ') });
+      }
+    }
+    if (!items.length) return '';
+    return `<section class="viz viz-steps" aria-label="${esc(title || 'Step by step guide')}">${title ? `<p class="viz-t">${esc(title)}</p>` : ''}<ol class="viz-step-list">${items
+      .map(
+        (it, idx) =>
+          `<li class="viz-step" style="--i:${idx}"><span class="viz-step-num">${esc(bn(String(idx + 1)))}</span><div><strong>${inline(it.head, opts)}</strong><p>${inline(it.desc, opts)}</p></div></li>`,
+      )
+      .join('')}</ol></section>`;
+  }
+  if (kind === 'copy') {
+    let title = 'Copy Template';
+    const textLines: string[] = [];
+    for (const l of body) {
+      const meta = l.match(/^title:\s*(.*)$/);
+      if (meta && textLines.length === 0) {
+        title = meta[1].trim() || title;
+        continue;
+      }
+      textLines.push(l);
+    }
+    const content = textLines.join('\n').trim();
+    if (!content) return '';
+    return `<div class="viz viz-copy"><div class="viz-copy-head"><strong>${esc(title)}</strong><button type="button" class="viz-copy-btn" data-copy-btn="1">${COPY_ICON}<span>কপি করুন</span></button></div><pre class="viz-copy-pre" data-copy-text="1">${esc(content)}</pre></div>`;
+  }
   if (kind === 'stats') {
     const tiles = body
       .map((l) => l.split('|').map((x) => x.trim()))
@@ -183,13 +224,15 @@ export function renderMarkdown(md: string, opts: RenderOptions): string {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
-    const block = line.trim().match(/^:::(bar|stats)$/);
+    const block = line.trim().match(/^:::(bar|stats|steps|copy)$/);
     if (block) {
       const body: string[] = [];
       i++;
-      while (i < lines.length && lines[i].trim() !== ':::') body.push(lines[i++].trim());
+      while (i < lines.length && lines[i].trim() !== ':::') {
+        body.push(block[1] === 'copy' ? lines[i++] : lines[i++].trim());
+      }
       i++; // the closing :::
-      const html = vizBlock(block[1] as 'bar' | 'stats', body, opts);
+      const html = vizBlock(block[1] as 'bar' | 'stats' | 'steps' | 'copy', body, opts);
       if (html) out.push(html);
       continue;
     }

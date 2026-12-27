@@ -388,9 +388,36 @@ export function BlogPostPage({ slug }: { slug: string }) {
   const more = (list.state === 'ok' ? list.value.posts : []).filter((x) => x.slug !== post.slug).slice(0, 3);
   const postViews = counters[`view:/blog/${slug}`] ?? 0;
 
-  // The body is plain HTML, so same-site links are handled here to keep page changes instant.
+  // The body is plain HTML, so same-site links and interactive blocks (copy boxes, checklists) are handled here.
   const onClick = (e: MouseEvent<HTMLElement>) => {
-    const a = (e.target as HTMLElement).closest('a');
+    const target = e.target as HTMLElement;
+    const copyBtn = target.closest('[data-copy-btn]') as HTMLElement | null;
+    if (copyBtn) {
+      const box = copyBtn.closest('.viz-copy');
+      const pre = box?.querySelector('[data-copy-text]');
+      const text = pre?.textContent ?? '';
+      if (text && navigator.clipboard) {
+        void navigator.clipboard.writeText(text).then(() => {
+          const span = copyBtn.querySelector('span');
+          if (span) {
+            const orig = span.textContent;
+            span.textContent = lang === 'bn' ? 'কপি হয়েছে ✓' : 'Copied ✓';
+            setTimeout(() => {
+              span.textContent = orig;
+            }, 1800);
+          }
+        });
+      }
+      return;
+    }
+    const checkLi = target.closest('ul.checklist li') as HTMLElement | null;
+    if (checkLi && !target.closest('a')) {
+      const checked = checkLi.classList.toggle('checked');
+      const mark = checkLi.querySelector('span[aria-hidden]');
+      if (mark) mark.textContent = checked ? '☑' : '☐';
+      return;
+    }
+    const a = target.closest('a');
     if (a && articleRef.current) trackCtaClick(post.slug, a, articleRef.current);
     const href = a?.getAttribute('href');
     if (!a || !href?.startsWith('/') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

@@ -45,11 +45,15 @@ describe('renderRolePage', () => {
     expect(html).toContain('href="/pro"');
   });
 
-  it('carries valid Article, FAQPage and BreadcrumbList JSON-LD', () => {
+  it('carries valid Article, Occupation, FAQPage and BreadcrumbList JSON-LD', () => {
     const types = jsonLd(html).map((d) => d['@type']);
-    expect(types).toEqual(expect.arrayContaining(['Article', 'FAQPage', 'BreadcrumbList']));
+    expect(types).toEqual(expect.arrayContaining(['Article', 'Occupation', 'FAQPage', 'BreadcrumbList']));
     const faq = jsonLd(html).find((d) => d['@type'] === 'FAQPage') as { mainEntity: { name: string }[] };
     expect(faq.mainEntity[0].name).toBe('Is a banking degree needed?');
+    expect(html).toContain('Skill Priority Mix');
+    expect(html).toContain('Real Career Progression Story');
+    expect(html).toContain('Free Learning Roadmap');
+    expect(html).toContain('href="/jobs/bank"');
   });
 
   it('has the site shell, top and bottom build buttons and the CV checker link', () => {

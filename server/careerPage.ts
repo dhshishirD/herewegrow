@@ -6,6 +6,7 @@ import { escapeHtml as esc, renderMarkdown } from './markdown';
 import type { RolePack } from './rolePack';
 import { renderSiteFooter, renderSiteHeader, SHELL_CSS } from './careerShell';
 import { relatedTemplates } from '../shared/careerTemplates';
+import { EMPLOYER_HUBS } from '../shared/employerHubs';
 import { SINGLE_TEMPLATE_PRICE } from '../shared/templates';
 
 const SITE = 'https://herewegrow.pro';
@@ -54,6 +55,22 @@ blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--blue);bac
 .skill-meter span{display:block;height:100%;background:linear-gradient(90deg,#1d5bd8,#3b82f6);border-radius:999px}
 .career-flow{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .career-flow svg{display:block;width:100%;height:auto}
+.snap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.snap-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.snap-k{display:flex;align-items:center;gap:5px;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.snap-v{display:block;font-size:.95rem;font-weight:700;color:var(--ink);margin-top:3px}
+.ic{width:14px;height:14px;flex-shrink:0;display:inline-block;vertical-align:middle}
+.dist-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#e8eef8;margin:10px 0 8px}
+.dist-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+.dist-dot{display:inline-block;width:9px;height:9px;border-radius:999px;margin-right:5px}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.story-step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+.story-step strong{display:block;font-size:.88rem;color:var(--blue);margin-bottom:4px}
+.story-step p{margin:0;font-size:.86rem;color:var(--ink);line-height:1.45}
+.hub-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.hub-pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.83rem;font-weight:600;text-decoration:none;color:var(--ink)}
+.hub-pill:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:640px){.snap-grid{grid-template-columns:repeat(2,1fr)}.story-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.sal-chart{grid-template-columns:1fr}}
 ` + SHELL_CSS;
 
@@ -124,6 +141,133 @@ function renderCareerIllustration(pack: RolePack): string {
 </div>`;
 }
 
+const ICON_BRIEFCASE = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>`;
+const ICON_TRENDING = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`;
+const ICON_AWARD = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
+const ICON_CALENDAR = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`;
+
+function renderQuickSnapshot(pack: RolePack): string {
+  const e = parseFirstBdt(pack.salary.entry);
+  const sr = parseFirstBdt(pack.salary.senior);
+  const rangeText =
+    e && sr
+      ? `BDT ${e.toLocaleString('en-IN')} – ${sr.toLocaleString('en-IN')}+`
+      : pack.salary.entry.replace(/\s*\([^)]*\)/g, '').trim().slice(0, 36);
+  const coreCount = pack.skills.filter((k) => /core|essential|high/i.test(k.level)).length || pack.skills.length;
+  return `<div class="snap-grid" aria-label="2026 Role Snapshot">
+<div class="snap-box"><span class="snap-k">${ICON_TRENDING}<span>Monthly Pay</span></span><span class="snap-v">${esc(rangeText)}</span></div>
+<div class="snap-box"><span class="snap-k">${ICON_BRIEFCASE}<span>Hiring Orgs</span></span><span class="snap-v">${pack.companies.length}+ employer types</span></div>
+<div class="snap-box"><span class="snap-k">${ICON_AWARD}<span>Core Skills</span></span><span class="snap-v">${coreCount} key competencies</span></div>
+<div class="snap-box"><span class="snap-k">${ICON_CALENDAR}<span>Verified</span></span><span class="snap-v">${esc(pack.salary.checked)}</span></div>
+</div>`;
+}
+
+function renderSkillPriorityChart(skills: RolePack['skills']): string {
+  if (!skills.length) return '';
+  let core = 0;
+  let imp = 0;
+  let grow = 0;
+  for (const k of skills) {
+    const l = k.level.toLowerCase();
+    if (l.includes('core') || l.includes('essential') || l.includes('high')) core++;
+    else if (l.includes('important') || l.includes('medium')) imp++;
+    else grow++;
+  }
+  const tot = Math.max(1, core + imp + grow);
+  const pCore = Math.round((core / tot) * 100);
+  const pImp = Math.round((imp / tot) * 100);
+  const pGrow = Math.max(0, 100 - pCore - pImp);
+  return `<div class="card"><strong>Skill Priority Mix (${tot} total skills)</strong>
+<div class="dist-bar" role="img" aria-label="Skill priority distribution: ${core} Core, ${imp} Important, ${grow} Growing">
+${core ? `<span style="width:${pCore}%;background:#1d5bd8"></span>` : ''}
+${imp ? `<span style="width:${pImp}%;background:#0f766e"></span>` : ''}
+${grow ? `<span style="width:${pGrow}%;background:#6366f1"></span>` : ''}
+</div>
+<div class="dist-leg">
+<span><i class="dist-dot" style="background:#1d5bd8"></i>Core (${core})</span>
+<span><i class="dist-dot" style="background:#0f766e"></i>Important (${imp})</span>
+<span><i class="dist-dot" style="background:#6366f1"></i>Growing (${grow})</span>
+</div></div>`;
+}
+
+function renderSectorDemandChart(companies: string[]): string {
+  if (!companies.length) return '';
+  const top = companies.slice(0, 5);
+  const tiers = ['Primary', 'High', 'Strong', 'Active', 'Steady'];
+  return `<div class="card"><strong>Top Hiring Sectors &amp; Demand Focus</strong>
+<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+${top
+  .map((c, idx) => {
+    const w = Math.max(42, 96 - idx * 12);
+    const label = c.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+    const tier = tiers[idx] ?? 'Active';
+    return `<div><div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:3px"><span>${esc(label)}</span><span class="note">${tier}</span></div><div class="hwg-bar"><span class="hwg-bar-fill" style="width:${w}%"></span></div></div>`;
+  })
+  .join('')}
+</div></div>`;
+}
+
+function renderCareerStory(pack: RolePack): string {
+  const topSkills = pack.skills
+    .slice(0, 3)
+    .map((s) => s.name.split('(')[0].trim())
+    .join(', ');
+  const firstCo = pack.companies[0] ? pack.companies[0].split('(')[0].trim() : 'leading Bangladesh employers';
+  return `<h2>Real Career Progression Story (${esc(pack.title_en)})</h2>
+<div class="story-grid">
+<div class="story-step"><strong>Year 0–1 · Entry Stage</strong><p>Start in ${esc(firstCo)} around ${esc(pack.salary.entry)}. Focus on mastering ${esc(topSkills || 'core workflows')} and building a clean 1–2 page ATS CV.</p></div>
+<div class="story-step"><strong>Year 2–4 · Mid-Level Growth</strong><p>Step up to ${esc(pack.salary.mid)} by owning independent deliverables, reporting accuracy, and cross-team coordination.</p></div>
+<div class="story-step"><strong>Year 5+ · Senior / Lead Track</strong><p>Advance toward ${esc(pack.salary.senior)} by leading teams, mentoring juniors, and handling high-stakes compliance or strategy.</p></div>
+</div>`;
+}
+
+function matchJobCategoryForRole(pack: RolePack): { href: string; label: string; hubCategory: string } {
+  const hay = `${pack.slug} ${pack.field} ${pack.title_en}`.toLowerCase();
+  if (/bank|finance|account/.test(hay)) return { href: '/jobs/bank', label: 'Browse Bank & Finance Circulars', hubCategory: '/jobs/bank' };
+  if (/bcs|govt|defence|defense|army|navy|air-force|police|ansar|border|fire|coast|teacher/.test(hay)) {
+    return { href: '/jobs/govt', label: 'Browse Govt, BCS & Defence Circulars', hubCategory: '/jobs/govt' };
+  }
+  if (/nurse|doctor|ngo/.test(hay)) return { href: '/jobs/ngo', label: 'Browse NGO & Healthcare Circulars', hubCategory: '/jobs/ngo' };
+  if (/software|engineer|it|tech/.test(hay)) return { href: '/jobs?filter=it', label: 'Browse IT & Engineering Jobs', hubCategory: '/jobs/private' };
+  return { href: '/jobs/private', label: 'Browse Private & Corporate Circulars', hubCategory: '/jobs/private' };
+}
+
+function renderOpportunitiesBox(pack: RolePack): string {
+  const cat = matchJobCategoryForRole(pack);
+  const matchingHubs = EMPLOYER_HUBS.filter((h) => h.categoryHub === cat.hubCategory).slice(0, 6);
+  return `<div class="card"><strong>Live Job Opportunities &amp; Top Employers</strong>
+<p style="margin:6px 0 10px">Explore active verified circulars and employer hubs hiring for ${esc(pack.title_en)} and related roles:</p>
+<div class="btn-row" style="margin:0 0 8px">
+<a class="cta" href="${esc(cat.href)}">${esc(cat.label)}</a>
+<a class="cta-quiet" href="/jobs">All Live Circulars</a>
+<a class="cta-quiet" href="/job-circular-bangladesh#job-alerts">Set Free Job Alert</a>
+</div>
+${
+  matchingHubs.length
+    ? `<div class="hub-pills">${matchingHubs.map((h) => `<a class="hub-pill" href="/jobs/company/${esc(h.slug)}">${esc(h.name)}</a>`).join('')}</div>`
+    : ''
+}
+</div>`;
+}
+
+function renderLearningRoadmap(pack: RolePack): string {
+  const core = pack.skills.filter((k) => /core|essential|high/i.test(k.level)).slice(0, 3).map((k) => k.name);
+  const imp = pack.skills.filter((k) => /important|medium/i.test(k.level)).slice(0, 3).map((k) => k.name);
+  const grow = pack.skills.filter((k) => !/core|essential|high|important|medium/i.test(k.level)).slice(0, 2).map((k) => k.name);
+  if (!core.length && !imp.length && !grow.length) return '';
+  return `<h2>Free Learning Roadmap &amp; Prep Materials</h2>
+<div class="story-grid">
+<div class="story-step"><strong>Phase 1 · Foundation</strong><p>${esc(core.join(' · ') || 'Core domain fundamentals & terminology')}</p></div>
+<div class="story-step"><strong>Phase 2 · Job-Ready Tools</strong><p>${esc(imp.join(' · ') || 'Practical software, reporting & communication')}</p></div>
+<div class="story-step"><strong>Phase 3 · Competitive Edge</strong><p>${esc(grow.join(' · ') || 'Modern workflows, automation & interview practice')}</p></div>
+</div>
+<div class="btn-row" style="margin-top:8px">
+<a class="cta-quiet" href="/interview-questions-bangladesh">Interview Q&amp;A Bank (BD)</a>
+<a class="cta-quiet" href="/cover-letter">Cover Letter &amp; Email Samples</a>
+<a class="cta-quiet" href="/tools/cv-checker">Free ATS CV Checker</a>
+</div>`;
+}
+
 /** Everything inside <main>: the same HTML for the public page and the admin preview. All text is escaped. */
 export function renderRoleBody(pack: RolePack): string {
   const s = pack.salary;
@@ -136,7 +280,7 @@ export function renderRoleBody(pack: RolePack): string {
         .join('')}</ul>${pack.courses.some((c) => c.is_affiliate) ? '<p class="note">Some course links are affiliate links. They cost you nothing extra.</p>' : ''}`
     : '';
   const skills = pack.skills.length
-    ? `<h2>Skills employers look for</h2><ul class="skill-grid">${pack.skills
+    ? `<h2>Skills employers look for</h2>${renderSkillPriorityChart(pack.skills)}<ul class="skill-grid">${pack.skills
         .map(
           (k) =>
             `<li class="skill-item"><div class="skill-head"><span>${esc(k.name)}</span><span class="skill-lvl">${esc(k.level)}</span></div><div class="skill-meter" aria-hidden="true"><span style="width:${skillPct(k.level)}%"></span></div></li>`,
@@ -151,6 +295,7 @@ export function renderRoleBody(pack: RolePack): string {
 <h1>${esc(pack.title_en)}</h1>
 ${pack.title_bn ? `<p class="sub">${esc(pack.title_bn)} · ${esc(pack.field)}</p>` : `<p class="sub">${esc(pack.field)}</p>`}
 <p>${esc(pack.summary)}</p>
+${renderQuickSnapshot(pack)}
 ${renderCareerIllustration(pack)}
 ${buildButton('top')}
 <div class="card"><strong>Salary range (BDT per month)</strong>
@@ -158,11 +303,14 @@ ${renderSalaryChart(s)}
 <table><tr><th>Entry</th><th>Mid</th><th>Senior</th></tr><tr><td>${esc(s.entry)}</td><td>${esc(s.mid)}</td><td>${esc(s.senior)}</td></tr></table>
 <p class="note">${esc(s.note)} Last checked ${esc(s.checked)}.</p></div>
 <h2>Benefits</h2>${list(pack.benefits)}
-<h2>Who hires</h2>${list(pack.companies)}
+<h2>Who hires</h2>${renderSectorDemandChart(pack.companies)}${list(pack.companies)}
 ${pack.season.length ? `<h2>When vacancies appear</h2>${list(pack.season)}` : ''}
 ${skills}
+${renderCareerStory(pack)}
 ${renderMarkdown(pack.body_md)}
+${renderLearningRoadmap(pack)}
 ${courses}
+${renderOpportunitiesBox(pack)}
 ${faq}
 ${renderRelatedTemplates(pack)}
 <p>Check your current CV first with the <a href="/tools/cv-checker">free CV checker</a>.</p>
@@ -252,6 +400,28 @@ export function renderRolePage(pack: RolePack, updatedAt: number): string {
       mainEntity: pack.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     });
   }
+  const minSalary = parseFirstBdt(pack.salary.entry);
+  const maxSalary = parseFirstBdt(pack.salary.senior);
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'Occupation',
+    name: pack.title_en,
+    description,
+    occupationLocation: { '@type': 'Country', name: 'Bangladesh' },
+    skills: pack.skills.map((k) => k.name).join(', '),
+    ...(minSalary
+      ? {
+          estimatedSalary: {
+            '@type': 'MonetaryAmountDistribution',
+            name: 'base',
+            currency: 'BDT',
+            duration: 'P1M',
+            minValue: minSalary,
+            ...(maxSalary ? { maxValue: maxSalary } : {}),
+          },
+        }
+      : {}),
+  });
 
   return `<!doctype html>
 <html lang="en">

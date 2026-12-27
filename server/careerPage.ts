@@ -449,6 +449,7 @@ ${renderSiteHeader("/careers")}
 ${renderRoleBody(pack)}
 </main>
 ${renderSiteFooter()}
+<!-- hwg-career-v2 -->
 </body>
 </html>
 `;

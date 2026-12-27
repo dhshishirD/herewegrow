@@ -37,11 +37,20 @@ export async function unpublishRole(env: CareersEnv, id: string): Promise<Publis
   return { ok: true, slug: row.slug };
 }
 
-/** The saved page for GET /careers/<slug>, or null so the request falls through to the app. */
-export async function serveCareerPage(env: Pick<CareersEnv, 'KV'>, pathname: string): Promise<Response | null> {
+/** The saved page for GET /careers/<slug>, auto-refreshing stale KV snapshots when DB is available. */
+export async function serveCareerPage(env: CareersEnv, pathname: string): Promise<Response | null> {
   const slug = ROLE_PATH.exec(pathname)?.[1];
   if (!slug || !env.KV) return null;
-  const html = await env.KV.get(snapshotKey(slug));
+  let html = await env.KV.get(snapshotKey(slug));
+  if ((!html || !html.includes('hwg-career-v2')) && env.DB) {
+    const row = await env.DB.prepare("SELECT pack_json, updated_at FROM roles WHERE slug = ? AND status = 'published'")
+      .bind(slug)
+      .first<{ pack_json: string; updated_at: number }>();
+    if (row) {
+      html = renderRolePage(JSON.parse(row.pack_json) as RolePack, row.updated_at);
+      await env.KV.put(snapshotKey(slug), html);
+    }
+  }
   if (!html) return null;
   return new Response(html, {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },

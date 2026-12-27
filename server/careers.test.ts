@@ -148,6 +148,10 @@ describe('serveCareerPage', () => {
     expect(res.headers.get('Cache-Control')).toMatch(/public/);
     expect(await res.text()).toContain('<title>Bank Officer');
     expect(await serveCareerPage({ KV: kv }, '/careers/bank-officer/')).not.toBeNull();
+    // Stale KV snapshot without hwg-career-v2 auto-refreshes when DB is present
+    await kv.put('career:bank-officer', '<html><body>old snapshot</body></html>');
+    const refreshed = (await serveCareerPage({ DB: db, KV: kv }, '/careers/bank-officer'))!;
+    expect(await refreshed.text()).toContain('hwg-career-v2');
   });
 
   it('returns null for drafts, unknown slugs and paths that are not a role page', async () => {

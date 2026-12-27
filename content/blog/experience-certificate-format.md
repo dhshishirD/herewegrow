@@ -135,4 +135,4 @@ Experience certificate (অভিজ্ঞতার সনদ / প্রত্�
 বাংলাদেশের স্থানীয় এনজিও, শিক্ষা প্রতিষ্ঠান, সরকারি বা আধা-সরকারি প্রকল্প, ইউনিয়ন/উপজেলা পর্যায়ের কাজ এবং অভ্যন্তরীণ প্রশাসনিক নথিতে **বাংলা অভিজ্ঞতার সনদপত্র / প্রত্যয়নপত্র** ব্যাপকভাবে ব্যবহৃত হয়।
 
 ### ৫. CV-তে অভিজ্ঞতা কীভাবে যোগ করবো (cv te experience add korbo kivabe)?
-CV-র **Work Experience** অংশে প্রতিষ্ঠানের নাম, শহর, পদবি, কাজের শুরু ও শেষের তারিখ (Experience Certificate অনুযায়ী) এবং ৩–৪টি বুলেট পয়েন্টে আপনার মূল দায়িত্ব ও ফলাফল লিখুন।
+CV-র **Work Experience** অংশে প্রতিষ্ঠানের নাম, শহর, পদবি, কাজের শুরু ও শেষের তারিখ (Experience Certificate অনুযায়ী) এবং ৩–৪টি বুলেট পয়েন্টে আপনার মূল দায়িত্ব ও ফলাফল লিখুন। আর কোন ক্যারিয়ার ফিল্ডে কেমন দক্ষতা ও বেতন থাকে জানতে দেখুন [Software Engineer](/careers/software-engineer), [Nurse & Healthcare](/careers/nurse), [Sales & Marketing](/careers/sales-marketing-executive) ও [Customer Service](/careers/customer-service-executive) গাইড অথবা [CV ফন্ট ও ফাইল সাইজ গাইড](/blog/cv-font-ar-size)।

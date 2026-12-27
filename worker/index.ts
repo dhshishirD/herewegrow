@@ -80,6 +80,12 @@ async function handle(request: Request, env: WorkerEnv): Promise<Response> {
 
     // Career Hub: saved role pages and their sitemap; anything else under /careers/ falls through to the app.
     if (request.method === 'GET' || request.method === 'HEAD') {
+      if (pathname === '/cv-checker' || pathname === '/cv-checker/') {
+        return Response.redirect(new URL('/tools/cv-checker', request.url).toString(), 301);
+      }
+      if (pathname === '/cv-keyword-match' || pathname === '/cv-keyword-match/') {
+        return Response.redirect(new URL('/tools/job-match', request.url).toString(), 301);
+      }
       // A retired template page moves for good: 301 to its category (or the template list). The Word file and old orders are untouched.
       const moved = redirectForPath(pathname);
       if (moved) return Response.redirect(new URL(moved, request.url).toString(), 301);

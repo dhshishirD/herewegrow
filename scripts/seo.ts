@@ -177,7 +177,7 @@ function pages(): Page[] {
           `<ol><li>আপনার প্রয়োজন অনুযায়ী সার্ভিস বেছে নিয়ে বিকাশ, নগদ বা রকেটে পেমেন্ট করুন।</li><li>অর্ডার আইডিসহ আপনার পুরোনো সিভি বা তথ্য হোয়াটসঅ্যাপে পাঠান।</li><li>নির্ধারিত সময়ের মধ্যে PDF ও Word ফাইল বুঝে নিন এবং প্রয়োজনে সংশোধন করিয়ে নিন।</li></ol>`,
           `<h2>সার্ভিস নিয়ে সাধারণ প্রশ্ন</h2>`,
           ...serviceFaqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`),
-          `<p>${link('/linkedin-profile-optimization', 'লিংকডইন অপটিমাইজেশন')} · ${link('/bdjobs-profile-optimization', 'বিডিজবস প্রোফাইল সেটআপ')} · ${link('/templates', 'সিভি টেমপ্লেট')} · ${link('/tools/cv-checker', 'ফ্রি সিভি চেকার')} · ${link('/about', 'আমাদের সম্পর্কে')} · ${link('/terms', 'রিফান্ড নীতি')}</p>`,
+          `<p>${link('/linkedin-profile-optimization', 'লিংকডইন অপটিমাইজেশন')} · ${link('/bdjobs-profile-optimization', 'বিডিজবস প্রোফাইল সেটআপ')} · ${link('/templates', 'সিভি টেমপ্লেট')} · ${link('/biodata', 'বিয়ের বায়োডাটা মেকার')} · ${link('/cover-letter', 'কভার লেটার নমুনা')} · ${link('/tools/cv-checker', 'ফ্রি সিভি চেকার')} · ${link('/blog/cv-koto-pata', 'সিভি কত পাতার হবে')} · ${link('/about', 'আমাদের সম্পর্কে')} · ${link('/terms', 'রিফান্ড নীতি')}</p>`,
         ].join(''),
         jsonLd: [
           ...services.map((s) => ({
@@ -703,18 +703,18 @@ function pages(): Page[] {
     title: BIODATA_MAKER.title,
     description: BIODATA_MAKER.description,
     body: [
-      `<h1>${esc(BIODATA_MAKER.h1)}</h1>`,
+      `<h1>${esc(BIODATA_MAKER.h1)} — অনলাইন বিয়ের বায়োডাটা তৈরি (বাংলা ও ইংরেজি PDF)</h1>`,
       `<p>${esc(BIODATA_MAKER.description)}</p>`,
       `<p>${esc(BIODATA_HUB_BN[0])} ${esc(BIODATA_HUB_BN[1])}</p>`,
-      `<h2>How to make your marriage biodata online in 3 steps</h2>`,
+      `<h2>বাংলায় ও ইংরেজিতে বিয়ের বায়োডাটা তৈরির ৩ ধাপ</h2>`,
       `<ol>${BIODATA_MAKER_STEPS.map((s) => `<li><strong>${esc(s.title)}:</strong> ${esc(s.body)}</li>`).join('')}</ol>`,
-      `<h2>What sections to include in a Bangladeshi marriage biodata</h2>`,
+      `<h2>বাংলাদেশি বিয়ের বায়োডাটায় কী কী তথ্য থাকা জরুরি (Marriage Biodata Sections)</h2>`,
       `<ul>${BIODATA_SECTIONS_GUIDE.map((s) => `<li><strong>${esc(s.heading)}:</strong> ${esc(s.detail)}</li>`).join('')}</ul>`,
-      `<h2>10 marriage biodata designs available in the maker</h2>`,
+      `<h2>১০টি প্রিমিয়াম ও ফ্রি বিয়ের বায়োডাটা ডিজাইন (PDF ও Word)</h2>`,
       `<ul>${BIODATA_STYLES.map((x) => `<li>${link(biodataStylePath(x.slug), `${x.name} (${x.group})`)} — ${esc(x.note)} Best for ${esc(x.bestFor)}</li>`).join('')}</ul>`,
-      `<h2>Frequently asked questions</h2>`,
+      `<h2>সচরাচর জিজ্ঞাসিত প্রশ্ন (Marriage Biodata FAQ)</h2>`,
       ...BIODATA_FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`),
-      `<p>${link(BIODATA_HUB_PATH, 'Compare all 10 marriage biodata formats')} · ${link('/blog/muslim-marriage-biodata', 'Muslim marriage biodata guide (Bangla)')} · ${link('/blog/marriage-biodata-example', 'Marriage biodata examples')}</p>`,
+      `<p>${link(BIODATA_HUB_PATH, 'Compare all 10 marriage biodata formats')} · ${link('/blog/marriage-wedding-biodata-word-format-bd', 'বিয়ের বায়োডাটা Word ও PDF ফরম্যাট গাইড')} · ${link('/blog/muslim-marriage-biodata', 'Muslim marriage biodata guide (Bangla)')} · ${link('/blog/marriage-biodata-example', 'Marriage biodata examples')}</p>`,
     ].join(''),
     jsonLd: [
       { '@type': 'WebApplication', name: 'Marriage Biodata Maker', url: `${SITE}${BIODATA_MAKER_PATH}`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' }, publisher: { '@id': `${SITE}/#org` } },

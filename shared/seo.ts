@@ -28,8 +28,8 @@ const STATIC: Record<string, RouteSeo> = {
       'বাংলাদেশের চাকরিপ্রার্থীদের জন্য সিভি রাইটিং, Word সিভি টেমপ্লেট, চাকরির খবর ও ফ্রি টুলস। Expert CV writing & free career tools in Bangladesh.',
   },
   '/services': {
-    title: 'সিভি রাইটিং, লিংকডইন ও বিডিজবস প্রোফাইল, SOP | CV writing service Bangladesh | HereWeGrow',
-    description: `নির্দিষ্ট দামে সিভি রাইটিং (৳${price('cv-fresher')} থেকে), সিভি রিভিউ ৳${price('cv-review')}, লিংকডইন প্রোফাইল ৳${price('linkedin-profile')}, বিডিজবস প্রোফাইল ৳${price('bdjobs-profile')}, SOP ও একাডেমিক সিভি। CV writing, LinkedIn and SOP services in Bangladesh.`,
+    title: 'CV Writing, LinkedIn ও BDJobs সার্ভিস | HereWeGrow',
+    description: `বাংলাদেশ ও বিদেশের চাকরির জন্য কাস্টম ATS সিভি রাইটিং, প্রফেশনাল সিভি রিভিউ, লিংকডইন, বিডিজবস ও SOP সার্ভিস (৳${price('cv-review')} থেকে)। ২৪–৪৮ ঘণ্টায় ডেলিভারি।`,
   },
   '/templates': {
     title: 'Word CV Template ও সিভি টেমপ্লেট, বাংলাদেশ | HereWeGrow',
@@ -60,12 +60,12 @@ const STATIC: Record<string, RouteSeo> = {
     description: `Free CV maker for Bangladesh: ফর্ম পূরণ করে ${bn(DESIGN_LIST.length)}টি ডিজাইনে সিভি বানান (${bn(FREE_DESIGN_COUNT)}টি ফ্রি), PDF ও Word ডাউনলোড। ব্যাংক, শিক্ষক, নার্স, আইটি, গালফ। বাংলাদেশি তথ্য ও ছবিসহ, সাইন-আপ ছাড়া, মোবাইলে চলে।`,
   },
   '/linkedin-profile-optimization': {
-    title: `লিংকডইন প্রোফাইল অপটিমাইজেশন সার্ভিস (৳${price('linkedin-profile')}) | LinkedIn profile optimization Bangladesh | HereWeGrow`,
-    description: `রিক্রুটার-রেডি লিংকডইন প্রোফাইল: হেডলাইন, About, অভিজ্ঞতা ও কী-ওয়ার্ড নতুন করে লেখা, ৪৮ ঘণ্টায়। মাত্র ৳${price('linkedin-profile')}, বিকাশ/নগদে পেমেন্ট। LinkedIn profile makeover by CV experts in Bangladesh.`,
+    title: 'LinkedIn Profile Optimization (BD) — রিক্রুটার সার্চ গাইড',
+    description: `রিক্রুটার-রেডি লিংকডইন প্রোফাইল: হেডলাইন, About, অভিজ্ঞতা ও কী-ওয়ার্ড নতুন করে সাজান ৪৮ ঘণ্টায় (অপশনাল ৳${price('linkedin-profile')} সার্ভিসসহ)।`,
   },
   '/bdjobs-profile-optimization': {
-    title: `বিডিজবস প্রোফাইল আপডেট ও সেটআপ সার্ভিস (৳${price('bdjobs-profile')}) | BDJobs profile service | HereWeGrow`,
-    description: `বিডিজবস প্রোফাইল ১০০% সম্পূর্ণ: ক্যারিয়ার সামারি, স্কিল, অভিজ্ঞতা ও জব ক্যাটাগরি, ২৪ ঘণ্টায়। মাত্র ৳${price('bdjobs-profile')}। BDJobs profile update and setup by CV experts, ready for 1-click apply.`,
+    title: 'BDJobs Profile Optimization — ১০০% প্রোফাইল ও শর্টলিস্ট গাইড',
+    description: `বিডিজবস প্রোফাইল ১০০% সম্পূর্ণ করার নিয়ম: ক্যারিয়ার সামারি, স্কিল ট্যাগ, বেতন রেঞ্জ ও কী-ওয়ার্ড সেটআপ (২৪ ঘণ্টার ৳${price('bdjobs-profile')} সার্ভিসসহ)।`,
   },
   '/cv-for-gulf-jobs': {
     title: 'গাল্ফ চাকরির সিভি ফরম্যাট (সৌদি, আমিরাত, কাতার) | Gulf CV format for Bangladeshis | HereWeGrow',

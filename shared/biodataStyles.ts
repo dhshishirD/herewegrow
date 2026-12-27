@@ -45,8 +45,8 @@ export const BIODATA_HUB: PageSeo = {
 };
 
 export const BIODATA_MAKER: PageSeo = {
-  title: 'Marriage Biodata Maker: Make PDF Online | HereWeGrow',
-  description: 'Make a marriage biodata in 5 minutes on your phone. Choose a design and colour, fill in your details, download a PDF. Your details stay on your device.',
+  title: 'Marriage Biodata Maker (বিয়ের বায়োডাটা PDF) | HereWeGrow',
+  description: 'মোবাইলে ৫ মিনিটে বিয়ের বায়োডাটা (Marriage Biodata) তৈরি ও ফ্রি PDF ডাউনলোড! বাংলা ও ইংরেজি ১০টি আধুনিক ডিজাইন — কোনো সাইন-আপ লাগবে না।',
   h1: 'Marriage Biodata Maker',
 };
 

@@ -83,4 +83,23 @@ describe('/api/admin/blog', () => {
     expect(second.updated).toEqual([]);
     expect(second.unchanged).toBe(2);
   });
+
+  it('sync-files updates existing posts meta/body from seed files, preserves status/schedule, saves revision, and is idempotent', async () => {
+    const { admin, member, call, db, setFiles } = await setup(true);
+    await call(admin, '/api/admin/blog/seed', 'POST');
+    setFiles(seedFile.map((p) => (p.id === 'P001' ? { ...p, metaTitle: 'নতুন মেটা', body: `${p.body}\n\nUPDATED_BODY` } : p)));
+    expect((await call(member, '/api/admin/blog/sync-files', 'POST')).status).toBe(403);
+    const first = (await (await call(admin, '/api/admin/blog/sync-files', 'POST')).json()) as { ok: boolean; updated: string[]; unchanged: number };
+    expect(first.updated).toEqual(['P001']);
+    expect(first.unchanged).toBe(1);
+    const row = await db.prepare('SELECT meta_title, body_md, status FROM blog_posts WHERE id = ?').bind('P001').first<{ meta_title: string; body_md: string; status: string }>();
+    expect(row!.meta_title).toBe('নতুন মেটা');
+    expect(row!.body_md).toContain('UPDATED_BODY');
+    expect(row!.status).toBe('scheduled');
+    const rev = await db.prepare("SELECT snapshot FROM blog_revisions WHERE post_id = 'P001' AND note = 'sync-files'").first<{ snapshot: string }>();
+    expect(JSON.parse(rev!.snapshot).metaTitle).toBe('মেটা');
+    const second = (await (await call(admin, '/api/admin/blog/sync-files', 'POST')).json()) as { updated: string[]; unchanged: number };
+    expect(second.updated).toEqual([]);
+    expect(second.unchanged).toBe(2);
+  });
 });

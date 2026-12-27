@@ -9,9 +9,9 @@ import { renderSiteFooter, renderSiteHeader } from './careerShell';
 
 const SITE = 'https://herewegrow.pro';
 
-export const INDEX_TITLE = 'Career Roles in Bangladesh: Salary and Skills | HereWeGrow';
+export const INDEX_TITLE = 'Bangladesh Career and Salary Guides (Bank, BCS, IT) | HWG';
 export const INDEX_DESC =
-  'Browse job roles in Bangladesh with salary ranges, the skills employers want, who hires, courses and a free skill test. Checked and updated regularly.';
+  '28+ career guides in Bangladesh: Bank, BCS, Accountant, Merchandiser, Nurse and Software pay scales, skills, CV templates, and free skill tests.';
 
 export interface IndexRole {
   slug: string;

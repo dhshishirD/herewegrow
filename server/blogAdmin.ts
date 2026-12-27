@@ -10,7 +10,7 @@
 
 import type { Post } from '../shared/blogParse';
 import { summarize } from '../shared/blogAdmin';
-import { audit, blogTablesExist, listAll, seedPosts, setupBlogTables, syncImages, toEntry } from './blogDb';
+import { audit, blogTablesExist, listAll, seedPosts, setupBlogTables, syncImages, syncUpdatedPosts, toEntry } from './blogDb';
 import { blogPerformance, type PerfRange } from './blogPerformance';
 import { handlePostRoute } from './blogEdit';
 import { requireAdmin } from './admin';
@@ -65,6 +65,13 @@ export async function handleAdminBlog(request: Request, env: BlogAdminEnv, pathn
       const seed = await readSeed(request, env);
       if (!seed) return json({ ok: false, error: 'seed' }, 502);
       return json({ ok: true, ...(await syncImages(db, seed, now, actor)) });
+    }
+    if (pathname === '/api/admin/blog/sync-files') {
+      if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
+      if (!(await blogTablesExist(db))) return json({ ok: false, error: 'setup' }, 409);
+      const seed = await readSeed(request, env);
+      if (!seed) return json({ ok: false, error: 'seed' }, 502);
+      return json({ ok: true, ...(await syncUpdatedPosts(db, seed, now, actor)) });
     }
     if (pathname === '/api/admin/blog/performance') {
       if (request.method !== 'GET') return json({ ok: false, error: 'method' }, 405);

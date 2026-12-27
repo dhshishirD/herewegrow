@@ -124,8 +124,8 @@ export const GUIDES: Guide[] = [
     cta: { href: '/templates', label: { bn: 'ব্যাংক জবের সিভি টেমপ্লেট দেখুন', en: 'See bank job CV templates' } },
     updated: '2026-11-22',
     seo: {
-      title: 'Bank Job CV Format: ব্যাংক জবের সিভি কীভাবে লিখবেন',
-      description: 'ব্যাংক জবের CV format: সঠিক ক্রম, ক্যারিয়ার সামারি, সংখ্যায় অভিজ্ঞতা, ব্যক্তিগত তথ্য ও ছবি। ফ্রেশার ও অভিজ্ঞ ব্যাংকারদের জন্য, উদাহরণসহ।',
+      title: 'Bank Job CV Format (BD): MTO, TAO ও PO নমুনা ও চেকলিস্ট',
+      description: 'বাংলাদেশের প্রাইভেট ও সরকারি ব্যাংকের (MTO, TAO, PO) CV Format, রেডি ক্যারিয়ার সামারি, বুলেট উদাহরণ এবং ফ্রি Word/ATS টেমপ্লেট।',
     },
     related: [
       { href: '/cv-format-bd', label: { bn: 'সিভি ফরম্যাট: লেখার নিয়ম ও টিপস', en: 'CV format guide' } },

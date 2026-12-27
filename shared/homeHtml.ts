@@ -65,6 +65,7 @@ export function homeBody(): string {
     `<h2>কীভাবে কাজ করে</h2><ol>${STEPS.map((s) => `<li><strong>${esc(s.title.bn)}</strong>: ${esc(s.body.bn)}</li>`).join('')}</ol>`,
     `<h2>পেশা অনুযায়ী সিভি টেমপ্লেট</h2><ul>${CATEGORY_PAGES.map((c) => `<li>${a(categoryPath(c.slug), c.h1)}</li>`).join('')}</ul>`,
     `<h2>ক্যারিয়ার গাইড</h2><ul>${GUIDES.map((g) => `<li>${a(`/guides/${g.slug}`, g.title.bn)}</li>`).join('')}</ul>`,
+    `<h2>জনপ্রিয় ক্যারিয়ার রোডম্যাপ ও সিভি নিয়ম</h2><p>${a('/careers/accountant', 'অ্যাকাউন্ট্যান্ট ক্যারিয়ার')} · ${a('/careers/bank-officer', 'ব্যাংক অফিসার')} · ${a('/careers/bcs-cadre-overview', 'বিসিএস ২৬ ক্যাডার')} · ${a('/careers/software-engineer', 'সফটওয়্যার ইঞ্জিনিয়ার')} · ${a('/careers/nurse', 'নার্স ও হেলথকেয়ার')} · ${a('/careers/sales-marketing-executive', 'সেলস ও মার্কেটিং')} · ${a('/careers/customer-service-executive', 'কাস্টমার সার্ভিস')} · ${a('/templates/creative-medical-assistant-bd', 'মেডিকেল অ্যাসিস্ট্যান্ট সিভি')} · ${a('/blog/cv-te-chobi-dewa-uchit-ki', 'সিভিতে ছবি দেওয়ার নিয়ম')} · ${a('/blog/cv-file-name-o-pdf-size', 'সিভি PDF সাইজ ও নাম')} · ${a('/blog/cv-font-ar-size', 'সিভি ফন্ট ও সাইজ')} · ${a('/blog/word-cv-vs-online-cv-builder', 'Word বনাম অনলাইন সিভি বিল্ডার')}</p>`,
     `<h2>যে প্রশ্নগুলো বেশি আসে</h2>${FAQ.map((f) => `<h3>${esc(f.q.bn)}</h3><p>${esc(f.a.bn)}</p>`).join('')}`,
     `<h2>পুরো সাইট এক নজরে</h2><ul>${SECTIONS.map(([h, t]) => `<li>${a(h, t)}</li>`).join('')}</ul>`,
   ].join('');

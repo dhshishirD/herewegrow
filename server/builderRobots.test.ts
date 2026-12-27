@@ -27,4 +27,9 @@ describe('builder tool views are noindex', () => {
     expect(run('https://herewegrow.pro/builder').headers.get('X-Robots-Tag')).toBeNull();
     expect(run('https://herewegrow.pro/europass-cv?preset=europass').headers.get('X-Robots-Tag')).toBeNull();
   });
+  it('downloadable binaries (.docx, .pdf, .zip) are marked noindex, nofollow', () => {
+    expect(run('https://herewegrow.pro/blog-assets/political-cv/docx/05-pourashava-city-corporator-long.docx').headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+    expect(run('https://herewegrow.pro/free-cv/it-fresher-cv-template.pdf').headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+    expect(run('https://herewegrow.pro/templates/sample.webp').headers.get('X-Robots-Tag')).toBeNull();
+  });
 });

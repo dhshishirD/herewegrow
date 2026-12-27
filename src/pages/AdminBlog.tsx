@@ -114,7 +114,10 @@ export function AdminBlogPage() {
           )}
 
           <Card title="ছবি সিঙ্ক করুন" note="সাইটের পোস্ট-ফাইলের ছবি ডেটাবেসের পোস্টে যোগ হবে। শুধু ছবির লাইন যোগ হয়, বাকি লেখা বদলায় না। আগের লেখা ইতিহাসে (revision) সেভ থাকে।">
-            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void act('/api/admin/blog/sync-images', (d) => `ছবি যোগ হয়েছে: ${d.updated?.length ?? 0}টি পোস্টে, অপরিবর্তিত: ${d.unchanged ?? 0}টি, বাদ: ${d.skipped?.length ?? 0}টি।`)}>ছবি সিঙ্ক করুন</button>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void act('/api/admin/blog/sync-images', (d) => `ছবি যোগ হয়েছে: ${d.updated?.length ?? 0}টি পোস্টে, অপরিবর্তিত: ${d.unchanged ?? 0}টি, বাদ: ${d.skipped?.length ?? 0}টি।`)}>ছবি সিঙ্ক করুন</button>
+              <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => void act('/api/admin/blog/sync-files', (d) => `ফাইল আপডেট সিঙ্ক হয়েছে: ${d.updated?.length ?? 0}টি পোস্টে, অপরিবর্তিত: ${d.unchanged ?? 0}টি, বাদ: ${d.skipped?.length ?? 0}টি।`)}>আপডেট হওয়া ফাইল সিঙ্ক করুন</button>
+            </div>
           </Card>
 
           <div className="grid gap-4 sm:grid-cols-5">

@@ -153,6 +153,49 @@ export async function syncImages(db: D1Like, posts: Post[], now: number, actor: 
 }
 
 /**
+ * Updates existing stored posts whose title, meta tags, keywords, CTA, author or body changed in the shipped seed files.
+ * Preserves each post's stored status, slug and scheduled publish time, and saves a full revision snapshot first so any sync is reversible.
+ */
+export async function syncUpdatedPosts(db: D1Like, posts: Post[], now: number, actor: string | null): Promise<{ updated: string[]; unchanged: number; skipped: string[] }> {
+  const updated: string[] = [];
+  const skipped: string[] = [];
+  let unchanged = 0;
+  for (const p of posts) {
+    const before = await getAny(db, p.id);
+    if (!before) continue;
+    const secChanged = JSON.stringify(before.secondaryKeywords) !== JSON.stringify(p.secondaryKeywords);
+    const same =
+      before.title === p.title &&
+      before.metaTitle === p.metaTitle &&
+      before.metaDescription === p.metaDescription &&
+      before.primaryKeyword === p.primaryKeyword &&
+      !secChanged &&
+      before.author === p.author &&
+      before.cta === p.cta &&
+      before.body === p.body;
+    if (same) {
+      unchanged++;
+      continue;
+    }
+    const res = await db
+      .prepare('UPDATE blog_posts SET title = ?, meta_title = ?, meta_description = ?, primary_keyword = ?, secondary_keywords = ?, author = ?, cta = ?, body_md = ?, updated_at = ? WHERE id = ? AND updated_at = ?')
+      .bind(p.title, p.metaTitle, p.metaDescription, p.primaryKeyword, JSON.stringify(p.secondaryKeywords), p.author, p.cta, p.body, Math.max(now, before.updatedAt + 1), p.id, before.updatedAt)
+      .run();
+    if ((res.meta?.changes ?? 0) === 0) {
+      skipped.push(`${p.id}:changed-meanwhile`);
+      continue;
+    }
+    await db
+      .prepare('INSERT INTO blog_revisions (post_id, saved_at, actor, note, snapshot) VALUES (?, ?, ?, ?, ?)')
+      .bind(p.id, now, actor, 'sync-files', JSON.stringify({ title: before.title, slug: before.slug, metaTitle: before.metaTitle, metaDescription: before.metaDescription, primaryKeyword: before.primaryKeyword, secondaryKeywords: before.secondaryKeywords, author: before.author, cta: before.cta, body: before.body, status: before.status, publishAt: before.publishAt }))
+      .run();
+    await audit(db, actor, p.id, 'sync-files', 'updated post content/meta from seed file', now);
+    updated.push(p.id);
+  }
+  return { updated, unchanged, skipped };
+}
+
+/**
  * Adds posts that are not in the database yet (matched by slug or id); never changes an existing one.
  * A file approved for publishing becomes "scheduled" at 9:00 Bangladesh time on its publishDate;
  * a file that still has draft markers becomes a "draft".

@@ -8,8 +8,15 @@ const CANONICAL: Record<string, string> = {
   academic: '/academic-cv',
 };
 
+const DOWNLOAD_ASSET_RE = /^\/(?:blog-assets|free-cv|europass|downloads|templates)\/.+\.(?:docx?|pdf|zip)$/i;
+
 export function withBuilderRobots(request: Request, response: Response): Response {
   const url = new URL(request.url);
+  if (DOWNLOAD_ASSET_RE.test(url.pathname)) {
+    const out = new Response(response.body, response);
+    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return out;
+  }
   if (url.pathname !== '/builder') return response;
   const preset = url.searchParams.get('preset');
   if (!preset && !url.searchParams.has('template') && !url.searchParams.has('client')) return response;

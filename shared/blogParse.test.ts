@@ -84,6 +84,18 @@ describe('renderMarkdown', () => {
     expect(html).toContain('data-copy-btn="1"');
     expect(html).toContain('Dear Sir,\nTest');
   });
+  it('supports inline directive titles (:::bar Title, :::steps Title, :::copy Title) and colon bullet steps', () => {
+    const html = r(':::bar স্কোর\nদক্ষতা | 88\n:::\n\n:::steps সফলতার ধাপ\n- শুরু: বিস্তারিত এখানে\n:::\n\n:::copy ইমেইল নমুনা\nHello HR\n:::');
+    expect(html).toContain('class="viz"');
+    expect(html).toContain('স্কোর');
+    expect(html).toContain('৮৮');
+    expect(html).toContain('class="viz viz-steps"');
+    expect(html).toContain('সফলতার ধাপ');
+    expect(html).toContain('শুরু');
+    expect(html).toContain('class="viz viz-copy"');
+    expect(html).toContain('data-copy-btn="1"');
+    expect(html).toContain('ইমেইল নমুনা');
+  });
 });
 
 describe('renderMarkdown visual blocks', () => {

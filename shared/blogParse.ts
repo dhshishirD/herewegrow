@@ -136,6 +136,9 @@ function vizBlock(kind: 'bar' | 'stats' | 'steps' | 'copy', body: string[], opts
       const parts = l.split('|').map((x) => x.trim());
       if (parts.length >= 2 && parts[0] && parts[1]) {
         items.push({ head: parts[0], desc: parts.slice(1).join(' | ') });
+      } else {
+        const colon = l.match(/^(?:[-*]\s+)?([^:]{2,70}):\s+(.+)$/);
+        if (colon) items.push({ head: colon[1].trim(), desc: colon[2].trim() });
       }
     }
     if (!items.length) return '';
@@ -224,15 +227,20 @@ export function renderMarkdown(md: string, opts: RenderOptions): string {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
-    const block = line.trim().match(/^:::(bar|stats|steps|copy)$/);
+    const block = line.trim().match(/^:::(bar|stats|steps|copy)(?:\s+(.+))?$/);
     if (block) {
+      const kind = block[1] as 'bar' | 'stats' | 'steps' | 'copy';
+      const inlineTitle = block[2]?.trim();
       const body: string[] = [];
       i++;
       while (i < lines.length && lines[i].trim() !== ':::') {
-        body.push(block[1] === 'copy' ? lines[i++] : lines[i++].trim());
+        body.push(kind === 'copy' ? lines[i++] : lines[i++].trim());
       }
       i++; // the closing :::
-      const html = vizBlock(block[1] as 'bar' | 'stats' | 'steps' | 'copy', body, opts);
+      if (inlineTitle && kind !== 'stats' && !/^title:\s*/.test(body[0] ?? '')) {
+        body.unshift(`title: ${inlineTitle}`);
+      }
+      const html = vizBlock(kind, body, opts);
       if (html) out.push(html);
       continue;
     }

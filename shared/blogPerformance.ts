@@ -183,7 +183,7 @@ export function postTraits(p: { body: string; title: string; cta: string; words:
   return {
     wordBand: p.words < 800 ? '<800' : p.words < 1500 ? '800-1500' : '1500+',
     hasTable: /^\s*\|.*\|\s*$\n^\s*\|?[\s:|-]+\|/m.test(b),
-    hasChart: /^:::(bar|stats)\s*$/m.test(b),
+    hasChart: /^:::(bar|stats)(?:\s|$)/m.test(b),
     hasHadith: /হাদিস|হাদীস|hadith/i.test(b),
     hasQuote: /^>\s?\S/m.test(b),
     hasExample: /উদাহরণ|নমুনা|example/i.test(b),

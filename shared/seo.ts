@@ -25,7 +25,7 @@ const STATIC: Record<string, RouteSeo> = {
   '/': {
     title: 'HereWeGrow | সিভি রাইটিং, সিভি ফরম্যাট ও ফ্রি টুলস',
     description:
-      'বাংলাদেশের চাকরিপ্রার্থীদের জন্য বিশেষজ্ঞ সিভি রাইটিং, Word-এ এডিটযোগ্য সিভি ফরম্যাট ও ফ্রি টুলস। Expert CV writing, editable CV templates and free tools. বিকাশ, নগদ বা রকেটে পেমেন্ট।',
+      'বাংলাদেশের চাকরিপ্রার্থীদের জন্য সিভি রাইটিং, Word সিভি টেমপ্লেট, চাকরির খবর ও ফ্রি টুলস। Expert CV writing & free career tools in Bangladesh.',
   },
   '/services': {
     title: 'সিভি রাইটিং, লিংকডইন ও বিডিজবস প্রোফাইল, SOP | CV writing service Bangladesh | HereWeGrow',

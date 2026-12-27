@@ -6,6 +6,7 @@ import { renderRolePage } from './careerPage';
 import { escapeHtml } from './markdown';
 import type { RolePack } from './rolePack';
 import { relatedTemplates } from '../shared/careerTemplates';
+import { submitIndexNow } from './indexNow';
 
 export interface CareersEnv {
   DB?: D1Like;
@@ -25,6 +26,7 @@ export async function publishRole(env: CareersEnv, id: string, now = Date.now())
   if (!row) return { ok: false, error: 'not_found' };
   await env.KV.put(snapshotKey(row.slug), renderRolePage(JSON.parse(row.pack_json) as RolePack, row.updated_at));
   await env.DB.prepare("UPDATE roles SET status = 'published', published_at = COALESCE(published_at, ?) WHERE id = ?").bind(now, id).run();
+  await submitIndexNow([`/careers/${row.slug}`, '/careers', '/sitemap-careers.xml']);
   return { ok: true, slug: row.slug };
 }
 

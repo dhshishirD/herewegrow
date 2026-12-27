@@ -9,6 +9,7 @@ import type { D1Like } from './cf';
 import { generateCircularDraft, isGenericOrNonJobLead, type AiBinding } from './circularAi';
 import { bdTodayIso } from './circulars';
 import { dispatchCircularAlerts, type DispatchEnv } from './jobDispatch';
+import { submitIndexNow } from './indexNow';
 import { scanSourcesChunk } from './radarScan';
 import { isAllowedOrigin, json } from './paymently';
 
@@ -219,6 +220,9 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
         deadline: /^\d{4}-\d{2}-\d{2}$/.test(clean(body.deadline)) ? clean(body.deadline) : '',
       });
     }
+    if (saved.status === 'active') {
+      await submitIndexNow([`/jobs/${saved.slug}`, '/jobs', '/sitemap-jobs.xml']);
+    }
     return json({ ok: true, id: saved.id, slug: saved.slug, status: saved.status, url: `/jobs/${saved.slug}`, dispatch });
   }
 
@@ -296,6 +300,10 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
       }
     }
 
+    const publishedUrls = items.filter((it) => it.outcome === 'active' && it.slug).map((it) => `/jobs/${it.slug}`);
+    if (publishedUrls.length) {
+      await submitIndexNow([...publishedUrls, '/jobs', '/sitemap-jobs.xml']);
+    }
     return json({ ok: true, created, published, drafted, skipped, items });
   }
 
@@ -318,6 +326,9 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
     let dispatch = null;
     if (existing && body.status === 'active' && existing.status === 'draft') {
       dispatch = await dispatchCircularAlerts(env.DB, env, existing);
+    }
+    if (existing && body.status === 'active') {
+      await submitIndexNow([`/jobs/${existing.slug}`, '/jobs', '/sitemap-jobs.xml']);
     }
     return json({ ok: true, dispatch });
   }

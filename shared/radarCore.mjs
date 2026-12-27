@@ -314,32 +314,34 @@ async function scanOracleHcmJobs(src, fetchFn, isIgnored) {
 }
 
 async function scanBdjobsBankJobs(src, fetchFn, isIgnored) {
-  const baseApi = 'https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&Keyword=Bank';
-  const [p1, p2] = await Promise.all([
-    fetchJson(`${baseApi}&pg=1`, fetchFn),
-    fetchJson(`${baseApi}&pg=2`, fetchFn),
+  const catApi = 'https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&category=2';
+  const bkashApi = 'https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&Keyword=bKash&pg=1';
+  const responses = await Promise.all([
+    fetchJson(`${catApi}&pg=1`, fetchFn),
+    fetchJson(`${catApi}&pg=2`, fetchFn),
+    fetchJson(`${catApi}&pg=3`, fetchFn),
+    fetchJson(`${catApi}&pg=4`, fetchFn),
+    fetchJson(bkashApi, fetchFn),
   ]);
-  if (!p1.ok && !p2.ok) {
-    return { httpStatus: p1.status, error: p1.error, leads: [] };
+  if (responses.every((r) => !r.ok)) {
+    return { httpStatus: responses[0].status, error: responses[0].error, leads: [] };
   }
-  const rows = [
-    ...(Array.isArray(p1.data?.data) ? p1.data.data : []),
-    ...(Array.isArray(p2.data?.data) ? p2.data.data : []),
-  ];
+  const rows = responses.flatMap((r) => (Array.isArray(r.data?.data) ? r.data.data : []));
   const found = [];
   const seen = new Set();
-  const bankOrgRe = /bank|finance|leasing|capital|insurance|bkash|nagad|microfinance|credit|securities/i;
-  const bankRoleRe = /\b(bank|banking|teller|probationary|cash|treasury|credit|relationship manager|loan)\b/i;
+  const bankOrgRe =
+    /\b(bank|finance|leasing|fintech|bkash|nagad|upay|idlc|ipdc|lankabangla|dbh|credit bureau|capital|securities|asset management|exchange|toppay|palmpay|finmagic|credit agency|microfinance)\b|ব্যাংক|ফাইন্যান্স|বিকাশ|নগদ/i;
+  const excludeOrgRe = /\b(agency|disneyland|group of|garments|hi-tech)\b|\([^)]*branch\)/i;
 
   for (const item of rows) {
     const id = String(item?.Jobid ?? item?.jobId ?? '').trim();
     const jobTitle = String(item?.jobTitle ?? '').trim();
     const companyName = String(item?.companyName ?? '').trim();
-    if (!id || !jobTitle) continue;
-    if (!bankOrgRe.test(companyName) && !bankRoleRe.test(jobTitle)) continue;
+    if (!id || !jobTitle || !companyName) continue;
+    if (!bankOrgRe.test(companyName) || excludeOrgRe.test(companyName)) continue;
 
-    const title = companyName ? `${jobTitle} — ${companyName}` : jobTitle;
-    addLead(found, seen, `https://bdjobs.com/h/details/${id}?ln=1`, title, isIgnored, 45);
+    const title = `${jobTitle} — ${companyName}`;
+    addLead(found, seen, `https://bdjobs.com/h/details/${id}?ln=1`, title, isIgnored, 80);
   }
   return { httpStatus: 200, leads: found, sourceUrl: src.url };
 }

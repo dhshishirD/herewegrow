@@ -219,6 +219,9 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     expect(resolveEmployerLogo('', 'https://bdjobs.com/h/details/3?ln=1', 'The Premier Bank PLC')).toBe('/logos/banks/premier-bank.png');
     expect(resolveEmployerLogo('', 'https://bdjobs.com/h/details/4?ln=1', 'Prime Bank PLC.')).toBe('/logos/banks/prime-bank.png');
     expect(resolveEmployerLogo('', 'https://bdjobs.com/h/details/5?ln=1', 'Trust Bank PLC.')).toBe('/logos/banks/trust-bank.png');
+    expect(resolveEmployerLogo('https://www.google.com/s2/favicons?domain=api.bdjobs.com&sz=128', 'https://api.bdjobs.com/Jobs', 'রূপালী ব্যাংক পিএলসি')).toBe('/logos/banks/rupali-bank.svg');
+    expect(resolveEmployerLogo('https://www.google.com/s2/favicons?domain=api.bdjobs.com&sz=128', 'https://api.bdjobs.com/Jobs', 'Nagad Limited')).toBe('/logos/banks/nagad.png');
+    expect(resolveEmployerLogo('https://www.google.com/s2/favicons?domain=api.bdjobs.com&sz=128', 'https://api.bdjobs.com/Jobs', 'Unknown NBFI')).toBe('');
 
     expect(findEmployerHubForCircular('BRAC Bank PLC', 'https://bdjobs.com/h/details/1567058?ln=1')?.slug).toBe('brac-bank');
     expect(findEmployerHubForCircular('Mutual Trust Bank PLC', 'https://bdjobs.com/h/details/2?ln=1')?.slug).toBe('mutual-trust-bank');

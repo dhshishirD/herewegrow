@@ -116,7 +116,7 @@
   {
     "sector": "bank-private",
     "name": "Bdjobs — Bank & Financial Institutions",
-    "url": "https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&Keyword=Bank&pg=1",
+    "url": "https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&category=2&pg=1",
     "freq": "Daily (3 PM)"
   },
   {

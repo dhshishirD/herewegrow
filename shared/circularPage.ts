@@ -90,48 +90,56 @@ const KNOWN_EMPLOYER_LOGOS: Array<[RegExp, string]> = [
   [/square\s*pharma|squarepharma\.com\.bd/i, '/logos/square-pharma.png'],
   [/bangladesh\s*air\s*force|baf\.mil\.bd/i, '/logos/bangladesh-air-force.png'],
   [/unicef/i, '/logos/unicef.png'],
-  // Banks & NBFIs (more specific patterns first)
-  [/bangladesh\s*bank|erecruitment\.bb\.org\.bd|bb\.org\.bd/i, '/logos/banks/bangladesh-bank.svg'],
-  [/brac\s*bank|bracbank\.com/i, '/logos/banks/brac-bank.png'],
-  [/dutch[\s-]*bangla|dbbl|dutchbanglabank\.com/i, '/logos/banks/dutch-bangla-bank.svg'],
-  [/mutual\s*trust\s*bank|mutualtrustbank\.com|mtb\s*plc/i, '/logos/banks/mutual-trust-bank.png'],
-  [/trust\s*bank|tblbd\.com/i, '/logos/banks/trust-bank.png'],
-  [/united\s*commercial\s*bank|ucb\.com\.bd|\bucbl?\b/i, '/logos/banks/ucb.jpg'],
-  [/prime\s*bank|primebank\.com\.bd/i, '/logos/banks/prime-bank.png'],
-  [/premier\s*bank|premierbankltd\.com/i, '/logos/banks/premier-bank.png'],
-  [/the\s*city\s*bank|city\s*bank|citybankplc\.com/i, '/logos/banks/city-bank.png'],
-  [/eastern\s*bank|ebl\.com\.bd|ebl\.bdjobs\.com/i, '/logos/banks/ebl.png'],
-  [/bank\s*asia|bankasia-bd\.com/i, '/logos/banks/bank-asia.png'],
-  [/dhaka\s*bank|dhakabankltd\.com/i, '/logos/banks/dhaka-bank.png'],
-  [/southeast\s*bank|southeastbank\.com\.bd/i, '/logos/banks/southeast-bank.png'],
-  [/ncc\s*bank|national\s*credit\s*and\s*commerce|nccbank\.com\.bd/i, '/logos/banks/ncc-bank.png'],
-  [/al[\s-]*arafah|aibl\.com\.bd/i, '/logos/banks/al-arafah-islami-bank.png'],
-  [/shahjalal\s*islami|sjibl/i, '/logos/banks/shahjalal-islami-bank.png'],
-  [/social\s*islami|siblbd\.com|\bsibl\b/i, '/logos/banks/social-islami-bank.png'],
-  [/islami\s*bank\s*bangladesh|islamibankbd\.com|\bibbl\b/i, '/logos/banks/islami-bank.png'],
-  [/sonali\s*bank|sonalibank\.com\.bd/i, '/logos/banks/sonali-bank.svg'],
-  [/janata\s*bank|jb\.com\.bd/i, '/logos/banks/janata-bank.svg'],
-  [/agrani\s*bank|agranibank\.org/i, '/logos/banks/agrani-bank.png'],
-  [/rupali\s*bank|rupalibank\.org/i, '/logos/banks/rupali-bank.svg'],
-  [/pubali\s*bank|pubalibangla\.com/i, '/logos/banks/pubali-bank.png'],
-  [/ific\s*bank|ificbank\.com\.bd/i, '/logos/banks/ific-bank.png'],
-  [/uttara\s*bank|uttarabank-bd\.com/i, '/logos/banks/uttara-bank.svg'],
-  [/jamuna\s*bank|jamunabank/i, '/logos/banks/jamuna-bank.png'],
-  [/modhumoti\s*bank|modhumotibank\.net/i, '/logos/banks/modhumoti-bank.svg'],
-  [/nrbc\s*bank|nrb\s*commercial|nrbcommercialbank\.com/i, '/logos/banks/nrbc-bank.png'],
-  [/nrb\s*bank|nrbbankbd\.com/i, '/logos/banks/nrb-bank.png'],
-  [/shimanto\s*bank|shimantobank\.com/i, '/logos/banks/shimanto-bank.png'],
-  [/one\s*bank|onebank\.com\.bd/i, '/logos/banks/one-bank.svg'],
-  [/midland\s*bank|midlandbankbd\.net/i, '/logos/banks/midland-bank.svg'],
-  [/standard\s*bank|standardbankbd\.com/i, '/logos/banks/standard-bank.svg'],
-  [/\bidlc\b|idlc\.com/i, '/logos/banks/idlc-finance.svg'],
-  [/\bipdc\b|ipdcbd\.com/i, '/logos/banks/ipdc-finance.png'],
-  [/\bdbh\b|delta\s*brac\s*housing|dbhfinance\.com/i, '/logos/banks/dbh-finance.png'],
-  [/lankabangla|lanka\s*bangla/i, '/logos/banks/lankabangla-finance.png'],
-  [/\bbkash\b|bkash\.com/i, '/logos/banks/bkash.png'],
+  // Banks, NBFIs & MFS (more specific patterns + Bangla names first)
+  [/bangladesh\s*bank|বাংলাদেশ\s*ব্যাংক|erecruitment\.bb\.org\.bd|bb\.org\.bd/i, '/logos/banks/bangladesh-bank.svg'],
+  [/brac\s*bank|ব্র্যাক\s*ব্যাংক|bracbank\.com/i, '/logos/banks/brac-bank.png'],
+  [/dutch[\s-]*bangla|ডাচ[\s-]*বাংলা|dbbl|dutchbanglabank\.com/i, '/logos/banks/dutch-bangla-bank.svg'],
+  [/mutual\s*trust\s*bank|মিউচুয়াল\s*ট্রাস্ট|mutualtrustbank\.com|mtb\s*plc/i, '/logos/banks/mutual-trust-bank.png'],
+  [/trust\s*bank|ট্রাস্ট\s*ব্যাংক|tblbd\.com/i, '/logos/banks/trust-bank.png'],
+  [/united\s*commercial\s*bank|ইউনাইটেড\s*কমার্শিয়াল|ucb\.com\.bd|\bucbl?\b/i, '/logos/banks/ucb.jpg'],
+  [/prime\s*bank|প্রাইম\s*ব্যাংক|primebank\.com\.bd/i, '/logos/banks/prime-bank.png'],
+  [/premier\s*bank|প্রিমিয়ার\s*ব্যাংক|premierbankltd\.com/i, '/logos/banks/premier-bank.png'],
+  [/the\s*city\s*bank|city\s*bank|সিটি\s*ব্যাংক|citybankplc\.com/i, '/logos/banks/city-bank.png'],
+  [/eastern\s*bank|ইস্টার্ন\s*ব্যাংক|ebl\.com\.bd|ebl\.bdjobs\.com/i, '/logos/banks/ebl.png'],
+  [/bank\s*asia|ব্যাংক\s*এশিয়া|bankasia-bd\.com/i, '/logos/banks/bank-asia.png'],
+  [/dhaka\s*bank|ঢাকা\s*ব্যাংক|dhakabankltd\.com/i, '/logos/banks/dhaka-bank.png'],
+  [/southeast\s*bank|সাউথইস্ট\s*ব্যাংক|southeastbank\.com\.bd/i, '/logos/banks/southeast-bank.png'],
+  [/ncc\s*bank|national\s*credit\s*and\s*commerce|এনসিসি\s*ব্যাংক|nccbank\.com\.bd/i, '/logos/banks/ncc-bank.png'],
+  [/al[\s-]*arafah|আল[\s-]*আরাফাহ|aibl\.com\.bd/i, '/logos/banks/al-arafah-islami-bank.png'],
+  [/shahjalal\s*islami|শাহ্?জালাল\s*ইসলামী|sjibl/i, '/logos/banks/shahjalal-islami-bank.png'],
+  [/social\s*islami|সোশ্যাল\s*ইসলামী|siblbd\.com|\bsibl\b/i, '/logos/banks/social-islami-bank.png'],
+  [/islami\s*bank\s*bangladesh|ইসলামী\s*ব্যাংক|islamibankbd\.com|\bibbl\b/i, '/logos/banks/islami-bank.png'],
+  [/sonali\s*bank|সোনালী\s*ব্যাংক|sonalibank\.com\.bd/i, '/logos/banks/sonali-bank.svg'],
+  [/janata\s*bank|জনতা\s*ব্যাংক|jb\.com\.bd/i, '/logos/banks/janata-bank.svg'],
+  [/agrani\s*bank|অগ্রণী\s*ব্যাংক|agranibank\.org/i, '/logos/banks/agrani-bank.png'],
+  [/rupali\s*bank|রূপালী\s*ব্যাংক|rupalibank\.org/i, '/logos/banks/rupali-bank.svg'],
+  [/pubali\s*bank|পূবালী\s*ব্যাংক|pubalibangla\.com/i, '/logos/banks/pubali-bank.png'],
+  [/ific\s*bank|আইএফআইসি\s*ব্যাংক|ificbank\.com\.bd/i, '/logos/banks/ific-bank.png'],
+  [/uttara\s*bank|উত্তরা\s*ব্যাংক|uttarabank-bd\.com/i, '/logos/banks/uttara-bank.svg'],
+  [/jamuna\s*bank|যমুনা\s*ব্যাংক|jamunabank/i, '/logos/banks/jamuna-bank.png'],
+  [/modhumoti\s*bank|মধুমতি\s*ব্যাংক|modhumotibank\.net/i, '/logos/banks/modhumoti-bank.svg'],
+  [/nrbc\s*bank|nrb\s*commercial|এনআরবিসি\s*ব্যাংক|nrbcommercialbank\.com/i, '/logos/banks/nrbc-bank.png'],
+  [/nrb\s*bank|এনআরবি\s*ব্যাংক|nrbbankbd\.com/i, '/logos/banks/nrb-bank.png'],
+  [/shimanto\s*bank|সীমান্ত\s*ব্যাংক|shimantobank\.com/i, '/logos/banks/shimanto-bank.png'],
+  [/one\s*bank|ওয়ান\s*ব্যাংক|onebank\.com\.bd/i, '/logos/banks/one-bank.svg'],
+  [/midland\s*bank|মিডল্যান্ড\s*ব্যাংক|midlandbankbd\.net/i, '/logos/banks/midland-bank.svg'],
+  [/standard\s*bank|স্ট্যান্ডার্ড\s*ব্যাংক|standardbankbd\.com/i, '/logos/banks/standard-bank.svg'],
+  [/\bidlc\b|আইডিএলসি|idlc\.com/i, '/logos/banks/idlc-finance.svg'],
+  [/\bipdc\b|আইপিডিসি|ipdcbd\.com/i, '/logos/banks/ipdc-finance.png'],
+  [/\bdbh\b|delta\s*brac\s*housing|ডিবিএইচ|dbhfinance\.com/i, '/logos/banks/dbh-finance.png'],
+  [/lankabangla|lanka\s*bangla|লঙ্কাবাংলা/i, '/logos/banks/lankabangla-finance.png'],
+  [/\bbkash\b|বিকাশ|bkash\.com/i, '/logos/banks/bkash.png'],
+  [/\bnagad\b|নগদ|nagad\.com\.bd/i, '/logos/banks/nagad.png'],
+  [/first\s*national\s*credit\s*bureau|\bfncbl\b/i, '/logos/banks/fncbl.png'],
+  [/js\s*credit\s*agency/i, '/logos/banks/js-credit.jpg'],
+  [/cvc\s*finance/i, '/logos/banks/cvc-finance.png'],
+  [/guardian\s*life/i, '/logos/banks/guardian-life.png'],
+  [/first\s*capital\s*securities/i, '/logos/banks/first-capital.png'],
+  [/cwt\s*asset\s*management/i, '/logos/banks/cwt-asset.png'],
 ];
 
 const AGGREGATOR_LOGO_HOSTS_RE = /(?:^|\.)(bdjobs\.com|teletalk\.com\.bd|smartrecruiters\.com|oraclecloud\.com|workable\.com|bamboohr\.com)$/i;
+const AGGREGATOR_FAVICON_URL_RE = /favicons\?domain=[^&]*(bdjobs\.com|teletalk\.com\.bd|smartrecruiters\.com|oraclecloud\.com)/i;
 
 export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string, employer?: string): string {
   const hay = `${employer ?? ''} ${officialUrl ?? ''}`;
@@ -143,7 +151,9 @@ export function resolveEmployerLogo(logoUrl?: string, officialUrl?: string, empl
     return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hub.logoDomain)}&sz=128`;
   }
   const custom = (logoUrl ?? '').trim();
-  if (/^https?:\/\//i.test(custom) || custom.startsWith('/')) return custom;
+  if ((/^https?:\/\//i.test(custom) || custom.startsWith('/')) && !AGGREGATOR_FAVICON_URL_RE.test(custom)) {
+    return custom;
+  }
   try {
     if (officialUrl) {
       const host = new URL(officialUrl).hostname.replace(/^www\./, '');

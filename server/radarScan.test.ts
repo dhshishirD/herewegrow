@@ -186,16 +186,26 @@ describe('Real-Time Radar Scanner adapters & extractors', () => {
     expect(chunk.results[0]?.name).toBe('Teletalk AllJobs Portal');
   });
 
-  it('fetches Bdjobs Bank API and filters to bank/NBFI roles', async () => {
+  it('fetches Bdjobs Bank API and filters to bank/NBFI/MFS roles', async () => {
     const mockFetch: typeof fetch = async (input) => {
       const url = String(input);
-      if (url.includes('pg=1')) {
+      if (url.includes('category=2&pg=1')) {
         return new Response(
           JSON.stringify({
             data: [
               { Jobid: '1567058', jobTitle: 'Associate Manager, Regulatory Relations', companyName: 'BRAC Bank PLC' },
+              { Jobid: '1567059', jobTitle: 'Executive', companyName: 'রূপালী ব্যাংক পিএলসি' },
+              { Jobid: '9999998', jobTitle: 'Loan Officer', companyName: 'Anwar Group of Industries' },
               { Jobid: '9999999', jobTitle: 'Driver', companyName: 'ABC Logistics' },
             ],
+          }),
+          { status: 200 },
+        );
+      }
+      if (url.includes('Keyword=bKash')) {
+        return new Response(
+          JSON.stringify({
+            data: [{ Jobid: '1570001', jobTitle: 'Territory Officer', companyName: 'bKash Ltd.' }],
           }),
           { status: 200 },
         );
@@ -207,17 +217,19 @@ describe('Real-Time Radar Scanner adapters & extractors', () => {
       {
         sector: 'bank-private',
         name: 'Bdjobs — Bank & Financial Institutions',
-        url: 'https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&Keyword=Bank&pg=1',
+        url: 'https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?isPro=0&category=2&pg=1',
       },
       mockFetch,
     );
 
     expect(result.httpStatus).toBe(200);
-    expect(result.found).toBe(1);
+    expect(result.found).toBe(3);
     expect(leads[0]).toMatchObject({
       link_url: 'https://bdjobs.com/h/details/1567058?ln=1',
       link_title: 'Associate Manager, Regulatory Relations — BRAC Bank PLC',
     });
+    expect(leads[1]?.link_title).toBe('Executive — রূপালী ব্যাংক পিএলসি');
+    expect(leads[2]?.link_title).toBe('Territory Officer — bKash Ltd.');
   });
 
   it('flags WAF/BotBlock on Bangladesh Bank eRecruitment when TSPD challenge is returned and parses data-pdf buttons otherwise', async () => {

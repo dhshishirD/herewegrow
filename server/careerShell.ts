@@ -21,6 +21,7 @@ const FOOTER_LINKS: [string, string][] = [
   ['/contact', 'Contact'],
   ['/privacy', 'Privacy'],
   ['/terms', 'Terms and refunds'],
+  ['/disclaimer', 'Disclaimer'],
   ['/order', 'Download your files again'],
 ];
 

@@ -523,7 +523,7 @@ export function TemplateDetail({ id }: { id: string }) {
       </section>
 
       <div className="wrap max-w-3xl">
-        <ShareBar title={t(item.name)} path={canonicalPathFor(item)} />
+        <ShareBar title={title} path={canonicalPathFor(tpl.id)} />
       </div>
 
       <section className="wrap max-w-3xl py-10" aria-label={guide.summary}>

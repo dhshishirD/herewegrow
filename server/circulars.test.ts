@@ -118,7 +118,19 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
 
     const sm = await worker.fetch(new Request('https://herewegrow.pro/sitemap-jobs.xml'), env as Parameters<typeof worker.fetch>[1]);
     expect(sm.status).toBe(200);
-    expect(await sm.text()).toContain('https://herewegrow.pro/jobs/open-role');
+    const smText = await sm.text();
+    expect(smText).toContain('https://herewegrow.pro/jobs/open-role');
+    expect(smText).not.toContain('https://herewegrow.pro/jobs/closed-role');
+
+    // Legacy D1 rows truncated on a trailing hyphen must still resolve (200, not 404).
+    await env.DB!.prepare(
+      `INSERT INTO circulars (id, slug, title_bn, title_en, employer, sector, education, deadline, official_url, apply_url, how_to_apply, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind('c3', 'mbcmlp-master-trainer-2027-', 'মাস্টার ট্রেইনার', 'Master Trainer', 'IF', 'govt', 'Masters', '2099-12-31', 'https://example.gov.bd', 'https://example.gov.bd', 'Apply online', 'active', now, now)
+      .run();
+    const trailingRes = await worker.fetch(new Request('https://herewegrow.pro/jobs/mbcmlp-master-trainer-2027-'), env as Parameters<typeof worker.fetch>[1]);
+    expect(trailingRes.status).toBe(200);
 
     const latest = await worker.fetch(new Request('https://herewegrow.pro/api/jobs/latest'), env as Parameters<typeof worker.fetch>[1]);
     expect(latest.status).toBe(200);

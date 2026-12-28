@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { POLICY_UPDATED, PRIVACY_SECTIONS, TERMS_SECTIONS, type PolicySection } from '../../shared/trustPages';
+import { DISCLAIMER_SECTIONS, POLICY_UPDATED, PRIVACY_SECTIONS, TERMS_SECTIONS, type PolicySection } from '../../shared/trustPages';
 import { useLang } from '../lib/lang';
 import { Link } from '../lib/router';
 import { setPageMeta } from '../lib/seo';
@@ -29,6 +29,10 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return <Policy path="/terms" title={{ en: 'Terms and refunds', bn: 'শর্তাবলি ও রিফান্ড' }} sections={TERMS_SECTIONS} />;
+}
+
+export function DisclaimerPage() {
+  return <Policy path="/disclaimer" title={{ en: 'Disclaimer', bn: 'দায়বদ্ধতা ও ডিসক্লেইমার' }} sections={DISCLAIMER_SECTIONS} />;
 }
 
 export function NotFound() {

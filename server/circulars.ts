@@ -1,6 +1,7 @@
 // Public handlers for /jobs, /jobs/<slug>, and /sitemap-jobs.xml backed by D1 `circulars`.
 
 import {
+  isIndexableCircular,
   jobsSitemapXml,
   matchesJobFilter,
   renderCircularPage,
@@ -13,7 +14,7 @@ import {
 import { findEmployerHub, findEmployerHubForCircular } from '../shared/employerHubs';
 import type { D1Like } from './cf';
 
-const JOB_PATH = /^\/jobs\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
+const JOB_PATH = /^\/jobs\/([a-z0-9][a-z0-9-]*)\/?$/;
 const COMPANY_PATH = /^\/jobs\/company\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
 
 /** Current Bangladesh date (UTC+6) in YYYY-MM-DD. */
@@ -121,7 +122,10 @@ export async function serveCircularPage(env: { DB?: D1Like }, pathname: string):
   if (!slug) return null;
   if (HUB_CATEGORIES.has(slug)) return serveJobsIndex(env, undefined, slug);
 
-  const row = await env.DB.prepare(`SELECT * FROM circulars WHERE slug = ? AND status != 'draft'`).bind(slug).first<CircularRow>();
+  let row = await env.DB.prepare(`SELECT * FROM circulars WHERE slug = ? AND status != 'draft'`).bind(slug).first<CircularRow>();
+  if (!row && slug.endsWith('-')) {
+    row = await env.DB.prepare(`SELECT * FROM circulars WHERE slug = ? AND status != 'draft'`).bind(slug.replace(/-+$/, '')).first<CircularRow>();
+  }
   if (!row) return null;
 
   const today = bdTodayIso();
@@ -143,12 +147,20 @@ export async function serveCircularPage(env: { DB?: D1Like }, pathname: string):
 }
 
 export async function jobsSitemap(env: { DB?: D1Like }): Promise<Response> {
+  const today = bdTodayIso();
   const rows = env.DB
-    ? ((
-        await env.DB.prepare(`SELECT slug, updated_at FROM circulars WHERE status != 'draft' ORDER BY updated_at DESC LIMIT 2000`).all<
-          Pick<CircularRow, 'slug' | 'updated_at'>
-        >()
-      ).results ?? [])
+    ? (
+        (
+          await env.DB.prepare(
+            `SELECT slug, updated_at, status, deadline, overview, education, salary_text, location
+             FROM circulars
+             WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
+             ORDER BY updated_at DESC LIMIT 2000`,
+          )
+            .bind(today)
+            .all<Pick<CircularRow, 'slug' | 'updated_at' | 'status' | 'deadline' | 'overview' | 'education' | 'salary_text' | 'location'>>()
+        ).results ?? []
+      ).filter((r) => isIndexableCircular(r, today))
     : [];
   return new Response(jobsSitemapXml(rows), {
     headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800' },

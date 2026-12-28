@@ -60,7 +60,8 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li><Link className={LINK} href="/privacy">{t({ en: 'Privacy', bn: 'গোপনীয়তা' })}</Link></li>
             <li><Link className={LINK} href="/terms">{t({ en: 'Terms and refunds', bn: 'শর্তাবলি ও রিফান্ড' })}</Link></li>
-            <li><Link className={LINK} href="/order">{t({ en: 'Download your files again', bn: 'আবার ফাইল ডাউনলোড' })}</Link></li>
+            <li><Link className={LINK} href="/disclaimer">{t({ en: 'Disclaimer', bn: 'ডিসক্লেইমার' })}</Link></li>
+            <li><Link className={LINK} href="/order" rel="nofollow">{t({ en: 'Download your files again', bn: 'আবার ফাইল ডাউনলোড' })}</Link></li>
           </ul>
           <p>{t({ en: 'Pay with bKash, Nagad or Rocket', bn: 'বিকাশ, নগদ বা রকেটে পেমেন্ট' })}</p>
         </div>

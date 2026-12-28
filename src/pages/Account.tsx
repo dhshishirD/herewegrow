@@ -65,9 +65,7 @@ export function AccountPage() {
     return () => { live = false; };
   }, [userId]);
 
-  if (!ready) return <div className="wrap py-24 text-muted">…</div>;
-
-  if (!user) {
+  if (!ready || !user) {
     return (
       <div className="wrap max-w-lg py-16">
         <h1 className="text-3xl font-bold">{t({ en: 'Your account', bn: 'আপনার অ্যাকাউন্ট' })}</h1>
@@ -77,7 +75,9 @@ export function AccountPage() {
           </p>
         )}
         <p className="mt-3 text-muted">{t({ en: 'Log in with your mobile number to save CVs and see your orders.', bn: 'সিভি সেভ করতে ও অর্ডার দেখতে মোবাইল নম্বর দিয়ে লগইন করুন।' })}</p>
-        <button type="button" className="btn btn-primary mt-6" onClick={openLogin}>{t({ en: 'Log in', bn: 'লগইন করুন' })}</button>
+        <button type="button" className="btn btn-primary mt-6" disabled={!ready} onClick={openLogin}>
+          {ready ? t({ en: 'Log in', bn: 'লগইন করুন' }) : t({ en: 'Checking session…', bn: 'সেশন যাচাই হচ্ছে…' })}
+        </button>
       </div>
     );
   }

@@ -111,10 +111,11 @@ export function PartnerRoute({ path }: { path: string }) {
     if (ready) void load();
   }, [ready, load]);
 
-  if (!ready || me === undefined) return <div className="wrap py-24 text-muted">…</div>;
-  if (user && me?.applied && me.active && path !== '/partner/plans') {
+  if (!ready || !user) return <Landing me={null} reload={load} />;
+  if (me === undefined) return <div className="wrap py-24 text-muted">{'Opening your Partner Workspace…'}</div>;
+  if (me?.applied && me.active && path !== '/partner/plans') {
     return (
-      <Suspense fallback={<div className="wrap py-24 text-muted">…</div>}>
+      <Suspense fallback={<div className="wrap py-24 text-muted">{'Loading Partner Workspace…'}</div>}>
         <Workspace me={me} path={path} reload={load} />
       </Suspense>
     );

@@ -250,3 +250,46 @@ export const CONTACT_DETAILS = {
     },
   ],
 };
+
+export const DISCLAIMER_SECTIONS: PolicySection[] = [
+  {
+    h: { en: 'Independent career platform', bn: 'স্বাধীন ক্যারিয়ার প্ল্যাটফর্ম' },
+    p: [
+      {
+        en: 'HereWeGrow (operated by Career Solutions) is an independent CV, career guide, and job-preparation platform. We are not affiliated with, endorsed by, or acting on behalf of any government ministry, Teletalk, Bangladesh Bank, public or private bank, NGO, or private employer listed on this website.',
+        bn: 'HereWeGrow (Career Solutions পরিচালিত) একটি স্বাধীন সিভি, ক্যারিয়ার গাইড ও চাকরি প্রস্তুতি প্ল্যাটফর্ম। এই ওয়েবসাইটে উল্লেখিত কোনো সরকারি মন্ত্রণালয়, টেলিটক, বাংলাদেশ ব্যাংক, সরকারি বা বেসরকারি ব্যাংক, এনজিও বা নিয়োগকারী প্রতিষ্ঠানের সাথে আমাদের কোনো প্রাতিষ্ঠানিক সম্পর্ক বা অনুমোদন নেই।',
+      },
+    ],
+  },
+  {
+    h: { en: 'Job circulars, deadlines and official portals', bn: 'চাকরির বিজ্ঞপ্তি, শেষ তারিখ ও অফিসিয়াল পোর্টাল' },
+    p: [
+      {
+        en: 'Job circular summaries, deadlines, vacancies, and application steps are compiled from publicly available official portals for informational convenience. Always verify the latest circular PDF, eligibility rules, fee instructions, and deadline directly on the employer’s or government’s official website before applying.',
+        bn: 'চাকরির বিজ্ঞপ্তির সারসংক্ষেপ, শেষ তারিখ, পদসংখ্যা ও আবেদনের নিয়ম সরকারি বা প্রতিষ্ঠানের অফিসিয়াল পোর্টাল থেকে তথ্য সহায়তার জন্য সংকলিত হয়। আবেদন করার আগে সর্বদা মূল অফিসিয়াল ওয়েবসাইট থেকে বিজ্ঞপ্তির PDF, যোগ্যতা, আবেদন ফি ও শেষ তারিখ যাচাই করে নিন।',
+      },
+      {
+        en: 'HereWeGrow never charges money for job placement, interviews, or visa processing. Never send money to personal bKash/Nagad/Rocket numbers claiming to offer jobs.',
+        bn: 'HereWeGrow চাকরি, ইন্টারভিউ বা ভিসা দেওয়ার বিনিময়ে কখনোই টাকা নেয় না। চাকরি দেওয়ার কথা বলে কোনো ব্যক্তিগত বিকাশ, নগদ বা রকেট নম্বরে টাকা পাঠাবেন না।',
+      },
+    ],
+  },
+  {
+    h: { en: 'Salary guides, career advice and no job guarantee', bn: 'বেতন গাইড, ক্যারিয়ার পরামর্শ ও চাকরির নিশ্চয়তা' },
+    p: [
+      {
+        en: 'Salary figures, ATS scores, career roadmaps, and interview answers are educational estimates and reference guides, not official offers or guarantees. No CV template, writing service, or free tool guarantees shortlisting, an interview, or employment.',
+        bn: 'বেতন সংক্রান্ত তথ্য, ATS স্কোর, ক্যারিয়ার গাইড ও ইন্টারভিউ প্রশ্নোত্তর কেবল শিক্ষামূলক ও প্রস্তুতিমূলক ধারণা—কোনো অফিসিয়াল অফার বা নিশ্চয়তা নয়। কোনো সিভি টেমপ্লেট, রাইটিং সার্ভিস বা ফ্রি টুল শর্টলিস্ট, ইন্টারভিউ বা চাকরির নিশ্চয়তা দেয় না।',
+      },
+    ],
+  },
+  {
+    h: { en: 'External links and advertising', bn: 'বাইরের লিংক ও বিজ্ঞাপন' },
+    p: [
+      {
+        en: 'Some guides include links to official employer portals or third-party learning resources (including clearly disclosed affiliate links) and may display Google AdSense advertisements to keep our free tools accessible.',
+        bn: 'কিছু গাইডে অফিসিয়াল নিয়োগ পোর্টাল বা তৃতীয় পক্ষের শেখার রিসোর্সের লিংক (প্রযোজ্য ক্ষেত্রে অ্যাফিলিয়েট লিংকসহ) থাকতে পারে এবং ফ্রি টুলস চালু রাখতে Google AdSense বিজ্ঞাপন প্রদর্শিত হতে পারে।',
+      },
+    ],
+  },
+];

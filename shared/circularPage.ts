@@ -206,6 +206,27 @@ export const sectorLabel = (id: string) => JOB_ALERT_SECTORS.find((s) => s.id ==
 export const isCircularClosed = (c: Pick<CircularRow, 'status' | 'deadline'>, todayIso: string): boolean =>
   c.status === 'closed' || (Boolean(c.deadline) && c.deadline < todayIso);
 
+const PLACEHOLDER_VALUE_RE = /^(?:not stated(?: in circular)?|see(?: official)? circular|fresher\s*\/\s*experienced\s*\(see circular\)|n\/a|none|-)$/i;
+const NON_BD_LOCATION_RE = /\b(kenya|nairobi|nigeria|ethiopia|uganda|tanzania|india|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|somalia|afghanistan|ukraine|geneva|new york|rome|vienna)\b/i;
+
+/** Index only active, Bangladesh-relevant circulars that carry real circular details beyond placeholder defaults. */
+export function isIndexableCircular(
+  c: Pick<CircularRow, 'status' | 'deadline' | 'overview' | 'education' | 'salary_text' | 'location'>,
+  todayIso: string,
+): boolean {
+  if (isCircularClosed(c, todayIso)) return false;
+  const loc = (c.location ?? '').trim();
+  if (loc && NON_BD_LOCATION_RE.test(loc) && !/bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|rangpur|mymensingh/i.test(loc)) {
+    return false;
+  }
+  const hasOverview = (c.overview ?? '').trim().length >= 80;
+  const edu = (c.education ?? '').trim();
+  const hasEducation = Boolean(edu) && !PLACEHOLDER_VALUE_RE.test(edu);
+  const sal = (c.salary_text ?? '').trim();
+  const hasSalary = Boolean(sal) && !PLACEHOLDER_VALUE_RE.test(sal);
+  return hasOverview || hasEducation || hasSalary;
+}
+
 const CSS = `
 :root{--ink:#0b1a33;--muted:#51607a;--line:#e2e8f2;--mist:#f2f5fa;--blue:#1d5bd8;--navy:#0b1f3f;--teal:#0f766e;--teal-bg:#d5f5ee;--alert:#b3402a;--alert-bg:#fef2f2}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Hind Siliguri",sans-serif;color:var(--ink);background:#fbfcfe}
@@ -345,6 +366,7 @@ const SHELL_HEAD = `<header><div class="in"><a href="/">HereWeGrow</a><nav><a hr
 export function renderCircularPage(c: CircularRow, related: CircularSummary[], todayIso: string): string {
   const url = `${SITE}/jobs/${c.slug}`;
   const closed = isCircularClosed(c, todayIso);
+  const indexable = isIndexableCircular(c, todayIso);
   const sec = sectorLabel(c.sector);
   const skills = parseList(c.skills_json);
   const docs = parseList(c.documents_json);
@@ -497,7 +519,7 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="robots" content="${indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow'}" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${url}" />
@@ -541,15 +563,15 @@ ${overviewHtml}
 <tr><th>প্রতিষ্ঠান (Employer)</th><td>${esc(c.employer)}</td></tr>
 <tr><th>পদের নাম (Post)</th><td>${esc(c.title_en)} (${esc(c.title_bn)})</td></tr>
 <tr><th>সেক্টর (Sector)</th><td>${esc(sec.bn)} (${esc(sec.en)})</td></tr>
-<tr><th>পদসংখ্যা (Vacancies)</th><td>${esc(c.vacancies)}</td></tr>
-<tr><th>বেতন / গ্রেড (Salary)</th><td>${esc(c.salary_text)}</td></tr>
+${c.vacancies && !PLACEHOLDER_VALUE_RE.test(c.vacancies.trim()) ? `<tr><th>পদসংখ্যা (Vacancies)</th><td>${esc(c.vacancies)}</td></tr>` : ''}
+${c.salary_text && !PLACEHOLDER_VALUE_RE.test(c.salary_text.trim()) ? `<tr><th>বেতন / গ্রেড (Salary)</th><td>${esc(c.salary_text)}</td></tr>` : ''}
 <tr><th>শিক্ষাগত যোগ্যতা</th><td>${esc(c.education)}</td></tr>
-<tr><th>অভিজ্ঞতা</th><td>${esc(c.experience)}</td></tr>
-<tr><th>বয়সসীমা</th><td>${esc(c.age_cutoff)}</td></tr>
+${c.experience && !PLACEHOLDER_VALUE_RE.test(c.experience.trim()) ? `<tr><th>অভিজ্ঞতা</th><td>${esc(c.experience)}</td></tr>` : ''}
+${c.age_cutoff && !PLACEHOLDER_VALUE_RE.test(c.age_cutoff.trim()) ? `<tr><th>বয়সসীমা</th><td>${esc(c.age_cutoff)}</td></tr>` : ''}
 <tr><th>আবেদনের শেষ তারিখ</th><td><strong>${deadlineLabel}</strong></td></tr>
 <tr><th>অফিসিয়াল ওয়েবসাইট</th><td><a href="${esc(c.official_url)}" target="_blank" rel="nofollow noopener">${esc(c.official_url)}</a></td></tr>
 </table>
-${!c.salary_text || /not stated/i.test(c.salary_text) ? `<div class="card"><strong>বেতন ও ক্যারিয়ার ধারণা (Market Salary Context)</strong><p>এই সার্কুলারে অফিসিয়াল বেতন উল্লেখ করা হয়নি (Not stated in circular)। তবে বাংলাদেশে <strong>${esc(sec.bn)}</strong> খাতে পদমর্যাদা, অভিজ্ঞতা ও প্রতিষ্ঠানের নীতিমালা অনুযায়ী বেতন কাঠামো নির্ধারিত হয়। বাংলাদেশের শীর্ষ ব্যাংক ও কর্পোরেট প্রতিষ্ঠানের ভেরিফায়েড বেতন ধারণা দেখতে আমাদের <a href="/top-companies-salary-bangladesh">Top Companies Salary Guide (2026)</a> দেখুন।</p></div>` : ''}
+${!c.salary_text || /not stated/i.test(c.salary_text) ? `<div class="card"><strong>বেতন ও ক্যারিয়ার ধারণা (Market Salary Context)</strong><p>এই সার্কুলারে নির্দিষ্ট বেতন উল্লেখ করা হয়নি; প্রতিষ্ঠানের গ্রেড ও নীতিমালা অনুযায়ী বেতন নির্ধারিত হয়। বাংলাদেশের শীর্ষ ব্যাংক ও কর্পোরেট প্রতিষ্ঠানের ভেরিফায়েড বেতন ধারণা দেখতে আমাদের <a href="/top-companies-salary-bangladesh">Top Companies Salary Guide (2026)</a> দেখুন।</p></div>` : ''}
 
 <h2>আবেদন করার নিয়ম (Step-by-Step How to Apply)</h2>
 <ol>${applySteps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>

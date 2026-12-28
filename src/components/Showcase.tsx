@@ -12,7 +12,7 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(pre
 
 /** Counts from `from` to `to` after `delay` ms. */
 function useCount(to: number, from = 0, delay = 600, ms = 1400) {
-  const [n, setN] = useState(reduced() ? to : from);
+  const [n, setN] = useState(typeof window === 'undefined' || reduced() ? to : from);
   useEffect(() => {
     if (reduced()) return;
     let raf = 0;
@@ -43,7 +43,7 @@ const Bar = ({ w, className = '' }: { w: string; className?: string }) => <span 
 
 /* ── Scene 1: CV ─────────────────────────────────────────────────── */
 function CvScene() {
-  const score = useCount(96, 38, 900);
+  const score = useCount(96, 82, 900);
   return (
     <div className="grid h-full grid-cols-2 items-center gap-4 sm:gap-6">
       <div className="sc-in relative rounded-xl bg-white p-3 shadow-sm ring-1 ring-line sm:p-4" style={{ '--d': 0 } as CSSProperties}>

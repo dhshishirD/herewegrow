@@ -38,7 +38,7 @@ import { homeBody, homeFaqLd, homeServicesLd } from '../shared/homeHtml';
 import { LETTER_LINKS, LETTER_LINKS_HEADING } from '../shared/letterLinks';
 import { canonicalPathFor, isListed, isRetired, isVariant, redirectsFile, shouldIndex } from '../shared/templateTiers';
 import { EXPERT } from '../src/content/expert';
-import { ABOUT_PROCESS, CONTACT_DETAILS, POLICY_UPDATED, PRIVACY_SECTIONS, TERMS_SECTIONS, type PolicySection } from '../shared/trustPages';
+import { ABOUT_PROCESS, CONTACT_DETAILS, DISCLAIMER_SECTIONS, POLICY_UPDATED, PRIVACY_SECTIONS, TERMS_SECTIONS, type PolicySection } from '../shared/trustPages';
 
 /** Retired templates have no page (the Worker answers 301). Tiers and variants: see shared/templateTiers.ts. */
 const LISTED_TEMPLATES = TEMPLATES.filter((t) => isListed(t.id));
@@ -612,6 +612,17 @@ function pages(): Page[] {
           jsonLd: [
             { '@type': 'WebPage', name: 'Terms and Refunds | HereWeGrow', url: `${SITE}/terms`, publisher: { '@id': `${SITE}/#org` } },
             crumbs([['HereWeGrow', '/'], ['Terms and Refunds', '/terms']]),
+          ],
+          priority: 0.4,
+        },
+        {
+          path: '/disclaimer',
+          title: 'Disclaimer | দায়বদ্ধতা ও ডিসক্লেইমার | HereWeGrow',
+          description: 'Independent career platform disclaimer for job circulars, salary guides, free CV tools, and external links on HereWeGrow.',
+          body: policyBody('দায়বদ্ধতা ও ডিসক্লেইমার (Disclaimer)', DISCLAIMER_SECTIONS),
+          jsonLd: [
+            { '@type': 'WebPage', name: 'Disclaimer | HereWeGrow', url: `${SITE}/disclaimer`, publisher: { '@id': `${SITE}/#org` } },
+            crumbs([['HereWeGrow', '/'], ['Disclaimer', '/disclaimer']]),
           ],
           priority: 0.4,
         },

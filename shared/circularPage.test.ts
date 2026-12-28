@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isCircularClosed, jobsSitemapXml, renderCircularPage, type CircularRow } from './circularPage';
+import { isCircularClosed, isIndexableCircular, jobsSitemapXml, renderCircularPage, type CircularRow } from './circularPage';
 
 const sample = (over: Partial<CircularRow> = {}): CircularRow => ({
   id: 'c1',
@@ -56,10 +56,21 @@ describe('circularPage SEO & closed-job lifecycle', () => {
     const related = [{ slug: 'city-bank-mto', title_bn: 'সিটি ব্যাংক MTO', title_en: 'MTO', employer: 'City Bank', sector: 'bank-private', deadline: '2026-12-25', vacancies: '10', status: 'active' as const, updated_at: 1765584000000 }];
     const html = renderCircularPage(expired, related, '2026-12-14');
     expect(isCircularClosed(expired, '2026-12-14')).toBe(true);
+    expect(isIndexableCircular(expired, '2026-12-14')).toBe(false);
     expect(html).not.toContain('"@type":"JobPosting"');
+    expect(html).toContain('<meta name="robots" content="noindex, follow" />');
     expect(html).toContain('"@type":"Article"');
     expect(html).toContain('Closed (2026-12-01)');
     expect(html).toContain('/jobs/city-bank-mto');
+  });
+
+  it('marks unenriched thin stubs and non-BD circulars as non-indexable', () => {
+    const thin = sample({ overview: '', education: 'See official circular', salary_text: 'Not stated in circular' });
+    expect(isIndexableCircular(thin, '2026-12-14')).toBe(false);
+    expect(renderCircularPage(thin, [], '2026-12-14')).toContain('<meta name="robots" content="noindex, follow" />');
+
+    const kenya = sample({ location: 'Nairobi, Kenya' });
+    expect(isIndexableCircular(kenya, '2026-12-14')).toBe(false);
   });
 
   it('builds /sitemap-jobs.xml', () => {

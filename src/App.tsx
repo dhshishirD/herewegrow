@@ -33,7 +33,7 @@ import { AdminPromosPage } from './pages/AdminPromos';
 import { AdminTemplatesPage } from './pages/AdminTemplates';
 import { AdminBlogPage } from './pages/AdminBlog';
 import { capturePromoParam } from './lib/promo';
-import { NotFound, PrivacyPage, TermsPage } from './pages/Policies';
+import { DisclaimerPage, NotFound, PrivacyPage, TermsPage } from './pages/Policies';
 import { TemplateDetail, TemplatesPage } from './pages/Templates';
 
 const BuilderPage = lazy(() => import('./pages/Builder').then((m) => ({ default: m.BuilderPage })));
@@ -140,6 +140,7 @@ const ROUTES: Record<string, () => JSX.Element> = {
   '/contact': ContactPage,
   '/privacy': PrivacyPage,
   '/terms': TermsPage,
+  '/disclaimer': DisclaimerPage,
 };
 
 function Page() {

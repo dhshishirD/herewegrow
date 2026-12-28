@@ -24,8 +24,8 @@ const slugify = (s: string) =>
   s
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 72);
+    .slice(0, 72)
+    .replace(/^-+|-+$/g, '');
 
 async function upsertCircular(db: D1Like, body: Record<string, unknown>): Promise<{ id: string; slug: string; status: 'active' | 'closed' | 'draft' } | null> {
   const titleEn = clean(body.title_en);

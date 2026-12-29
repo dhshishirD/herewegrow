@@ -68,6 +68,7 @@ export function AdminCircularsPage() {
   const [batchProgress, setBatchProgress] = useState('');
   const [publishIfDeadline, setPublishIfDeadline] = useState(true);
   const [scanBusy, setScanBusy] = useState(false);
+  const [cleanBusy, setCleanBusy] = useState(false);
   const [scanStatus, setScanStatus] = useState('');
   const [scanResults, setScanResults] = useState<SourceScanResult[]>([]);
   const [scanTab, setScanTab] = useState<'missed' | 'found'>('missed');
@@ -228,6 +229,60 @@ export function AdminCircularsPage() {
       await load();
     } finally {
       setScanBusy(false);
+    }
+  };
+
+  const runCleanupAndEnrich = async () => {
+    setCleanBusy(true);
+    setScanStatus('Cleaning non-job/foreign rows & enriching Teletalk/BDJobs circulars...');
+    let offset = 0;
+    const limit = 15;
+    let totalEnriched = 0;
+    let totalDeleted = 0;
+    let totalDrafted = 0;
+    let totalClosed = 0;
+    let scanned = 0;
+    try {
+      for (let round = 0; round < 12; round++) {
+        const res = await fetch('/api/admin/circulars/cleanup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dryRun: false, enrich: true, offset, limit }),
+        });
+        const data = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          scanned?: number;
+          enrichCandidatesTotal?: number;
+          enrichedCount?: number;
+          actions?: { action: 'delete' | 'draft' | 'close' }[];
+          error?: string;
+        } | null;
+        if (!res.ok || !data?.ok) {
+          setScanStatus(`Cleanup stopped: ${data?.error ?? `HTTP ${res.status}`}`);
+          break;
+        }
+        scanned = data.scanned ?? scanned;
+        const enrichedThisRound = data.enrichedCount ?? 0;
+        totalEnriched += enrichedThisRound;
+        for (const a of data.actions ?? []) {
+          if (a.action === 'delete') totalDeleted++;
+          else if (a.action === 'draft') totalDrafted++;
+          else totalClosed++;
+        }
+        const totalCandidates = data.enrichCandidatesTotal ?? 0;
+        const step = Math.max(0, limit - enrichedThisRound);
+        offset += step;
+        setScanStatus(
+          `Cleanup progress: ${totalEnriched} enriched (${offset}/${totalCandidates} left), ${totalDeleted} deleted, ${totalDrafted} drafted, ${totalClosed} closed`,
+        );
+        if (offset >= totalCandidates || (totalCandidates > 0 && step === 0 && enrichedThisRound === 0)) break;
+      }
+      setScanStatus(
+        `Cleanup complete (scanned ${scanned}): ${totalEnriched} enriched, ${totalDeleted} deleted, ${totalDrafted} drafted, ${totalClosed} closed.`,
+      );
+      await load();
+    } finally {
+      setCleanBusy(false);
     }
   };
 
@@ -652,7 +707,15 @@ export function AdminCircularsPage() {
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                disabled={scanBusy}
+                disabled={scanBusy || cleanBusy}
+                onClick={() => void runCleanupAndEnrich()}
+                className="btn btn-quiet min-h-[34px] !px-3 !py-1 text-xs"
+              >
+                {cleanBusy ? 'Cleaning & Enriching...' : 'Clean & Enrich Circulars'}
+              </button>
+              <button
+                type="button"
+                disabled={scanBusy || cleanBusy}
                 onClick={() => void runLiveScan()}
                 className="btn btn-primary min-h-[34px] !px-3 !py-1 text-xs"
               >

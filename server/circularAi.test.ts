@@ -119,7 +119,7 @@ describe('circularAi structured Teletalk & Bdjobs extractors', () => {
 
   it('extracts structured deadline, education, experience, and location from BRAC job-posts API', async () => {
     const mockFetch: typeof fetch = async (input) => {
-      expect(String(input)).toBe('https://er-api.brac.net/api/v1/job/public/job-posts/3261/');
+      expect(String(input)).toBe('https://er-api.brac.net/api/v1/job/public/job-posts/3261');
       return new Response(
         JSON.stringify({
           id: 3261,

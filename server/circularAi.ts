@@ -204,7 +204,7 @@ export async function fetchStructuredLeadFacts(
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 8000);
       try {
-        const res = await fetchFn(`https://er-api.brac.net/api/v1/job/public/job-posts/${jobId}/`, {
+        const res = await fetchFn(`https://er-api.brac.net/api/v1/job/public/job-posts/${jobId}`, {
           signal: ctrl.signal,
           headers: { Accept: 'application/json' },
         });
@@ -217,7 +217,8 @@ export async function fetchStructuredLeadFacts(
         const experience = typeof d.experience_details === 'string' ? htmlToPlainText(d.experience_details).slice(0, 200) : '';
         const salaryRaw = typeof d.salary_range === 'string' ? htmlToPlainText(d.salary_range).trim() : '';
         const salaryText = salaryRaw && !/negotiable|as per brac|not stated/i.test(salaryRaw) ? salaryRaw : '';
-        const locRaw = typeof d.job_location_details === 'string' ? htmlToPlainText(d.job_location_details).trim() : '';
+        const rawLoc = typeof d.job_location_details === 'string' ? htmlToPlainText(d.job_location_details).trim() : '';
+        const locRaw = /^head\s+office\b/i.test(rawLoc) ? 'Dhaka' : rawLoc;
         const purpose = typeof d.job_purpose === 'string' ? htmlToPlainText(d.job_purpose) : '';
         const resp = typeof d.key_responsibilities === 'string' ? htmlToPlainText(d.key_responsibilities) : '';
         const benefits = typeof d.other_benefits === 'string' ? htmlToPlainText(d.other_benefits) : '';

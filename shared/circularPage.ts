@@ -371,7 +371,7 @@ function bdAddressFromLocation(loc: string) {
     [/feni/i, 'Feni', 'Chattogram Division', '3900'],
     [/noakhali/i, 'Noakhali', 'Chattogram Division', '3800'],
     [/brahmanbaria/i, 'Brahmanbaria', 'Chattogram Division', '3400'],
-    [/chandpur/i, 'Chandpur', 'Chattogram Division', '3600'],
+    [/chandpur|matlab/i, 'Chandpur', 'Chattogram Division', '3600'],
     [/rajshahi/i, 'Rajshahi', 'Rajshahi Division', '6000'],
     [/bogura|bogra/i, 'Bogura', 'Rajshahi Division', '5800'],
     [/joypurhat/i, 'Joypurhat', 'Rajshahi Division', '5900'],
@@ -412,7 +412,7 @@ function bdAddressFromLocation(loc: string) {
     }
   }
   const zipMatch = /\b(\d{4})\b/.exec(raw);
-  const dhakaSubArea = /mohakhali|gulshan|banani|mirpur|motijheel|uttara|dhanmondi|badda|baridhara|farmgate|karwan\s*bazar/i.test(low);
+  const dhakaSubArea = /mohakhali|gulshan|banani|mirpur|motijheel|uttara|dhanmondi|badda|baridhara|farmgate|karwan\s*bazar|head\s*office/i.test(low);
   return {
     '@type': 'PostalAddress',
     streetAddress: raw.slice(0, 120),

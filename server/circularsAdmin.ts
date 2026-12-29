@@ -370,7 +370,7 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
     const enrichCandidates = shouldEnrich
       ? rows.filter(
           (r) =>
-            /(?:alljobs\.teletalk\.com\.bd|bdjobs\.com\/h\/details)/i.test(r.official_url) &&
+            /(?:alljobs\.teletalk\.com\.bd|bdjobs\.com\/h\/details|careers\.brac\.net\/jobs\/\d+)/i.test(r.official_url) &&
             (!r.deadline ||
               /^teletalk\s+alljobs\s+portal$/i.test(r.employer.trim()) ||
               /Not stated in circular|See official circular/i.test(r.education)),

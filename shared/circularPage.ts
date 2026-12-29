@@ -208,7 +208,9 @@ export const isCircularClosed = (c: Pick<CircularRow, 'status' | 'deadline'>, to
 
 const PLACEHOLDER_VALUE_RE = /^(?:not stated(?: in circular)?|see(?: official)? circular|fresher\s*\/\s*experienced\s*\(see circular\)|n\/a|none|-)$/i;
 const NON_BD_LOCATION_RE =
-  /\b(kenya|nairobi|nigeria|ethiopia|addis ababa|uganda|tanzania|india|new delhi|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|aden|somalia|afghanistan|ukraine|kyiv|geneva|switzerland|new york|rome|vienna|tokyo|japan|lao(?:\s+people's|\s+nationals)?|vientiane|viet\s*nam|vietnamese\s+nationals|ha noi|hanoi|port moresby|pap\.?\s*new\s*guinea|tunis|tunisia|brussels|belgium|phnom penh|cambodia|n'?djamena|chad|guinea-bissau|conakry|bangkok|thailand|dubai|abu dhabi|uae|myanmar|yangon|iraq|baghdad|syria|gaza|palestine)\b/i;
+  /\b(kenya|nairobi|nigeria|ethiopia|addis ababa|uganda|tanzania|india|new delhi|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|aden|somalia|afghanistan|ukraine|kyiv|geneva|switzerland|new york|rome|vienna|tokyo|japan|lao(?:\s+people's|\s+nationals)?|vientiane|viet\s*nam|vietnamese\s+nationals|ha noi|hanoi|port moresby|pap\.?\s*new\s*guinea|tunis|tunisia|brussels|belgium|phnom penh|cambodia|n'?djamena|chad|guinea-bissau|conakry|bangkok|thailand|dubai|abu dhabi|uae|myanmar|yangon|iraq|baghdad|syria|gaza|palestine|brazil|colombia|peru|bolivia|ecuador|venezuela|honduras|haiti|guatemala|mexico|panama|morocco|egypt|jordan|lebanon|turkey|turkiye|madagascar|mali|niger|burkina faso|malawi|zambia|zimbabwe|mozambique|angola|congo|drc|cameroon|senegal|ghana|liberia|sierra leone|rwanda|burundi|south sudan|latin[- ]america)\b/i;
+const GENERIC_LISTING_URL_RE =
+  /^https?:\/\/(?:www\.)?(?:airastra\.com\/career|ollyo\.com\/careers\/roles|careers\.pathao\.com\/blog\/jobs\/[a-z-]+-department)\/?$/i;
 const BD_CITY_RE =
   /\b(bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|barisal|rangpur|mymensingh|cox'?s?\s*bazaa?r|gazipur|narayanganj)\b/i;
 const ANON_OR_PORTAL_EMPLOYER_RE =
@@ -230,18 +232,22 @@ export function cleanJobTitleForSchema(raw: string): string {
     .trim();
 }
 
-/** Allows only non-closed, named-employer, Bangladesh-relevant circulars (excludes UI chrome and foreign postings). */
+/** Allows only non-closed, named-employer, Bangladesh-relevant circulars (excludes UI chrome, category listings, and foreign postings). */
 export function isPublicCircularAllowed(
-  c: Pick<CircularRow, 'status' | 'deadline' | 'location'> & Partial<Pick<CircularRow, 'title_en' | 'employer'>>,
+  c: Pick<CircularRow, 'status' | 'deadline' | 'location'> &
+    Partial<Pick<CircularRow, 'title_en' | 'employer' | 'official_url' | 'apply_url'>>,
   todayIso: string,
 ): boolean {
   if (isCircularClosed(c, todayIso)) return false;
   const employer = (c.employer ?? '').trim();
   const titleEn = (c.title_en ?? '').trim();
+  const offUrl = (c.official_url ?? '').trim();
+  const appUrl = (c.apply_url ?? '').trim();
   if (employer && ANON_OR_PORTAL_EMPLOYER_RE.test(employer)) return false;
   if (titleEn && NON_JOB_CHROME_TITLE_RE.test(titleEn)) return false;
+  if (GENERIC_LISTING_URL_RE.test(offUrl) || GENERIC_LISTING_URL_RE.test(appUrl)) return false;
   const loc = (c.location ?? '').trim();
-  const geoHay = `${loc} ${titleEn}`.trim();
+  const geoHay = `${loc} ${titleEn} ${offUrl.replace(/[-/_]+/g, ' ')}`.trim();
   if (geoHay && NON_BD_LOCATION_RE.test(geoHay) && !BD_CITY_RE.test(titleEn || loc)) {
     return false;
   }
@@ -251,7 +257,7 @@ export function isPublicCircularAllowed(
 /** Index only active, Bangladesh-relevant circulars from named employers that carry real circular details beyond fallback stubs. */
 export function isIndexableCircular(
   c: Pick<CircularRow, 'status' | 'deadline' | 'overview' | 'education' | 'salary_text' | 'location'> &
-    Partial<Pick<CircularRow, 'title_en' | 'employer' | 'updated_at'>>,
+    Partial<Pick<CircularRow, 'title_en' | 'employer' | 'official_url' | 'apply_url' | 'updated_at'>>,
   todayIso: string,
 ): boolean {
   if (!isPublicCircularAllowed(c, todayIso)) return false;
@@ -845,6 +851,14 @@ export function renderJobsIndex(
       if (!a.deadline) return 1;
       if (!b.deadline) return -1;
       return a.deadline.localeCompare(b.deadline) || b.updated_at - a.updated_at;
+    });
+  } else {
+    // Prioritize verified dated circulars ahead of undated ongoing notices while keeping newest-first within each group.
+    filteredActive.sort((a, b) => {
+      const aDated = Boolean(a.deadline);
+      const bDated = Boolean(b.deadline);
+      if (aDated !== bDated) return aDated ? -1 : 1;
+      return b.updated_at - a.updated_at;
     });
   }
 

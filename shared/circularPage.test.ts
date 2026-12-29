@@ -81,6 +81,19 @@ describe('circularPage SEO & closed-job lifecycle', () => {
 
     const chrome = sample({ title_en: 'Show Less' });
     expect(isIndexableCircular(chrome, '2026-12-14')).toBe(false);
+
+    const brazilUrl = sample({
+      title_en: 'Individual Consultancy Services (LTA)',
+      official_url: 'https://jobs.unicef.org/jobs/lta-in-brazil-monitoring',
+      location: 'Bangladesh',
+    });
+    expect(isIndexableCircular(brazilUrl, '2026-12-14')).toBe(false);
+
+    const genericAirAstra = sample({
+      official_url: 'https://airastra.com/career',
+      apply_url: 'https://airastra.com/career',
+    });
+    expect(isIndexableCircular(genericAirAstra, '2026-12-14')).toBe(false);
   });
 
   it('cleans polluted titles, uses accurate district/postal codes, and adds identifier + directApply + HTML description', () => {

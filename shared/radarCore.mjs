@@ -28,7 +28,10 @@ const GENERIC_NAV_WORDS = new Set([
 ]);
 
 const FOREIGN_JOB_RE =
-  /\b(kenya|nairobi|nigeria|ethiopia|addis ababa|uganda|tanzania|india|new delhi|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|aden|somalia|afghanistan|ukraine|kyiv|geneva|switzerland|new york|rome|vienna|tokyo|japan|lao(?:\s+people's|\s+nationals)?|vientiane|viet\s*nam|vietnamese\s+nationals|ha noi|hanoi|port moresby|pap\.?\s*new\s*guinea|tunis|tunisia|brussels|belgium|phnom penh|cambodia|n'?djamena|chad|guinea-bissau|conakry|bangkok|thailand|dubai|abu dhabi|uae|myanmar|yangon|iraq|baghdad|syria|gaza|palestine|consultant\.e)\b/i;
+  /\b(kenya|nairobi|nigeria|ethiopia|addis ababa|uganda|tanzania|india|new delhi|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|aden|somalia|afghanistan|ukraine|kyiv|geneva|switzerland|new york|rome|vienna|tokyo|japan|lao(?:\s+people's|\s+nationals)?|vientiane|viet\s*nam|vietnamese\s+nationals|ha noi|hanoi|port moresby|pap\.?\s*new\s*guinea|tunis|tunisia|brussels|belgium|phnom penh|cambodia|n'?djamena|chad|guinea-bissau|conakry|bangkok|thailand|dubai|abu dhabi|uae|myanmar|yangon|iraq|baghdad|syria|gaza|palestine|brazil|colombia|peru|bolivia|ecuador|venezuela|honduras|haiti|guatemala|mexico|panama|morocco|egypt|jordan|lebanon|turkey|turkiye|madagascar|mali|niger|burkina faso|malawi|zambia|zimbabwe|mozambique|angola|congo|drc|cameroon|senegal|ghana|liberia|sierra leone|rwanda|burundi|south sudan|latin america|consultant\.e)\b/i;
+
+const GENERIC_CAREER_URL_RE =
+  /^https?:\/\/(?:www\.)?(?:airastra\.com\/career|ollyo\.com\/careers\/roles|careers\.pathao\.com\/blog\/jobs\/[a-z-]+-department)\/?$/i;
 
 const BD_LOCATION_HINT_RE =
   /\b(bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|barisal|rangpur|mymensingh|cox'?s?\s*bazaa?r)\b/i;
@@ -38,6 +41,8 @@ export function isGenericOrNonJobLead(title, url = '') {
   if (!cleanTitle || cleanTitle.length < 8) return true;
   if (/[{};]/.test(cleanTitle) || cleanTitle.startsWith('.')) return true;
   if (/^https?:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url)) return true;
+  if (GENERIC_CAREER_URL_RE.test(url.trim())) return true;
+  if (FOREIGN_JOB_RE.test(url) && !BD_LOCATION_HINT_RE.test(`${cleanTitle} ${url}`)) return true;
   const norm = cleanTitle
     .normalize('NFC')
     .toLowerCase()

@@ -6,7 +6,7 @@ import { VALID_ALERT_SECTORS } from '../shared/jobAlerts';
 import { requireAdmin } from './admin';
 import type { AuthEnv } from './auth';
 import type { D1Like } from './cf';
-import { generateCircularDraft, isGenericOrNonJobLead, type AiBinding } from './circularAi';
+import { fetchStructuredLeadFacts, generateCircularDraft, isGenericOrNonJobLead, sanitizeJobTitle, type AiBinding } from './circularAi';
 import { bdTodayIso } from './circulars';
 import { dispatchCircularAlerts, type DispatchEnv } from './jobDispatch';
 import { submitIndexNow } from './indexNow';
@@ -350,17 +350,103 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
     return json({ ok: true });
   }
 
-  // Audits active circulars: unpublishes UI-chrome garbage, demotes foreign/anonymous/non-indexable items to draft, and closes stale >45d undated items.
+  // Audits active circulars, enriches missing Teletalk/BDJobs facts in bounded batches, deletes UI chrome/category listings, demotes foreign/anonymous stubs, and closes expired/stale undated rows.
   if (pathname === '/api/admin/circulars/cleanup' && request.method === 'POST') {
-    const body = (await request.json().catch(() => ({}))) as { dryRun?: boolean } | null;
+    const body = (await request.json().catch(() => ({}))) as {
+      dryRun?: boolean;
+      enrich?: boolean;
+      offset?: number;
+      limit?: number;
+    } | null;
     const dryRun = Boolean(body?.dryRun);
+    const shouldEnrich = body?.enrich !== false;
+    const offset = typeof body?.offset === 'number' && Number.isFinite(body.offset) ? Math.max(0, Math.floor(body.offset)) : 0;
+    const limit = typeof body?.limit === 'number' && Number.isFinite(body.limit) ? Math.max(1, Math.min(20, Math.floor(body.limit))) : 15;
     const today = bdTodayIso();
     const staleCutoff = Date.now() - 45 * 86_400_000;
     const rows =
       (await env.DB.prepare(`SELECT * FROM circulars WHERE status = 'active' LIMIT 2000`).all<CircularRow>()).results ?? [];
+
+    const enrichCandidates = shouldEnrich
+      ? rows.filter(
+          (r) =>
+            /(?:alljobs\.teletalk\.com\.bd|bdjobs\.com\/h\/details)/i.test(r.official_url) &&
+            (!r.deadline ||
+              /^teletalk\s+alljobs\s+portal$/i.test(r.employer.trim()) ||
+              /Not stated in circular|See official circular/i.test(r.education)),
+        )
+      : [];
+    const enrichSlice = enrichCandidates.slice(offset, offset + limit);
+    const enrichedUpdates: { id: string; slug: string; employer: string; deadline: string; status: 'active' | 'closed'; changes: string[] }[] = [];
+
+    if (!dryRun && enrichSlice.length) {
+      const now = Date.now();
+      for (const r of enrichSlice) {
+        const facts = await fetchStructuredLeadFacts({
+          link_url: r.official_url,
+          link_title: r.title_en,
+          source_name: r.employer,
+          sector: r.sector,
+        });
+        if (!facts) continue;
+        const nextEmployer = facts.employer && !/^teletalk\s+alljobs\s+portal$/i.test(facts.employer) ? facts.employer : r.employer;
+        const nextTitleEn = sanitizeJobTitle(facts.title_en || r.title_en) || r.title_en;
+        const nextTitleBn = facts.title_bn || r.title_bn;
+        const nextDeadline = facts.deadline || r.deadline;
+        const nextVacancies = facts.vacancies || r.vacancies;
+        const nextSalary = facts.salary_text || r.salary_text;
+        const nextEducation = facts.education || r.education;
+        const nextExperience = facts.experience || r.experience;
+        const nextAge = facts.age_cutoff || r.age_cutoff;
+        const nextApply = facts.apply_url || r.apply_url;
+        const nextStatus: 'active' | 'closed' = nextDeadline && nextDeadline < today ? 'closed' : 'active';
+        const changes: string[] = [];
+        if (nextEmployer !== r.employer) changes.push('employer');
+        if (nextDeadline !== r.deadline) changes.push('deadline');
+        if (nextVacancies !== r.vacancies) changes.push('vacancies');
+        if (nextSalary !== r.salary_text) changes.push('salary');
+        if (nextEducation !== r.education) changes.push('education');
+        if (nextApply !== r.apply_url) changes.push('apply_url');
+        if (nextStatus !== r.status) changes.push('closed');
+        if (changes.length) {
+          await env.DB.prepare(
+            `UPDATE circulars SET employer = ?, title_en = ?, title_bn = ?, deadline = ?, vacancies = ?, salary_text = ?, education = ?, experience = ?, age_cutoff = ?, apply_url = ?, logo_url = ?, status = ?, closed_at = CASE WHEN ? = 'closed' THEN COALESCE(closed_at, ?) ELSE closed_at END, updated_at = ? WHERE id = ?`,
+          )
+            .bind(
+              nextEmployer,
+              nextTitleEn,
+              nextTitleBn,
+              nextDeadline,
+              nextVacancies,
+              nextSalary,
+              nextEducation,
+              nextExperience,
+              nextAge,
+              nextApply,
+              resolveEmployerLogo(r.logo_url, r.official_url, nextEmployer),
+              nextStatus,
+              nextStatus,
+              now,
+              now,
+              r.id,
+            )
+            .run();
+          r.employer = nextEmployer;
+          r.title_en = nextTitleEn;
+          r.deadline = nextDeadline;
+          r.education = nextEducation;
+          r.salary_text = nextSalary;
+          r.apply_url = nextApply;
+          r.status = nextStatus;
+          enrichedUpdates.push({ id: r.id, slug: r.slug, employer: nextEmployer, deadline: nextDeadline, status: nextStatus, changes });
+        }
+      }
+    }
+
     const actions: { id: string; slug: string; action: 'delete' | 'draft' | 'close' }[] = [];
     for (const r of rows) {
-      if (isGenericOrNonJobLead(r.title_en, r.official_url)) {
+      if (r.status === 'closed') continue;
+      if (isGenericOrNonJobLead(r.title_en, r.official_url) || isGenericOrNonJobLead(r.title_en, r.apply_url)) {
         actions.push({ id: r.id, slug: r.slug, action: 'delete' });
       } else if (!isIndexableCircular(r, today)) {
         actions.push({ id: r.id, slug: r.slug, action: 'draft' });
@@ -381,7 +467,17 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
         await env.DB.batch(stmts.slice(i, i + 50));
       }
     }
-    return json({ ok: true, dryRun, scanned: rows.length, affected: actions.length, actions });
+    return json({
+      ok: true,
+      dryRun,
+      scanned: rows.length,
+      enrichCandidatesTotal: enrichCandidates.length,
+      enrichOffset: offset,
+      enrichedCount: enrichedUpdates.length,
+      enrichedUpdates,
+      affected: actions.length,
+      actions,
+    });
   }
 
   if (pathname === '/api/admin/circulars/radar-scan' && request.method === 'POST') {

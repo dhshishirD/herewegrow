@@ -67,17 +67,19 @@ export function htmlToPlainText(html: string): string {
     .trim();
 }
 
-interface StructuredLeadFacts {
+export interface StructuredLeadFacts {
   text: string;
   employer?: string;
   title_en?: string;
   title_bn?: string;
   vacancies?: string;
   salary_text?: string;
+  education?: string;
   experience?: string;
   age_cutoff?: string;
   deadline?: string;
   location?: string;
+  apply_url?: string;
 }
 
 export async function fetchStructuredLeadFacts(
@@ -131,6 +133,7 @@ export async function fetchStructuredLeadFacts(
           age_cutoff: ageCutoff || undefined,
           deadline: deadline || undefined,
           location: 'Bangladesh',
+          apply_url: /^https?:\/\//i.test(applySite) ? applySite : undefined,
         };
       } finally {
         clearTimeout(timer);
@@ -177,12 +180,14 @@ export async function fetchStructuredLeadFacts(
           location ? `Location: ${location}` : '',
           desc ? `Details:\n${desc}` : '',
         ].filter(Boolean);
+        const rawEdu = typeof item.eduRec === 'string' ? htmlToPlainText(item.eduRec).slice(0, 260) : '';
         return {
           text: lines.join('\n').slice(0, 12000),
           employer: employer || undefined,
           title_en: titleEn || undefined,
           vacancies: vacancies || undefined,
           salary_text: salary || undefined,
+          education: rawEdu || undefined,
           experience: experience || undefined,
           deadline: deadline || undefined,
           location: location || undefined,
@@ -257,7 +262,7 @@ const strArr = (v: unknown, fallback: string[]) =>
 const ANONYMOUS_EMPLOYER_RE =
   /^(?:a\s+(?:well[\s-]?)?reputed\b|a\s+leading\b|confidential\b|bdjobs\s*[—-]|teletalk\s+alljobs\s+portal$)/i;
 const FOREIGN_DRAFT_RE =
-  /\b(kenya|nairobi|nigeria|ethiopia|addis ababa|uganda|tanzania|india|new delhi|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|aden|somalia|afghanistan|ukraine|kyiv|geneva|switzerland|new york|rome|vienna|tokyo|japan|lao(?:\s+people's|\s+nationals)?|vientiane|viet\s*nam|vietnamese\s+nationals|ha noi|hanoi|port moresby|pap\.?\s*new\s*guinea|tunis|tunisia|brussels|belgium|phnom penh|cambodia|n'?djamena|chad|guinea-bissau|conakry|bangkok|thailand|dubai|abu dhabi|uae|myanmar|yangon|iraq|baghdad|syria|gaza|palestine)\b/i;
+  /\b(kenya|nairobi|nigeria|ethiopia|addis ababa|uganda|tanzania|india|new delhi|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|aden|somalia|afghanistan|ukraine|kyiv|geneva|switzerland|new york|rome|vienna|tokyo|japan|lao(?:\s+people's|\s+nationals)?|vientiane|viet\s*nam|vietnamese\s+nationals|ha noi|hanoi|port moresby|pap\.?\s*new\s*guinea|tunis|tunisia|brussels|belgium|phnom penh|cambodia|n'?djamena|chad|guinea-bissau|conakry|bangkok|thailand|dubai|abu dhabi|uae|myanmar|yangon|iraq|baghdad|syria|gaza|palestine|brazil|colombia|peru|bolivia|ecuador|venezuela|honduras|haiti|guatemala|mexico|panama|morocco|egypt|jordan|lebanon|turkey|turkiye|madagascar|mali|niger|burkina faso|malawi|zambia|zimbabwe|mozambique|angola|congo|drc|cameroon|senegal|ghana|liberia|sierra leone|rwanda|burundi|south sudan|latin[- ]america)\b/i;
 const BD_DRAFT_RE =
   /\b(bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|barisal|rangpur|mymensingh|cox'?s?\s*bazaa?r)\b/i;
 
@@ -361,7 +366,7 @@ export async function generateCircularDraft(
     title_bn: structured?.title_bn || `${effectiveEmployer} নিয়োগ বিজ্ঞপ্তি — ${cleanTitleEn}`,
     vacancies: structured?.vacancies || 'Not stated in circular',
     salary_text: structured?.salary_text || 'Not stated in circular',
-    education: 'See official circular',
+    education: structured?.education || 'See official circular',
     experience: structured?.experience || 'See official circular',
     age_cutoff: structured?.age_cutoff || 'Not stated in circular',
     deadline: structured?.deadline || '',

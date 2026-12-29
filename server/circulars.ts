@@ -32,7 +32,7 @@ export async function handleLatestJobsApi(env: { DB?: D1Like }, request?: Reques
   const rows =
     (
       await env.DB.prepare(
-        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url
+        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url, apply_url
          FROM circulars
          WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
          ORDER BY updated_at DESC LIMIT ?`,
@@ -63,7 +63,7 @@ export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request, ca
   const rawActive =
     (
       await env.DB.prepare(
-        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url
+        `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url, apply_url
          FROM circulars
          WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
          ORDER BY updated_at DESC LIMIT 1000`,
@@ -107,7 +107,7 @@ export async function serveCircularPage(env: { DB?: D1Like }, pathname: string, 
     const allNonDraft =
       (
         await env.DB.prepare(
-          `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, status, updated_at, logo_url, official_url
+          `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, status, updated_at, logo_url, official_url, apply_url
            FROM circulars WHERE status != 'draft' ORDER BY updated_at DESC LIMIT 1000`,
         ).all<CircularSummary>()
       ).results ?? [];
@@ -167,7 +167,7 @@ export async function jobsSitemap(env: { DB?: D1Like }): Promise<Response> {
     ? (
         (
           await env.DB.prepare(
-            `SELECT slug, updated_at, status, deadline, overview, education, salary_text, location, employer, title_en, official_url
+            `SELECT slug, updated_at, status, deadline, overview, education, salary_text, location, employer, title_en, official_url, apply_url
              FROM circulars
              WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
              ORDER BY updated_at DESC LIMIT 2000`,
@@ -176,7 +176,18 @@ export async function jobsSitemap(env: { DB?: D1Like }): Promise<Response> {
             .all<
               Pick<
                 CircularRow,
-                'slug' | 'updated_at' | 'status' | 'deadline' | 'overview' | 'education' | 'salary_text' | 'location' | 'employer' | 'title_en' | 'official_url'
+                | 'slug'
+                | 'updated_at'
+                | 'status'
+                | 'deadline'
+                | 'overview'
+                | 'education'
+                | 'salary_text'
+                | 'location'
+                | 'employer'
+                | 'title_en'
+                | 'official_url'
+                | 'apply_url'
               >
             >()
         ).results ?? []

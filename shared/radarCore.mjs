@@ -11,10 +11,10 @@ export const JOB_HINT_RE =
   /\b(job|jobs|career|careers|recruit|recruitment|vacancy|vacancies|hiring|apply|officer|engineer|manager|assistant|trainee|intern|nurse|doctor|pharmacist|instructor|teacher|circular)\b|নিয়োগ|নিয়োগ|চাকরি|সার্কুলার|পদ/i;
 
 const GENERIC_NAV_WORDS = new Set([
-  'a', 'an', 'the', 'and', 'or', 'of', 'for', 'to', 'in', 'on', 'at', 'by', 'with',
+  'a', 'an', 'the', 'and', 'or', 'of', 'for', 'to', 'in', 'on', 'at', 'by', 'with', 's',
   'career', 'careers', 'circular', 'circulars', 'circuler', 'notice', 'notices', 'recruitment', 'recruitments',
   'vacancy', 'vacancies', 'job', 'jobs', 'apply', 'now', 'here', 'how', 'view', 'details',
-  'more', 'read', 'learn', 'see', 'show', 'current', 'available', 'opening', 'openings',
+  'more', 'read', 'learn', 'see', 'show', 'less', 'current', 'available', 'opening', 'openings',
   'opportunities', 'opportunity', 'archived', 'archive', 'office', 'order', 'posting', 'other',
   'all', 'find', 'search', 'explore', 'portal', 'external', 'internal', 'online', 'download',
   'pdf', 'ongoing', 'browse', 'home', 'page', 'login', 'admin', 'register', 'registration', 'new',
@@ -23,20 +23,33 @@ const GENERIC_NAV_WORDS = new Set([
   'use', 'legal', 'tender', 'un', 'plan', 'your', 'profile', 'trends', 'skill', 'skills',
   'employment', 'reporting', 'appointment', 'guidance', 'application', 'erecruitment', 'status',
   'result', 'results', 'admit', 'card', 'applicants', 'copy', 'recover', 'reg', 'no', 'growth',
-  'special', 'bank', 'sales',
+  'special', 'bank', 'sales', 'rss', 'feed', 'powered', 'trakstar', 'hire',
   'সার্কুলার', 'বিজ্ঞপ্তি', 'নিয়োগ', 'নিয়োগের', 'বিধি', 'সংক্রান্ত', 'সচরাচর', 'জিজ্ঞাসা', 'বিস্তারিত', 'আবেদন', 'করুন', 'দেখুন', 'অন্যান্য', 'এসিআর', 'নোটিশ', 'বোর্ড',
 ]);
+
+const FOREIGN_JOB_RE =
+  /\b(kenya|nairobi|nigeria|ethiopia|addis ababa|uganda|tanzania|india|new delhi|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|aden|somalia|afghanistan|ukraine|kyiv|geneva|switzerland|new york|rome|vienna|tokyo|japan|lao(?:\s+people's|\s+nationals)?|vientiane|viet\s*nam|vietnamese\s+nationals|ha noi|hanoi|port moresby|pap\.?\s*new\s*guinea|tunis|tunisia|brussels|belgium|phnom penh|cambodia|n'?djamena|chad|guinea-bissau|conakry|bangkok|thailand|dubai|abu dhabi|uae|myanmar|yangon|iraq|baghdad|syria|gaza|palestine|consultant\.e)\b/i;
+
+const BD_LOCATION_HINT_RE =
+  /\b(bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|barisal|rangpur|mymensingh|cox'?s?\s*bazaa?r)\b/i;
 
 export function isGenericOrNonJobLead(title, url = '') {
   const cleanTitle = title.replace(/&amp;/gi, '&').replace(/&#0*38;/g, '&').trim();
   if (!cleanTitle || cleanTitle.length < 8) return true;
   if (/[{};]/.test(cleanTitle) || cleanTitle.startsWith('.')) return true;
   if (/^https?:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url)) return true;
-  const norm = cleanTitle.normalize('NFC').toLowerCase().replace(/[\s|–—/\\,&+?:()[\]*"'’]+/g, ' ').trim();
+  const norm = cleanTitle
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[\u{2460}-\u{24FF}\u{2700}-\u{27BF}\u{1F300}-\u{1FAFF}]/gu, ' ')
+    .replace(/[\s|–—/\\,&+?:()[\]*"'’]+/g, ' ')
+    .trim();
   const words = norm.split(/\s+/).filter(Boolean);
   if (words.length <= 1) return true;
   if (words.every((w) => GENERIC_NAV_WORDS.has(w))) return true;
-  if (/^(about |why join us|career advice|unicef careers home|europass |careers at |download .+ job application|bangladesh bank\s*bb|banker'?s selection committee)/i.test(norm)) return true;
+  if (/^(about |why join us|career advice|unicef careers home|europass |careers at |download .+ job application|bangladesh bank\s*bb|banker'?s selection committee|powered by |available job)/i.test(norm)) return true;
+  if (/\/feed\/?(\?|$)|\brss\b/i.test(url) && words.includes('rss')) return true;
+  if (FOREIGN_JOB_RE.test(cleanTitle) && !BD_LOCATION_HINT_RE.test(cleanTitle)) return true;
   if (NON_JOB_RE.test(cleanTitle) && !/\b(officer|engineer|manager|assistant|trainee|intern|specialist|analyst|coordinator|consultant)\b/i.test(cleanTitle)) return true;
   return false;
 }
@@ -331,7 +344,7 @@ async function scanBdjobsBankJobs(src, fetchFn, isIgnored) {
   const seen = new Set();
   const bankOrgRe =
     /\b(bank|finance|leasing|fintech|bkash|nagad|upay|idlc|ipdc|lankabangla|dbh|credit bureau|capital|securities|asset management|exchange|toppay|palmpay|finmagic|credit agency|microfinance)\b|ব্যাংক|ফাইন্যান্স|বিকাশ|নগদ/i;
-  const excludeOrgRe = /\b(agency|disneyland|group of|garments|hi-tech)\b|\([^)]*branch\)/i;
+  const excludeOrgRe = /\b(agency|disneyland|group of|garments|hi-tech|reputed|confidential|leading\s+(?:company|group|multinational|conglomerate|bank))\b|\([^)]*branch\)/i;
 
   for (const item of rows) {
     const id = String(item?.Jobid ?? item?.jobId ?? '').trim();

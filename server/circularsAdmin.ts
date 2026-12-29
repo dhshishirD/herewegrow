@@ -1,7 +1,7 @@
 // Admin & automated radar handlers for /api/admin/circulars*.
 // Protected by requireAdmin (or Bearer RADAR_SECRET for /api/admin/circulars/radar-ingest).
 
-import { resolveEmployerLogo, type CircularRow } from '../shared/circularPage';
+import { isIndexableCircular, resolveEmployerLogo, type CircularRow } from '../shared/circularPage';
 import { VALID_ALERT_SECTORS } from '../shared/jobAlerts';
 import { requireAdmin } from './admin';
 import type { AuthEnv } from './auth';
@@ -27,6 +27,16 @@ const slugify = (s: string) =>
     .slice(0, 72)
     .replace(/^-+|-+$/g, '');
 
+/** Builds a bounded <=72-char slug without chopping the trailing -YYYY-MM suffix in half. */
+function buildCircularSlug(employer: string, titleEn: string, dateTag: string): string {
+  const ym = /^\d{4}-\d{2}/.test(dateTag) ? dateTag.slice(0, 7) : '';
+  const bodyRaw = slugify(`${employer}-${titleEn}`);
+  if (!ym) return bodyRaw;
+  const maxBody = 72 - ym.length - 1;
+  const trimmedBody = bodyRaw.slice(0, maxBody).replace(/-+$/g, '');
+  return trimmedBody ? `${trimmedBody}-${ym}` : ym;
+}
+
 async function upsertCircular(db: D1Like, body: Record<string, unknown>): Promise<{ id: string; slug: string; status: 'active' | 'closed' | 'draft' } | null> {
   const titleEn = clean(body.title_en);
   const titleBn = clean(body.title_bn) || titleEn;
@@ -44,7 +54,7 @@ async function upsertCircular(db: D1Like, body: Record<string, unknown>): Promis
   if (!titleEn || !employer || !officialUrl) return null;
 
   const id = clean(body.id) || crypto.randomUUID();
-  const baseSlug = slugify(clean(body.slug) || `${employer}-${titleEn}-${(deadline || bdTodayIso()).slice(0, 7)}`);
+  const baseSlug = clean(body.slug) ? slugify(clean(body.slug)) : buildCircularSlug(employer, titleEn, deadline || bdTodayIso());
   const slug = baseSlug || `circular-${id.slice(0, 8)}`;
   const skills = Array.isArray(body.skills) ? body.skills : clean(body.skills).split(',').map((s) => s.trim()).filter(Boolean);
   const docs = Array.isArray(body.documents) ? body.documents : clean(body.documents).split(',').map((s) => s.trim()).filter(Boolean);
@@ -338,6 +348,40 @@ export async function handleCircularsAdmin(request: Request, env: RadarEnv, path
     if (!body?.id) return json({ ok: false, error: 'invalid' }, 400);
     await env.DB.prepare(`DELETE FROM circulars WHERE id = ?`).bind(body.id).run();
     return json({ ok: true });
+  }
+
+  // Audits active circulars: unpublishes UI-chrome garbage, demotes foreign/anonymous/non-indexable items to draft, and closes stale >45d undated items.
+  if (pathname === '/api/admin/circulars/cleanup' && request.method === 'POST') {
+    const body = (await request.json().catch(() => ({}))) as { dryRun?: boolean } | null;
+    const dryRun = Boolean(body?.dryRun);
+    const today = bdTodayIso();
+    const staleCutoff = Date.now() - 45 * 86_400_000;
+    const rows =
+      (await env.DB.prepare(`SELECT * FROM circulars WHERE status = 'active' LIMIT 2000`).all<CircularRow>()).results ?? [];
+    const actions: { id: string; slug: string; action: 'delete' | 'draft' | 'close' }[] = [];
+    for (const r of rows) {
+      if (isGenericOrNonJobLead(r.title_en, r.official_url)) {
+        actions.push({ id: r.id, slug: r.slug, action: 'delete' });
+      } else if (!isIndexableCircular(r, today)) {
+        actions.push({ id: r.id, slug: r.slug, action: 'draft' });
+      } else if (!r.deadline && r.updated_at < staleCutoff) {
+        actions.push({ id: r.id, slug: r.slug, action: 'close' });
+      }
+    }
+    if (!dryRun && actions.length) {
+      const now = Date.now();
+      const stmts = actions.map((a) =>
+        a.action === 'delete'
+          ? env.DB!.prepare(`DELETE FROM circulars WHERE id = ?`).bind(a.id)
+          : a.action === 'close'
+            ? env.DB!.prepare(`UPDATE circulars SET status = 'closed', closed_at = COALESCE(closed_at, ?), updated_at = ? WHERE id = ?`).bind(now, now, a.id)
+            : env.DB!.prepare(`UPDATE circulars SET status = 'draft', updated_at = ? WHERE id = ?`).bind(now, a.id),
+      );
+      for (let i = 0; i < stmts.length; i += 50) {
+        await env.DB.batch(stmts.slice(i, i + 50));
+      }
+    }
+    return json({ ok: true, dryRun, scanned: rows.length, affected: actions.length, actions });
   }
 
   if (pathname === '/api/admin/circulars/radar-scan' && request.method === 'POST') {

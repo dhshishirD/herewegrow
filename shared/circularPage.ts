@@ -207,23 +207,65 @@ export const isCircularClosed = (c: Pick<CircularRow, 'status' | 'deadline'>, to
   c.status === 'closed' || (Boolean(c.deadline) && c.deadline < todayIso);
 
 const PLACEHOLDER_VALUE_RE = /^(?:not stated(?: in circular)?|see(?: official)? circular|fresher\s*\/\s*experienced\s*\(see circular\)|n\/a|none|-)$/i;
-const NON_BD_LOCATION_RE = /\b(kenya|nairobi|nigeria|ethiopia|uganda|tanzania|india|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|somalia|afghanistan|ukraine|geneva|new york|rome|vienna)\b/i;
+const NON_BD_LOCATION_RE =
+  /\b(kenya|nairobi|nigeria|ethiopia|addis ababa|uganda|tanzania|india|new delhi|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|aden|somalia|afghanistan|ukraine|kyiv|geneva|switzerland|new york|rome|vienna|tokyo|japan|lao(?:\s+people's|\s+nationals)?|vientiane|viet\s*nam|vietnamese\s+nationals|ha noi|hanoi|port moresby|pap\.?\s*new\s*guinea|tunis|tunisia|brussels|belgium|phnom penh|cambodia|n'?djamena|chad|guinea-bissau|conakry|bangkok|thailand|dubai|abu dhabi|uae|myanmar|yangon|iraq|baghdad|syria|gaza|palestine)\b/i;
+const BD_CITY_RE =
+  /\b(bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|barisal|rangpur|mymensingh|cox'?s?\s*bazaa?r|gazipur|narayanganj)\b/i;
+const ANON_OR_PORTAL_EMPLOYER_RE =
+  /^(?:a\s+(?:well[\s-]?)?reputed\b|a\s+leading\b|confidential\b|bdjobs\s*[—-]|teletalk\s+alljobs\s+portal$)/i;
+const NON_JOB_CHROME_TITLE_RE =
+  /^(?:show\s+(?:less|more)|powered\s+by\s+trakstar.*|jobs?\s+rss\s+feed|available\s+jobs?\(?s?\)?|career\s*[\u2460-\u24FF]*)$/i;
+const AI_FALLBACK_OVERVIEW_RE = /সম্প্রতি\s+[“"].+[”"]\s+সংক্রান্ত বিজ্ঞপ্তি প্রকাশ করেছে/;
 
-/** Index only active, Bangladesh-relevant circulars that carry real circular details beyond placeholder defaults. */
-export function isIndexableCircular(
-  c: Pick<CircularRow, 'status' | 'deadline' | 'overview' | 'education' | 'salary_text' | 'location'>,
+/** Strips scraped street addresses, work-mode suffixes, salary noise, and CTA words from titles. */
+export function cleanJobTitleForSchema(raw: string): string {
+  return raw
+    .replace(/\s+(?:Arogga\s+(?:Limited|Lab)\b.*|6th\s+floor.*Mirpur.*)$/i, '')
+    .replace(/\s+(?:Marketing|Telesales|Technology|Arogga\s+Lab)\s+(?:Full[\s-]?Time|Part[\s-]?Time|Contract(?:ual)?|Contactual)\b.*$/i, '')
+    .replace(/\s+(?:Onsite|Hybrid|Remote)\s*\/\s*(?:Full[\s-]?Time|Part[\s-]?Time).*$/i, '')
+    .replace(/,?\s*(?:Dhaka|Bangladesh)(?:,\s*Bangladesh)?\s+(?:Full[\s-]?Time|Part[\s-]?Time|Contract(?:ual)?)$/i, '')
+    .replace(/\s+\d[\d,]*\s*-\s*\d[\d,]*\s*BDT\/Month.*$/i, '')
+    .replace(/\s+Apply$/i, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/** Allows only non-closed, named-employer, Bangladesh-relevant circulars (excludes UI chrome and foreign postings). */
+export function isPublicCircularAllowed(
+  c: Pick<CircularRow, 'status' | 'deadline' | 'location'> & Partial<Pick<CircularRow, 'title_en' | 'employer'>>,
   todayIso: string,
 ): boolean {
   if (isCircularClosed(c, todayIso)) return false;
+  const employer = (c.employer ?? '').trim();
+  const titleEn = (c.title_en ?? '').trim();
+  if (employer && ANON_OR_PORTAL_EMPLOYER_RE.test(employer)) return false;
+  if (titleEn && NON_JOB_CHROME_TITLE_RE.test(titleEn)) return false;
   const loc = (c.location ?? '').trim();
-  if (loc && NON_BD_LOCATION_RE.test(loc) && !/bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|rangpur|mymensingh/i.test(loc)) {
+  const geoHay = `${loc} ${titleEn}`.trim();
+  if (geoHay && NON_BD_LOCATION_RE.test(geoHay) && !BD_CITY_RE.test(titleEn || loc)) {
     return false;
   }
-  const hasOverview = (c.overview ?? '').trim().length >= 80;
+  return true;
+}
+
+/** Index only active, Bangladesh-relevant circulars from named employers that carry real circular details beyond fallback stubs. */
+export function isIndexableCircular(
+  c: Pick<CircularRow, 'status' | 'deadline' | 'overview' | 'education' | 'salary_text' | 'location'> &
+    Partial<Pick<CircularRow, 'title_en' | 'employer' | 'updated_at'>>,
+  todayIso: string,
+): boolean {
+  if (!isPublicCircularAllowed(c, todayIso)) return false;
+
+  const overview = (c.overview ?? '').trim();
+  const isAiFallbackOnly = AI_FALLBACK_OVERVIEW_RE.test(overview);
   const edu = (c.education ?? '').trim();
   const hasEducation = Boolean(edu) && !PLACEHOLDER_VALUE_RE.test(edu);
   const sal = (c.salary_text ?? '').trim();
   const hasSalary = Boolean(sal) && !PLACEHOLDER_VALUE_RE.test(sal);
+  const hasDeadline = /^\d{4}-\d{2}-\d{2}$/.test((c.deadline ?? '').trim());
+  if (isAiFallbackOnly && !hasDeadline && !hasSalary) return false;
+
+  const hasOverview = overview.length >= 80 && !isAiFallbackOnly;
   return hasOverview || hasEducation || hasSalary;
 }
 
@@ -309,27 +351,66 @@ footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);fon
 `;
 
 function bdAddressFromLocation(loc: string) {
-  const raw = (loc || 'Dhaka, Bangladesh').trim();
+  const cleanedRaw = (loc || 'Dhaka, Bangladesh').trim();
+  const raw =
+    /^(?:not stated|anywhere in bangladesh|all over bangladesh|across bangladesh|bangladesh)$/i.test(cleanedRaw) ||
+    /^not stated/i.test(cleanedRaw)
+      ? 'Dhaka, Bangladesh'
+      : cleanedRaw;
   const low = raw.toLowerCase();
-  const DIVS: [RegExp, string, string, string][] = [
+  const DISTRICTS: [RegExp, string, string, string][] = [
     [/chittagong|chattogram/i, 'Chattogram', 'Chattogram Division', '4000'],
+    [/cox'?s?\s*bazaa?r/i, "Cox's Bazar", 'Chattogram Division', '4700'],
+    [/cumilla|comilla/i, 'Cumilla', 'Chattogram Division', '3500'],
+    [/feni/i, 'Feni', 'Chattogram Division', '3900'],
+    [/noakhali/i, 'Noakhali', 'Chattogram Division', '3800'],
+    [/brahmanbaria/i, 'Brahmanbaria', 'Chattogram Division', '3400'],
+    [/chandpur/i, 'Chandpur', 'Chattogram Division', '3600'],
     [/rajshahi/i, 'Rajshahi', 'Rajshahi Division', '6000'],
+    [/bogura|bogra/i, 'Bogura', 'Rajshahi Division', '5800'],
+    [/joypurhat/i, 'Joypurhat', 'Rajshahi Division', '5900'],
+    [/naogaon/i, 'Naogaon', 'Rajshahi Division', '6500'],
+    [/pabna/i, 'Pabna', 'Rajshahi Division', '6600'],
+    [/sirajganj/i, 'Sirajganj', 'Rajshahi Division', '6700'],
+    [/natore/i, 'Natore', 'Rajshahi Division', '6400'],
+    [/chapai/i, 'Chapainawabganj', 'Rajshahi Division', '6300'],
     [/khulna/i, 'Khulna', 'Khulna Division', '9000'],
+    [/jashore|jessore/i, 'Jashore', 'Khulna Division', '7400'],
+    [/kushtia/i, 'Kushtia', 'Khulna Division', '7000'],
+    [/satkhira/i, 'Satkhira', 'Khulna Division', '9400'],
     [/sylhet/i, 'Sylhet', 'Sylhet Division', '3100'],
+    [/habiganj/i, 'Habiganj', 'Sylhet Division', '3300'],
+    [/moulvibazar/i, 'Moulvibazar', 'Sylhet Division', '3200'],
+    [/sunamganj/i, 'Sunamganj', 'Sylhet Division', '3000'],
     [/rangpur/i, 'Rangpur', 'Rangpur Division', '5400'],
+    [/dinajpur/i, 'Dinajpur', 'Rangpur Division', '5200'],
+    [/kurigram/i, 'Kurigram', 'Rangpur Division', '5600'],
     [/barishal|barisal/i, 'Barishal', 'Barishal Division', '8200'],
+    [/patuakhali/i, 'Patuakhali', 'Barishal Division', '8600'],
+    [/bhola/i, 'Bhola', 'Barishal Division', '8300'],
     [/mymensingh/i, 'Mymensingh', 'Mymensingh Division', '2200'],
+    [/jamalpur/i, 'Jamalpur', 'Mymensingh Division', '2000'],
+    [/sherpur/i, 'Sherpur', 'Mymensingh Division', '2100'],
+    [/netrokona/i, 'Netrokona', 'Mymensingh Division', '2400'],
+    [/gazipur/i, 'Gazipur', 'Dhaka Division', '1700'],
+    [/narayanganj/i, 'Narayanganj', 'Dhaka Division', '1400'],
+    [/savar/i, 'Savar, Dhaka', 'Dhaka Division', '1340'],
+    [/narsingdi/i, 'Narsingdi', 'Dhaka Division', '1600'],
+    [/tangail/i, 'Tangail', 'Dhaka Division', '1900'],
+    [/faridpur/i, 'Faridpur', 'Dhaka Division', '7800'],
+    [/kishoreganj/i, 'Kishoreganj', 'Dhaka Division', '2300'],
   ];
-  for (const [re, city, region, zip] of DIVS) {
+  for (const [re, city, region, zip] of DISTRICTS) {
     if (re.test(low)) {
-      return { '@type': 'PostalAddress', streetAddress: raw.slice(0, 120), addressLocality: city, addressRegion: region, postalCode: zip, addressCountry: 'BD' };
+      return { '@type': 'PostalAddress', streetAddress: raw.slice(0, 120), addressLocality: city, addressRegion: region, postalCode: /\b(\d{4})\b/.exec(raw)?.[1] ?? zip, addressCountry: 'BD' };
     }
   }
   const zipMatch = /\b(\d{4})\b/.exec(raw);
+  const dhakaSubArea = /mohakhali|gulshan|banani|mirpur|motijheel|uttara|dhanmondi|badda|baridhara|farmgate|karwan\s*bazar/i.test(low);
   return {
     '@type': 'PostalAddress',
     streetAddress: raw.slice(0, 120),
-    addressLocality: /dhaka/i.test(low) ? 'Dhaka' : raw.slice(0, 60),
+    addressLocality: /dhaka|ঢাকা/i.test(low) ? 'Dhaka' : dhakaSubArea ? 'Dhaka' : raw.slice(0, 60),
     addressRegion: 'Dhaka Division',
     postalCode: zipMatch ? zipMatch[1] : '1000',
     addressCountry: 'BD',
@@ -367,13 +448,17 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
   const url = `${SITE}/jobs/${c.slug}`;
   const closed = isCircularClosed(c, todayIso);
   const indexable = isIndexableCircular(c, todayIso);
+  const cleanTitleEn = cleanJobTitleForSchema(c.title_en) || c.title_en;
+  const empHub = findEmployerHubForCircular(c.employer, c.official_url);
   const sec = sectorLabel(c.sector);
   const skills = parseList(c.skills_json);
   const docs = parseList(c.documents_json);
-  const title = `${c.employer} ${c.title_en} Job Circular | ${c.title_bn} নিয়োগ বিজ্ঞপ্তি | HereWeGrow`;
+  const fullTitle = `${c.employer} — ${cleanTitleEn} Circular | HereWeGrow`;
+  const title = fullTitle.length <= 70 ? fullTitle : `${cleanTitleEn.slice(0, 44).trim()} (${c.employer.slice(0, 18).trim()}) | HereWeGrow`;
   const deadlineLabel = c.deadline ? esc(c.deadline) : 'চলমান (Ongoing)';
   const shortLocation = (c.location || 'Bangladesh').length > 60 ? `${c.location.slice(0, 57).trim()}...` : (c.location || 'Bangladesh');
-  const description = `${c.employer} job circular (${c.title_bn}): ${c.deadline ? `deadline ${c.deadline}` : 'ongoing recruitment'}, qualification ${c.education}. How to apply, required skills, CV format & documents.`;
+  const rawDesc = `${c.employer}: ${cleanTitleEn} (${c.deadline ? `Deadline ${c.deadline}` : 'Ongoing'}). Check qualification (${c.education}), how to apply & ATS CV guide.`;
+  const description = rawDesc.length <= 158 ? rawDesc : `${rawDesc.slice(0, 154).trim()}...`;
 
   const customFaqs: { q: string; a: string }[] = (() => {
     try {
@@ -436,23 +521,40 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
   ];
 
   const resolvedLogo = resolveEmployerLogo(c.logo_url, c.official_url, c.employer);
+  const schemaLogo = resolvedLogo.startsWith('/') ? `${SITE}${resolvedLogo}` : resolvedLogo && !resolvedLogo.includes('google.com/s2/favicons') ? resolvedLogo : '';
+  const orgSameAs =
+    empHub && /(?:bdjobs\.com|teletalk\.com\.bd)/i.test(c.official_url) ? empHub.officialUrl : c.official_url;
+  const applySteps = c.how_to_apply
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
 
-  // Google requires JobPosting markup to be omitted on expired/closed circulars.
-  if (!closed) {
+  // Google requires JobPosting markup only on active, valid, non-spam circular pages.
+  if (!closed && indexable) {
     const baseSalary = parseBaseSalary(c.salary_text);
+    const descParts: string[] = [];
+    if ((c.overview ?? '').trim()) descParts.push(`<p>${esc(c.overview!.trim())}</p>`);
+    descParts.push(
+      `<ul><li><strong>Employer:</strong> ${esc(c.employer)}</li><li><strong>Position:</strong> ${esc(cleanTitleEn)} (${esc(c.title_bn)})</li><li><strong>Education:</strong> ${esc(c.education)}</li>${c.experience && !PLACEHOLDER_VALUE_RE.test(c.experience.trim()) ? `<li><strong>Experience:</strong> ${esc(c.experience)}</li>` : ''}${c.vacancies && !PLACEHOLDER_VALUE_RE.test(c.vacancies.trim()) ? `<li><strong>Vacancies:</strong> ${esc(c.vacancies)}</li>` : ''}<li><strong>Location:</strong> ${esc(shortLocation)}</li></ul>`,
+    );
+    if (skills.length) descParts.push(`<p><strong>Required Skills:</strong> ${skills.map(esc).join(', ')}</p>`);
+    if (applySteps.length) descParts.push(`<p><strong>How to Apply:</strong></p><ol>${applySteps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`);
+
     jsonLd.push({
       '@context': 'https://schema.org',
       '@type': 'JobPosting',
-      title: c.title_en,
-      description: `${c.overview ? `${c.overview} ` : ''}${c.title_bn} at ${c.employer}. Education: ${c.education}. Experience: ${c.experience}.`,
+      title: cleanTitleEn,
+      description: descParts.join(''),
+      identifier: { '@type': 'PropertyValue', name: c.employer, value: c.slug },
       datePosted: new Date(c.created_at).toISOString().slice(0, 10),
       employmentType: employmentTypeFromRow(c),
+      directApply: false,
       ...(c.deadline ? { validThrough: `${c.deadline}T23:59:59+06:00` } : {}),
       hiringOrganization: {
         '@type': 'Organization',
         name: c.employer,
-        sameAs: c.official_url,
-        ...(resolvedLogo ? { logo: resolvedLogo } : {}),
+        sameAs: orgSameAs,
+        ...(schemaLogo ? { logo: schemaLogo } : {}),
       },
       jobLocation: { '@type': 'Place', address: bdAddressFromLocation(c.location) },
       ...(baseSalary ? { baseSalary } : {}),
@@ -494,12 +596,6 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
     ? `<h2>এই পদের জন্য সিভি ও ইন্টারভিউ টিপস (CV &amp; Interview Guide)</h2>${renderParagraphs(c.cv_tips)}`
     : '';
 
-  const applySteps = c.how_to_apply
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean);
-
-  const empHub = findEmployerHubForCircular(c.employer, c.official_url);
   const empLinkHtml = empHub ? `<a href="/jobs/company/${esc(empHub.slug)}">${esc(c.employer)}</a>` : esc(c.employer);
   const sectorHubCategory =
     c.sector === 'bank-govt' || c.sector === 'bank-private'
@@ -509,7 +605,7 @@ export function renderCircularPage(c: CircularRow, related: CircularSummary[], t
         : c.sector === 'ngo'
           ? '/jobs/ngo'
           : '/jobs/private';
-  const sectorPeers = EMPLOYER_HUBS.filter((h) => h.categoryHub === sectorHubCategory);
+  const sectorPeers = EMPLOYER_HUBS.filter((h) => h.categoryHub === sectorHubCategory && h.slug !== empHub?.slug).slice(0, 12);
   const sectorPeersHtml = sectorPeers.length
     ? `<section class="card"><h2>এই সেক্টরের আরও প্রতিষ্ঠান ও ক্যারিয়ার হাব (Related Employers)</h2><div class="pills">${sectorPeers.map((h) => `<a class="pill" href="/jobs/company/${esc(h.slug)}">${esc(h.name)}</a>`).join('')}</div></section>`
     : '';
@@ -648,7 +744,27 @@ const JOB_CATEGORY_SEO: Record<string, { title: string; description: string; h1:
     h1: 'Private & Corporate Job Circular 2026 (ফার্মা ও কর্পোরেট চাকরি)',
     intro: 'স্কয়ার ফার্মা, কর্পোরেট ও প্রাইভেট খাতের যাচাইকৃত চাকরির বিজ্ঞপ্তি এবং ATS-ফ্রেন্ডলি সিভি গাইড।',
   },
+  it: {
+    title: 'IT, Software & Remote Jobs in Bangladesh 2026 | HereWeGrow',
+    description: 'IT, Software Engineer, QA, Data & Telecom Job Circulars 2026 in Dhaka & Remote Bangladesh with ATS Tech CV Templates.',
+    h1: 'IT, Software & Remote Job Circulars in Bangladesh (2026)',
+    intro: 'বাংলাদেশের শীর্ষ সফটওয়্যার, টেলিকম, ফিনটেক ও টেক কোম্পানির চলমান চাকরির বিজ্ঞপ্তি ও ইঞ্জিনিয়ারিং সিভি গাইড।',
+  },
+  freshers: {
+    title: 'Freshers, Intern & Graduate Jobs Bangladesh 2026 | HereWeGrow',
+    description: 'Freshers, Trainee, MTO & Internship Job Circulars 2026 in Bangladesh: স্নাতক ও অভিজ্ঞতা ছাড়া চাকরির বিজ্ঞপ্তি ও ফ্রেশার সিভি।',
+    h1: 'Freshers, Intern & Trainee Job Circulars Bangladesh (2026)',
+    intro: 'স্নাতক পাস ফ্রেশার, ইন্টার্ন, MTO ও এন্ট্রি-লেভেল চাকরির যাচাইকৃত বিজ্ঞপ্তি এবং অভিজ্ঞতা ছাড়া সিভি গাইড।',
+  },
+  dhaka: {
+    title: 'Dhaka Job Circulars 2026 (ঢাকার চাকরির খবর) | HereWeGrow',
+    description: 'Dhaka Job Circulars 2026: ঢাকা ভিত্তিক সরকারি, ব্যাংক, এনজিও ও কর্পোরেট অফিসের চলমান চাকরির বিজ্ঞপ্তি ও আবেদন গাইড।',
+    h1: 'Latest Dhaka Job Circulars 2026 (ঢাকা ভিত্তিক চাকরির খবর)',
+    intro: 'ঢাকা শহরের ব্যাংক, কর্পোরেট, এনজিও ও সরকারি প্রতিষ্ঠানের যাচাইকৃত চাকরির বিজ্ঞপ্তি ও আবেদন নিয়ম।',
+  },
 };
+
+const CLEAN_JOB_CATEGORY_SLUGS = ['govt', 'ngo', 'bank', 'private', 'it', 'freshers', 'dhaka'] as const;
 
 export interface JobsIndexOptions {
   query?: string;
@@ -688,7 +804,7 @@ function buildJobsUrl(
   params: { q?: string; sort?: string; page?: number },
 ): string {
   const qs = new URLSearchParams();
-  if (!isCategoryRoute && normFilter !== 'all' && !['govt', 'ngo', 'bank', 'private'].includes(normFilter)) {
+  if (!isCategoryRoute && normFilter !== 'all' && !(CLEAN_JOB_CATEGORY_SLUGS as readonly string[]).includes(normFilter)) {
     qs.set('filter', normFilter);
   }
   if (params.q) qs.set('q', params.q);
@@ -741,10 +857,14 @@ export function renderJobsIndex(
   const seo = (isCategoryRoute && JOB_CATEGORY_SEO[normFilter]) || JOB_CATEGORY_SEO.all;
   const canonicalPath = isCategoryRoute && normFilter !== 'all' ? `/jobs/${normFilter}` : '/jobs';
   const baseRoute =
-    normFilter === 'all' ? '/jobs' : ['govt', 'ngo', 'bank', 'private'].includes(normFilter) ? `/jobs/${normFilter}` : '/jobs';
+    normFilter === 'all' ? '/jobs' : (CLEAN_JOB_CATEGORY_SLUGS as readonly string[]).includes(normFilter) ? `/jobs/${normFilter}` : '/jobs';
+  const isQueryOrNonCanonicalFilter = Boolean(query) || sort !== 'latest' || (!isCategoryRoute && normFilter !== 'all');
+  const indexRobots = isQueryOrNonCanonicalFilter ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+  const canonicalUrl = !isQueryOrNonCanonicalFilter && currentPage > 1 ? `${SITE}${canonicalPath}?page=${currentPage}` : `${SITE}${canonicalPath}`;
+  const pageTitle = currentPage > 1 && !isQueryOrNonCanonicalFilter ? `${seo.title} — Page ${currentPage}` : seo.title;
 
   const pillsHtml = `<nav class="pills" aria-label="Job sector and location filters">${JOB_FILTER_PILLS.map((p) => {
-    const pBase = p.id === 'all' ? '/jobs' : ['govt', 'ngo', 'bank', 'private'].includes(p.id) ? `/jobs/${p.id}` : '/jobs';
+    const pBase = p.id === 'all' ? '/jobs' : (CLEAN_JOB_CATEGORY_SLUGS as readonly string[]).includes(p.id) ? `/jobs/${p.id}` : '/jobs';
     const qs = new URLSearchParams();
     if (pBase === '/jobs' && p.id !== 'all') qs.set('filter', p.id);
     if (query) qs.set('q', query);
@@ -755,7 +875,7 @@ export function renderJobsIndex(
   }).join('')}</nav>`;
 
   const toolbarHtml = `<form class="toolbar" method="get" action="${esc(baseRoute)}" role="search" aria-label="Search and sort job circulars">
-${!isCategoryRoute && normFilter !== 'all' && !['govt', 'ngo', 'bank', 'private'].includes(normFilter) ? `<input type="hidden" name="filter" value="${esc(normFilter)}" />` : ''}
+${!isCategoryRoute && normFilter !== 'all' && !(CLEAN_JOB_CATEGORY_SLUGS as readonly string[]).includes(normFilter) ? `<input type="hidden" name="filter" value="${esc(normFilter)}" />` : ''}
 <label class="search-box">${SVG_ICONS.search}<input type="search" name="q" value="${esc(query)}" placeholder="Search job title, bank, NGO, Dhaka..." aria-label="Search job circulars" /></label>
 <select class="sort-sel" name="sort" aria-label="Sort job circulars" onchange="this.form.submit()">
 <option value="latest"${sort === 'latest' ? ' selected' : ''}>Latest First</option>
@@ -837,9 +957,9 @@ ${pageWindowEnd < totalPages ? `${pageWindowEnd < totalPages - 1 ? '<span class=
 <li><a href="/jobs/bank">Bank Job Circulars in Bangladesh (সরকারি ও প্রাইভেট ব্যাংক চাকরি)</a> · <a href="/templates/category/bank-job-cv">Bank Job CV Templates</a></li>
 <li><a href="/jobs/ngo">NGO &amp; UN Development Jobs in Bangladesh (BRAC, UNICEF, UNDP)</a> · <a href="/blog/ngo-job-cv">NGO Job CV</a></li>
 <li><a href="/jobs/private">Private, Pharma &amp; Corporate Jobs (Square, Corporate BD)</a> · <a href="/free-cv-template">Free CV Templates</a></li>
-<li><a href="/jobs?filter=it">IT, Telecom &amp; Remote Jobs in Dhaka (আইটি, টেলিকম ও রিমোট চাকরি)</a> · <a href="/templates/category/it-engineering-cv">IT &amp; Engineering CV Templates</a></li>
-<li><a href="/jobs?filter=freshers">Freshers, Intern &amp; Trainee Job Circulars (ফ্রেশার ও স্নাতক চাকরি)</a> · <a href="/templates/category/fresher-cv">Fresher CV Format</a></li>
-<li><a href="/jobs?filter=dhaka">Latest Dhaka Job Circulars (ঢাকা ভিত্তিক চাকরির বিজ্ঞপ্তি)</a></li>
+<li><a href="/jobs/it">IT, Telecom &amp; Remote Jobs in Dhaka (আইটি, টেলিকম ও রিমোট চাকরি)</a> · <a href="/templates/category/it-engineering-cv">IT &amp; Engineering CV Templates</a></li>
+<li><a href="/jobs/freshers">Freshers, Intern &amp; Trainee Job Circulars (ফ্রেশার ও স্নাতক চাকরি)</a> · <a href="/templates/category/fresher-cv">Fresher CV Format</a></li>
+<li><a href="/jobs/dhaka">Latest Dhaka Job Circulars (ঢাকা ভিত্তিক চাকরির বিজ্ঞপ্তি)</a></li>
 <li><a href="/cover-letter">Cover Letter &amp; Job Application Email Samples</a> · <a href="/bdjobs-profile-optimization">BDJobs Profile Optimization</a> · <a href="/linkedin-profile-optimization">LinkedIn Profile Optimization</a></li>
 </ul>
 </section>`;
@@ -850,23 +970,63 @@ ${pageWindowEnd < totalPages ? `${pageWindowEnd < totalPages - 1 ? '<span class=
 <div class="pills">${EMPLOYER_HUBS.map((h) => `<a class="pill" href="/jobs/company/${esc(h.slug)}">${esc(h.name)}</a>`).join('')}</div>
 </section>`;
 
+  const indexJsonLd: unknown[] = isQueryOrNonCanonicalFilter
+    ? []
+    : [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: seo.h1,
+          description: seo.description,
+          url: canonicalUrl,
+          isPartOf: { '@type': 'WebSite', name: 'HereWeGrow', url: SITE },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'HereWeGrow', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Jobs', item: `${SITE}/jobs` },
+            ...(isCategoryRoute && normFilter !== 'all'
+              ? [{ '@type': 'ListItem', position: 3, name: seo.h1, item: `${SITE}${canonicalPath}` }]
+              : []),
+          ],
+        },
+        ...(pagedActive.length
+          ? [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                numberOfItems: pagedActive.length,
+                itemListElement: pagedActive.map((c, idx) => ({
+                  '@type': 'ListItem',
+                  position: startIdx + idx + 1,
+                  name: `${c.employer} — ${c.title_en}`,
+                  url: `${SITE}/jobs/${c.slug}`,
+                })),
+              },
+            ]
+          : []),
+      ];
+
   return `<!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="index, follow, max-image-preview:large" />
-<title>${esc(seo.title)}</title>
+<meta name="robots" content="${indexRobots}" />
+<title>${esc(pageTitle)}</title>
 <meta name="description" content="${esc(seo.description)}" />
-<link rel="canonical" href="${SITE}${canonicalPath}" />
+<link rel="canonical" href="${esc(canonicalUrl)}" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="${esc(seo.title)}" />
+<meta property="og:title" content="${esc(pageTitle)}" />
 <meta property="og:description" content="${esc(seo.description)}" />
-<meta property="og:url" content="${SITE}${canonicalPath}" />
+<meta property="og:url" content="${esc(canonicalUrl)}" />
 <meta property="og:image" content="${SITE}${sectorThumbPath(normFilter)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="${SITE}${sectorThumbPath(normFilter)}" />
 <style>${CSS}</style>
+${indexJsonLd.map((d) => `<script type="application/ld+json">${ldJson(d)}</script>`).join('\n')}
 </head>
 <body>
 ${SHELL_HEAD}
@@ -947,7 +1107,8 @@ export function renderEmployerHubPage(
 ): string {
   const path = `/jobs/company/${hub.slug}`;
   const url = `${SITE}${path}`;
-  const peerHubs = EMPLOYER_HUBS.filter((h) => h.categoryHub === hub.categoryHub && h.slug !== hub.slug).slice(0, 40);
+  const hasActiveJobs = activeCirculars.length > 0;
+  const peerHubs = EMPLOYER_HUBS.filter((h) => h.categoryHub === hub.categoryHub && h.slug !== hub.slug).slice(0, 24);
 
   const hubLogo = resolveEmployerLogo('', hub.officialUrl, hub.name);
   const jsonLd: unknown[] = [
@@ -1007,7 +1168,7 @@ export function renderEmployerHubPage(
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="robots" content="${hasActiveJobs ? 'index, follow, max-image-preview:large' : 'noindex, follow'}" />
 <title>${esc(hub.seoTitle)}</title>
 <meta name="description" content="${esc(hub.seoDescription)}" />
 <link rel="canonical" href="${url}" />
@@ -1147,13 +1308,50 @@ function renderJobShareAndMetrics(title: string, path: string): string {
 <script>(function(){try{var p=${JSON.stringify(path)};var u=${JSON.stringify(fullUrl)};var b=document.getElementById('hwg-copy-link');if(b){b.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='কপি হয়েছে!';setTimeout(function(){b.textContent='লিংক কপি';},2000);});}};}var k='hwg_vid';var v=localStorage.getItem(k);if(!v){v=(crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem(k,v);}var s=sessionStorage.getItem('hwg_sid');if(!s){s=String(Date.now());sessionStorage.setItem('hwg_sid',s);}var body=JSON.stringify({vid:v,sid:s,type:'pageview',path:p});if(navigator.sendBeacon){navigator.sendBeacon('/api/t',new Blob([body],{type:'application/json'}));}else{fetch('/api/t',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true});}fetch('/api/counters?keys='+encodeURIComponent('view:'+p)).then(function(r){return r.ok?r.json():null;}).then(function(d){var el=document.getElementById('hwg-views');if(el&&d&&d.counters&&d.counters['view:'+p]){el.textContent=Number(d.counters['view:'+p]).toLocaleString()+' বার দেখা হয়েছে';}});}catch(e){}})();</script>`;
 }
 
-export function jobsSitemapXml(rows: Pick<CircularRow, 'slug' | 'updated_at'>[]): string {
+export function renderGoneCircularPage(slugOrPath: string): string {
+  const isCompany = slugOrPath.includes('/company/');
+  return `<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<title>${isCompany ? 'Employer Hub Not Found' : 'Circular Closed or Removed'} | HereWeGrow</title>
+<style>${CSS}</style>
+</head>
+<body>
+${SHELL_HEAD}
+<main>
+<nav class="crumbs"><a href="/">Home</a> / <a href="/jobs">Jobs</a></nav>
+<div class="banner-closed" style="margin-top:20px">
+<h1>${isCompany ? 'এই প্রতিষ্ঠানের হাব পেজটি পাওয়া যায়নি' : 'এই চাকরির সার্কুলারটি বন্ধ হয়েছে বা সরানো হয়েছে'}</h1>
+<p>এই নিয়োগ বিজ্ঞপ্তিটির মেয়াদ শেষ হয়েছে অথবা তথ্য আপডেটের কারণে সরানো হয়েছে। বর্তমানে চলমান যাচাইকৃত সরকারি, ব্যাংক, এনজিও ও প্রাইভেট চাকরি দেখতে নিচের লিংকে যান:</p>
+<div class="cta-row">
+<a class="cta" href="/jobs">সকল চলমান চাকরি দেখুন →</a>
+<a class="cta-quiet" href="/jobs/govt">সরকারি ও টেলিটক</a>
+<a class="cta-quiet" href="/jobs/bank">ব্যাংক জব</a>
+<a class="cta-quiet" href="/jobs/ngo">এনজিও</a>
+</div>
+</div>
+</main>
+<footer><p>HereWeGrow — Bangladesh Career &amp; CV Platform (<a href="/">herewegrow.pro</a>)</p></footer>
+</body>
+</html>`;
+}
+
+export function jobsSitemapXml(
+  rows: Pick<CircularRow, 'slug' | 'updated_at'>[],
+  activeCompanySlugs?: Set<string>,
+): string {
   const last = rows.reduce((m, r) => (r.updated_at > m ? r.updated_at : m), Date.now());
   const day = new Date(last).toISOString().slice(0, 10);
+  const hubsToInclude = activeCompanySlugs
+    ? EMPLOYER_HUBS.filter((h) => activeCompanySlugs.has(h.slug))
+    : EMPLOYER_HUBS;
   const urls = [
     `  <url><loc>${SITE}/jobs</loc><lastmod>${day}</lastmod><priority>0.9</priority></url>`,
-    ...['govt', 'ngo', 'bank', 'private'].map((c) => `  <url><loc>${SITE}/jobs/${c}</loc><lastmod>${day}</lastmod><priority>0.85</priority></url>`),
-    ...EMPLOYER_HUBS.map((h) => `  <url><loc>${SITE}/jobs/company/${esc(h.slug)}</loc><lastmod>${day}</lastmod><priority>0.85</priority></url>`),
+    ...CLEAN_JOB_CATEGORY_SLUGS.map((c) => `  <url><loc>${SITE}/jobs/${c}</loc><lastmod>${day}</lastmod><priority>0.85</priority></url>`),
+    ...hubsToInclude.map((h) => `  <url><loc>${SITE}/jobs/company/${esc(h.slug)}</loc><lastmod>${day}</lastmod><priority>0.85</priority></url>`),
     ...rows.map((r) => `  <url><loc>${SITE}/jobs/${esc(r.slug)}</loc><lastmod>${new Date(r.updated_at).toISOString().slice(0, 10)}</lastmod><priority>0.8</priority></url>`),
   ].join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

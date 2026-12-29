@@ -222,6 +222,22 @@ describe('Phase 2 circulars, /jobs/<slug>, and radar ingest', () => {
     expect(sHtml).toContain('Showing <strong>1–1</strong> of <strong>1</strong> active circulars');
     expect(sHtml).toContain('/jobs/job-02');
     expect(sHtml).not.toContain('/jobs/job-03');
+    expect(sHtml).toContain('<meta name="robots" content="noindex, follow" />');
+
+    expect(p2Html).toContain('<link rel="canonical" href="https://herewegrow.pro/jobs?page=2" />');
+    expect(p1Html).toContain('"@type":"CollectionPage"');
+
+    const itHub = await worker.fetch(new Request('https://herewegrow.pro/jobs/it'), env as Parameters<typeof worker.fetch>[1]);
+    expect(itHub.status).toBe(200);
+    expect(await itHub.text()).toContain('<link rel="canonical" href="https://herewegrow.pro/jobs/it" />');
+
+    const gone = await worker.fetch(new Request('https://herewegrow.pro/jobs/deleted-missing-slug-999'), env as Parameters<typeof worker.fetch>[1]);
+    expect(gone.status).toBe(410);
+    expect(await gone.text()).toContain('noindex, follow');
+
+    const emptyHub = await worker.fetch(new Request('https://herewegrow.pro/jobs/company/bangladesh-bank'), env as Parameters<typeof worker.fetch>[1]);
+    expect(emptyHub.status).toBe(200);
+    expect(await emptyHub.text()).toContain('<meta name="robots" content="noindex, follow" />');
   });
 
   it('resolves high-res bank logos even for bdjobs URLs, matches exact bank hubs, and filters /api/jobs/latest', async () => {

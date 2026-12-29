@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fetchStructuredLeadFacts } from './circularAi';
+import { fetchStructuredLeadFacts, generateCircularDraft, sanitizeJobTitle } from './circularAi';
 
 describe('circularAi structured Teletalk & Bdjobs extractors', () => {
   it('extracts deadline, vacancies, age, and employer from Teletalk public-details JSON', async () => {
@@ -82,5 +82,38 @@ describe('circularAi structured Teletalk & Bdjobs extractors', () => {
     expect(facts?.employer).toBe('BRAC Bank PLC');
     expect(facts?.location).toBe('Dhaka');
     expect(facts?.experience).toBe('At least 2 years');
+  });
+
+  it('sanitizes dirty titles and rejects non-job, foreign UN, and anonymous employers', async () => {
+    expect(
+      sanitizeJobTitle('Assistant Manager – Marketing Marketing Full Time Arogga Limited, 6th floor Mirpur, Dhaka-1216'),
+    ).toBe('Assistant Manager – Marketing');
+    expect(
+      sanitizeJobTitle('Artist/Designer Onsite / Full Time / Entry Level 25,000 - 60,000 BDT/Month Apply'),
+    ).toBe('Artist/Designer');
+
+    const chrome = await generateCircularDraft(undefined, {
+      link_url: 'https://jobs.unicef.org/en-us/listing/',
+      link_title: 'Show Less',
+      source_name: 'UNICEF Bangladesh',
+      sector: 'ngo',
+    });
+    expect(chrome.draft.is_job_circular).toBe(false);
+
+    const foreign = await generateCircularDraft(undefined, {
+      link_url: 'https://jobs.unicef.org/en-us/job/123',
+      link_title: 'Chief Supply and Logistics (P-4), Aden, Yemen, MENA',
+      source_name: 'UNICEF Bangladesh',
+      sector: 'ngo',
+    });
+    expect(foreign.draft.is_job_circular).toBe(false);
+
+    const anon = await generateCircularDraft(undefined, {
+      link_url: 'https://bdjobs.com/h/details/999',
+      link_title: 'Sales Executive',
+      source_name: 'A reputed life insurance company',
+      sector: 'bank-private',
+    });
+    expect(anon.draft.is_job_circular).toBe(false);
   });
 });

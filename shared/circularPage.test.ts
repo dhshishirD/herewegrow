@@ -64,18 +64,52 @@ describe('circularPage SEO & closed-job lifecycle', () => {
     expect(html).toContain('/jobs/city-bank-mto');
   });
 
-  it('marks unenriched thin stubs and non-BD circulars as non-indexable', () => {
+  it('marks unenriched thin stubs, anonymous orgs, UI chrome, and foreign UN circulars as non-indexable', () => {
     const thin = sample({ overview: '', education: 'See official circular', salary_text: 'Not stated in circular' });
     expect(isIndexableCircular(thin, '2026-12-14')).toBe(false);
     expect(renderCircularPage(thin, [], '2026-12-14')).toContain('<meta name="robots" content="noindex, follow" />');
+    expect(renderCircularPage(thin, [], '2026-12-14')).not.toContain('"@type":"JobPosting"');
 
     const kenya = sample({ location: 'Nairobi, Kenya' });
     expect(isIndexableCircular(kenya, '2026-12-14')).toBe(false);
+
+    const yemenWithBdLoc = sample({ title_en: 'Chief Supply (P-4), Aden, Yemen, MENA', location: 'Bangladesh' });
+    expect(isIndexableCircular(yemenWithBdLoc, '2026-12-14')).toBe(false);
+
+    const anon = sample({ employer: 'A reputed life insurance company' });
+    expect(isIndexableCircular(anon, '2026-12-14')).toBe(false);
+
+    const chrome = sample({ title_en: 'Show Less' });
+    expect(isIndexableCircular(chrome, '2026-12-14')).toBe(false);
   });
 
-  it('builds /sitemap-jobs.xml', () => {
-    const xml = jobsSitemapXml([sample()]);
-    expect(xml).toContain('https://herewegrow.pro/jobs</loc>');
-    expect(xml).toContain('https://herewegrow.pro/jobs/brac-bank-mto-2026</loc>');
+  it('cleans polluted titles, uses accurate district/postal codes, and adds identifier + directApply + HTML description', () => {
+    const html = renderCircularPage(
+      sample({
+        title_en: 'Assistant Manager – Marketing Marketing Full Time Arogga Limited, 6th floor Mirpur, Dhaka-1216',
+        location: 'Joypurhat',
+        overview: 'Verified recruitment opportunity for regional coordination and field operations across Joypurhat district.',
+      }),
+      [],
+      '2026-12-14',
+    );
+    expect(html).toContain('"title":"Assistant Manager – Marketing"');
+    expect(html).toContain('"addressLocality":"Joypurhat"');
+    expect(html).toContain('"addressRegion":"Rajshahi Division"');
+    expect(html).toContain('"postalCode":"5900"');
+    expect(html).toContain('"directApply":false');
+    expect(html).toContain('"identifier":{"@type":"PropertyValue"');
+    expect(html).toContain('"logo":"https://herewegrow.pro/logos/banks/brac-bank.png"');
+  });
+
+  it('builds /sitemap-jobs.xml and omits empty company hubs when activeCompanySlugs is provided', () => {
+    const xmlAll = jobsSitemapXml([sample()]);
+    expect(xmlAll).toContain('https://herewegrow.pro/jobs</loc>');
+    expect(xmlAll).toContain('https://herewegrow.pro/jobs/it</loc>');
+    expect(xmlAll).toContain('https://herewegrow.pro/jobs/brac-bank-mto-2026</loc>');
+
+    const xmlActiveOnly = jobsSitemapXml([sample()], new Set(['brac-bank']));
+    expect(xmlActiveOnly).toContain('https://herewegrow.pro/jobs/company/brac-bank</loc>');
+    expect(xmlActiveOnly).not.toContain('https://herewegrow.pro/jobs/company/bangladesh-bank</loc>');
   });
 });

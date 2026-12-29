@@ -2,10 +2,12 @@
 
 import {
   isIndexableCircular,
+  isPublicCircularAllowed,
   jobsSitemapXml,
   matchesJobFilter,
   renderCircularPage,
   renderEmployerHubPage,
+  renderGoneCircularPage,
   renderJobsIndex,
   resolveEmployerLogo,
   type CircularRow,
@@ -39,14 +41,16 @@ export async function handleLatestJobsApi(env: { DB?: D1Like }, request?: Reques
         .all<CircularSummary>()
     ).results ?? [];
 
-  const filtered = filterKey === 'all' ? rows : rows.filter((r) => matchesJobFilter(r, filterKey));
+  const filtered = rows
+    .filter((r) => isPublicCircularAllowed({ ...r, location: r.location ?? '' }, today))
+    .filter((r) => (filterKey === 'all' ? true : matchesJobFilter(r, filterKey)));
   const jobs = filtered.slice(0, limit).map((r) => ({ ...r, logo_url: resolveEmployerLogo(r.logo_url, r.official_url, r.employer) }));
   return new Response(JSON.stringify({ ok: true, jobs }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   });
 }
 
-const HUB_CATEGORIES = new Set(['govt', 'ngo', 'bank', 'private']);
+const HUB_CATEGORIES = new Set(['govt', 'ngo', 'bank', 'private', 'it', 'freshers', 'dhaka']);
 
 export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request, categoryOverride?: string): Promise<Response> {
   if (!env.DB) return new Response('Service unavailable', { status: 503 });
@@ -56,7 +60,7 @@ export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request, ca
   const query = url ? (url.searchParams.get('q') ?? '').trim() : '';
   const sort = url?.searchParams.get('sort') === 'deadline' ? 'deadline' : 'latest';
   const page = Math.max(1, Number.parseInt(url?.searchParams.get('page') ?? '1', 10) || 1);
-  const active =
+  const rawActive =
     (
       await env.DB.prepare(
         `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, experience, status, updated_at, logo_url, official_url
@@ -67,6 +71,7 @@ export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request, ca
         .bind(today)
         .all<CircularSummary>()
     ).results ?? [];
+  const active = rawActive.filter((c) => isPublicCircularAllowed({ ...c, location: c.location ?? '' }, today));
   const closed =
     (
       await env.DB.prepare(
@@ -86,23 +91,28 @@ export async function serveJobsIndex(env: { DB?: D1Like }, request?: Request, ca
   );
 }
 
-export async function serveCircularPage(env: { DB?: D1Like }, pathname: string): Promise<Response | null> {
+export async function serveCircularPage(env: { DB?: D1Like }, pathname: string, request?: Request): Promise<Response | null> {
   if (!env.DB) return null;
 
   const companySlug = COMPANY_PATH.exec(pathname)?.[1];
   if (companySlug) {
     const hub = findEmployerHub(companySlug);
-    if (!hub) return null;
+    if (!hub) {
+      return new Response(renderGoneCircularPage(pathname), {
+        status: 404,
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex, follow' },
+      });
+    }
     const today = bdTodayIso();
     const allNonDraft =
       (
         await env.DB.prepare(
-          `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, status, updated_at, logo_url, official_url
+          `SELECT slug, title_bn, title_en, employer, sector, deadline, vacancies, location, status, updated_at, logo_url, official_url
            FROM circulars WHERE status != 'draft' ORDER BY updated_at DESC LIMIT 1000`,
         ).all<CircularSummary>()
       ).results ?? [];
     const matching = allNonDraft.filter((c) => findEmployerHubForCircular(c.employer, c.official_url)?.slug === hub.slug);
-    const active = matching.filter((c) => c.status === 'active' && (!c.deadline || c.deadline >= today));
+    const active = matching.filter((c) => isPublicCircularAllowed({ ...c, location: c.location ?? '' }, today));
     const closed = matching.filter((c) => c.status === 'closed' || (Boolean(c.deadline) && c.deadline < today)).slice(0, 12);
     const sameCategorySector = (sec: string) =>
       hub.categoryHub === '/jobs/bank'
@@ -111,7 +121,7 @@ export async function serveCircularPage(env: { DB?: D1Like }, pathname: string):
           ? sec === 'govt' || sec === 'bcs' || sec === 'defense'
           : sec === hub.sector;
     const related = allNonDraft
-      .filter((c) => c.status === 'active' && (!c.deadline || c.deadline >= today) && sameCategorySector(c.sector) && findEmployerHubForCircular(c.employer, c.official_url)?.slug !== hub.slug)
+      .filter((c) => isPublicCircularAllowed({ ...c, location: c.location ?? '' }, today) && sameCategorySector(c.sector) && findEmployerHubForCircular(c.employer, c.official_url)?.slug !== hub.slug)
       .slice(0, 12);
     return new Response(renderEmployerHubPage(hub, active, closed, related), {
       headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
@@ -120,13 +130,18 @@ export async function serveCircularPage(env: { DB?: D1Like }, pathname: string):
 
   const slug = JOB_PATH.exec(pathname)?.[1];
   if (!slug) return null;
-  if (HUB_CATEGORIES.has(slug)) return serveJobsIndex(env, undefined, slug);
+  if (HUB_CATEGORIES.has(slug)) return serveJobsIndex(env, request, slug);
 
   let row = await env.DB.prepare(`SELECT * FROM circulars WHERE slug = ? AND status != 'draft'`).bind(slug).first<CircularRow>();
   if (!row && slug.endsWith('-')) {
     row = await env.DB.prepare(`SELECT * FROM circulars WHERE slug = ? AND status != 'draft'`).bind(slug.replace(/-+$/, '')).first<CircularRow>();
   }
-  if (!row) return null;
+  if (!row) {
+    return new Response(renderGoneCircularPage(pathname), {
+      status: 410,
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex, follow' },
+    });
+  }
 
   const today = bdTodayIso();
   const related =
@@ -152,17 +167,27 @@ export async function jobsSitemap(env: { DB?: D1Like }): Promise<Response> {
     ? (
         (
           await env.DB.prepare(
-            `SELECT slug, updated_at, status, deadline, overview, education, salary_text, location
+            `SELECT slug, updated_at, status, deadline, overview, education, salary_text, location, employer, title_en, official_url
              FROM circulars
              WHERE status = 'active' AND (deadline = '' OR deadline >= ?)
              ORDER BY updated_at DESC LIMIT 2000`,
           )
             .bind(today)
-            .all<Pick<CircularRow, 'slug' | 'updated_at' | 'status' | 'deadline' | 'overview' | 'education' | 'salary_text' | 'location'>>()
+            .all<
+              Pick<
+                CircularRow,
+                'slug' | 'updated_at' | 'status' | 'deadline' | 'overview' | 'education' | 'salary_text' | 'location' | 'employer' | 'title_en' | 'official_url'
+              >
+            >()
         ).results ?? []
       ).filter((r) => isIndexableCircular(r, today))
     : [];
-  return new Response(jobsSitemapXml(rows), {
+  const activeHubs = new Set<string>();
+  for (const r of rows) {
+    const hub = findEmployerHubForCircular(r.employer, r.official_url);
+    if (hub) activeHubs.add(hub.slug);
+  }
+  return new Response(jobsSitemapXml(rows, activeHubs), {
     headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800' },
   });
 }

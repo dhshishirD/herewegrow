@@ -254,6 +254,26 @@ const strArr = (v: unknown, fallback: string[]) =>
         .slice(0, 10)
     : fallback;
 
+const ANONYMOUS_EMPLOYER_RE =
+  /^(?:a\s+(?:well[\s-]?)?reputed\b|a\s+leading\b|confidential\b|bdjobs\s*[—-]|teletalk\s+alljobs\s+portal$)/i;
+const FOREIGN_DRAFT_RE =
+  /\b(kenya|nairobi|nigeria|ethiopia|addis ababa|uganda|tanzania|india|new delhi|pakistan|nepal|sri lanka|philippines|indonesia|sudan|yemen|aden|somalia|afghanistan|ukraine|kyiv|geneva|switzerland|new york|rome|vienna|tokyo|japan|lao(?:\s+people's|\s+nationals)?|vientiane|viet\s*nam|vietnamese\s+nationals|ha noi|hanoi|port moresby|pap\.?\s*new\s*guinea|tunis|tunisia|brussels|belgium|phnom penh|cambodia|n'?djamena|chad|guinea-bissau|conakry|bangkok|thailand|dubai|abu dhabi|uae|myanmar|yangon|iraq|baghdad|syria|gaza|palestine)\b/i;
+const BD_DRAFT_RE =
+  /\b(bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|barisal|rangpur|mymensingh|cox'?s?\s*bazaa?r)\b/i;
+
+/** Strips scraped street addresses, work-mode tags, salary text, and CTA words like "Apply" from job titles. */
+export function sanitizeJobTitle(raw: string): string {
+  return raw
+    .replace(/\s+(?:Arogga\s+(?:Limited|Lab)\b.*|6th\s+floor.*Mirpur.*)$/i, '')
+    .replace(/\s+(?:Marketing|Telesales|Technology|Arogga\s+Lab)\s+(?:Full[\s-]?Time|Part[\s-]?Time|Contract(?:ual)?|Contactual)\b.*$/i, '')
+    .replace(/\s+(?:Onsite|Hybrid|Remote)\s*\/\s*(?:Full[\s-]?Time|Part[\s-]?Time).*$/i, '')
+    .replace(/,?\s*(?:Dhaka|Bangladesh)(?:,\s*Bangladesh)?\s+(?:Full[\s-]?Time|Part[\s-]?Time|Contract(?:ual)?)$/i, '')
+    .replace(/\s+\d[\d,]*\s*-\s*\d[\d,]*\s*BDT\/Month.*$/i, '')
+    .replace(/\s+Apply$/i, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 export async function generateCircularDraft(
   ai: AiBinding | undefined,
   input: CircularDraftInput,
@@ -293,14 +313,52 @@ export async function generateCircularDraft(
     : structured?.text
       ? { text: structured.text, fetched: true }
       : await fetchCircularText(input.link_url);
-  const effectiveEmployer = structured?.employer || input.source_name;
+  const titleEmployerMatch = /^.+?\s+[—–-]\s+(.+)$/.exec(input.link_title);
+  const rawEmployer =
+    structured?.employer ||
+    (/^teletalk\s+alljobs\s+portal$/i.test(input.source_name.trim()) && titleEmployerMatch
+      ? titleEmployerMatch[1].trim()
+      : input.source_name);
+  const effectiveEmployer = rawEmployer;
+  const cleanTitleEn = sanitizeJobTitle(structured?.title_en || input.link_title) || (structured?.title_en || input.link_title);
   const logoUrl = resolveEmployerLogo('', input.link_url, effectiveEmployer);
+
+  if (
+    ANONYMOUS_EMPLOYER_RE.test(effectiveEmployer.trim()) ||
+    (FOREIGN_DRAFT_RE.test(`${cleanTitleEn} ${structured?.location ?? ''}`) && !BD_DRAFT_RE.test(`${cleanTitleEn} ${structured?.location ?? ''}`))
+  ) {
+    return {
+      draft: {
+        is_job_circular: false,
+        employer: effectiveEmployer,
+        title_en: cleanTitleEn,
+        title_bn: cleanTitleEn,
+        vacancies: '',
+        salary_text: '',
+        education: '',
+        experience: '',
+        age_cutoff: '',
+        deadline: '',
+        location: structured?.location || 'Bangladesh',
+        logo_url: '',
+        overview: '',
+        selection_process: '',
+        cv_tips: '',
+        how_to_apply: '',
+        skills: [],
+        documents: [],
+        faqs: [],
+      },
+      fetchedChars: fetched.text.length,
+      aiUsed: false,
+    };
+  }
 
   const fallbackDraft: CircularDraftResult = {
     is_job_circular: true,
     employer: effectiveEmployer,
-    title_en: structured?.title_en || input.link_title,
-    title_bn: structured?.title_bn || `${effectiveEmployer} নিয়োগ বিজ্ঞপ্তি — ${structured?.title_en || input.link_title}`,
+    title_en: cleanTitleEn,
+    title_bn: structured?.title_bn || `${effectiveEmployer} নিয়োগ বিজ্ঞপ্তি — ${cleanTitleEn}`,
     vacancies: structured?.vacancies || 'Not stated in circular',
     salary_text: structured?.salary_text || 'Not stated in circular',
     education: 'See official circular',
@@ -412,11 +470,18 @@ ${fetched.text || '(No text extracted — use only employer, sector, and link ti
             .slice(0, 4)
         : [];
 
+      const outEmployer = str(parsed.employer, fallbackDraft.employer);
+      const outTitleEn = sanitizeJobTitle(str(parsed.title_en, fallbackDraft.title_en)) || fallbackDraft.title_en;
+      const outLocation = str(parsed.location, fallbackDraft.location);
+      const isForeignOrAnon =
+        ANONYMOUS_EMPLOYER_RE.test(outEmployer) ||
+        (FOREIGN_DRAFT_RE.test(`${outTitleEn} ${outLocation}`) && !BD_DRAFT_RE.test(`${outTitleEn} ${outLocation}`));
+
       return {
         draft: {
-          is_job_circular: parsed.is_job_circular !== false,
-          employer: str(parsed.employer, fallbackDraft.employer),
-          title_en: str(parsed.title_en, fallbackDraft.title_en),
+          is_job_circular: parsed.is_job_circular !== false && !isForeignOrAnon,
+          employer: outEmployer,
+          title_en: outTitleEn,
           title_bn: str(parsed.title_bn, fallbackDraft.title_bn),
           vacancies: str(parsed.vacancies, fallbackDraft.vacancies),
           salary_text: str(parsed.salary_text, fallbackDraft.salary_text),
@@ -424,7 +489,7 @@ ${fetched.text || '(No text extracted — use only employer, sector, and link ti
           experience: str(parsed.experience, fallbackDraft.experience),
           age_cutoff: str(parsed.age_cutoff, fallbackDraft.age_cutoff),
           deadline: validDeadline,
-          location: str(parsed.location, fallbackDraft.location),
+          location: outLocation,
           logo_url: logoUrl,
           overview: str(parsed.overview, fallbackDraft.overview),
           selection_process: str(parsed.selection_process, fallbackDraft.selection_process),

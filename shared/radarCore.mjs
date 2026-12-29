@@ -180,16 +180,17 @@ export function extractCandidateLinks(html, baseUrl, isIgnored = isGenericOrNonJ
   const found = [];
   const seen = new Set();
 
-  const re = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  const re = /<a\b[^>]*href=(?:["']([^"']+)["']|([^\s"'=<>`]+))[^>]*>([\s\S]*?)<\/a>/gi;
   let m;
   while ((m = re.exec(cleanHtml)) !== null && found.length < maxLeads) {
-    const rawHref = decodeEntities(m[1].trim());
+    const rawHref = decodeEntities((m[1] ?? m[2] ?? '').trim());
     const abs = resolveHref(rawHref, baseUrl);
     if (!abs) continue;
-    const text = stripTags(m[2]);
+    const text = stripTags(m[3]);
     const matchesHint =
       JOB_HINT.test(rawHref) ||
       JOB_HINT.test(text) ||
+      /\/vacancy-preview\/\d+/i.test(rawHref) ||
       (teletalkSubdomain && TELETALK_SUBDOMAIN_HINT.test(text));
     if (!matchesHint) continue;
     addLead(found, seen, abs, text, isIgnored, maxLeads);
@@ -402,7 +403,63 @@ async function scanBangladeshBankPortal(src, fetchFn, isIgnored) {
   }
 }
 
+async function scanBracJobs(_src, fetchFn, isIgnored) {
+  const res = await fetchJson('https://er-api.brac.net/api/v1/job/public/job-posts/?limit=30', fetchFn);
+  if (!res.ok) {
+    return { httpStatus: res.status, error: res.error, leads: [] };
+  }
+  const rows = Array.isArray(res.data?.results) ? res.data.results : [];
+  const found = [];
+  const seen = new Set();
+  for (const item of rows) {
+    if (!item?.id || !item?.job_title) continue;
+    if (item.is_internal_job && !item.is_external_job) continue;
+    const title = String(item.job_title).trim();
+    const loc =
+      typeof item.job_location_details === 'string' && item.job_location_details.trim()
+        ? ` (${stripTags(item.job_location_details).slice(0, 40)})`
+        : '';
+    addLead(found, seen, `https://careers.brac.net/jobs/${item.id}`, `${title}${loc}`, isIgnored, 25);
+  }
+  return { httpStatus: 200, leads: found };
+}
+
+async function scanGrameenphoneJobs(_src, fetchFn, isIgnored) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const res = await fetchFn('https://www.telenor.com/api/jobs/jobfeed.js', { signal: ctrl.signal, headers: DEFAULT_HEADERS });
+    if (!res.ok) return { httpStatus: res.status, leads: [] };
+    const js = await res.text();
+    const start = js.indexOf('[');
+    const end = js.lastIndexOf(']');
+    if (start === -1 || end <= start) return { httpStatus: 200, leads: [] };
+    const rows = JSON.parse(js.slice(start, end + 1));
+    if (!Array.isArray(rows)) return { httpStatus: 200, leads: [] };
+    const found = [];
+    const seen = new Set();
+    for (const item of rows) {
+      if (String(item?.CountryCode ?? '').toUpperCase() !== 'BD') continue;
+      if (!item?.Title || !item?.fullURL) continue;
+      addLead(found, seen, String(item.fullURL).trim(), String(item.Title).trim(), isIgnored, 20);
+    }
+    return { httpStatus: 200, leads: found };
+  } catch (e) {
+    return { httpStatus: 'ERR', error: e instanceof Error ? e.name : 'FetchError', leads: [] };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 const SOURCE_ADAPTERS = [
+  {
+    match: (url) => /(?:^|\.)careers\.brac\.net$/i.test(url.hostname),
+    run: scanBracJobs,
+  },
+  {
+    match: (url) => /(?:^|\.)grameenphone\.com$/i.test(url.hostname),
+    run: scanGrameenphoneJobs,
+  },
   {
     match: (url) => /(?:^|\.)alljobs\.teletalk\.com\.bd$/i.test(url.hostname),
     run: scanTeletalkAllJobs,

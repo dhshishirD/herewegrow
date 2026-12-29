@@ -196,6 +196,57 @@ export async function fetchStructuredLeadFacts(
         clearTimeout(timer);
       }
     }
+
+    if (/(?:^|\.)careers\.brac\.net$/i.test(parsed.hostname)) {
+      const m = /\/jobs\/(\d+)/i.exec(parsed.pathname);
+      const jobId = m?.[1] || '';
+      if (!jobId) return null;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const res = await fetchFn(`https://er-api.brac.net/api/v1/job/public/job-posts/${jobId}/`, {
+          signal: ctrl.signal,
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) return null;
+        const d = (await res.json()) as Record<string, unknown>;
+        const titleEn = typeof d.job_title === 'string' ? d.job_title.trim() : '';
+        const dlRaw = typeof d.application_deadline === 'string' ? d.application_deadline.slice(0, 10) : '';
+        const deadline = /^\d{4}-\d{2}-\d{2}$/.test(dlRaw) ? dlRaw : '';
+        const education = typeof d.education_details === 'string' ? htmlToPlainText(d.education_details).slice(0, 280) : '';
+        const experience = typeof d.experience_details === 'string' ? htmlToPlainText(d.experience_details).slice(0, 200) : '';
+        const salaryRaw = typeof d.salary_range === 'string' ? htmlToPlainText(d.salary_range).trim() : '';
+        const salaryText = salaryRaw && !/negotiable|as per brac|not stated/i.test(salaryRaw) ? salaryRaw : '';
+        const locRaw = typeof d.job_location_details === 'string' ? htmlToPlainText(d.job_location_details).trim() : '';
+        const purpose = typeof d.job_purpose === 'string' ? htmlToPlainText(d.job_purpose) : '';
+        const resp = typeof d.key_responsibilities === 'string' ? htmlToPlainText(d.key_responsibilities) : '';
+        const benefits = typeof d.other_benefits === 'string' ? htmlToPlainText(d.other_benefits) : '';
+        const lines = [
+          'Employer: BRAC',
+          titleEn ? `Job Title: ${titleEn}` : '',
+          deadline ? `Application Deadline: ${deadline}` : '',
+          locRaw ? `Location: ${locRaw}` : '',
+          salaryRaw ? `Salary: ${salaryRaw}` : '',
+          education ? `Education: ${education}` : '',
+          experience ? `Experience: ${experience}` : '',
+          purpose ? `Purpose:\n${purpose}` : '',
+          resp ? `Key Responsibilities:\n${resp}` : '',
+          benefits ? `Benefits:\n${benefits}` : '',
+        ].filter(Boolean);
+        return {
+          text: lines.join('\n').slice(0, 12000),
+          employer: 'BRAC',
+          title_en: titleEn || undefined,
+          deadline: deadline || undefined,
+          salary_text: salaryText || undefined,
+          education: education || undefined,
+          experience: experience || undefined,
+          location: locRaw || 'Bangladesh',
+        };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
   } catch {
     // ignore malformed URL or network error
   }

@@ -116,4 +116,38 @@ describe('circularAi structured Teletalk & Bdjobs extractors', () => {
     });
     expect(anon.draft.is_job_circular).toBe(false);
   });
+
+  it('extracts structured deadline, education, experience, and location from BRAC job-posts API', async () => {
+    const mockFetch: typeof fetch = async (input) => {
+      expect(String(input)).toBe('https://er-api.brac.net/api/v1/job/public/job-posts/3261/');
+      return new Response(
+        JSON.stringify({
+          id: 3261,
+          job_title: 'Officer, Communications',
+          application_deadline: '2027-01-07 00:00:00',
+          education_details: '<p>Bachelor in Media or Journalism</p>',
+          experience_details: '<p>2 years in communications</p>',
+          job_location_details: 'BRAC Head Office, Dhaka',
+          job_purpose: '<p>Coordinate campaign communications.</p>',
+        }),
+        { status: 200 },
+      );
+    };
+
+    const facts = await fetchStructuredLeadFacts(
+      {
+        link_url: 'https://careers.brac.net/jobs/3261',
+        link_title: 'Officer, Communications',
+        source_name: 'BRAC',
+        sector: 'ngo',
+      },
+      mockFetch,
+    );
+
+    expect(facts).not.toBeNull();
+    expect(facts?.employer).toBe('BRAC');
+    expect(facts?.deadline).toBe('2027-01-07');
+    expect(facts?.education).toBe('Bachelor in Media or Journalism');
+    expect(facts?.location).toBe('BRAC Head Office, Dhaka');
+  });
 });

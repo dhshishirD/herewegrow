@@ -265,4 +265,39 @@ describe('Real-Time Radar Scanner adapters & extractors', () => {
       link_title: 'Assistant Director (Research) of Bangladesh Bank',
     });
   });
+
+  it('scans BRAC JSON API, Grameenphone BD feed, and unquoted icddr,b vacancy-preview hrefs', async () => {
+    const bracFetch: typeof fetch = async (input) => {
+      expect(String(input)).toContain('er-api.brac.net/api/v1/job/public/job-posts/');
+      return new Response(
+        JSON.stringify({
+          results: [
+            { id: 3261, job_title: 'Officer, Communications', job_location_details: 'Dhaka', is_internal_job: false, is_external_job: true },
+            { id: 3262, job_title: 'Internal Only Role', is_internal_job: true, is_external_job: false },
+          ],
+        }),
+        { status: 200 },
+      );
+    };
+    const brac = await scanOneSource({ sector: 'ngo', name: 'BRAC', url: 'https://careers.brac.net' }, bracFetch);
+    expect(brac.result.found).toBe(1);
+    expect(brac.leads[0]?.link_url).toBe('https://careers.brac.net/jobs/3261');
+
+    const gpFetch: typeof fetch = async () =>
+      new Response(
+        'var jobs = [{"CountryCode":"FI","Title":"Finnish Role","fullURL":"https://example.fi/1"},{"CountryCode":"BD","Title":"Lead Data Engineer","fullURL":"https://career.grameenphone.com/job/99"}];',
+        { status: 200 },
+      );
+    const gp = await scanOneSource({ sector: 'tech-corp', name: 'Grameenphone Ltd.', url: 'https://www.grameenphone.com/about/career/vacant-positions' }, gpFetch);
+    expect(gp.result.found).toBe(1);
+    expect(gp.leads[0]).toMatchObject({ link_title: 'Lead Data Engineer', link_url: 'https://career.grameenphone.com/job/99' });
+
+    const icddrbHtml = '<table><tr><td><a href=https://career.icddrb.org/vacancy-preview/32292>Director, Finance (Adv#134/2026)</a></td></tr></table>';
+    const icLeads = extractCandidateLinks(icddrbHtml, 'https://career.icddrb.org');
+    expect(icLeads).toHaveLength(1);
+    expect(icLeads[0]).toMatchObject({
+      link_url: 'https://career.icddrb.org/vacancy-preview/32292',
+      link_title: 'Director, Finance (Adv#134/2026)',
+    });
+  });
 });
